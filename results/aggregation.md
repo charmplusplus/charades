@@ -55,6 +55,7 @@ Message cost, htram's modes and buffers, the deadline flush policy, choosing htr
 | 282 | 2026-11-13 | current; superseded in part by section 283 (congestion diagnosis withdrawn) | UL at 32 and 64 nodes: both probes stopped their jobs (the fabric was congested: switch back-pressure about… |
 | 283 | 2026-11-13 | current (64 nodes filled from L64b by the user, 284; 32 nodes not retried for now) | UL at 32 and 64 nodes, second attempt: both probes stopped their jobs again, at the same slow rates; switch… |
 | 284 | 2026-11-13 | current | Uniform's table cells at 16 and 64 nodes take padded local 1, the 64-node cell from job L64b |
+| 285 | 2026-11-16 | current | htram's PDES changes merged into master after the SSSP parity check: identical digests, and pdes ÷ master c… |
 | 3 | 2026-10-20 | historical | Per-message cost and scaling |
 | 4 | 2026-10-20 | superseded | Aggregation through htram |
 | 5 | 2026-10-20 | historical | Deadline flush policy |
@@ -2282,6 +2283,76 @@ The perturbation agrees: local 4 makes a quarter of the copies and cuts the copy
 - **Bundling at 16 nodes stays 2.65** (WPs 512, job ABL). ABL is the table's only 16-node direct-sends run of uniform, and it ran with diagnostics on both sides; UL's local 1 ran without, so the two do not make a ratio.
 - **Bundling at 64 nodes** is local 1's better fixed W in L64b (W 400, 1,522.3 M ev/s) ÷ P64's best direct sends (W 300, 540.6), across jobs.
 - **Settings table and section 281:** uniform at 64 nodes is local 1. Its runner-up is WPs 512 in the same job, at 0.669 (982.4 against 1,467.8 M ev/s).
+
+### §285 · htram's PDES changes merged into master after the SSSP parity check: identical digests, and pdes ÷ master compute time 1.010 at 1 node and 1.006 at 2 nodes (2026-11-16; Mac gates; skx-dev batch job 3727098, 2 nodes)
+
+> **Status: current.** User request 2026-11-16: put the htram code Charades uses on htram's `master`, so there are no htram branches to keep track of. This runs the check agreed on 2026-10-20 before merging `pdes`: ACIC's SSSP must give the same digests, and `pdes` must be at most 2% slower by geometric mean.
+> - **Scripts and output:** `~/charades-data/htram-merge/`.
+>   - Stampede3: `htram_ab.slurm` (the job), `acic-ab/build.sh` and `acic-ab/preflight.sh` (run from `$WORK/acic-ab`).
+>   - Analysis: `ab_285.py` → `ab_285_summary.txt`; raw data in `run_3727098/` (`runs.tsv` and one log per run).
+>   - Mac gates: `mac/verify_2proc_mac.sh`, `mac/verify_pdes_mac.log`, `mac/verify_2proc_pdes.log`.
+
+**What was merged.** `pdes` (978e065) was `master` (d877a09) plus 21 commits from 2026-10-20 to 2026-11-09, so `master` moved by a fast-forward. The change is +1,065 / −154 lines in `htram_group.h`, `htram_group.C` and `Makefile_htram`. It contains:
+- the PDES item;
+- one insert/flush interface across the four modes;
+- the PP fixes;
+- the input-buffer delivery;
+- timing hooks;
+- the PP settings (`htram_pp_alloc_limit`, `htram_pp_local_size`, `htram_pp_pad`).
+
+**Why the check was needed.** Only `PdesItem` is under `#ifdef PDES`. Everything else compiles into ACIC's SSSP build (`-DGRAPH -DBUCKETS_BY_DEST -DHTRAM_COMPACT_WIRE`), too. The timing hooks sit behind runtime flags, and each new setting defaults to the old behaviour.
+
+**Gates:**
+1. **Mac, one process:** ACIC's `verify.sh` against `pdes` passed (18 configurations, plus 3 on `sssp_smp_diag` and 28 progress fixtures).
+2. **Mac, two processes:** ACIC's `verify_2node.sh`, adapted to `lcrun` on the Mac (LCI over libfabric tcp, 4 PEs per process). It covers buffer sizes 1 to 2,048, packet sizes 4,096 / 16,384 / 65,536, and the random, mesh, big random and RMAT graphs. 15 of 15 runs passed, and htram's message-size check never fired.
+3. **Stampede3, timing (job 3727098, skx-dev, nodes c454-[082-083], 5 min 13 s):**
+   - **Builds:** ACIC `main` bca93e2's `sssp_smp`, built twice against the paper runtime (`charm-pads-perf`): once with htram `master` d877a09, once with `pdes` 978e065. A login-node run of each gave the same digest first.
+   - **Graphs:** ACIC's own A/B defaults. Scale 20: 1,048,576 vertices and 16,777,216 edges for uniform and RMAT; a 1,024 × 1,024 mesh. Sources come from `graph_convert`. `p_tram` 0.999, `p_pq` 0.005.
+   - **Launch:** 16 PEs per process (`+pemap 6-36:2 +lci_ndevices 16`, psm2), one process per node, at 1 and 2 nodes.
+   - **Runs:** 5 reps. Each rep runs both builds, and their order flips every rep. One `--verify` run per (nodes, graph, build) gives the digests.
+
+**Results** (median over 5 reps of SSSP compute time, s, lower is better; pdes ÷ master, lower is better for `pdes`, 1.000 is no change):
+
+| nodes | graph | master (s) | pdes (s) | pdes ÷ master | paired per-rep pdes ÷ master, range |
+|---|---|---|---|---|---|
+| 1 | uniform | 0.3332 | 0.3361 | 1.009 | 0.996–1.017 |
+| 1 | mesh | 0.1524 | 0.1530 | 1.004 | 0.905–1.017 |
+| 1 | RMAT | 0.1043 | 0.1061 | 1.017 | 0.988–1.031 |
+| 1 | geometric mean | | | **1.010** | |
+| 2 | uniform | 0.1435 | 0.1441 | 1.004 | 0.997–1.014 |
+| 2 | mesh | 0.1495 | 0.1507 | 1.008 | 0.983–1.093 |
+| 2 | RMAT | 0.0563 | 0.0565 | 1.005 | 0.952–1.065 |
+| 2 | geometric mean | | | **1.006** | |
+
+- **All 72 runs succeeded.**
+- **Digests matched in all 6 pairs** (both hashes, vertices reached, and the distance sum), and every `--verify` run printed `VERIFY PASS`.
+- **The gate passed at both node counts** (limit 1.02).
+- **The paired ratios spread from 0.90 to 1.09**, so medians within 1–2% of 1.000 are within run-to-run variation. The largest, RMAT at 1 node (1.017), has paired ratios on both sides of 1.
+
+**What changed on GitHub (UIUC-PPL/htram):**
+- **Tag `ipdps27`** → 7db9c0a, the commit ACIC's `scripts/check_reference.sh` names as `HTRAM_REF`. It was made before the merge, so the IPDPS reference builds have a name that no branch move can change.
+- **`master`:** fast-forwarded from d877a09 to 978e065.
+- **Branches deleted, all four already on `master`:** `pdes` (978e065), `pp-local` (ca22b77), `pp-alloc-limit` (42d347f), `pp-pad` (978e065).
+- **`pdes-pad` (b6d9b18)** is the padding diagnostic of sections 74–75 and is not on `master`. It became tag `diag-pdes-pad`, and then the branch was deleted.
+- **Other people's branches are untouched.**
+
+**Reading earlier sections:**
+- Every commit hash still resolves, so earlier build notes stay valid: `charades-r5` used htram 42d347f, `charades-r6` used 978e065, and both are now on `master`.
+- Where an earlier section says "htram `pdes`", read `master`.
+- Where it says "htram `pdes-pad`", read tag `diag-pdes-pad`.
+
+**Other effects:**
+- **Charades:**
+  - `src/htram.mk` and `src/config.mk.template` now ask for htram `master` at or after 978e065.
+  - `jobs/README.md` lists both paper commits.
+  - RESULTS.md's note on `--agg-pp-alloc` names `master`.
+- **ACIC:**
+  - Its CI checks out htram's default branch, so it now builds against 978e065, which gates 1–3 cover.
+  - `~/htram` (ACIC's `../htram`) is on `master`.
+- **Stampede3 trees are unchanged:**
+  - `$WORK/htram` stays on its local `pdes` branch at ed31d7e, because eleven older Charades trees build against it. Moving it would change what they build if they were rebuilt.
+  - The other htram trees (`htram-alloc`, `htram-r6`, …) sit at fixed commits.
+  - New trees should clone `master`.
 
 ## Earlier
 

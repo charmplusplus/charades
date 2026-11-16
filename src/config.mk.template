@@ -33,5 +33,5 @@ CFLAGS+=-DUSE_CHARMC=$(USE_CHARMC)
 CFLAGS += -std=c++17
 
 # OPTIONAL: event aggregation through htram (--aggregation=1). Point this at
-# an htram checkout on its pdes branch; see htram.mk.
+# an htram checkout of master at or after 978e065; see htram.mk.
 #HTRAM_DIR = /path/to/htram

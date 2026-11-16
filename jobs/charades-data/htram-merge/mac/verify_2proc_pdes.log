@@ -1,0 +1,17 @@
+### binary: /private/tmp/claude-501/-Users-ritvik/c7e3af75-4002-496f-9d21-06bf9bc195f4/scratchpad/htram-merge/sssp_smp_pdes (1d7e2ff37321)
+random_bs1                   PASS  Compute time: 1.022992
+random_bs7                   PASS  Compute time: 0.240972
+random_bs63                  PASS  Compute time: 0.033947
+random_bs256                 PASS  Compute time: 0.016919
+random_bs1024                PASS  Compute time: 0.013797
+random_bs2048                PASS  Compute time: 0.013853
+random_bs256_ps4096          PASS  Compute time: 0.020849
+random_bs256_ps16384         PASS  Compute time: 0.015465
+random_bs256_ps65536         PASS  Compute time: 0.014657
+mesh_bs63                    PASS  Compute time: 0.171536
+mesh_bs2048                  PASS  Compute time: 0.148753
+big_bs256                    PASS  Compute time: 0.390978
+big_bs2048                   PASS  Compute time: 0.259625
+rmat_bs63                    PASS  Compute time: 0.236212
+rmat_bs2048                  PASS  Compute time: 0.036650
+2-PROCESS GATE PASSED

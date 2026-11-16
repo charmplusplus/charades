@@ -1,5 +1,6 @@
 # Optional event aggregation through htram (simcore/aggregation.h). Set
-# HTRAM_DIR in config.mk to an htram checkout on its pdes branch; leave it
+# HTRAM_DIR in config.mk to an htram checkout of master at or after 978e065
+# (the PDES item and the PP settings); leave it
 # unset to build without (then --aggregation=1 aborts). Charades compiles
 # htram_group.C itself, with the same HTRAM_FLAGS as aggregation.C, because
 # the item layout is fixed at compile time and both sides must agree on it.
