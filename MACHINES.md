@@ -42,6 +42,7 @@ Why this matters: on Stampede3, Charades runs on a PSM2 backend we wrote for LCI
 | C | series 1–16 nodes (Frontier: 1–64), the F1 pattern | up to 16 (64) | ~12,300 |
 
 - **Anvil:** at most 20,000 SUs in total, from the group's shared asc050025 allocation (about 44,100 left on 2026-12-08). Record SUs used in the status section after every job.
+- **Frontier:** at most 2,000 node-hours in total (Ritvik, 2026-12-08), from csc710 (13,522 of 20,000 left on 2026-12-08, shared with other work). Record node-hours used in the status section after every job.
 - **Gate:** decided by 2026-12-19.
 - **Series runs:** in late December.
 
@@ -98,13 +99,22 @@ command.
 
 ### Frontier
 
-- **Stage:** not started (2026-12-08).
-- **Project:** csc710 (`#SBATCH -A csc710`; Lustre under `/lustre/orion/csc710/`), from Ritvik on 2026-12-08.
-- **Needs Ritvik:**
-  - log in with SecurID;
-  - start Claude Code inside tmux on a login node;
-  - check the project's node-hour balance (OLCF's `showusage`), and record it here.
-- **Next:** clone this repository on Frontier and read this file. Build the runtime (section 7.3).
+- **Stage:** A, builds (2026-12-08).
+- **Session:** started by Ritvik on login10 on 2026-12-08, in VS Code rather than tmux.
+- **Project:** csc710 (`#SBATCH -A csc710`; Lustre under `/lustre/orion/csc710/`). `showusage` on 2026-12-08: 20,000 node-hours allocated, 6,478 used, 13,522 left.
+- **Budget:** at most 2,000 node-hours for this work (section 1).
+- **Decisions (Ritvik, 2026-12-08):**
+  - stage C runs dragonfly too, not only the PHOLD workloads (all five rows of section 5);
+  - this session may edit section 7.
+- **OLCF guidance,** re-checked 2026-12-08: nothing published on agents; the answer of 2026-09-01 (section 7.1) stands.
+- **Sources:** cloned into `/ccs/proj/csc710/rrao/pads27/` by `scripts/frontier/clone_stageA.sh`. Every commit matches section 4; Devastator `pads27` is c73dec6 and ROSS `pads27` 348e12f. The GASNet-EX 2025.8.0 tarball is in `downloads/`.
+- **Build job:** `scripts/frontier/build_stageA.sh` submitted as **6119842** (`-q debug`, 1 node, 1 h; projected start 18:21 EST).
+  - It builds: the runtime with LCI's ofi backend only; Charades r6 with the paper's flags (as on Anvil); ROSS with cray-mpich; Devastator over GASNet ofi/cxi at 8 × 7 and 4 × 14 per node for 2 nodes (`p16w7`, `p8w14`).
+  - Compiler gcc 13.3.1 (`gcc-native/13.2`) for all three.
+  - Logs in `/lustre/orion/csc710/proj-shared/rrao/pads27/logs/`.
+- **Test runner:** `tests/test.py --launcher srun-plain` (section 7.3).
+- **Node-hours used by this work:** 0 of 2,000, plus at most 1 for 6119842.
+- **Next:** read the build log; fix and resubmit any failed step (`sbatch scripts/frontier/build_stageA.sh <step>`); then the gate (section 8) on 2 nodes with `--launcher srun-plain`.
 
 ## 4. Code to build
 
@@ -259,7 +269,7 @@ No Stampede3 file is needed.
   - no long-lived or unscoped credentials are given to it;
   - the PI must be aware.
 
-  Re-check OLCF's current guidance before starting.
+  Re-check OLCF's current guidance before starting (2026-12-08: nothing published; the answer above stands).
 - **Project:** csc710. Record its node-hour balance in section 3 at the start of the first session.
 - **Source:** charm-notes `machines/frontier.md` (measured details from a 128-node campaign).
 
@@ -271,25 +281,39 @@ No Stampede3 file is needed.
 
 ### 7.3 Builds (stage A)
 
-- **Modules:** `module load PrgEnv-gnu cmake hwloc python` (python ≥ 3.8 for LCI). Batch scripts must source lmod first (`source /opt/cray/pe/lmod/lmod/init/bash`).
+- **Modules:** `module load PrgEnv-gnu gcc-native/13.2 cmake hwloc cray-python/3.10.10`, with `CC=gcc CXX=g++`. Checked 2026-12-08 under cpe/26.03: gcc 13.3.1, cmake 3.31.11, hwloc 2.13.0, Python 3.10.10, cray-mpich 9.1.0, libfabric 2.3.1, cray-pmi 6.1.17.
+  - gcc 13 for all three engines, as on Stampede3 (13.2.0). Name the compilers: `/usr/bin/c++` is gcc 7.5, and CMake picks it otherwise.
+  - Python 3.10, not the `python` module (3.14.3): Devastator's `brutal` breaks on 3.12 and later. LCI needs 3.8 or later.
+  - Batch scripts must source lmod first (`source /opt/cray/pe/lmod/lmod/init/bash`). Never pipe a `module` command: the pipe runs it in a subshell, and the load is lost.
 - **Runtime:**
   - LCI over ofi with the cxi provider (LCI build option `LCI_NETWORK_BACKENDS=ofi`; at run time `FI_PROVIDER=cxi`).
   - Pass hwloc with `--with-cmake-args="-DHWLOC_ROOT_DIR=$OLCF_HWLOC_ROOT"`. A bare `-D...` on the build line becomes a compiler flag.
   - Check `RECONVERSE_ENABLE_CPU_AFFINITY` is ON.
 - **Devastator:** GASNet's ofi conduit with provider cxi, Devastator's own default (its configure flags were written for Perlmutter). Find out how GASNet's spawner starts under Frontier's `srun`, and record it.
+  - The fork's `build_stampede3.sh` has no cxi case, so `scripts/frontier/build_stageA.sh` calls brutal itself.
+  - On HPE Cray EX, GASNet's configure picks Cray PMI (`--with-pmi-version=cray`). The spawner is `pmi`, so plain `srun` should start it; the gate checks this.
 - **ROSS:** `cray-mpich` (in PrgEnv-gnu); MPI found by CMake.
-- **Charades' test runner** hard-codes `srun --mpi=pmi2` (`tests/test.py`, `Launcher`). On Frontier that starts N one-process jobs instead of one job. Add an option for plain `srun` before the gate.
+- **Charades' test runner:** `tests/test.py` hard-coded `srun --mpi=pmi2`, which on Frontier starts N one-process jobs instead of one job.
+  - Fixed 2026-12-08: `--launcher srun-plain` runs plain `srun`, with `--network=single_node_vni` on one-node steps.
+  - Every srun run now also fails unless `Starting Reconverse with <N> process` appears exactly once, with the launched N.
+  - The r6 tree's `tests/test.py` is the same as main's apart from this change, so the gate copies main's into it.
 
 ### 7.4 Launch and layouts
 
 - **Plain `srun`, never `--mpi=pmi2`.** Gate every multi-process run on the output line `Starting Reconverse with <N> process`, which must appear exactly once.
 - **Environment:**
-  - `export PMI_MAX_KVS_ENTRIES=1000` (8 processes per node fail without it);
+  - `export PMI_MAX_KVS_ENTRIES=300000`. The paper's LCI (82ff447, upstream ca88ce2c) starts its ofi backend with an all-to-all that writes one PMI key per pair of processes (`src/network/ofi/backend_ofi.cpp:340`), so P processes need about P² entries. 1,000 fails at 32 processes (charm-notes `machines/frontier.md`, 2026-09-27); 64 nodes at 8 processes per node need 262,144. Upstream LCI since 06748025 writes one key per process; the paper's does not;
   - `SLURM_CPU_BIND=none SRUN_CPU_BIND=none`;
   - `unset SLURM_CPUS_PER_TASK`.
 - **Network:**
   - multi-node: `--network=job_vni`, as in Ritvik's FoF runs;
   - one node: `--network=single_node_vni`, because the CXI provider fails without a VNI.
+  - This holds per step. A one-node step inside a multi-node allocation (stage C's 1-node streams, the gate's one-process runs) needs `--network=single_node_vni` on its own `srun`. Without it, LCI fails in `fi_domain` with "Function not implemented", and so does GASNet (its bug 4652).
+- **NICs:** a Frontier node has four (cxi0–cxi3, one per NUMA domain).
+  - LCI opens the first cxi device libfabric lists unless `LCI_ATTR_DEVICE_NAME` names one.
+  - GASNet does the same unless `GASNET_OFI_DEVICE*` is set. Its ofi-conduit README gives Frontier's map: `GASNET_OFI_DEVICE_TYPE=Node` with `GASNET_OFI_DEVICE_0..3=cxi2,cxi1,cxi3,cxi0`.
+  - So by default every Charades and Devastator process on a node shares one NIC. cray-mpich (ROSS) assigns NICs by `MPICH_OFI_NIC_POLICY`; check what its default does.
+  - Stage B measures the nearest NIC against the default for Charades and Devastator, and both engines use the same choice.
 - **LCI devices:** `+lci_ndevices` × `+backend_poll_thread` must equal ppn, or the run hangs at start. Devices are capped near 7 per process (112 per node fails registration).
 - **Measured Reconverse layout** (FoF, up to 128 nodes):
   - 8 processes × 7 PEs per node, with `--ntasks-per-node=8 --cpus-per-task=14 --threads-per-core=2`;
@@ -298,7 +322,7 @@ No Stampede3 file is needed.
 
   Calibrate 8 × 7 against 4 × 14 for Charades and Devastator.
 - **Noise:** across allocations the FoF campaign could not resolve differences under about 4%. Compare only within one allocation.
-- **Walltime:** small jobs (under about 92 nodes) get short walltime limits. Check the Frontier user guide's scheduling policy and split the series into jobs that fit.
+- **Walltime:** jobs of 1–91 nodes are limited to 2 h, with four eligible jobs per user (charm-notes, 2026-09-27). The `debug` QOS (`-q debug`) allows 2 h and one job at a time; on 2026-12-08 it projected a 1-node job's start about 2 h sooner than `batch`, and a shorter time limit gained nothing in `batch`. Split the series into jobs that fit.
 - **Charades at scale:** it has never run with 8 processes per node at these node counts (512 processes at 64 nodes, against 128 at Stampede3's 64 nodes). Go 2 → 8 → 16 → 64 nodes and stop at the first failure.
 
 ## 8. The gate (stage A, each machine)
@@ -311,7 +335,7 @@ No Stampede3 file is needed.
      agg_ctl_measured_bucket_pp ctl_measured_bucket
    ```
 
-   Pass: no failure, no timeout.
+   Pass: no failure, no timeout. On Frontier, `--launcher srun-plain` (section 7.3).
 2. **Counts:** σ 2,000 PHOLD and dragonfly at 2 nodes. Equal committed counts in Charades (htram and direct), Devastator and ROSS, equal to Charades in one process at the same size.
 3. **Readbacks:** the process count line, the CPU affinity print, and `ldd` showing the runtime built in step A.
 
