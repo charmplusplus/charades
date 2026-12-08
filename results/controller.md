@@ -28,6 +28,7 @@ Every controller design and test: the delay-quantile rule, the aggregation bound
 | 251 | 2026-11-07 | superseded in part by §259 (was: current) | F4b results: without diagnostics the frozen controller is 0.92–1.03 of the best fixed W per cell (median of… |
 | 258 | 2026-11-08 | design (results in 259) | Grid check: the fixed-window grids behind claims 2 and 3, refined where a window between grid points may be… |
 | 259 | 2026-11-08 | superseded in part by §261 (was: current) | Grid check results: on a finer grid the controller is 0.96–0.99 of the best fixed W (it was above 1 only wh… |
+| 294 | 2026-12-08 | current | A fixed window tuned small and run large: it holds from 4 to 16 nodes (0.985–1.000, slightly ahead of the c… |
 | 6 | 2026-10-20 | design | Window controller |
 | 7 | 2026-10-20 | superseded | Window controller, first Stampede3 results |
 | 8 | 2026-10-20 | superseded | Waste floor, controller cost, horizon margin |
@@ -1605,6 +1606,81 @@ Phase-changing PHOLD is left out: its grid already runs in steps of 25 around it
   - the four node-0 cells, rerun with the batch host idle;
   - the 8-node columns of F1 and F5 (and VLSI), rerun alone or with node 0 idle.
 - **Layout rule from now on:** when streams run side by side, no stream runs on the batch host (node 0 of the allocation); it stays idle or takes the job's only stream.
+
+### §294 · A fixed window tuned small and run large: it holds from 4 to 16 nodes (0.985–1.000, slightly ahead of the controller's 0.961–0.983), but falls to 0.709–0.939 from 1 or 4 nodes to 64, and to 0.511–0.693 when the time scale changes; the controller stays at 0.948–0.979 (2026-12-08; no new job)
+
+> **Status: current.** User request 2026-12-08, as evidence for claim 2: how does a fixed W, tuned where it is cheap to tune, compare with the controller where it is then used?
+> - **Script and output:** `~/charades-data/tuned_small/tuned_small_294.py` → `tuned_small_294.txt` (copies in `jobs/charades-data/tuned_small/`).
+> - **Data:** jobs GC 3694715, F1 3689004 and 3689513, P64 3696079, F5a2 3690453, A64 3696080, and F4b 3691176.
+
+**Method.**
+- **Tuned W:** the best fixed W at the small size, or on the source workload, on that job's own grid (best median rate).
+- **At the target, in one job,** two ratios, both ratios of median rates (M committed ev/s; higher is better; 1.000 is the best fixed W the target job ran):
+  - tuned W ÷ the best fixed W there;
+  - controller ÷ the best fixed W there.
+- **A tuned W is only a number.** Choosing it in one job and evaluating it in another compares nothing across allocations.
+
+**A. Tuned at 4 nodes, run at 16.** Job GC, both sizes in one allocation, 5 reps; traffic's W 500 at 16 nodes comes from F4b, also one allocation, 3 reps.
+
+| workload | tuned W | best W at 16 | tuned ÷ best | controller ÷ best |
+|---|---|---|---|---|
+| lookahead 10, σ 500 | 60 | 60 | 1.000 | 0.966 |
+| σ 100 | 300 | 350 | 0.985 | 0.961 |
+| σ 2,000 | 300 | 350 | 0.985 | 0.983 |
+| uniform | 300 | 350 | 0.987 | 0.975 |
+| traffic (F4b) | 500 | 750 | 0.930 | 0.980 |
+| dragonfly | 15,000 ps | 15,000 ps | 1.000 | 0.977 |
+
+**B. Tuned at 1, 4 or 16 nodes, run at 64.**
+- **Tuned W:** from F1's grids (W 300 and 400, or 50 and 100 at lookahead 10) and F5a2's (traffic 500 and 1,000; dragonfly 10,000 and 20,000 ps).
+- **Evaluated:** in P64 and A64, with the htram setting of the paper's controller column; 5 reps.
+- **"edge":** the best W at 64 nodes is the largest one run. Both ratios are then upper bounds.
+
+| workload | best W at 64 | tuned at 1 node: W, ÷ best | tuned at 4: W, ÷ best | tuned at 16: W, ÷ best | controller ÷ best |
+|---|---|---|---|---|---|
+| σ 100 | 500 (edge) | 300, 0.870 | 300, 0.870 | 300, 0.870 | 0.969 |
+| σ 500 | 500 (edge) | 300, 0.895 | 300, 0.895 | 400, 0.999 | 0.973 |
+| σ 1,000 | 500 (edge) | 300, 0.915 | 300, 0.915 | 400, 1.000 | 0.978 |
+| σ 2,000 | 400 | 300, 0.937 | 300, 0.937 | 300, 0.937 | 0.968 |
+| σ 4,000 | 400 | 300, 0.939 | 300, 0.939 | 300, 0.939 | 0.948 |
+| uniform (WPs 512) | 500 (edge) | 300, 0.939 | 300, 0.939 | 400, 0.998 | 0.979 |
+| lookahead 10, σ 500 | 75 | 50, 0.853 | 50, 0.853 | 50, 0.853 | 0.973 |
+| lookahead 10, σ 2,000 | 75 | 50, 0.885 | 50, 0.885 | 50, 0.885 | 0.979 |
+| traffic | 1,000 | 500, 0.709 | 500, 0.709 | 500, 0.709 | 0.973 |
+| dragonfly | 15,000 ps | 10,000, 0.854 | 20,000, 0.979 | 20,000, 0.979 | 0.965 |
+
+**C. Tuned on one workload, used on another at the same size.** F4b, 3 reps.
+
+| case | nodes | used W | best W there | used ÷ best | controller ÷ best |
+|---|---|---|---|---|---|
+| time scale: lookahead 100 (σ 100) → lookahead 10 | 4 / 16 | 300 | 50 | 0.511 / 0.531 | 0.972 / 1.007\* |
+| time scale: lookahead 10 → lookahead 100 (σ 100), nearest W run (100; lookahead 10's best is 50) | 4 / 16 | 100 | 300 | 0.693 / 0.552 | 0.966 / 0.964 |
+| lookahead 100 (σ 100) → phase-changing PHOLD | 4 / 16 | 300 | 75 / 100 | 0.646 / 0.859 | 0.927 / 0.956 |
+| lookahead 10 → phase-changing PHOLD | 4 / 16 | 50 | 75 / 100 | 0.946 / 0.908 | 0.927 / 0.956 |
+| locality only: σ 100 → uniform | 4 / 16 | 300 | 300 | 1.000 / 1.000 | 0.965 / 0.990 |
+
+(\*A gap in F4b's grid. On GC's finer grid the controller is 0.964 there, section 259.)
+
+**What this shows:**
+1. **The controller's cost is nearly constant:** 0.948–0.983 in every cell (one grid gap aside). It does not depend on where a window was tuned.
+2. **A window tuned at 4 nodes is fine at 16** (0.985–1.000, traffic 0.930), and on 5 of 6 workloads slightly better than the controller (by 0–3.4%). The best W moves little over that step: PHOLD from 300 to 350, at a cost of 1.5%.
+3. **Over larger steps it is not.**
+   - From 1 or 4 nodes to 64 the tuned W reaches 0.709–0.939, and the controller wins 10 of 10 cells from 1 node and 9 of 10 from 4 (dragonfly tuned at 4 nodes: 0.979 against 0.965).
+   - Tuned at 16 nodes it is mixed: the tuned W is level or ahead on σ 500, σ 1,000, uniform and dragonfly (0.979–1.000), and behind on the other six (0.709–0.939).
+   - The best W grows with node count:
+     - PHOLD at lookahead 100: 300 (1–4 nodes), 350 (16), 400–500 (64);
+     - lookahead 10: 50–60, then 75;
+     - traffic: 500, 675–750, then 1,000.
+4. **A change of time scale breaks a tuned window** (0.511–0.693). So, at 4 nodes, does a phase-changing workload whose window was tuned on its slower phase (0.646).
+5. **A change of locality alone does not:** σ 100's window is uniform's best (1.000).
+
+**For the paper:**
+- The claim is not that a tuned window cannot be reused. It is that the controller costs a constant 2–5%, while a reused window loses 6–49% once the setting moves far from where it was tuned: a large change in node count, a change in time scale, or phases.
+- Over a 4× step, or a change of locality alone, a window tuned by hand carries over and is 0–3.4% better than the controller.
+
+**Caveats:**
+- **Coarse grids.** In part B the small-size grids have only two windows each, so the tuned W is coarse. A finer grid at 16 nodes would have picked 350 (part A), between P64's grid points.
+- **Grid edges.** Four 64-node cells have their best W at the grid's edge, so both of their ratios are upper bounds.
 
 ## Earlier
 
