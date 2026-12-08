@@ -78,6 +78,27 @@ command.
 
 ### Anvil
 
+- **Stage:** A, builds (2026-12-08).
+- **Access:** works from the Mac with key auth (`ssh anvil.rcac.purdue.edu`, user x-rrao).
+- **Sources:** cloned into `/anvil/scratch/x-rrao/pads27/` by `scripts/anvil/clone_stageA.sh`. Every commit matches section 4; the GASNet-EX 2025.8.0 tarball is in `downloads/`.
+- **Build job:** `scripts/anvil/build_stageA.sh` (runtime, Charades r6, ROSS with mvapich2 2.3.6, Devastator ibv p2w63 and p4w63; gcc 11.2.0) submitted as **22609967** on `debug` with 32 cores. Log in `pads27/logs/build_<job>.out`.
+- **Queue on 2026-12-08** (`sbatch --test-only`):
+  - `shared` projected a start on 2027-01-13;
+  - `debug` with 32 cores started within about 2 h;
+  - `highmem` and `wholenode` with 1 node projected 11–46 h.
+
+  Use `debug` for stage A and submit stage C early.
+- **Charades flags,** confirmed 2026-12-08 against the paper's `$WORK/charades-r6/src/config.mk` on Stampede3:
+  - `CFLAGS = -O3 -DNDEBUG`;
+  - `HTRAM_FLAGS = -DPDES -DBUCKETS_BY_DEST -DPDES_PAYLOAD_BYTES=24 -DNDEBUG`;
+  - `charades-r5` is the same.
+
+  Job 22609967 was submitted before this check: it builds htram without `-DNDEBUG`. `build_stageA.sh` now writes the paper's flags (and checks them), so rerun its `charades` step after 22609967.
+- **SUs used by this work:** 0 of 20,000, plus at most 64 for 22609967.
+- **Next:** read the build log; fix and resubmit any failed step (`sbatch ... build_stageA.sh <step>`); then the gate (section 8) on 2 `debug` nodes.
+
+### Frontier
+
 - **Stage:** B part 1 done (results §291: 8 × 7 for both engines, the default NIC, LCI pool 16,384, probe reference 107.1 M ev/s, stop below 96.4). Next: part 2, the window grids.
 - **Session:** started by Ritvik on login10 on 2026-12-08, in VS Code rather than tmux.
 - **Project:** csc710 (`#SBATCH -A csc710`; Lustre under `/lustre/orion/csc710/`). `showusage` on 2026-12-08: 20,000 node-hours allocated, 6,478 used, 13,522 left.
