@@ -77,13 +77,19 @@ command.
 
 ### Anvil
 
-- **Stage:** not started (2026-12-08).
+- **Stage:** A, builds (2026-12-08).
 - **Access:** works from the Mac with key auth (`ssh anvil.rcac.purdue.edu`, user x-rrao).
-- **SUs used by this work:** 0 of 20,000.
-- **Next:**
-  - make the build tree in `$SCRATCH`;
-  - on a compute node (`shared` or `debug`), build the runtime (section 6.3);
-  - record the result here.
+- **Sources:** cloned into `/anvil/scratch/x-rrao/pads27/` by `scripts/anvil/clone_stageA.sh`. Every commit matches section 4; the GASNet-EX 2025.8.0 tarball is in `downloads/`.
+- **Build job:** `scripts/anvil/build_stageA.sh` (runtime, Charades r6, ROSS with mvapich2 2.3.6, Devastator ibv p2w63 and p4w63; gcc 11.2.0) submitted as **22609967** on `debug` with 32 cores. Log in `pads27/logs/build_<job>.out`.
+- **Queue on 2026-12-08** (`sbatch --test-only`):
+  - `shared` projected a start on 2027-01-13;
+  - `debug` with 32 cores started within about 2 h;
+  - `highmem` and `wholenode` with 1 node projected 11–46 h.
+
+  Use `debug` for stage A and submit stage C early.
+- **Charades flags:** the paper's `config.mk` for `charades-r6` was not readable from here (Stampede3 needs MFA). The build uses the documented production flags (Charades and htram `-DNDEBUG`, no `PDES_TIMED`, payload 24 B). Confirm against `$WORK/charades-r6/src/config.mk` on Stampede3 when a session has access.
+- **SUs used by this work:** 0 of 20,000, plus at most 64 for 22609967.
+- **Next:** read the build log; fix and resubmit any failed step (`sbatch ... build_stageA.sh <step>`); then the gate (section 8) on 2 `debug` nodes.
 
 ### Frontier
 
@@ -178,12 +184,19 @@ No Stampede3 file is needed.
   - **Login nodes are different hardware** (EPYC 7543, 32 cores): never time or read topology there.
 - **Access:** key auth from the Mac: `ssh anvil.rcac.purdue.edu '<cmd>'` (user x-rrao). Shell state does not persist between commands, so every command and every job script sets up its own environment.
 - **Allocation:** asc050025, shared with the group. `mybalance` shows the balance.
+- **RCAC rules** (read 2026-12-08: docs.rcac.purdue.edu/userguides/anvil/using_ai_agents/ and rcac.purdue.edu/policies/frontenduse):
+  - **Agents act as the user,** over the user's own ssh access.
+  - **Login nodes** are for job preparation and submission, editing, file transfers, compiling small things and monitoring. They are not for anything large, long, multi-threaded or CPU-heavy; such processes are killed without warning.
+    - In practice: clones and downloads on the login node; every build, test and run in a job.
+  - **No unbounded background processes or retry loops.** Every polling loop needs an end condition and a time limit, and polls every few minutes.
+  - **Confirm with Ritvik before bulk or recursive deletes.**
+  - **No rule on choosing nodes was found;** our own rule (section 2) applies anyway.
 - **Source:** charm-notes `machines/anvil.md`, which has many more measured details. Read its run-idiom sections before stage B.
 
 ### 6.2 File systems
 
 - **`$HOME`:** 25 GB. Do not build there.
-- **`$PROJECT`** (`/anvil/projects/x-asc050025`): the file quota was 92% full on 2026-12-08 (963.9K of 1M files, shared). A Charm++ build is hundreds of thousands of files, **so build in `$SCRATCH`** (`/anvil/scratch/x-rrao`, 1M-file quota, 19% used). Scratch is purged periodically: check the purge rule before relying on it, and re-stage if needed.
+- **`$PROJECT`** (`/anvil/projects/x-asc050025`): the file quota was 92% full on 2026-12-08 (963.9K of 1M files, shared). A Charm++ build is hundreds of thousands of files, **so build in `$SCRATCH`** (`/anvil/scratch/x-rrao`, 1M-file quota, 19% used). Scratch is purged: the Anvil file-management page gives 30 days since last access (RCAC's general policy says 60 on most clusters). Touching files to dodge the purge is a policy violation. The builds stay in use through January; if one is purged, rebuild it.
 - **Job output:** `$SCRATCH`. Copy results to the Mac (`~/charades-data/anvil/<job>/`) after each job.
 
 ### 6.3 Builds (stage A)
