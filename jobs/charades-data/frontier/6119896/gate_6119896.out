@@ -1,0 +1,83 @@
+[12:05:16] job 6119896; nodes frontier[07294,09344]; out /lustre/orion/csc710/proj-shared/rrao/pads27/gate_6119896
+[12:05:17] repo e1e98c5 Frontier stage A gate: run environment, Devastator l; charades-r6 9f7480a Merge branch 'pp-pad': PP local 
+[12:05:17] modules: craype-x86-trento libfabric/2.3.1 craype-network-ofi xpmem/1.0.1-1.5_1_gfb6998056825 Core/26.05 tmux/3.6a lfs-wrapper/0.0.1 DefApps cray-pmi/6.1.17 perftools-base/26.03.0 cpe/26.03 craype/2.7.36 cray-dsmml/0.3.1 PrgEnv-gnu/8.7.0 gcc-native/13.2 cray-libsci/26.03.0 cray-mpich/9.1.0 cmake/3.31.11 hwloc/2.13.0 cray-python/3.10.10 
+== ldd phold
+	libreconverse.so => /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/libreconverse.so (0x00007fffed971000)
+	liblci.so => /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblci.so (0x00007fffed323000)
+	libhwloc.so.15 => /sw/frontier/spack-envs/core-26.05/opt/gcc-14.2/hwloc-2.13.0-mkk3rxwytvxqiqy5eoy5vdr3fifxqmv5/lib/libhwloc.so.15 (0x00007fffed2bd000)
+	liblct.so => /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblct.so (0x00007fffed277000)
+	libfabric.so.1 => /opt/cray/libfabric/2.3.1/lib64/libfabric.so.1 (0x00007fffed11b000)
+	liblci-ucx.so => /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblci-ucx.so (0x00007fffed0aa000)
+	libpmi.so.0 => /opt/cray/pe/pmi/6.1.17/lib/libpmi.so.0 (0x00007fffecf3a000)
+	libpmi2.so.0 => /opt/cray/pe/pmi/6.1.17/lib/libpmi2.so.0 (0x00007fffecf17000)
+== ldd liblci
+	libfabric.so.1 => /opt/cray/libfabric/2.3.1/lib64/libfabric.so.1 (0x00007fffed7d2000)
+	libpmi.so.0 => /opt/cray/pe/pmi/6.1.17/lib/libpmi.so.0 (0x00007fffed15e000)
+	libpmi2.so.0 => /opt/cray/pe/pmi/6.1.17/lib/libpmi2.so.0 (0x00007fffed139000)
+== ldd devastator
+	libfabric.so.1 => /opt/cray/libfabric/2.3.1/lib64/libfabric.so.1 (0x00007fffed86d000)
+	libpmi2.so.0 => /opt/cray/pe/lib64/libpmi2.so.0 (0x00007fffed835000)
+== ldd ROSS
+	libmpi_gnu.so.12 => /opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/lib/libmpi_gnu.so.12 (0x00007fffeb1b1000)
+	libfabric.so.1 => /opt/cray/libfabric/2.3.1/lib64/libfabric.so.1 (0x00007fffeae3f000)
+================
+Passed:    36/36
+Failed:    0/36
+Timed out: 0/36
+[12:05:42] TIER PASS
+ph_htram r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       6.45s
+ph_direct r1_n2_gauss_100_1000_2000_off_b8_m8_w400                     ok      19.00s
+ph_one r1_n1_gauss_100_1000_2000_off_b8_m8_w400                     ok       9.07s
+df_htram r1_n2_dragonfly_17_6_4_1_500_300000_wps512_b1000_m8_w10000   ok      12.63s
+df_direct r1_n2_dragonfly_17_6_4_1_500_300000_off_b1000_m8_w10000      ok      14.61s
+df_one r1_n1_dragonfly_17_6_4_1_500_300000_off_b1000_m8_w10000      ok      11.95s
+engine=deva label=ph_w1000 bench=phold-gauss nodes=2 procs=16 workers=7 window=1000 status=ok rc=0 wall=5.4 committed=440561386 executed=451297709 rolled_back=10736323 run_s=4.640440 M_ev_s=94.94
+engine=deva label=df_w20000 bench=dragonfly nodes=2 procs=16 workers=7 window=20000 status=ok rc=0 wall=10.9 committed=982861907 executed=1172670930 rolled_back=189809023 run_s=10.236133 M_ev_s=96.02
+engine=ross label=ph_opt rc=0 committed=440561386 M_ev_s=2.12 run_s=207.6626
+engine=ross label=df_optw5000 rc=124 committed= M_ev_s= run_s=
+[12:17:02] ph charades htram: status=ok committed=440561386 digest=-
+[12:17:02] ph charades direct: status=ok committed=440561386 digest=-
+[12:17:02] ph charades one: status=ok committed=440561386 digest=-
+[12:17:02] ph devastator: committed=440561386
+[12:17:02] ph ross: committed=440561386
+[12:17:02] ph COUNTS EQUAL: 440561386
+[12:17:02] df charades htram: status=ok committed=982861907 digest=fed4ed84676c8eca
+[12:17:02] df charades direct: status=ok committed=982861907 digest=fed4ed84676c8eca
+[12:17:02] df charades one: status=ok committed=982861907 digest=fed4ed84676c8eca
+[12:17:02] df devastator: committed=982861907
+[12:17:02] df ross: committed=
+[12:17:02] df COUNTS DIFFER: 982861907 982861907 982861907 982861907 
+[12:17:02] df DIGESTS EQUAL: fed4ed84676c8eca
+[12:17:02] affinity readback (/lustre/orion/csc710/proj-shared/rrao/pads27/gate_6119896/charades/ph_htram/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out):
+Charm++> cpu affinity enabled. 
+Charm++> cpuaffinity PE-core map (OS indices): 1-7,9-15,17-23,25-31,33-39,41-47,49-55,57-63
+Charm++> set PE 6 on node 0 to PU P#7
+Charm++> set PE 0 on node 0 to PU P#1
+Charm++> set PE 4 on node 0 to PU P#5
+Charm++> set PE 2 on node 0 to PU P#3
+Charm++> set PE 3 on node 0 to PU P#4
+Charm++> set PE 5 on node 0 to PU P#6
+Charm++> set PE 1 on node 0 to PU P#2
+Charm++> set PE 27 on node 3 to PU P#31
+Charm++> set PE 24 on node 3 to PU P#28
+Charm++> set PE 26 on node 3 to PU P#30
+# affinity frontier07294 task 0:  1-7,65-71
+# affinity frontier07294 task 1:  9-15,73-79
+# affinity frontier07294 task 2:  17-23,81-87
+# affinity frontier07294 task 3:  25-31,89-95
+# affinity frontier07294 task 4:  33-39,97-103
+# affinity frontier07294 task 5:  41-47,105-111
+# affinity frontier07294 task 6:  49-55,113-119
+# affinity frontier07294 task 7:  57-63,121-127
+# affinity frontier09344 task 8:  1-7,65-71
+# affinity frontier09344 task 9:  9-15,73-79
+# affinity frontier09344 task 10:  17-23,81-87
+# affinity frontier09344 task 11:  25-31,89-95
+# affinity frontier09344 task 12:  33-39,97-103
+# affinity frontier09344 task 13:  41-47,105-111
+# affinity frontier09344 task 14:  49-55,113-119
+# affinity frontier09344 task 15:  57-63,121-127
+JobID                                        NodeList    Elapsed 
+------------ ---------------------------------------- ---------- 
+6119896                         frontier[07294,09344]   00:11:51 
+[12:17:02] GATE FAIL

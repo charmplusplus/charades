@@ -6,7 +6,7 @@
 #SBATCH -N 1
 #SBATCH -t 01:00:00
 #SBATCH -o /lustre/orion/csc710/proj-shared/rrao/pads27/logs/build_%j.out
-# NOT YET VERIFIED (first submitted 2026-12-08; see MACHINES.md, section 3).
+# Verified 2026-12-08: job 6119842 built every step (results section 287).
 # Stage A builds on Frontier (MACHINES.md, sections 4 and 7.3): the paper's
 # runtime (Charm++ 9d6a55780, Reconverse 75719d5, LCI 82ff447 with only its
 # ofi backend), Charades r6 (9f7480a, htram 978e065), ROSS pads27 (cray-mpich)

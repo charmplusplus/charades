@@ -7,7 +7,10 @@
 #SBATCH -t 01:00:00
 #SBATCH --network=job_vni
 #SBATCH -o /lustre/orion/csc710/proj-shared/rrao/pads27/logs/gate_%j.out
-# NOT YET VERIFIED. The stage A gate on Frontier (MACHINES.md, section 8), on
+# Run once as job 6119896 (2026-12-08): everything passed but ROSS's dragonfly
+# run, which hit the 360 s cap; the ROSS lines below carry the fix from
+# allocation 6120080 (results section 287) and have not run in this script.
+# The stage A gate on Frontier (MACHINES.md, section 8), on
 # the builds of build_stageA.sh, 2 nodes:
 #   1. Charades' test tier (F1's gate configs, Simple PHOLD) with
 #      --launcher srun-plain; it stops the job on any failure or timeout
@@ -100,8 +103,13 @@ mkdir -p $OUT/deva
 mkdir -p $OUT/ross
 ross() { # tag binary args...
   local tag=$1 bin=$2 f=$OUT/ross/$1.out; shift 2
-  ( unset FI_PROVIDER FI_CXI_RX_MATCH_MODE FI_MR_CACHE_MONITOR LCI_ATTR_BACKEND LCI_ATTR_OFI_PROVIDER_NAME LCI_ATTR_PACKET_SIZE LCI_ATTR_NPACKETS SLURM_CPU_BIND SRUN_CPU_BIND
-    timeout -s TERM 360 srun --kill-on-bad-exit=1 -J ross_$tag -N 2 -n 112 --ntasks-per-node=56 -c 1 --cpu-bind=cores $bin "$@" > $f 2>&1
+  # FI_CXI_RX_MATCH_MODE=software: with --read-buffer=1 and the NIC's matching,
+  # ROSS's GVT took 368 allreduces per GVT and dragonfly passed its cap (job
+  # 6119896; results section 287). ROSS writes ross_all_lp_stats/ into the
+  # working directory, so it runs in its output directory.
+  ( unset FI_PROVIDER FI_MR_CACHE_MONITOR LCI_ATTR_BACKEND LCI_ATTR_OFI_PROVIDER_NAME LCI_ATTR_PACKET_SIZE LCI_ATTR_NPACKETS SLURM_CPU_BIND SRUN_CPU_BIND
+    export FI_CXI_RX_MATCH_MODE=software; cd $OUT/ross
+    timeout -s TERM 900 srun --kill-on-bad-exit=1 -J ross_$tag -N 2 -n 112 --ntasks-per-node=56 -c 1 --cpu-bind=cores $bin "$@" > $f 2>&1
     echo "engine=ross label=$tag rc=$? committed=$(awk '/Net Events Processed/{print $NF; exit}' $f) M_ev_s=$(awk '/Event Rate/{printf "%.2f", $NF/1e6; exit}' $f) run_s=$(awk '/Running Time/{print $(NF-1); exit}' $f)" \
       | tee -a $OUT/ross/results.txt ); }
 ross ph_opt $RB/phold-gauss/phold-gauss --synch=3 --read-buffer=1 --start-events=15 --sigma=2000 --remote=0 --extramem=800000 \

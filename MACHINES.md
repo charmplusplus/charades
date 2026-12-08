@@ -78,28 +78,7 @@ command.
 
 ### Anvil
 
-- **Stage:** A, builds (2026-12-08).
-- **Access:** works from the Mac with key auth (`ssh anvil.rcac.purdue.edu`, user x-rrao).
-- **Sources:** cloned into `/anvil/scratch/x-rrao/pads27/` by `scripts/anvil/clone_stageA.sh`. Every commit matches section 4; the GASNet-EX 2025.8.0 tarball is in `downloads/`.
-- **Build job:** `scripts/anvil/build_stageA.sh` (runtime, Charades r6, ROSS with mvapich2 2.3.6, Devastator ibv p2w63 and p4w63; gcc 11.2.0) submitted as **22609967** on `debug` with 32 cores. Log in `pads27/logs/build_<job>.out`.
-- **Queue on 2026-12-08** (`sbatch --test-only`):
-  - `shared` projected a start on 2027-01-13;
-  - `debug` with 32 cores started within about 2 h;
-  - `highmem` and `wholenode` with 1 node projected 11–46 h.
-
-  Use `debug` for stage A and submit stage C early.
-- **Charades flags,** confirmed 2026-12-08 against the paper's `$WORK/charades-r6/src/config.mk` on Stampede3:
-  - `CFLAGS = -O3 -DNDEBUG`;
-  - `HTRAM_FLAGS = -DPDES -DBUCKETS_BY_DEST -DPDES_PAYLOAD_BYTES=24 -DNDEBUG`;
-  - `charades-r5` is the same.
-
-  Job 22609967 was submitted before this check: it builds htram without `-DNDEBUG`. `build_stageA.sh` now writes the paper's flags (and checks them), so rerun its `charades` step after 22609967.
-- **SUs used by this work:** 0 of 20,000, plus at most 64 for 22609967.
-- **Next:** read the build log; fix and resubmit any failed step (`sbatch ... build_stageA.sh <step>`); then the gate (section 8) on 2 `debug` nodes.
-
-### Frontier
-
-- **Stage:** A, builds (2026-12-08).
+- **Stage:** A passed on counts (2026-12-08; results §287). Stage B waits on one decision: how ROSS runs on Slingshot (below).
 - **Session:** started by Ritvik on login10 on 2026-12-08, in VS Code rather than tmux.
 - **Project:** csc710 (`#SBATCH -A csc710`; Lustre under `/lustre/orion/csc710/`). `showusage` on 2026-12-08: 20,000 node-hours allocated, 6,478 used, 13,522 left.
 - **Budget:** at most 2,000 node-hours for this work (section 1).
@@ -108,17 +87,25 @@ command.
   - this session may edit section 7.
 - **OLCF guidance,** re-checked 2026-12-08: nothing published on agents; the answer of 2026-09-01 (section 7.1) stands.
 - **Sources:** cloned into `/ccs/proj/csc710/rrao/pads27/` by `scripts/frontier/clone_stageA.sh`. Every commit matches section 4; Devastator `pads27` is c73dec6 and ROSS `pads27` 348e12f. The GASNet-EX 2025.8.0 tarball is in `downloads/`.
-- **Build job:** `scripts/frontier/build_stageA.sh` submitted as **6119842** (`-q debug`, 1 node, 1 h; projected start 18:21 EST).
-  - It builds: the runtime with LCI's ofi backend only; Charades r6 with the paper's flags (as on Anvil); ROSS with cray-mpich; Devastator over GASNet ofi/cxi at 8 × 7 and 4 × 14 per node for 2 nodes (`p16w7`, `p8w14`).
-  - Compiler gcc 13.3.1 (`gcc-native/13.2`) for all three.
-  - Logs in `/lustre/orion/csc710/proj-shared/rrao/pads27/logs/`.
-- **Test runner:** `tests/test.py --launcher srun-plain` (section 7.3).
-- **Gate job (written, not yet submitted):** `scripts/frontier/gate_stageA.sh`, 2 nodes, `-q debug`. It covers section 8's three parts, with the test tier stopping the job on any failure:
-  - Charades runs through `scripts/stampede3/ctl_sweep.sh`, which now takes `ENV_SH=scripts/frontier/env.sh` and `SRUN_MPI=` (empty).
-  - Devastator runs through `scripts/frontier/run_deva.sh`.
-  - Dragonfly's 2-node shape is a = 17, h = 6: 1,751 routers, 15.6 per PE, h/a 0.35. The other node counts' shapes are still to be chosen before stage C.
-- **Node-hours used by this work:** 0 of 2,000, plus at most 1 for 6119842.
-- **Next:** read the build log; fix and resubmit any failed step (`sbatch scripts/frontier/build_stageA.sh <step>`); dry-run the gate on the login node (`bash scripts/frontier/gate_stageA.sh` checks the builds and exits); then `sbatch scripts/frontier/gate_stageA.sh`.
+- **Builds:** job **6119842** (frontier00255, 4 min) built every step of `scripts/frontier/build_stageA.sh` in `/ccs/proj/csc710/rrao/pads27/`, all with gcc 13.3.1:
+  - the runtime with LCI's ofi backend only;
+  - Charades r6 with the paper's flags;
+  - ROSS on cray-mpich 9.1.0;
+  - Devastator on GASNet ofi/cxi at `p16w7` and `p8w14` (2 nodes at 8 × 7 and 4 × 14).
+- **Gate:** job **6119896** (frontier[07294,09344], 12 min; `scripts/frontier/gate_stageA.sh`).
+  - Test tier: 36/36 with `--launcher srun-plain`.
+  - Counts: one per workload in Charades (htram, direct sends, one process), Devastator and ROSS. σ 2,000 PHOLD commits 440,561,386, dragonfly (a = 17, h = 6) 982,861,907; one Charades digest.
+  - Readbacks: right.
+  - The job printed `GATE FAIL` because ROSS's dragonfly run hit the 360 s cap. Its count came from interactive allocation **6120080** (frontier[05704,05709]) with `FI_CXI_RX_MATCH_MODE=software`. The gate script now runs ROSS that way.
+- **ROSS on Slingshot (open, user decision before stage B; §287):**
+  - With the paper's `--read-buffer=1`, the NIC's hardware matching or hybrid matching made ROSS's GVT take 368 allreduces per GVT.
+  - Software matching fixes the GVT, but ROSS still runs at 4.09 M ev/s on 2 nodes against 20.86 on one node.
+  - More read buffers need the `early-anti-messages` fix (§19). The options are in §287.
+- **Node-hours used by this work:** 1.12 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66).
+- **Next:**
+  - Ritvik decides how ROSS runs on Frontier.
+  - Then a stage B design section with predictions in `results/networks.md`: 8 × 7 against 4 × 14 for Charades and Devastator; the nearest NIC against the default; the LCI pool; the window grids; the probe's reference rate.
+  - The dragonfly shapes for stage C are proposed in section 7.4.
 
 ## 4. Code to build
 
@@ -297,6 +284,8 @@ No Stampede3 file is needed.
   - The fork's `build_stampede3.sh` has no cxi case, so `scripts/frontier/build_stageA.sh` calls brutal itself.
   - On HPE Cray EX, GASNet's configure picks Cray PMI (`--with-pmi-version=cray`). The spawner is `pmi`, so plain `srun` should start it; the gate checks this.
 - **ROSS:** `cray-mpich` (in PrgEnv-gnu); MPI found by CMake.
+  - Run it with `FI_CXI_RX_MATCH_MODE=software`. With `--read-buffer=1` and the NIC's matching, its GVT took 368 allreduces per GVT, and dragonfly passed a 360 s cap. Even so, it runs far below its one-node rate (results §287), and stage B decides its setup.
+  - ROSS writes `ross_all_lp_stats/` into the working directory, so run it from the output directory.
 - **Charades' test runner:** `tests/test.py` hard-coded `srun --mpi=pmi2`, which on Frontier starts N one-process jobs instead of one job.
   - Fixed 2026-12-08: `--launcher srun-plain` runs plain `srun`, with `--network=single_node_vni` on one-node steps.
   - Every srun run now also fails unless `Starting Reconverse with <N> process` appears exactly once, with the launched N.
@@ -330,6 +319,20 @@ No Stampede3 file is needed.
   - `+ppn 7 +pemap 1-7,9-15,17-23,25-31,33-39,41-47,49-55,57-63 +lci_ndevices 7 +backend_poll_thread 1`.
 
   Calibrate 8 × 7 against 4 × 14 for Charades and Devastator.
+- **Dragonfly shapes** (proposed 2026-12-08, for 56 PEs per node). The criteria are those of `results/applications.md`'s shapes table: h even, p = 4, 14.0–15.9 routers per PE, h/a 0.31–0.63, fewer than 2^20 LPs. Within those, the smallest imbalance (the most-loaded PE ÷ the mean; lower is better):
+
+  | nodes | PEs | a | h | routers | routers per PE | h/a | most-loaded PE ÷ mean |
+  |---|---|---|---|---|---|---|---|
+  | 1 | 56 | 12 | 6 | 876 | 15.64 | 0.50 | 1.023 |
+  | 2 | 112 | 17 | 6 | 1,751 | 15.63 | 0.35 | 1.023 |
+  | 4 | 224 | 21 | 8 | 3,549 | 15.84 | 0.38 | 1.010 |
+  | 8 | 448 | 24 | 12 | 6,936 | 15.48 | 0.50 | 1.033 |
+  | 16 | 896 | 33 | 12 | 13,101 | 14.62 | 0.36 | 1.026 |
+  | 32 | 1,792 | 45 | 14 | 28,395 | 15.85 | 0.31 | 1.010 |
+  | 64 | 3,584 | 45 | 28 | 56,745 | 15.83 | 0.62 | 1.011 |
+
+  - The imbalance reaches 1.023–1.033 at 1, 2 and 8 nodes, against at most 1.011 on Stampede3. At 1 node (12, 6) is the only shape within the criteria.
+  - All three engines place routers the same way, so the imbalance is the same in each.
 - **Noise:** across allocations the FoF campaign could not resolve differences under about 4%. Compare only within one allocation.
 - **Walltime:** jobs of 1–91 nodes are limited to 2 h, with four eligible jobs per user (charm-notes, 2026-09-27). The `debug` QOS (`-q debug`) allows 2 h and one job at a time; on 2026-12-08 it projected a 1-node job's start about 2 h sooner than `batch`, and a shorter time limit gained nothing in `batch`. Split the series into jobs that fit.
 - **Charades at scale:** it has never run with 8 processes per node at these node counts (512 processes at 64 nodes, against 128 at Stampede3's 64 nodes). Go 2 → 8 → 16 → 64 nodes and stop at the first failure.

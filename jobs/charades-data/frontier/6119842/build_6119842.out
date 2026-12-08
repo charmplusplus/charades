@@ -1,0 +1,50 @@
+[11:56:50] node frontier00255; steps: runtime charades ross deva; gcc (SUSE Linux) 13.3.1 20250313 [revision 4ef1d8c84faeebffeb0cc01ee22e891b41e5c4e0]; cmake version 3.31.11; Python 3.10.10
+[11:56:50] modules: craype-x86-trento libfabric/2.3.1 craype-network-ofi xpmem/1.0.1-1.5_1_gfb6998056825 Core/26.05 tmux/3.6a lfs-wrapper/0.0.1 DefApps cray-pmi/6.1.17 perftools-base/26.03.0 cpe/26.03 craype/2.7.36 cray-dsmml/0.3.1 PrgEnv-gnu/8.7.0 gcc-native/13.2 cray-libsci/26.03.0 cray-mpich/9.1.0 cmake/3.31.11 hwloc/2.13.0 cray-python/3.10.10 
+[11:56:50] charm-pads                     9d6a55780 Allow user-driven interop on Reconverse (#4055)
+[11:56:50] charm-pads/contrib/reconverse  75719d5 One-process runs skip the scheduler's network poll; 
+[11:56:50] lci-pads27                     82ff447 ofi: native psm2 provider support, as built for the 
+[11:56:50] htram                          978e065 PP shared counters' layout as a setting (htram_pp_pa
+[11:56:50] charades-r6                    9f7480a Merge branch 'pp-pad': PP local buffer size (--agg-p
+[11:56:50] devastator-src                 c73dec6 Charades-matched benchmarks and Stampede3 build for 
+[11:56:50] ROSS                           348e12f models: Charades-matched PHOLD (Gaussian), traffic, 
+[11:56:50] runtime: ./build (production, LCI from /ccs/proj/csc710/rrao/pads27/lci-pads27, ofi backend only)
+[11:59:10] runtime build rc=0; Build successful.
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:FILEPATH=/opt/cray/pe/gcc-native/13/bin/g++
+HWLOC_INCLUDE_DIR:PATH=/sw/frontier/spack-envs/core-26.05/opt/gcc-14.2/hwloc-2.13.0-mkk3rxwytvxqiqy5eoy5vdr3fifxqmv5/include
+HWLOC_ROOT_DIR:STRING=/sw/frontier/spack-envs/core-26.05/opt/gcc-14.2/hwloc-2.13.0-mkk3rxwytvxqiqy5eoy5vdr3fifxqmv5
+LCI_NETWORK_BACKENDS:STRING=ofi
+RECONVERSE_ENABLE_CPU_AFFINITY:BOOL=ON
+[11:59:10] /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblci.so: /opt/cray/libfabric/2.3.1/lib64/libfabric.so.1 /opt/cray/pe/pmi/6.1.17/lib/libpmi.so.0 /opt/cray/pe/pmi/6.1.17/lib/libpmi2.so.0 
+[11:59:10] /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblci-ucx.so: 
+[11:59:10] /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/libreconverse.so: /sw/frontier/spack-envs/core-26.05/opt/gcc-14.2/hwloc-2.13.0-mkk3rxwytvxqiqy5eoy5vdr3fifxqmv5/lib/libhwloc.so.15 /opt/cray/libfabric/2.3.1/lib64/libfabric.so.1 /opt/cray/pe/pmi/6.1.17/lib/libpmi.so.0 /opt/cray/pe/pmi/6.1.17/lib/libpmi2.so.0 
+CHARADES_SRC  = /ccs/proj/csc710/rrao/pads27/charades-r6/src
+CHARM_DIR = /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64
+CFLAGS = -O3 -DNDEBUG
+HTRAM_DIR = /ccs/proj/csc710/rrao/pads27/htram
+HTRAM_FLAGS = -DPDES -DBUCKETS_BY_DEST -DPDES_PAYLOAD_BYTES=24 -DNDEBUG
+/ccs/proj/csc710/rrao/pads27/charades-r6/models/phold/simple/phold built; reach-buckets 1; spare list 1; agg-pp-local 4; runtime 4
+/ccs/proj/csc710/rrao/pads27/charades-r6/models/dragonfly/dragonfly built; reach-buckets 1; spare list 1; agg-pp-local 4; runtime 4
+/ccs/proj/csc710/rrao/pads27/charades-r6/models/traffic/traffic built; reach-buckets 1; spare list 1; agg-pp-local 4; runtime 4
+[11:59:49] ross: cray-mpich/9.1.0 
+[11:59:57] ross build rc=0
+[100%] Built target phold_gvt_hook_timestamp_test
+[100%] Built target dragonfly
+MPI_C_COMPILER:FILEPATH=/opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/bin/mpicc
+MPI_C_COMPILER_INCLUDE_DIRS:STRING=/opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/include
+MPI_C_HEADER_DIR:PATH=/opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/include
+MPI_C_LIB_NAMES:STRING=mpi_gnu;xpmem
+MPI_C_COMPILER-ADVANCED:INTERNAL=1
+MPI_C_COMPILER_INCLUDE_DIRS-ADVANCED:INTERNAL=1
+MPI_C_HEADER_DIR-ADVANCED:INTERNAL=1
+MPI_C_LIB_NAMES-ADVANCED:INTERNAL=1
+[11:59:57] /ccs/proj/csc710/rrao/pads27/ROSS/build/models/dragonfly/dragonfly: /opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/lib/libmpi_gnu.so.12 
+[11:59:57] /ccs/proj/csc710/rrao/pads27/ROSS/build/models/phold-gauss/phold-gauss: /opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/lib/libmpi_gnu.so.12 
+[11:59:57] /ccs/proj/csc710/rrao/pads27/ROSS/build/models/traffic/traffic: /opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/lib/libmpi_gnu.so.12 
+[11:59:58] devastator: ofi-cxi, layouts 16:7 8:14, tree /tmp/deva_build_rrao/ofi-cxi
+[12:00:49] devastator build rc=0
+OK   ofi-cxi phold-gauss p16w7 /ccs/proj/csc710/rrao/pads27/deva/bin/ofi-cxi/phold-gauss-p16w7
+OK   ofi-cxi dragonfly p16w7 /ccs/proj/csc710/rrao/pads27/deva/bin/ofi-cxi/dragonfly-p16w7
+OK   ofi-cxi phold-gauss p8w14 /ccs/proj/csc710/rrao/pads27/deva/bin/ofi-cxi/phold-gauss-p8w14
+OK   ofi-cxi dragonfly p8w14 /ccs/proj/csc710/rrao/pads27/deva/bin/ofi-cxi/dragonfly-p8w14
+[12:00:49] BUILD_STAGEA DONE

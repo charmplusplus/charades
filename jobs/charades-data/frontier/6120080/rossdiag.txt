@@ -1,0 +1,89 @@
+# ROSS on Frontier, 2 nodes x 56 ranks (1 node: 56 ranks, 7,168 LPs), interactive allocation 6120080, frontier[05704,05709]
+# label: wall / M ev/s / allreduces per GVT / net events, then the time each percent of simulated time was reached
+# labels: ph_hybrid FI_CXI_RX_MATCH_MODE=hybrid; ph_default no FI_CXI setting (as in gate 6119896); ph_rb16 no FI_CXI setting and ROSS's default read buffers (no --read-buffer; diagnosis only); ph_1node no FI_CXI setting, one node (single_node_vni); ph_software and df_software FI_CXI_RX_MATCH_MODE=software. All other arguments as in gate 6119896. Caps: 150 s (ph_*), 600 s (df_software).
+== ph_hybrid: /ccs/proj/csc710/rrao/pads27/ROSS/build/models/phold-gauss/phold-gauss --synch=3 --read-buffer=1 --start-events=15 --sigma=2000 --remote=0 --extramem=800000 --num-lps=14336 --lookahead=100 --mean=1000 --end=2048000 --batch=16 --gvt-interval=64 
+   events= M_ev_s= allreduce_per_gvt= gvts= rollbacks=
+   #42: 1% 12:27:27
+   #211: 5% 12:27:29
+   #380: 9% 12:27:31
+   #433: 10% 12:27:35
+   #482: 11% 12:27:39
+   #922: 20% 12:28:14
+   #1437: 30% 12:28:49
+   #1987: 40% 12:29:24
+   #2509: 50% 12:29:46
+== ph_default: /ccs/proj/csc710/rrao/pads27/ROSS/build/models/phold-gauss/phold-gauss --synch=3 --read-buffer=1 --start-events=15 --sigma=2000 --remote=0 --extramem=800000 --num-lps=14336 --lookahead=100 --mean=1000 --end=2048000 --batch=16 --gvt-interval=64 
+   events= M_ev_s= allreduce_per_gvt= gvts= rollbacks=
+   #42: 1% 12:30:00
+   #211: 5% 12:30:02
+   #381: 9% 12:30:04
+   #432: 10% 12:30:08
+   #481: 11% 12:30:12
+   #915: 20% 12:30:46
+   #1427: 30% 12:31:20
+   #1972: 40% 12:31:54
+   #2490: 50% 12:32:15
+== ph_rb16: /ccs/proj/csc710/rrao/pads27/ROSS/build/models/phold-gauss/phold-gauss --synch=3 --start-events=15 --sigma=2000 --remote=0 --extramem=800000 --lookahead=100 --mean=1000 --end=2048000 --batch=16 --gvt-interval=64 --num-lps=14336 
+   events=440561386 M_ev_s=6.81 allreduce_per_gvt=3.49 gvts=4478 rollbacks=7202333
+   #38: 1% 12:32:57
+   #193: 5% 12:32:58
+   #348: 9% 12:33:00
+   #387: 10% 12:33:00
+   #449: 11% 12:33:02
+   #1003: 20% 12:33:18
+   #1549: 30% 12:33:32
+   #2049: 40% 12:33:41
+   #2509: 50% 12:33:48
+   #2917: 60% 12:33:51
+   #3310: 70% 12:33:54
+   #3699: 80% 12:33:57
+   #4087: 90% 12:33:59
+   #4477: 100% 12:34:02
+== ph_1node: /ccs/proj/csc710/rrao/pads27/ROSS/build/models/phold-gauss/phold-gauss --synch=3 --start-events=15 --sigma=2000 --remote=0 --extramem=800000 --lookahead=100 --mean=1000 --end=2048000 --batch=16 --gvt-interval=64 --read-buffer=1 --num-lps=7168 
+   events=220284136 M_ev_s=20.86 allreduce_per_gvt=3.00 gvts=3872 rollbacks=372945
+   #38: 1% 12:34:08
+   #193: 5% 12:34:08
+   #348: 9% 12:34:08
+   #387: 10% 12:34:09
+   #425: 11% 12:34:09
+   #774: 20% 12:34:10
+   #1161: 30% 12:34:11
+   #1547: 40% 12:34:12
+   #1934: 50% 12:34:13
+   #2321: 60% 12:34:14
+   #2708: 70% 12:34:15
+   #3095: 80% 12:34:16
+   #3482: 90% 12:34:17
+   #3871: 100% 12:34:18
+== ph_software: /ccs/proj/csc710/rrao/pads27/ROSS/build/models/phold-gauss/phold-gauss --synch=3 --read-buffer=1 --start-events=15 --sigma=2000 --remote=0 --extramem=800000 --num-lps=14336 --lookahead=100 --mean=1000 --end=2048000 --batch=16 --gvt-interval=64 
+   events=440561386 M_ev_s=4.09 allreduce_per_gvt=3.77 gvts=5058 rollbacks=13844731
+   #39: 1% 12:34:38
+   #194: 5% 12:34:39
+   #349: 9% 12:34:40
+   #388: 10% 12:34:40
+   #438: 11% 12:34:41
+   #855: 20% 12:34:50
+   #1400: 30% 12:35:02
+   #1958: 40% 12:35:16
+   #2484: 50% 12:35:27
+   #3012: 60% 12:35:41
+   #3520: 70% 12:35:52
+   #4037: 80% 12:36:04
+   #4544: 90% 12:36:15
+   #5057: 100% 12:36:26
+== df_software: /ccs/proj/csc710/rrao/pads27/ROSS/build/models/dragonfly/dragonfly --synch=3 --read-buffer=1 --extramem=800000 --batch=2 --gvt-interval=64 --max-opt-lookahead=5000 --routers-per-group=17 --global-channels=6 --terminals-per-router=4 --traffic=1 --routing=0 --ar
+   events=982861907 M_ev_s=1.68 allreduce_per_gvt=3.00 gvts=121613 rollbacks=21632603
+   #1057: 1% 12:37:01
+   #5416: 5% 12:37:02
+   #11020: 9% 12:37:14
+   #12711: 10% 12:37:19
+   #14384: 11% 12:37:23
+   #29110: 20% 12:38:24
+   #44236: 30% 12:39:33
+   #58036: 40% 12:40:45
+   #70850: 50% 12:41:59
+   #82641: 60% 12:43:13
+   #93751: 70% 12:44:23
+   #104346: 80% 12:45:25
+   #114644: 90% 12:46:17
+   #121612: 100% 12:46:46
