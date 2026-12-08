@@ -166,9 +166,38 @@ time without a reason written here first.
    - **F2 and F3:** kept as they are, with a note on their flags (rows above).
    - **Runtime:** keep the current branch structure. The paper names `pads-perf` (Charm++ 9d6a55780, Reconverse 75719d5) and the upstream pool rewrite, reconverse#319; the gap to upstream Reconverse (about half the rate, RESULTS.md 219) is not measured before submission.
    - **Slow reps:** reported, not investigated. On VLSI, the PE that sets the pace (copy 2's node, rank 13) ran 4 reps about 1.3× slower per cycle with the same events (RESULTS.md 236); none in VS3's 36 runs (239). Devastator has had 2 of 3 reps take 2.2–3.5× as long with the same events (traffic W 1,000 at 16 nodes, dragonfly W 20,000 at 8 nodes; RESULTS.md 244, 248). Tables use medians, and cells with a Devastator slow rep also give the ratio against its fastest rep.
-7. **Writing.**
-   - Sections 1–5 in December, while the runs go.
-   - Section 6 in January, finished by 2027-01-15, before the IPDPS revision.
+7. **Writing (changed 2026-12-08): Ritvik writes the paper.**
+   - **Claude's part:**
+     - a detailed outline first (per section: its point, page budget, claims, figure or table, the notebook sections behind each number, and what goes to the appendix);
+     - then, on request, checks of each drafted section: factual accuracy against the notebook, content and flow, statements about prior work.
+   - **Suggested milestones** (Ritvik sets them):
+     - sections 1–5 by Dec 21;
+     - section 6 from the Stampede3 tables by Jan 4;
+     - the other networks (item 8) added by Jan 11;
+     - full draft Jan 12; advisor review Jan 12–19;
+     - submit by Jan 21. The deadline is Jan 22, midnight AoE, with no separate abstract registration.
+   - **Page budget:** 10 pages, not counting references and appendices (reviewers may skip appendices). Review is dual-anonymous.
+8. **Other networks (approved 2026-12-08): a check that the conclusions hold beyond Omni-Path.** Setup, rules and per-machine status are in [`MACHINES.md`](MACHINES.md).
+   - **Stampede3 stays the main evaluation:** none of its numbers change.
+   - **In the paper:** one table in section 6 ("Other networks"), details in an appendix.
+   - **Priorities:**
+     - **High:**
+       - `MACHINES.md` itself;
+       - the outline and section checks (item 7);
+       - figure and table drafts from the Stampede3 data;
+       - the node-exclusion disclosure (§286) and the uniform scaling wording;
+       - **Anvil** (HDR InfiniBand, x86; up to 20k SUs of asc050025): builds and an equal-count gate by Dec 19, calibration at 1–2 nodes, then σ 100, σ 2,000, uniform, lookahead 10 σ 2,000 and dragonfly at 1–16 nodes with three engines (controller, fixed-W grid and direct sends in Charades).
+     - **Medium:**
+       - **Frontier** (Slingshot-11, Devastator's home network type): the PHOLD subset at 1–64 nodes, run by a Claude session on a Frontier login node that Ritvik starts. If Anvil fails its gate, Frontier carries the check and becomes high.
+       - Anvil at 32 nodes (`wide`) if budget remains.
+       - Advisor check-ins on Dec 19 and Jan 8.
+     - **Low:**
+       - Frontier past 64 nodes. Devastator's paper reached 32,768 cores on Perlmutter, about 585 Frontier nodes, which is out of reach before the deadline.
+       - the 32-node uniform local 1 cell (not retried, decision of 2026-11-13);
+       - a Stampede3 job without node exclusions (in-job controls already agree within 1%);
+       - traffic and VLSI on the new machines;
+       - the upstream-Reconverse gap and the cause of Stampede3's slow machine.
+   - **If neither machine passes its gate by Jan 4,** the paper reports Stampede3 alone and states it as a limitation.
 
 **Cut** (out of this paper unless a reviewer-facing need appears):
 - the PADS'98 local-rate aggregation arm (cite it);

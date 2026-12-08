@@ -6,6 +6,11 @@ Snapshot of 2026-10-19. Work up to 2026-10-18 was done on a Mac laptop; on
 research plan lives only on that laptop, so the parts needed to continue are
 copied here.
 
+**Other machines (2026-12-08):** before building or running on Anvil or
+Frontier, read [`MACHINES.md`](MACHINES.md). It covers the setup, the rules,
+the pinned commits and each machine's status. The plan is in `PAPER.md`,
+"Work left", item 8.
+
 ## Goal and deadlines
 
 - **SIGSIM PADS 2027, second call: 2027-01-22.** 10-page ACM full paper,

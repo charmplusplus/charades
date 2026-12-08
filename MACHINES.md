@@ -1,0 +1,327 @@
+# Running the paper's experiments on Anvil and Frontier
+
+Written for: the Claude sessions that build and run Charades, Devastator and
+ROSS on Purdue Anvil (driven from the Mac) and on OLCF Frontier (a session on
+a Frontier login node), and for Ritvik. Read all of it before building or
+submitting anything on either machine. Started 2026-12-08.
+
+**How sessions share work.** A session on Frontier cannot reach the Mac, and
+the Mac cannot reach Frontier. The only channel is this repository:
+1. `git pull` before editing.
+2. Edit only your own machine's section of "Status and resume notes" and your own notebook sections.
+3. Commit by path and push at once.
+
+Nothing here may hold a credential.
+
+## 1. What this is for
+
+Stampede3 (Omni-Path) is the paper's main evaluation: 1–64 nodes, three engines, every table in `RESULTS.md`. **Those tables are never changed by this work.**
+
+This work adds one check: do the conclusions hold on other networks? The plan, approved 2026-12-08, is item 8 of `PAPER.md`'s "Work left", with its priorities.
+
+- **Anvil** (HDR InfiniBand, x86).
+  - It is like Frontera, where Devastator's paper compared against ROSS.
+  - All three engines use standard transports there: LCI over ibv, GASNet's ibv conduit, MPI.
+  - Priority: high.
+- **Frontier** (Slingshot-11).
+  - It is like Perlmutter, Devastator's own machine, and GASNet's ofi-cxi path is Devastator's default build.
+  - Priority: medium. It needs Ritvik to log in for every session.
+
+Why this matters: on Stampede3, Charades runs on a PSM2 backend we wrote for LCI, while Devastator runs on GASNet's general OFI path. On these two machines neither engine has a transport the other lacks.
+
+**Expected outcome.** Cheaper messages should shrink aggregation's gain, and with it Charades' lead where communication is remote-heavy. Report what happens:
+- if the leads hold, the paper says "on three networks";
+- if they shrink, it says the advantage grows with per-message cost.
+
+**What runs** (each machine, in this order; each stage needs the one before it to pass):
+
+| stage | what | nodes | Anvil budget (SUs; 1 SU = 1 core-hour, 128 per node-hour) |
+|---|---|---|---|
+| A | builds; Charades test tier; counts equal across the three engines | 1–2 | ~500 |
+| B | calibration: process layout, `+lci_ndevices`, window grids | 1–2 | ~1,500 |
+| C | series 1–16 nodes (Frontier: 1–64), the F1 pattern | up to 16 (64) | ~12,300 |
+
+- **Anvil:** at most 20,000 SUs in total, from the group's shared asc050025 allocation (about 44,100 left on 2026-12-08). Record SUs used in the status section after every job.
+- **Gate:** decided by 2026-12-19.
+- **Series runs:** in late December.
+
+## 2. Rules (every machine)
+
+- **Never choose or exclude nodes.**
+  - No `-x`/`--exclude` or `-w`/`--nodelist` in `#SBATCH` lines, `sbatch`, `srun`, `salloc` or `idev` (TACC forbids it without staff approval; we apply the same rule everywhere).
+  - Inside a job, a step picks among the job's own nodes by position: `srun --relative=<i> -N <n>`.
+  - Run `scripts/check_job_script.sh <script> --cmd "<the sbatch command>"` before every submission; it refuses all of these.
+- **On TACC machines,** also never use `sbatch --export` (`--tacc` checks it).
+- **Before any timing job:**
+  - write a design section with predictions in `results/networks.md` and commit it;
+  - preflight on a compute node, never on a login node;
+  - check every flag (no diagnostics in timing arms).
+- **Stop at the first failure;** diagnose it before resubmitting. Never queue several jobs on an unverified script.
+- **Job output goes to the machine's scratch** (Anvil `$SCRATCH`, Frontier Lustre), not to home or project space.
+- **Record each job's node list** (`sacct -j <id> -X -o NodeList`) in its results section.
+- **In every multi-node timing job:**
+  - one probe/control run of a fixed reference binary at the start, which stops the job (exit 0) below 0.90 of the calibrated rate;
+  - reps interleaved, with the order flipped each rep;
+  - node 0 runs no stream when streams run side by side.
+- **Tables:**
+  - units in every header;
+  - cross-engine ratios are Charades ÷ other, higher is better for Charades;
+  - every table says whether higher or lower is better.
+- **Words:** "prior work", "sent"/"flushed" (not "shipped"), "input buffer" (not "inbox"). No coined terms.
+
+## 3. Status and resume notes
+
+Each machine's session owns its subsection. Keep it current: stage, last
+gate result, job IDs, what is built where, SUs or node-hours used, the next
+command.
+
+### Anvil
+
+- **Stage:** not started (2026-12-08).
+- **Access:** works from the Mac with key auth (`ssh anvil.rcac.purdue.edu`, user x-rrao).
+- **SUs used by this work:** 0 of 20,000.
+- **Next:**
+  - make the build tree in `$SCRATCH`;
+  - on a compute node (`shared` or `debug`), build the runtime (section 6.3);
+  - record the result here.
+
+### Frontier
+
+- **Stage:** not started (2026-12-08).
+- **Needs Ritvik:**
+  - log in with SecurID;
+  - start Claude Code inside tmux on a login node;
+  - give it the project id;
+  - check the project's node-hour balance.
+- **Next:** clone this repository on Frontier and read this file. Build the runtime (section 7.3).
+
+## 4. Code to build
+
+These are the commits the paper's Stampede3 runs used (source: `jobs/README.md`). Build exactly these, so that only the machine changes.
+
+| component | repository and commit | notes |
+|---|---|---|
+| Charm++ | charmplusplus/charm, commit 9d6a55780 (branch `recharm`) | `contrib/reconverse` at the Reconverse commit below |
+| Reconverse | charmplusplus/reconverse, branch `pads27-runtime`, 75719d5 | the `pads-perf` runtime (message pool, TLS initial-exec, shared-memory pool rewrite) |
+| LCI | ritvikrao/lci, branch `pads27-psm2`, 82ff447 | upstream ca88ce2c plus psm2; its ibv and ofi backends are upstream's. Pass it with `--with-cmake-args=-DFETCHCONTENT_SOURCE_DIR_LCI=<tree>` |
+| htram | UIUC-PPL/htram, 978e065 | pin it: master has moved past it |
+| Charades | this repository, 9f7480a (`charades-r6`) | F1 used 85a2aad (`charades-r5`); r6 adds the PP settings with the old defaults |
+| Devastator | ritvikrao/devastator, branch `pads27` | GASNet-EX 2025.8.0; one binary per layout (processes and workers are compile-time constants) |
+| ROSS | ritvikrao/ROSS, branch `pads27` | models phold-gauss, traffic, dragonfly; built with the machine's MPI |
+
+**How Stampede3 built them** (adapt; don't copy paths):
+- **Runtime:** `jobs/stampede3/build_perf.sh`:
+
+  ```
+  ./build charm++ reconverse-linux-x86_64 --with-production -jN \
+    "--with-cmake-args=-DFETCHCONTENT_SOURCE_DIR_LCI=<lci tree>"
+  ```
+
+- **Charades:** `jobs/stampede3/build_r5.sh` and `build_r5_apps.sh`.
+  - `src/config.mk` from `src/config.mk.template` (absolute paths, `HTRAM_DIR` set).
+  - Then `make` in `src/`, `models/phold/simple`, `models/dragonfly` (`models/traffic` if needed).
+  - The scripts check the binaries with `strings` for features and with `ldd` for the runtime they link.
+- **Devastator:** `stampede3/build_stampede3.sh` in the fork.
+  - It already has an `ibv` conduit option and the PMI2 spawner, and builds `bench/<model>.cxx` per layout.
+  - Its Python must be 3.9 or 3.10 (`brutal` breaks on 3.12 and later).
+  - Never build on a login node.
+- **ROSS:**
+
+  ```
+  cmake -S . -B build -DROSS_BUILD_MODELS=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+  ```
+
+  with the MPI module loaded (never `CC=mpicc`).
+
+**Use one compiler for all three engines on a machine**, and record its version here. Stampede3 used gcc 13.2.0.
+
+## 5. Workloads, sizes and arms
+
+Taken from F1's and F5's job scripts (`jobs/charades-data/f1/scale240.slurm`, `f5scale240.slurm`). Charades runs go through `scripts/stampede3/ctl_sweep.sh`, whose header documents every knob. Devastator runs go through the fork's `stampede3/run_phold.sh`.
+
+**Common to PHOLD:**
+- 128 LPs per PE in every engine (Charades `LPS_PER_PE=128`, 16 LPs per chare; Devastator `LPS_PER_RANK=128`; ROSS `--num-lps` = ranks × 128).
+- 15 start events per LP.
+- CLCG4 random numbers (`--rng=clcg4` in Devastator).
+- ROSS: `--extramem=800000 --read-buffer=1`.
+
+Weak scaling keeps LPs per PE fixed, so the total LP count follows the PE count.
+
+**Workloads for the other-network check** (Charades workload strings as `ctl_sweep.sh` takes them):
+
+| workload | Charades | end time | Charades arms | Devastator W | ROSS |
+|---|---|---|---|---|---|
+| σ 100 | `gauss:100:1000:100`, PP 2,048 | 2,048,000 | controller `mb:0`, `w:300`, `w:400` | 500, 1,000, 2,000 | optimistic batch 16, GVT interval 64; conservative; optimistic with its window |
+| σ 2,000 | `gauss:100:1000:2000`, PP 512 | 2,048,000 | same | same | same |
+| uniform | `steady:100:1000:1.0`, PP 512 and WPs 512, and padded local 1 (`--agg-mode=2 --agg-buffer=512 --agg-pp-local=1 --agg-pp-pad=1`, §284) | 2,048,000 | same | same, with `--remote=1.0` | same, with `--remote=1.0` |
+| lookahead 10 σ 2,000 | `gauss:10:200:2000`, PP 512 and WPs 512 | 512,000 | `mb:0`, `w:50`, `w:100` | 100, 200, 400 | same |
+| dragonfly | `dragonfly:<a>:<h>:4:1:500:300000`, WPs 512, buckets of 1,000 ps; direct sends at W 10,000 and 20,000 | 310,000,000 ps | `mb:0`, `w:10000`, `w:20000` | 10,000, 20,000, 40,000 | optimistic batch 2, GVT interval 64, windows 2,500, 5,000, 7,500 |
+
+**Notes on the table:**
+- **Windows:** these are Stampede3's best windows. Calibration (stage B) checks them on each machine and widens the grid if the best lands at an edge.
+- **Charades runtime flags on Stampede3:** `+lci_ndevices 23 +pemap 2-46:2,3-47:2 +mempool_remote_free`, launched under `numactl --localalloc`. The pemap and device count change with the machine's layout (sections 6.4 and 7.4).
+- **Dragonfly shapes depend on the PE count.** A dragonfly has R = a·(a·h + 1) routers, with p = 4 terminals per router. Charades needs h even. Keep about 15 routers per PE (Stampede3: 14.0–15.9) and h/a between 0.31 and 0.63 (`results/applications.md`, the shapes table). Recompute (a, h) for each node count on each machine, and record the table here before stage C.
+
+**Correctness reference.** A workload's committed count depends only on the total LP count and the workload, not on the layout or the engine. So the gate compares:
+- the three engines with each other at the same size;
+- each with a one-process Charades run of the same size.
+
+No Stampede3 file is needed.
+
+## 6. Anvil
+
+### 6.1 Machine and access
+
+- **Nodes:** 2 × AMD EPYC 7763 per node, 128 cores, no SMT; HDR InfiniBand, one HCA (`mlx5_0`).
+  - Cores 0–63 are socket 0 and 64–127 socket 1.
+  - 8 NUMA domains of 16 cores (domain k = cores 16k to 16k+15).
+  - **Login nodes are different hardware** (EPYC 7543, 32 cores): never time or read topology there.
+- **Access:** key auth from the Mac: `ssh anvil.rcac.purdue.edu '<cmd>'` (user x-rrao). Shell state does not persist between commands, so every command and every job script sets up its own environment.
+- **Allocation:** asc050025, shared with the group. `mybalance` shows the balance.
+- **Source:** charm-notes `machines/anvil.md`, which has many more measured details. Read its run-idiom sections before stage B.
+
+### 6.2 File systems
+
+- **`$HOME`:** 25 GB. Do not build there.
+- **`$PROJECT`** (`/anvil/projects/x-asc050025`): the file quota was 92% full on 2026-12-08 (963.9K of 1M files, shared). A Charm++ build is hundreds of thousands of files, **so build in `$SCRATCH`** (`/anvil/scratch/x-rrao`, 1M-file quota, 19% used). Scratch is purged periodically: check the purge rule before relying on it, and re-stage if needed.
+- **Job output:** `$SCRATCH`. Copy results to the Mac (`~/charades-data/anvil/<job>/`) after each job.
+
+### 6.3 Builds (stage A)
+
+- **Modules:**
+  - default `gcc/11.2.0 openmpi/4.0.6 libfabric/1.12.0 numactl`;
+  - add `python/3.9.5` (required, and also right for Devastator's `brutal`) and `hwloc` (without it, CPU affinity is silently compiled out);
+  - `gcc/14.2.0` and `openmpi/4.1.6` also exist.
+  - Pick one gcc for all three engines.
+- **Where:** build on a compute node: `shared` or `debug`, with an explicit `-n`/`-c` (a `-N 1` request on `shared` gets one core).
+- **Runtime:** the command in section 4.
+  - Check in `CMakeCache.txt` that `RECONVERSE_ENABLE_CPU_AFFINITY` is ON and that LCI's network backends include ibv.
+  - At run time LCI uses ibv by default; don't set the Stampede3 `env.sh` variables (`LCI_ATTR_BACKEND=ofi`, PSM2).
+- **Devastator:** adapt `build_stampede3.sh` into `scripts/anvil/` (or the fork) with conduit `ibv` only.
+  - Find Anvil's PMI2 library (`--with-pmi-home`) on a compute node.
+  - `LAYOUTS` are the layouts chosen in stage B, times the node counts.
+- **ROSS:** openmpi (or mvapich, if a module exists; check `module avail`), Release, models on.
+- **Scripts:** put each verified script in `scripts/anvil/` with a README line, like `scripts/stampede3/`.
+
+### 6.4 Launch and layouts
+
+- **Launch:** `srun --mpi=pmi2` (verified for Reconverse on Anvil, 2026-09-13).
+  - An `--cpus-per-task` in the `sbatch` header leaks into every `srun`: `unset SLURM_CPUS_PER_TASK` and give each `srun` its own `-c`.
+  - Reconverse takes exactly one of `+pe`, `+ppn`, `+p`.
+- **Layouts to calibrate (stage B):**
+  - 2 × 63 (one process per socket, one core free, as Stampede3's 2 × 23);
+  - 4 × 31;
+  - 8 × 15 (one process per NUMA domain);
+
+  each with `+lci_ndevices` equal to the PEs per process and a `+pemap` inside the process's cores.
+  - Devastator: the same process counts (workers = PEs).
+  - ROSS: 128 ranks per node.
+  - Choose each engine's best layout at 2 nodes.
+- **Partitions:**
+
+  | partition | max nodes | max wall | notes |
+  |---|---|---|---|
+  | `wholenode` / `standard` | 16 | 4 days | whole nodes; 689 allocated, none idle on 2026-12-08: submit early |
+  | `wide` | 56 | 12 h | same nodes |
+  | `debug` | small | short | stage A |
+  | `shared` | 1 | — | stage A |
+  | `highmem` | 1 | — | often idle; fine for 1-node work |
+
+  Use `sbatch --test-only` to see the expected start time.
+
+## 7. Frontier
+
+### 7.1 Machine and access
+
+- **Nodes:** one 64-core AMD EPYC per node, 56 cores usable (cores 0, 8, …, 56 are reserved), SMT 2, plus 8 GPUs (unused here); Slingshot-11.
+- **Access:** SecurID login only; ssh multiplexing is disabled, so nothing can be driven from the Mac. Ritvik logs in, starts tmux, and runs Claude Code on the login node.
+- **OLCF's conditions** (answer to the group, 2026-09-01):
+  - an agent on a login node is allowed;
+  - the user is responsible for what it does;
+  - no long-lived or unscoped credentials are given to it;
+  - the PI must be aware.
+
+  Re-check OLCF's current guidance before starting.
+- **Project:** Ritvik gives the project id at the start of the first session. Record the balance here.
+- **Source:** charm-notes `machines/frontier.md` (measured details from a 128-node campaign).
+
+### 7.2 File systems
+
+- **Builds:** in the project home area (`/ccs/proj/<project>/...`), not user home (50 GB) and not Lustre (purged).
+- **Runs:** on Lustre Orion (`/lustre/orion/<project>/proj-shared/...`), purged after about 90 days.
+- **Results:** summaries go into this repository (`jobs/charades-data/frontier/`), because the Mac cannot reach Frontier.
+
+### 7.3 Builds (stage A)
+
+- **Modules:** `module load PrgEnv-gnu cmake hwloc python` (python ≥ 3.8 for LCI). Batch scripts must source lmod first (`source /opt/cray/pe/lmod/lmod/init/bash`).
+- **Runtime:**
+  - LCI over ofi with the cxi provider (LCI build option `LCI_NETWORK_BACKENDS=ofi`; at run time `FI_PROVIDER=cxi`).
+  - Pass hwloc with `--with-cmake-args="-DHWLOC_ROOT_DIR=$OLCF_HWLOC_ROOT"`. A bare `-D...` on the build line becomes a compiler flag.
+  - Check `RECONVERSE_ENABLE_CPU_AFFINITY` is ON.
+- **Devastator:** GASNet's ofi conduit with provider cxi, Devastator's own default (its configure flags were written for Perlmutter). Find out how GASNet's spawner starts under Frontier's `srun`, and record it.
+- **ROSS:** `cray-mpich` (in PrgEnv-gnu); MPI found by CMake.
+- **Charades' test runner** hard-codes `srun --mpi=pmi2` (`tests/test.py`, `Launcher`). On Frontier that starts N one-process jobs instead of one job. Add an option for plain `srun` before the gate.
+
+### 7.4 Launch and layouts
+
+- **Plain `srun`, never `--mpi=pmi2`.** Gate every multi-process run on the output line `Starting Reconverse with <N> process`, which must appear exactly once.
+- **Environment:**
+  - `export PMI_MAX_KVS_ENTRIES=1000` (8 processes per node fail without it);
+  - `SLURM_CPU_BIND=none SRUN_CPU_BIND=none`;
+  - `unset SLURM_CPUS_PER_TASK`.
+- **Network:**
+  - multi-node: `--network=job_vni`, as in Ritvik's FoF runs;
+  - one node: `--network=single_node_vni`, because the CXI provider fails without a VNI.
+- **LCI devices:** `+lci_ndevices` × `+backend_poll_thread` must equal ppn, or the run hangs at start. Devices are capped near 7 per process (112 per node fails registration).
+- **Measured Reconverse layout** (FoF, up to 128 nodes):
+  - 8 processes × 7 PEs per node, with `--ntasks-per-node=8 --cpus-per-task=14 --threads-per-core=2`;
+  - `srun --cpu-bind=none --distribution=block:block`;
+  - `+ppn 7 +pemap 1-7,9-15,17-23,25-31,33-39,41-47,49-55,57-63 +lci_ndevices 7 +backend_poll_thread 1`.
+
+  Calibrate 8 × 7 against 4 × 14 for Charades and Devastator.
+- **Noise:** across allocations the FoF campaign could not resolve differences under about 4%. Compare only within one allocation.
+- **Walltime:** small jobs (under about 92 nodes) get short walltime limits. Check the Frontier user guide's scheduling policy and split the series into jobs that fit.
+- **Charades at scale:** it has never run with 8 processes per node at these node counts (512 processes at 64 nodes, against 128 at Stampede3's 64 nodes). Go 2 → 8 → 16 → 64 nodes and stop at the first failure.
+
+## 8. The gate (stage A, each machine)
+
+1. **Charades' test tier on 2 nodes**, the configs F1's gate used:
+
+   ```
+   python3 test.py --tier change --no-build --launcher srun --nodes 2 --model "Simple PHOLD" \
+     agg_deadline_bucket_pp agg_inputbuf_bucket_wps bucket_window agg_bucket_pp \
+     agg_ctl_measured_bucket_pp ctl_measured_bucket
+   ```
+
+   Pass: no failure, no timeout.
+2. **Counts:** σ 2,000 PHOLD and dragonfly at 2 nodes. Equal committed counts in Charades (htram and direct), Devastator and ROSS, equal to Charades in one process at the same size.
+3. **Readbacks:** the process count line, the CPU affinity print, and `ldd` showing the runtime built in step A.
+
+Record the result in section 3, and in a short section in `results/networks.md`.
+
+## 9. Calibration and series (stages B and C)
+
+- **Stage B (2 nodes):**
+  - the layouts of section 6.4 or 7.4 for each engine;
+  - then each engine's window grid on σ 2,000, uniform and dragonfly;
+  - widen any grid whose best is at an edge.
+
+  Output: the chosen layout and grid per engine, and the probe's reference rate.
+- **Stage C (the F1 pattern):**
+  - one allocation of 16 nodes (Frontier: up to 64);
+  - the 8-, 4-, 2- and 1-node streams side by side with `srun --relative`, node 0 left idle, then the full size alone;
+  - 3 reps, 5 at the largest size;
+  - engines and arms interleaved, order flipped each rep;
+  - the probe run first.
+- **Template:** `jobs/charades-data/f1/scale240.slurm`. Replace its `-w` node lists with `--relative`, its paths and its Stampede3 environment.
+
+## 10. Results and the notebook
+
+- **Raw data:**
+  - Anvil: `$SCRATCH/charades-runs/<job>/`, copied to `~/charades-data/anvil/<job>/` on the Mac;
+  - Frontier: `/lustre/orion/.../charades-runs/<job>/`, with the summary files in `jobs/charades-data/frontier/<job>/`.
+- **Notebook:** a new topic file `results/networks.md`, with a row in `results/INDEX.md` for every section.
+  - Section numbers come from INDEX: `git pull`, take the next number, and commit and push a stub at once, so the two sessions never take the same one.
+  - Run `scripts/results_tidy.py` after editing.
+- **Analysis:** reuse the Stampede3 summaries (`scripts/stampede3/ctl_summary.py`, `gauss_summary.py`, `deva_summary.py`) and the F1 table scripts in `jobs/charades-data/f1/`.
+- **Commits:** by path (`git add results/ jobs/ MACHINES.md`), never `commit -a`.
