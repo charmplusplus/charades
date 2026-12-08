@@ -87,18 +87,23 @@ command.
   - `highmem` and `wholenode` with 1 node projected 11–46 h.
 
   Use `debug` for stage A and submit stage C early.
-- **Charades flags:** the paper's `config.mk` for `charades-r6` was not readable from here (Stampede3 needs MFA). The build uses the documented production flags (Charades and htram `-DNDEBUG`, no `PDES_TIMED`, payload 24 B). Confirm against `$WORK/charades-r6/src/config.mk` on Stampede3 when a session has access.
+- **Charades flags,** confirmed 2026-12-08 against the paper's `$WORK/charades-r6/src/config.mk` on Stampede3:
+  - `CFLAGS = -O3 -DNDEBUG`;
+  - `HTRAM_FLAGS = -DPDES -DBUCKETS_BY_DEST -DPDES_PAYLOAD_BYTES=24 -DNDEBUG`;
+  - `charades-r5` is the same.
+
+  Job 22609967 was submitted before this check: it builds htram without `-DNDEBUG`. `build_stageA.sh` now writes the paper's flags (and checks them), so rerun its `charades` step after 22609967.
 - **SUs used by this work:** 0 of 20,000, plus at most 64 for 22609967.
 - **Next:** read the build log; fix and resubmit any failed step (`sbatch ... build_stageA.sh <step>`); then the gate (section 8) on 2 `debug` nodes.
 
 ### Frontier
 
 - **Stage:** not started (2026-12-08).
+- **Project:** csc710 (`#SBATCH -A csc710`; Lustre under `/lustre/orion/csc710/`), from Ritvik on 2026-12-08.
 - **Needs Ritvik:**
   - log in with SecurID;
   - start Claude Code inside tmux on a login node;
-  - give it the project id;
-  - check the project's node-hour balance.
+  - check the project's node-hour balance (OLCF's `showusage`), and record it here.
 - **Next:** clone this repository on Frontier and read this file. Build the runtime (section 7.3).
 
 ## 4. Code to build
@@ -255,7 +260,7 @@ No Stampede3 file is needed.
   - the PI must be aware.
 
   Re-check OLCF's current guidance before starting.
-- **Project:** Ritvik gives the project id at the start of the first session. Record the balance here.
+- **Project:** csc710. Record its node-hour balance in section 3 at the start of the first session.
 - **Source:** charm-notes `machines/frontier.md` (measured details from a 128-node campaign).
 
 ### 7.2 File systems

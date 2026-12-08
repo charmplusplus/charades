@@ -8,6 +8,7 @@ How runs are made and checked: run length and warm-up, and the flag check that k
 | 122 | 2026-10-27 | current | Warm-up and long runs, results: in 4× longer runs σ 2,000 scales at 0.96–0.97 and σ 4,000's loss is all sta… |
 | 247 | 2026-11-06 | design | Paper runs without diagnostics: F5 and VLSI rerun at 1–16 nodes and resubmitted at 32, after a check of eve… |
 | 263 | 2026-11-08 | current | A config file that opens but cannot be read runs on the defaults: job V8's gate failed on a /work2 stall, n… |
+| 286 | 2026-12-08 | current | The paper's jobs excluded nodes, and six used `--export`: what each job did, its node list, and why the com… |
 
 ## Current
 
@@ -193,3 +194,43 @@ The short warm-up-0 cell's second 4-node rep (116.9) is slow; without it the sho
 - **P64 and A64:** their analyses drop and report any Charades run without count waves (and any VLSI run that fails), so a defaulted timing run cannot enter a table. Their gates rerun only on I/O errors (Slurm keeps the script as submitted); a gate failure stops the job before any timing run.
 - **Not changed:** the paper's tree `charades-r5` (85a2aad); the pending jobs check its commit and binaries. A parser that aborts when a read fails (checking `ferror` or reading the whole file first) belongs on `main`.
 - **Fixed on `main` (0fc842d, user decision 2026-11-08):** the parser reads each config file whole with stdio and aborts with the reason if `ferror` is set; lines parse as before. Mac: a directory as config now aborts ("Is a directory"), a missing file aborts as before, a normal config runs unchanged. Change tier (sequential, conservative, bucket, bucket_window, ctl_measured_bucket, agg_ctl_measured_bucket_pp; every model) 167/176. The 9 failures are VLSI with `conservative`, which fail the same without the change: VLSI's gate delays are shorter than the default lookahead (5), so it has no conservative configuration. `charades-r5` keeps the old parser; runs from it are checked as above.
+
+### §286 · The paper's jobs excluded nodes, and six used `--export`: what each job did, its node list, and why the comparisons stand; uniform's 1→64 scaling is level with ROSS (2026-12-08; no new job: Slurm records)
+
+> **Status: current.** Disclosure asked for on 2026-11-17 and planned on 2026-12-08 (PAPER.md, "Work left", item 8).
+> - **Source:** `sacct -X -j <ids> -P -o JobID,JobName,Partition,NNodes,Start,State,NodeList,SubmitLine` on a Stampede3 login node.
+> - **Output:** `~/charades-data/methods/nodelists_286.txt`, one line per job with its node list and its submit command (copy in `jobs/charades-data/methods/`).
+
+**The rules.**
+- **Nodes.** TACC's documentation: "Do not request or exclude specific compute nodes when submitting jobs without prior approval from TACC staff." The Stampede3 guide also says not to use `sbatch --export`.
+- **When we learned it.** On 2026-11-17, after every paper job had run.
+- **From now on:**
+  - no job chooses or excludes nodes, on any machine;
+  - `scripts/check_job_script.sh` refuses scripts and submit commands that do;
+  - inside a job, steps pick among the job's own nodes with `srun --relative` (MACHINES.md, section 2).
+
+**What the 23 jobs behind the current tables did** (all COMPLETED; node lists in the output file):
+
+| excluded at submission | jobs (sections) |
+|---|---|
+| c455-081 | A1a 3653803, A1b 3654651 (142–143); C 3668971 (177); L16 3668911 (176); L32 3668913 (184); ABL 3682372 (223); F3R 3683036 (225); F1a 3689004, F1b 3689513 (242–243); F1-32 3688916 (252); F5a2 3690453 (248); F5-32b 3690451 (253); VA 3691150 (249); V32b 3690452 (254); AG32 3692756 (257); GC 3694715 (259); R8 3695259 (261); V8 3696170 (264); P64 3696079 (265); A64 3696080 (266) |
+| c455-081 and c454-004 | F4b 3691176 (251). c454-004 was added after a first copy hung reading /work2 on it (section 250); it was probably not at fault |
+| c455-081 and the seven nodes of section 274 (c483-111, c494-023, c501-071, c503-084, c503-094, c503-102, c504-104) | L64b 3708796 (276); UL 3711818 (278). These two give uniform's 16- and 64-node cells |
+
+- **`--export=ALL,TWIN=<id>`** (the twin guard) was used by six of them: 3689004, 3689513, 3691150, 3694715, 3696170 and 3711818. All six completed; the option only passed the twin's job ID.
+- **Streams side by side** (F1's pattern) named their nodes with `srun -w`, choosing among nodes already allocated to the job. That asks Slurm for no node, but new scripts use `--relative` instead.
+
+**Why the comparisons stand:**
+1. **Same nodes.** In every job all engines and arms ran in the same allocation, with reps interleaved. Every cross-engine ratio and every ratio inside Charades compares runs on the same nodes.
+2. **c455-081 favoured Devastator.** It slows Devastator more than Charades: leaving it out of 15-node runs sped up Charades by 3–7% and Devastator by 5–18% (sections 80–82). Excluding it can only have lowered Charades ÷ Devastator.
+3. **The seven extra nodes were never shown to be slow** (sections 275 and 283). The two cells from those jobs, uniform at 16 and 64 nodes, already compare across jobs. In-job controls bridge them: 1.004 of F1 (UL) and 1.008 of P64 (L64b) (section 284).
+4. **Absolute rates** (M committed events/s) depend on the allocation. The tables give a job ID with every rate.
+
+**Wording change: uniform's per-node rate from 1 to 64 nodes.**
+- Charades keeps 0.500 of its 1-node per-node rate at 64 nodes and ROSS 0.492 (per-node rate, 1.0 is perfect; higher is better). The difference is 1.6%, inside the variation between reps and allocations, so the two are level.
+- RESULTS.md now says Charades scales best of the three in 6 of the 8 workloads, level with ROSS on uniform, with Devastator best on σ 100. This replaces "7 of 8" in section 284 and on the front page.
+- The 1→32-node statement (best in 7 of 8, ROSS best on uniform) is unchanged.
+
+**What the paper says:**
+- One sentence: every comparison ran its engines in one allocation, and job IDs and node lists are in the artifact.
+- Whether to tell TACC about c455-081, and about the earlier exclusions, is Ritvik's decision. Not decided as of 2026-12-08.

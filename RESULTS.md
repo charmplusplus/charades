@@ -33,9 +33,9 @@ Split on 2026-11-07 from one file of 11,400 lines and 249 sections; the text mov
 | [results/engine.md](results/engine.md) | **The engine: GVT, rollback and per-event cost.** What paces the bucketed GVT at scale, rollback depth and unit, the same-process fast path, and the rounds that closed Charades' per-event gap to Devastator. | 53 |
 | [results/runtime.md](results/runtime.md) | **Runtime, transport and the machine.** Reconverse builds and settings, native psm2 through LCI, LCI devices, the late-rank investigation, the message pool, NUMA balancing, shared memory between processes, and the slow node. | 43 |
 | [results/baselines.md](results/baselines.md) | **ROSS and Devastator as baselines.** First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks that both engines commit Charades' counts. | 3 |
-| [results/methods.md](results/methods.md) | **Methods.** How runs are made and checked: run length and warm-up, and the flag check that keeps diagnostics out of timing runs. | 4 |
+| [results/methods.md](results/methods.md) | **Methods.** How runs are made and checked: run length and warm-up, and the flag check that keeps diagnostics out of timing runs. | 5 |
 | [results/history.md](results/history.md) | The re-read of 2026-10-28 and the plan history | — |
-| [results/INDEX.md](results/INDEX.md) | Every section by number, with its date, job, status and file | 286 |
+| [results/INDEX.md](results/INDEX.md) | Every section by number, with its date, job, status and file | 287 |
 | [jobs/](jobs/README.md) | The job, build and analysis scripts the sections cite (`~/charades-data/…` and Stampede3's `$WORK/charades-runs/…`, same relative paths), and where each engine's and the runtime's code for the paper runs is on GitHub | — |
 
 ## Current numbers
@@ -94,16 +94,16 @@ Every cell commits one count in both engines and one Charades digest, as F4. Cha
 | σ 1,000 | 1.20 / 1.30 / 1.40 / 1.48 / 1.60 / 1.58 / 1.56 | 4.62–5.94 | 0.96 / 0.97 / 0.96; 0.95 / 0.96 / 0.87 | **0.86** / 0.66 / 0.67 | 2,435.5 / 1,559.8 / 410.0 |
 | σ 2,000 | 1.44 / 1.55 / 1.52 / 1.58 / 1.63 / 1.66 / 1.70 | 4.60–6.46 | 0.98 / 0.96 / 0.93; 0.99 / 0.97 / 0.91 | **0.85** / 0.72 / 0.60 | 2,307.4 / 1,354.2 / 356.9 |
 | σ 4,000 | 1.46 / 1.90 / 1.86 / 1.82 / 1.93 / 1.98 / 1.94 | 4.51–6.08 | 0.97 / 0.95 / 0.89; 0.96 / 0.98 / 0.97 | **0.77** / 0.58 / 0.57 | 2,056.1 / 1,058.8 / 340.1 |
-| uniform | 1.57 / 2.03 / 2.25 / 1.99 / 2.36 / 2.01 / 3.00 | 3.87–5.95 | 0.70* / 0.82 / 0.89; 1.17* / 0.78 / 0.91 | **0.50** / 0.26 / 0.49 | 1,467.8 / 489.3 / 295.2 |
+| uniform | 1.57 / 2.03 / 2.25 / 1.99 / 2.36 / 2.01 / 3.00 | 3.87–5.95 | 0.70* / 0.82 / 0.89; 1.17* / 0.78 / 0.91 | 0.50 / 0.26 / 0.49 (level) | 1,467.8 / 489.3 / 295.2 |
 | lookahead 10, σ 500 | 1.08 / 1.09 / 1.15 / 1.20 / 1.31 / 1.31 / 1.35 | 3.95–5.21 | 0.95 / 0.95 / 0.94; 0.99 / 0.96 / 0.86 | **0.90** / 0.72 / 0.68 | 2,412.0 / 1,792.8 / 463.2 |
 | lookahead 10, σ 2,000 | 1.27 / 1.41 / 1.38 / 1.46 / 1.49 / 1.51 / 1.55 | 4.21–5.66 | 0.98 / 0.96 / 0.94; 0.99 / 0.97 / 0.91 | **0.86** / 0.70 / 0.64 | 2,006.0 / 1,294.9 / 354.5 |
 
-(Bold: best of the three in the 1→64 column. From 1 to 32 nodes Charades was best in 7 of 8; its 1→32 values are in section 252. \*Uniform's Charades setting is local 1 at 16 and 64 nodes but WPs 512 at 32, where local 1 has not been measured (section 283), so these two per-node values compare different settings.)
+(Bold: best of the three in the 1→64 column; on uniform Charades (0.500) and ROSS (0.492) are level, within the variation between reps and allocations, so neither is bold (section 286). From 1 to 32 nodes Charades was best in 7 of 8; its 1→32 values are in section 252. \*Uniform's Charades setting is local 1 at 16 and 64 nodes but WPs 512 at 32, where local 1 has not been measured (section 283), so these two per-node values compare different settings.)
 
 - **Charades leads Devastator in all 56 cells** (1–32 nodes: 48; the old table, sections 142–143 and 153: 44 of 48). At 32 nodes the lead is 1.26–2.01, and 1.19–2.00 against Devastator's fastest rep (it had two slow reps on σ 4,000). At 64 nodes it is 1.21–1.94 on the seven workloads that keep P64's settings (1.20–1.88 against Devastator's fastest rep), each within −0.05 to +0.04 of its 32-node value (section 265), and 3.00 on uniform with local 1 (2.95 against the fastest rep; section 284).
 - **Charades ÷ ROSS** is 2.73–6.46.
 - **Per-node rate from 16 to 32 nodes:** Charades keeps 0.82–1.00 on the seven other workloads, against 0.72–0.87 in the old table, and more than Devastator in 6 of 8 (0.96 against 0.97 on σ 1,000; uniform 0.70 against 0.82, because its 16-node cell is local 1 and its 32-node cell WPs 512).
-- **From 32 to 64 nodes** the two engines scale alike on the Gaussian workloads: Charades 0.95–0.99 and Devastator 0.96–1.00; Charades keeps more in 4 of 8, counting uniform, where 1.17 against 0.78 reflects the change from WPs 512 to local 1. From 1 to 64 nodes Charades scales best of the three in 7 of 8 workloads (Devastator on σ 100); on uniform, 0.50 against ROSS's 0.49.
+- **From 32 to 64 nodes** the two engines scale alike on the Gaussian workloads: Charades 0.95–0.99 and Devastator 0.96–1.00; Charades keeps more in 4 of 8, counting uniform, where 1.17 against 0.78 reflects the change from WPs 512 to local 1. From 1 to 64 nodes Charades scales best of the three in 6 of 8 workloads; Devastator is best on σ 100, and on uniform Charades and ROSS are level (0.500 against 0.492; section 286).
 - **The controller:**
   - At 1–16 nodes it is 0.930–1.032 of the better fixed W.
   - At 32 nodes it is 0.94–0.98 (median of 5 reps). On lookahead 10 that is against W 75 from job AG32 (section 257), which is 8–15% faster than F1's W 50 and W 100; against F1's own grid it was 1.05–1.07 there.

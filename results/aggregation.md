@@ -54,7 +54,7 @@ Message cost, htram's modes and buffers, the deadline flush policy, choosing htr
 | 281 | 2026-11-12 | current; uniform at 64 nodes updated in 284 | Charades' htram setting in each paper cell, 1–64 nodes |
 | 282 | 2026-11-13 | current; superseded in part by section 283 (congestion diagnosis withdrawn) | UL at 32 and 64 nodes: both probes stopped their jobs (the fabric was congested: switch back-pressure about… |
 | 283 | 2026-11-13 | current (64 nodes filled from L64b by the user, 284; 32 nodes not retried for now) | UL at 32 and 64 nodes, second attempt: both probes stopped their jobs again, at the same slow rates; switch… |
-| 284 | 2026-11-13 | current | Uniform's table cells at 16 and 64 nodes take padded local 1, the 64-node cell from job L64b |
+| 284 | 2026-11-13 | current; 1→64 scaling wording corrected in 286 | Uniform's table cells at 16 and 64 nodes take padded local 1, the 64-node cell from job L64b |
 | 285 | 2026-11-16 | current | htram's PDES changes merged into master after the SSSP parity check: identical digests, and pdes ÷ master c… |
 | 3 | 2026-10-20 | historical | Per-message cost and scaling |
 | 4 | 2026-10-20 | superseded | Aggregation through htram |
@@ -2254,7 +2254,7 @@ The perturbation agrees: local 4 makes a quarter of the copies and cuts the copy
 
 ### §284 · Uniform's table cells at 16 and 64 nodes take padded local 1, the 64-node cell from job L64b (2026-11-13; user decision; no new job)
 
-> **Status: current.** User decision 2026-11-13, after section 283: use L64b's numbers for uniform at 64 nodes. Section 277's rule is otherwise unchanged.
+> **Status: current.** User decision 2026-11-13, after section 283: use L64b's numbers for uniform at 64 nodes. Section 277's rule is otherwise unchanged. The 1→64 scaling statement below ("7 of the 8") is corrected in section 286: uniform is level with ROSS, so 6 of 8.
 > - **Script and output:** `~/charades-data/f1/table_284.py` → `table_284.txt`.
 
 **What changes:**
