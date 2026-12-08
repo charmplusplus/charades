@@ -78,7 +78,7 @@ command.
 
 ### Anvil
 
-- **Stage:** A passed on counts (2026-12-08; results §287). Stage B waits on one decision: how ROSS runs on Slingshot (below).
+- **Stage:** B part 1 done (results §291: 8 × 7 for both engines, the default NIC, LCI pool 16,384, probe reference 107.1 M ev/s, stop below 96.4). Next: part 2, the window grids.
 - **Session:** started by Ritvik on login10 on 2026-12-08, in VS Code rather than tmux.
 - **Project:** csc710 (`#SBATCH -A csc710`; Lustre under `/lustre/orion/csc710/`). `showusage` on 2026-12-08: 20,000 node-hours allocated, 6,478 used, 13,522 left.
 - **Budget:** at most 2,000 node-hours for this work (section 1).
@@ -102,9 +102,9 @@ command.
   - Dragonfly: stock ROSS `pads27` (348e12f) with `--read-buffer=1`, as in the paper. More buffers did not help there.
   - Both with `FI_CXI_RX_MATCH_MODE=software`.
   - The paper's Frontier table states this, and Stampede3's ROSS rows do not change.
-- **Node-hours used by this work:** 2.34 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19).
+- **Node-hours used by this work:** 2.82 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19; 6121745: 0.07; 6121788: 0.41).
 - **Next:**
-  - The stage B design section: 8 × 7 against 4 × 14 for Charades and Devastator; the nearest NIC against the default; the LCI pool; the window grids; the probe's reference rate (105.59–106.5 M ev/s so far, two runs).
+  - Stage B part 2: each engine's window grid on σ 2,000, uniform and dragonfly at 8 × 7 (ROSS per §289's option b), probe first against 107.1 M ev/s.
   - ROSS's dragonfly arm takes about 10 min per run at 2 nodes; budget it in stage C.
   - The dragonfly shapes for stage C are proposed in section 7.4.
 
@@ -304,7 +304,7 @@ No Stampede3 file is needed.
   - LCI's packet pool: `LCI_ATTR_PACKET_SIZE=65536`, as on Stampede3, and `LCI_ATTR_NPACKETS=16384` (1 GB per process, 8 GB per node).
     - LCI registers packet size × packets per process, and a node's processes share one registration budget: 28 GB per node failed (`register_memory ... No space left on device`) and 4 GB worked (ACIC, 2026-09-29). Stampede3's pool, 4 GB per process, would be 32 GB per node at 8 processes.
     - Reconverse lowers each device's posted receives to fit half the pool, but not below 1,024.
-    - Stage B checks the pool size.
+    - Stage B checked the pool size (results §291): 8,192 and 32,768 packets run within −1.9% to +1.0% of 16,384, which stays.
   - All of this is in `scripts/frontier/env.sh` (Charades only). Devastator's GASNet sets its own `FI_CXI_*` values unless they are already set, so `scripts/frontier/run_deva.sh` clears Charades' values.
 - **Network:**
   - multi-node: `--network=job_vni`, as in Ritvik's FoF runs;
@@ -314,14 +314,14 @@ No Stampede3 file is needed.
   - LCI opens the first cxi device libfabric lists unless `LCI_ATTR_DEVICE_NAME` names one.
   - GASNet does the same unless `GASNET_OFI_DEVICE*` is set. Its ofi-conduit README gives Frontier's map: `GASNET_OFI_DEVICE_TYPE=Node` with `GASNET_OFI_DEVICE_0..3=cxi2,cxi1,cxi3,cxi0`.
   - So by default every Charades and Devastator process on a node shares one NIC. cray-mpich (ROSS) assigns NICs by `MPICH_OFI_NIC_POLICY`; check what its default does.
-  - Stage B measures the nearest NIC against the default for Charades and Devastator, and both engines use the same choice.
+  - Stage B measured it (results §291): the nearest NIC is within ±0.6% of the default for both engines at 2 nodes, so both keep the default.
 - **LCI devices:** `+lci_ndevices` × `+backend_poll_thread` must equal ppn, or the run hangs at start. Devices are capped near 7 per process (112 per node fails registration).
 - **Measured Reconverse layout** (FoF, up to 128 nodes):
   - 8 processes × 7 PEs per node, with `--ntasks-per-node=8 --cpus-per-task=14 --threads-per-core=2`;
   - `srun --cpu-bind=none --distribution=block:block`;
   - `+ppn 7 +pemap 1-7,9-15,17-23,25-31,33-39,41-47,49-55,57-63 +lci_ndevices 7 +backend_poll_thread 1`.
 
-  Calibrate 8 × 7 against 4 × 14 for Charades and Devastator.
+  Calibrated 2026-12-08 (results §291): 8 × 7 for Charades and Devastator. At 2 nodes, 4 × 14 runs Charades at 0.87–0.98 and Devastator at 0.60–0.76 of it.
 - **Dragonfly shapes** (proposed 2026-12-08, for 56 PEs per node). The criteria are those of `results/applications.md`'s shapes table: h even, p = 4, 14.0–15.9 routers per PE, h/a 0.31–0.63, fewer than 2^20 LPs. Within those, the smallest imbalance (the most-loaded PE ÷ the mean; lower is better):
 
   | nodes | PEs | a | h | routers | routers per PE | h/a | most-loaded PE ÷ mean |

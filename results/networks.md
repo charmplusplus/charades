@@ -7,7 +7,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 287 | 2026-12-08 | current | Frontier stage A: builds and the gate: one committed count per workload in all three engines at 2 nodes; RO… |
 | 288 | 2026-12-08 | design; results in 289 | ROSS's transport on Slingshot: receive buffers, the anti-message fix and the matching mode, at 2 nodes |
 | 289 | 2026-12-08 | current | ROSS's transport on Slingshot, results: with the anti-message fix, 64 read buffers and software matching, R… |
-| 290 | 2026-12-08 | design | Stage B part 1 on Frontier: each engine's process layout and NIC, and LCI's packet pool, at 2 nodes |
+| 290 | 2026-12-08 | design; results in 291 | Stage B part 1 on Frontier: each engine's process layout and NIC, and LCI's packet pool, at 2 nodes |
+| 291 | 2026-12-08 | current | Stage B part 1 on Frontier, results: both engines at 8 × 7, the default NIC, LCI's pool unchanged; 4 × 14 c… |
 
 ## Current
 
@@ -259,3 +260,51 @@ On one node many buffers cost ROSS: up to 0.63 of one buffer at 256.
   - The NIC choice is made for both engines together, as section 7.4 asks: the nearest NIC only if it is the better choice for both. Otherwise the user decides.
 - **Pool:** stays at 16,384 unless another size is at least 3% faster on both PHOLD workloads.
 - **Probe's reference rate:** the median of the probe and the three Charades 8 × 7 default-NIC σ 2,000 runs. Later jobs stop below 0.90 of it.
+
+### §291 · Stage B part 1 on Frontier, results: both engines at 8 × 7, the default NIC, LCI's pool unchanged; 4 × 14 costs Charades up to 16% and Devastator up to 40% (2026-12-08; debug batch job 6121788, 2 nodes, frontier[07170-07171])
+
+> **Status: current.** Results of the §290 design.
+> - **Data:** `jobs/charades-data/frontier/6121788/`. 12 min 24 s, 0.41 node-hours.
+> - **Chosen:** Charades and Devastator at 8 × 7 per node, the default NIC, LCI 16,384 packets of 64 KB. The probe's reference rate is 107.1 M ev/s (stop below 96.4).
+
+**Probe:** 105.64 M ev/s.
+
+**Counts:** one per workload in all 84 runs: σ 2,000 440,561,386, uniform 440,561,239, dragonfly 982,861,907. All runs ok.
+
+**Rates** (M ev/s, median of 3 reps, each run listed in the data; higher is better). Every engine runs at one fixed window per workload, Stampede3's best (§290), so these are layout and transport comparisons, not tuned engine rates.
+
+| arm | σ 2,000 | uniform | dragonfly | score (geometric mean of ÷ the workload's best in its engine) |
+|---|---|---|---|---|
+| Charades 8 × 7, default NIC | 107.11 | **110.11** | 93.81 | **0.9994** |
+| Charades 8 × 7, nearest NIC | **107.26** | 109.74 | **93.86** | 0.9989 |
+| Charades 4 × 14, default NIC | 104.83 | 95.43 | 80.83 | 0.9002 |
+| Charades 4 × 14, nearest NIC | 104.88 | 95.27 | 80.66 | 0.8992 |
+| Charades 8 × 7, 8,192 LCI packets | 107.42 | 108.38 | – | – |
+| Charades 8 × 7, 32,768 LCI packets | 108.23 | 108.06 | – | – |
+| Devastator 8 × 7 (`p16w7`), default NIC | **95.77** | 94.34 | 97.99 | 0.9978 |
+| Devastator 8 × 7, nearest NIC | 95.56 | **94.38** | **98.59** | **0.9993** |
+| Devastator 4 × 14 (`p8w14`), default NIC | 65.02 | 56.22 | 74.18 | 0.6726 |
+| Devastator 4 × 14, nearest NIC | 64.97 | 55.85 | 74.23 | 0.6711 |
+
+**Decisions** (§290's rules):
+- **Layout:** 8 × 7 for both engines.
+  - Charades' 4 × 14 runs 0.98 of it on σ 2,000 and 0.87 on uniform and dragonfly.
+  - Devastator's runs 0.68, 0.60 and 0.76.
+- **NIC:** the default NIC.
+  - The nearest NIC is within 0.6% of it in every cell. In Devastator's score the nearest NIC is 0.15% ahead, inside the 2% at which the default wins.
+  - The rule asks for one choice for both engines; both point the same way.
+- **LCI pool:** 16,384 packets stays. 8,192 and 32,768 run within −1.9% to +1.0% of it.
+- **Probe reference:** the median of the probe and the three Charades 8 × 7 default σ 2,000 runs (105.64, 107.06, 107.11, 108.00) is 107.1 M ev/s. Later jobs stop below 96.4.
+
+**Predictions checked:**
+1. Right: the nearest NIC is within ±0.6% for both engines.
+2. Right in direction, wrong in size: Charades 8 × 7 beats 4 × 14 by 2.2% on σ 2,000 but by 15.4% on uniform and 16.1% on dragonfly (predicted 0–10%).
+3. Right on σ 2,000 (1.47×); above the range on uniform (1.68×). Predicted 1.2–1.5×.
+4. Right: the three pool sizes are within ±3%.
+5. Right: one count per workload.
+
+**An observation, not a result:** at these fixed windows, Charades ÷ Devastator at 2 nodes (higher is better for Charades) is:
+- 1.12 on σ 2,000, 1.17 on uniform and 0.96 on dragonfly;
+- against 1.50–1.66 (σ 2,000) and 1.18 (dragonfly) on Stampede3 at 2 nodes (each at its best window).
+
+Part 2's window grids decide the Frontier values.
