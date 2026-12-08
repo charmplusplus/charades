@@ -9,6 +9,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 289 | 2026-12-08 | current | ROSS's transport on Slingshot, results: with the anti-message fix, 64 read buffers and software matching, R… |
 | 290 | 2026-12-08 | design; results in 291 | Stage B part 1 on Frontier: each engine's process layout and NIC, and LCI's packet pool, at 2 nodes |
 | 291 | 2026-12-08 | current | Stage B part 1 on Frontier, results: both engines at 8 × 7, the default NIC, LCI's pool unchanged; 4 × 14 c… |
+| 292 | 2026-12-08 | design | Stage B part 2 on Frontier: each engine's window grid at 2 nodes |
 
 ## Current
 
@@ -308,3 +309,41 @@ On one node many buffers cost ROSS: up to 0.63 of one buffer at 256.
 - against 1.50–1.66 (σ 2,000) and 1.18 (dragonfly) on Stampede3 at 2 nodes (each at its best window).
 
 Part 2's window grids decide the Frontier values.
+
+### §292 · Stage B part 2 on Frontier: each engine's window grid at 2 nodes (design, 2026-12-08; written before any runs)
+
+> **Status: design.** MACHINES.md section 9, stage B, second part.
+> - **Job script:** `scripts/frontier/stageB2.sh`: group `a` for Charades and Devastator, group `b` for ROSS. Two `-q debug` jobs, one after the other.
+> - **Settings:** 8 × 7 per node and the default NIC (§291). ROSS as §289's option (b).
+
+**Workloads:** the gate's sizes at 2 nodes: σ 2,000 PHOLD, uniform PHOLD, dragonfly (a = 17, h = 6). Every run of a workload must commit one count (σ 2,000 440,561,386; uniform 440,561,239; dragonfly 982,861,907).
+
+**Probe first** (Charades σ 2,000 htram W 400): stop below 96.4 M ev/s (§291).
+
+**Group a** (3 reps, about 25 min):
+- **Charades:**
+  - htram as in §290 (PP 512; uniform padded local 1; dragonfly WPs 512);
+  - the controller (`--ctl=3 --ctl-bracket=1`) and fixed W 200, 300, 400, 600, 800, 1,200 on the PHOLD workloads, 2,500 to 40,000 on dragonfly;
+  - direct sends at W 400 and 10,000: aggregation's gain on this network.
+- **Devastator:** W 250 to 8,000 on PHOLD, 5,000 to 80,000 on dragonfly, in factors of 2.
+
+**Group b** (2 reps, about 80 min):
+- **ROSS PHOLD** (ROSS-early, 64 read buffers): optimistic batch 16 / GVT interval 64 without a window and with windows 500 and 2,000, and conservative.
+- **ROSS dragonfly** (stock ROSS, 1 read buffer): optimistic batch 2 / GVT interval 64 with windows 2,500, 5,000 and 7,500, as in F5. Cap 900 s.
+- **Both:** software matching. An arm that stalls in rep 1 is skipped after.
+
+**Predictions:**
+1. Charades' best fixed W is 300–400 on σ 2,000 and uniform (Stampede3's F1 grid at 1–16 nodes), and 10,000–20,000 on dragonfly.
+2. Charades' controller runs at 0.93–1.03 of its best fixed W on each workload (F1: 0.930–1.032 at 1–16 nodes).
+3. Devastator's best W is 1,000–2,000 on the PHOLD workloads and 20,000–40,000 on dragonfly.
+4. Charades ÷ Devastator, each at its best fixed W (higher is better for Charades): 1.05–1.25 on σ 2,000, 1.10–1.30 on uniform, 0.90–1.10 on dragonfly. §291 measured 1.12, 1.17 and 0.96 at Stampede3's windows.
+5. Aggregation (htram ÷ direct sends at the same W; higher is better for htram): at least 3 on σ 2,000, 2–4 on uniform, 1.0–1.3 on dragonfly.
+6. ROSS's windows change its PHOLD rate by at most 3% (Stampede3: at most 1% at 4 nodes). Conservative ROSS is slower than optimistic.
+7. ROSS's best dragonfly window is 5,000 or 7,500, at 1.6–2.0 M ev/s.
+8. One count per workload in every run.
+
+**Decision rules:**
+- **The grid for stage C** is each engine's best fixed W and its two neighbours in the grid; Charades keeps its controller.
+  - If an engine's best is at a grid edge, a follow-up job widens the grid before stage C.
+  - For ROSS: its best PHOLD setting (window or none) and conservative if within 0.9 of it; on dragonfly its best two windows.
+- **Charades' direct sends** in stage C run at its best fixed W.
