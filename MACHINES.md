@@ -130,7 +130,7 @@ command.
 - **Node-hours used by this work:** 6.10 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19; 6121745: 0.07; 6121788: 0.41; 6121965: 0.93; 6122633: 2.35).
 - **Next:**
   - Stage B part 2c: `sbatch scripts/frontier/stageB2.sh c` (2 nodes, debug, about 70 min); results in a new section after §296.
-  - Then stage C's design, with predictions, checked with Ritvik before any multi-node series job.
+  - Stage C's design is written (results §297) and waits for Ritvik's approval: 64-node jobs (build, Cpre, Cp1, Cp2, Cd, Cd64), estimated 300–430 node-hours. No series job before that approval.
   - ROSS's dragonfly arm takes 8–10 min per run at 2 nodes (§295); budget it in stage C.
   - The dragonfly shapes for stage C are proposed in section 7.4.
 

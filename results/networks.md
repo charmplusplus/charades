@@ -484,6 +484,112 @@ Part 2's window grids decide the Frontier values.
 - W 5,000 counts as 0.841 of this job's W 7,500, its ratio in §295.
 - No window is the widest setting, so the widening ends here whichever wins.
 
-### §297 · Stage C on Frontier: the series at 1–64 nodes (design, 2026-12-08; stub, being written)
+### §297 · Stage C on Frontier: the series at 1–64 nodes (design, 2026-12-08; written before any runs)
 
-> **Status: design.** Stub: this number is taken; the section follows.
+> **Status: design.** MACHINES.md section 9, stage C. Nothing has run; Ritvik approves before the first job.
+> - **Scripts:** `scripts/frontier/build_stageC.sh` (Devastator binaries) and `scripts/frontier/stageC.sh <job>`, both to be written after approval.
+> - **Settings from stage B:** 8 × 7 per node, the default NIC, LCI's pool of 16,384 (§291); window grids from §293, §295 and §296; ROSS per §289's option (b).
+> - **Open:** ROSS's two dragonfly settings come from §296's job (6123739, running).
+
+**What it answers** (MACHINES.md section 1): whether Charades' leads over Devastator and ROSS, and their growth with node count, hold on Slingshot. The comparison is Stampede3's F1 and F5 tables in `RESULTS.md`, which do not change.
+
+**Layout:** every job takes 64 nodes.
+- **Phase 1:** streams of 32, 16, 8, 4, 2 and 1 nodes run side by side (`srun --relative`) on nodes 1–63. Node 0 is idle.
+- **Phase 2:** 64 nodes alone.
+- **Why:** this is F1's pattern (8, 4, 2 and 1 nodes side by side in 16) stretched to Frontier's 64. One allocation covers all seven node counts, and 63 of its 64 nodes work in phase 1. The streams share the allocation's network, as F1's did, and other users' jobs share it too.
+- **One-node steps** use `--network=single_node_vni` (section 7.4).
+- **64 nodes is the most this setup allows:** `PMI_MAX_KVS_ENTRIES=300000` covers the 262,144 keys of 512 Charades processes (section 7.4).
+
+**Jobs** (each at most 2 h, the limit for 1–91 nodes; estimates from stage B's run times, with ROSS's per-node rate assumed to fall 0.5–0.8× from 2 to 32 nodes):
+
+| job | workloads | phase 1 (1–32 nodes) | phase 2 (64 nodes) | estimate |
+|---|---|---|---|---|
+| build | Devastator `phold-gauss` and `dragonfly` at p8, p32, p64, p128, p256 and p512 (workers 7) | — | — | 1 node, about 10 min |
+| Cpre | all five, short runs | each arm once | the same, only if phase 1 passed | 20–30 min, 21–32 node-hours |
+| Cp1 | σ 2,000, uniform | 5 reps | 5 reps | 60–80 min, 64–85 node-hours |
+| Cp2 | σ 100, lookahead 10 σ 2,000 | 5 reps | 5 reps | 80–100 min, 85–107 node-hours |
+| Cd | dragonfly | 5 reps | — | 75–110 min, 80–117 node-hours |
+| Cd64 | dragonfly | — | 5 reps | 45–85 min, 48–91 node-hours |
+
+- **Total:** about 300–430 node-hours for stage C, against the 2,000 cap (6.10 used through §295, plus §296's job).
+- **Order:** build, then Cpre, then Cp1, each after the one before has been read.
+  - Cp1 verifies the timing script. Cp2, Cd and Cd64 may then be queued together, Cd64 after Cd (`--dependency=afterok`).
+  - Cd writes ROSS's dragonfly setting for 64 nodes to a file. Cd64 reads it and exits if it is missing.
+
+**Reps:**
+- **Charades and Devastator:** 5 reps at every node count. Stampede3 used 3 at 1–16 nodes and 5 at 32 and 64. Here the smaller streams would otherwise sit idle while the 32-node stream finishes.
+- **ROSS:** 3 reps (reps 1–3). Its reps agreed within 1.3% in §295, and its gap to Charades (9–47× at 2 nodes) needs no finer measure.
+- **Order:** engines and arms interleaved per workload, reversed in even reps.
+
+**Arms** (every rep, every node count):
+
+| workload | Charades | Devastator W | ROSS |
+|---|---|---|---|
+| σ 100 (`gauss:100:1000:100`, PP 2,048) | controller; W 200, 300, 400, 600; direct sends at W 300 | 500, 1,000, 2,000, 4,000 | optimistic; conservative |
+| σ 2,000 (`gauss:100:1000:2000`, PP 512) | controller; W 200, 300, 400; direct sends at W 300 | 1,000, 2,000, 4,000 | optimistic |
+| uniform (`steady:100:1000:1.0`) | padded local 1: controller, W 200, 300, 400; WPs 512 and PP 512: controller, W 300; direct sends at W 300 | 500, 1,000, 2,000 | optimistic |
+| lookahead 10 σ 2,000 (`gauss:10:200:2000`, end 512,000) | WPs 512: controller, W 25, 35, 50, 70, 100; PP 512: controller, W 50 | 100, 200, 400, 800 | optimistic; conservative |
+| dragonfly (WPs 512, buckets of 1,000 ps; section 7.4's shape for each node count) | controller; W 5,000, 10,000, 20,000; direct sends at W 10,000 | 10,000, 20,000, 40,000 | §296's two best settings at 1–32 nodes; at 64 nodes the better of them at 32 |
+
+- **Grids:** σ 2,000, uniform and dragonfly take §293's and §295's grids.
+- **σ 100 and lookahead 10** were not calibrated in stage B, so their grids are wider. They centre on Stampede3's best values (F1 at 1–16 nodes: Charades W 300 and 50; Devastator 1,000–2,000 and 100–200), with a step either side.
+- **ROSS's optimistic arm:** ROSS-early (0151c04), 64 read buffers, batch 16, GVT interval 64.
+- **ROSS's conservative arm:** the same build, batch 16, GVT interval 16. It runs on σ 100 and lookahead 10 only. On Stampede3 it was ROSS's best on σ 100 (1.2× optimistic at 2 nodes, F1); on Frontier it ran at 0.84 and 0.82 of optimistic on σ 2,000 and uniform (§295).
+- **ROSS on dragonfly:** stock ROSS (348e12f) with 1 read buffer, batch 2, GVT interval 64.
+- **ROSS at 1 node:** on the PHOLD workloads it also runs stock ROSS with 1 read buffer, optimistic and conservative, as on Stampede3. On one node 64 buffers cost 0.90× (§288's preflight) and no network is used. On Stampede3 conservative was ROSS's best at 1 node on σ 2,000 and uniform (F1). ROSS's one-node cells take the best of all its arms.
+- **All ROSS runs:** software matching.
+- **Common to every engine:** 128 LPs per PE, 15 start events per LP, CLCG4.
+- **Per rep and node count:** 33 Charades runs, 17 Devastator runs, 8 ROSS runs (16 at 1 node).
+
+**Each table cell** takes each engine's best arm, the median over reps, as the Stampede3 tables do. Charades' headline arm is its controller, as on Stampede3.
+
+**Caps:**
+- Charades and Devastator: 150 s.
+- ROSS: 3× its preflight time scaled to the full end time, and at least 600 s on PHOLD and 900 s on dragonfly.
+- An arm that stalls in rep 1 is skipped after and reported as not finishing, as in stage B.
+
+**Probes:** every job starts with Charades σ 2,000, htram W 400:
+- on nodes 1–2: stop below 96.4 M ev/s (§291);
+- on all 64 nodes: Cpre records the reference, and later jobs stop below 0.90 of it.
+
+**Preflight (Cpre):**
+- **Phase 1:** each arm of the table once per workload, at 1, 2, 4, 8, 16 and 32 nodes side by side. Runs are a quarter of the end time: PHOLD 512,000, lookahead 10 128,000, dragonfly 77,500,000 ps.
+- **Phase 2:** the same at 64 nodes, only if phase 1 had no failure. With phase 1 this is section 7.4's ramp for Charades' first runs at 8 processes per node beyond 2 nodes.
+- **It passes if:**
+  - every run finishes;
+  - each workload and node count has one count across all engines and arms;
+  - `Starting Reconverse with <N> process` appears once per Charades run, with N = 8 × nodes, and Devastator's and ROSS's process counts are right;
+  - the 64-node probe is recorded.
+- **It also times** every engine at every node count. That sets the ROSS caps and checks the job estimates. If a job's projected length exceeds 100 min, its split changes before it is submitted (by workload, or with ROSS's dragonfly runs in a job of their own), and the change is recorded here.
+
+**Running rules:**
+- **Time guard:** a job starts no new rep once less than 1.3 × its longest rep so far, plus 5 min, remains of its 2 h. It reports the reps it dropped, so no job reaches its time limit.
+- **Stops:**
+  - a wrong count or a failed run (not a stall) stops the job;
+  - a probe below its threshold stops it with exit 0. Resubmit once; a second slow probe goes to Ritvik.
+- **Results:** one section per job. The final tables follow `RESULTS.md`'s, with Stampede3's values beside them:
+  - Charades ÷ Devastator and Charades ÷ ROSS at 1 / 2 / 4 / 8 / 16 / 32 / 64 nodes;
+  - per-node rate from 1 to 64 nodes for each engine;
+  - the controller ÷ Charades' best fixed W;
+  - htram ÷ direct sends.
+
+**Predictions** (every ratio is Charades ÷ other or htram ÷ direct sends; higher is better for Charades):
+1. Each workload and node count commits one count across every engine and arm.
+2. Charades ÷ Devastator grows with node count on σ 2,000, uniform and dragonfly. Each 64-node value exceeds the 2-node one (1.22, 1.32, 0.96; §293) by at least 0.15. On σ 100 it stays within 1.0–1.35 at every count. Stampede3: σ 2,000 1.55 → 1.70, uniform 2.03 → 3.00, dragonfly 1.18 → 2.82, σ 100 1.21–1.30.
+3. At 64 nodes Charades ÷ Devastator is below Stampede3's on σ 2,000 (1.70), uniform (3.00), lookahead 10 σ 2,000 (1.55) and dragonfly (2.82): Devastator runs relatively faster on Slingshot (§293). On σ 100 it is within ±0.15 of Stampede3's 1.21.
+4. Charades leads Devastator in every PHOLD cell from 2 nodes on, and on dragonfly from 8 nodes on.
+5. Charades' controller runs at 0.93–1.03 of its best fixed W in every PHOLD cell and at 0.93–1.07 on dragonfly. Stampede3: 0.930–1.032 (F1); up to 1.063 on dragonfly (F5).
+6. htram ÷ direct sends is at least 2.0 on σ 2,000 and uniform at every count from 2 nodes on, and 1.0–1.5 on dragonfly. Frontier at 2 nodes: 3.81, 4.25 and 1.22 (§293). Stampede3: 1.85–3.31.
+7. Charades' per-node rate from 1 to 64 nodes is 0.70–0.95 on σ 100, σ 2,000 and lookahead 10 σ 2,000, 0.35–0.65 on uniform and 0.40–0.80 on dragonfly. Stampede3: 0.87, 0.85, 0.86; 0.50; 0.55.
+8. ROSS's per-node rate falls most from 1 to 2 nodes: 0.15–0.30 on σ 2,000, against 0.19 in §289.
+9. Charades ÷ ROSS:
+   - at least 8 on every PHOLD workload and at least 30 on dragonfly, at every count from 2 nodes;
+   - at 1 node, 2–7 on every workload (Stampede3 at 1 node: 2.73–4.89 on these PHOLD workloads, 3.11 on dragonfly).
+10. ROSS's best 1-node arm on every PHOLD workload is a stock ROSS arm (1 read buffer), 5–15% ahead of ROSS-early's best.
+11. Stage C costs 300–430 node-hours.
+
+**Decision rules:**
+- **Cpre fails:** diagnose and report to Ritvik before any timing job.
+- **The job split** follows the preflight's timings, as above.
+- **Cd64's ROSS setting** is the better of §296's two at 32 nodes in Cd.
+- **A best fixed W at a grid edge** on σ 100 or lookahead 10 is reported as such. A widening job runs only if Ritvik asks: the controller is the headline arm, and the grid only checks it.
