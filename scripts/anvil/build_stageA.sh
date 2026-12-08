@@ -5,8 +5,12 @@
 #SBATCH -N 1 -n 1 -c 64
 #SBATCH -t 02:00:00
 #SBATCH -o /anvil/scratch/x-rrao/pads27/logs/build_%j.out
-# NOT YET VERIFIED: first submitted 2026-12-08 as job 22609967 (an earlier
-# copy, before the htram -DNDEBUG fix below); see MACHINES.md, section 3.
+# NOT YET VERIFIED. Job 22609967 (2026-12-08) failed in the runtime step:
+# LCI's vendored ucx sets C_STANDARD 17, which needs CMake >= 3.21, and
+# Anvil's only module is cmake/3.20.0. Fix: a user-level pip CMake,
+#   module load python/3.9.5; python3 -m pip install --user "cmake==3.28.*"
+# (done for x-rrao 2026-12-08, 3.28.4 in ~/.local/bin), put first on PATH
+# below. See MACHINES.md, sections 3 and 6.3.
 # Stage A builds on Anvil (MACHINES.md, sections 4 and 6.3): the paper's
 # runtime (Charm++ 9d6a55780, Reconverse 75719d5, LCI 82ff447), Charades r6
 # (9f7480a, htram 978e065), ROSS pads27 (mvapich2) and Devastator pads27
@@ -24,7 +28,10 @@ NCPU=${SLURM_CPUS_PER_TASK:-16}
 log() { echo "[$(date +%T)] $*"; }
 case "$(hostname -s)" in login*) echo "refusing to build on a login node"; exit 1 ;; esac
 module purge >/dev/null 2>&1
-module load modtree/cpu gcc/11.2.0 cmake/3.20.0 python/3.9.5 hwloc numactl >/dev/null 2>&1
+module load modtree/cpu gcc/11.2.0 python/3.9.5 hwloc numactl >/dev/null 2>&1
+export PATH=$HOME/.local/bin:$PATH   # pip CMake 3.28 (LCI needs >= 3.21)
+cmake --version | head -1 | awk '{split($3,v,"."); exit !(v[1]>3 || (v[1]==3 && v[2]>=21))}' \
+  || { echo "cmake $(cmake --version | head -1) is older than 3.21: install the pip cmake (see the header)"; exit 1; }
 log "node $(hostname -s); steps: $STEPS; $(gcc --version | head -1); $(cmake --version | head -1); $(python3 --version)"
 for d in charm-pads charm-pads/contrib/reconverse lci-pads27 htram charades-r6 devastator-src ROSS; do
   log "$(printf '%-30s' $d) $(git -C $P/$d log --oneline -1 | cut -c1-60)"
@@ -34,6 +41,9 @@ RT=$P/charm-pads/reconverse-linux-x86_64
 for step in $STEPS; do
 case $step in
 runtime)
+  # charm's ./build refuses an existing build directory, and with --force it
+  # empties it (rm -rf): move a failed tree aside by hand instead.
+  [ -e $RT ] && { log "$RT exists: move it aside (mv) before rebuilding"; exit 1; }
   log "runtime: ./build (production, LCI from $P/lci-pads27)"
   ( cd $P/charm-pads && ./build charm++ reconverse-linux-x86_64 --with-production -j$NCPU \
       "--with-cmake-args=-DFETCHCONTENT_SOURCE_DIR_LCI=$P/lci-pads27" > $P/logs/runtime_build.log 2>&1 )

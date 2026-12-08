@@ -79,9 +79,13 @@ command.
 ### Anvil
 
 - **Stage:** A, builds (2026-12-08).
-- **Access:** works from the Mac with key auth (`ssh anvil.rcac.purdue.edu`, user x-rrao).
+- **Access:** works from the Mac with key auth (`ssh anvil`, an alias in the Mac's `~/.ssh/config` for anvil.rcac.purdue.edu; user x-rrao).
 - **Sources:** cloned into `/anvil/scratch/x-rrao/pads27/` by `scripts/anvil/clone_stageA.sh`. Every commit matches section 4; the GASNet-EX 2025.8.0 tarball is in `downloads/`.
-- **Build job:** `scripts/anvil/build_stageA.sh` (runtime, Charades r6, ROSS with mvapich2 2.3.6, Devastator ibv p2w63 and p4w63; gcc 11.2.0) submitted as **22609967** on `debug` with 32 cores. Log in `pads27/logs/build_<job>.out`.
+- **Build job:** `scripts/anvil/build_stageA.sh` (runtime, Charades r6, ROSS with mvapich2 2.3.6, Devastator ibv p2w63 and p4w63; gcc 11.2.0), on `debug` with 32 cores. Log in `pads27/logs/build_<job>.out`, step logs beside it.
+  - **22609967 FAILED** after 94 s (2026-12-08, node a010). The runtime's CMake generate step stopped at LCI's vendored ucx: `C_STANDARD is set to invalid value '17'`. That needs CMake ≥ 3.21, and Anvil's only module is `cmake/3.20.0` (charm-notes `machines/anvil.md`, "LCI pin b5d9ea97"). The charades step then failed for lack of `charmxi`; ROSS and Devastator did not run.
+  - **Fix:** a user-level pip CMake, `module load python/3.9.5; python3 -m pip install --user "cmake==3.28.*"` (installed for x-rrao 2026-12-08: 3.28.4 in `~/.local/bin`). The script now puts it first on `PATH` and stops if CMake is older than 3.21.
+  - The failed tree was renamed to `charm-pads/reconverse-linux-x86_64.failed-22609967` (131 MB, not deleted; delete only with Ritvik's confirmation). Charm's `./build` refuses an existing build directory and with `--force` empties it, so the script now stops if the directory exists.
+  - **Resubmitted as 22616018** (all four steps, `debug`, 32 cores) on 2026-12-08 at 18:07 (Anvil time, EST).
 - **Queue on 2026-12-08** (`sbatch --test-only`):
   - `shared` projected a start on 2027-01-13;
   - `debug` with 32 cores started within about 2 h;
@@ -93,8 +97,8 @@ command.
   - `HTRAM_FLAGS = -DPDES -DBUCKETS_BY_DEST -DPDES_PAYLOAD_BYTES=24 -DNDEBUG`;
   - `charades-r5` is the same.
 
-  Job 22609967 was submitted before this check: it builds htram without `-DNDEBUG`. `build_stageA.sh` now writes the paper's flags (and checks them), so rerun its `charades` step after 22609967.
-- **SUs used by this work:** 0 of 20,000, plus at most 64 for 22609967.
+  `build_stageA.sh` writes these flags from the template on every run and checks them.
+- **SUs used by this work:** about 1 of 20,000 (22609967: 94 s × 32 cores), plus at most 64 for 22616018.
 - **Next:** read the build log; fix and resubmit any failed step (`sbatch ... build_stageA.sh <step>`); then the gate (section 8) on 2 `debug` nodes.
 
 ### Frontier
@@ -236,7 +240,8 @@ No Stampede3 file is needed.
 
 - **Modules:**
   - default `gcc/11.2.0 openmpi/4.0.6 libfabric/1.12.0 numactl`;
-  - add `python/3.9.5` (required, and also right for Devastator's `brutal`) and `hwloc` (without it, CPU affinity is silently compiled out);
+  - add `python/3.9.5` (required: LCI's binding generator needs Python ≥ 3.8; also right for Devastator's `brutal`) and `hwloc` (without it, CPU affinity is silently compiled out);
+  - CMake ≥ 3.21 (LCI's vendored ucx sets `C_STANDARD 17`). The `cmake/3.20.0` module fails at the generate step, so use the pip CMake in `~/.local/bin` (section 3);
   - `gcc/14.2.0` and `openmpi/4.1.6` also exist.
   - Pick one gcc for all three engines.
 - **Where:** build on a compute node: `shared` or `debug`, with an explicit `-n`/`-c` (a `-N 1` request on `shared` gets one core).
