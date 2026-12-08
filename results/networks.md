@@ -13,6 +13,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 293 | 2026-12-08 | current | Stage B part 2a on Frontier, results: Charades' best fixed W is 300 on PHOLD and 10,000 on dragonfly, Devas… |
 | 295 | 2026-12-08 | current | Stage B part 2b on Frontier, results: ROSS's best PHOLD setting is optimistic without a window (W 2,000 lev… |
 | 296 | 2026-12-08 | design | Stage B part 2c on Frontier: ROSS's dragonfly window grid widened |
+| 297 | 2026-12-08 | design | Stage C on Frontier: the series at 1–64 nodes |
 
 ## Current
 
@@ -482,3 +483,7 @@ Part 2's window grids decide the Frontier values.
 - Stage C runs ROSS on dragonfly at its two best settings among W 5,000, 7,500, 10,000, 20,000 and no window, by this job's rates.
 - W 5,000 counts as 0.841 of this job's W 7,500, its ratio in §295.
 - No window is the widest setting, so the widening ends here whichever wins.
+
+### §297 · Stage C on Frontier: the series at 1–64 nodes (design, 2026-12-08; stub, being written)
+
+> **Status: design.** Stub: this number is taken; the section follows.
