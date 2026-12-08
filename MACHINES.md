@@ -99,7 +99,11 @@ command.
 
 ### Frontier
 
-- **Stage:** B part 1 done (results §291: 8 × 7 for both engines, the default NIC, LCI pool 16,384, probe reference 107.1 M ev/s, stop below 96.4). Next: part 2, the window grids.
+- **Stage:** B part 2 nearly done.
+  - Part 1 (§291): 8 × 7 for both engines, the default NIC, LCI pool 16,384, probe reference 107.1 M ev/s (stop below 96.4).
+  - Part 2a (§293, job 6121965): Charades' and Devastator's grids for stage C are chosen there.
+  - Part 2b (§295, job 6122633): ROSS on PHOLD runs optimistic without a window in stage C (conservative is below 0.9 of it). Its best dragonfly window, 7,500, was the grid's edge.
+  - Part 2c (§296, design): widens ROSS's dragonfly grid (W 7,500, 10,000, 20,000, no window); stage C takes its two best settings.
 - **Session:** started by Ritvik on login10 on 2026-12-08, in VS Code rather than tmux.
 - **Project:** csc710 (`#SBATCH -A csc710`; Lustre under `/lustre/orion/csc710/`). `showusage` on 2026-12-08: 20,000 node-hours allocated, 6,478 used, 13,522 left.
 - **Budget:** at most 2,000 node-hours for this work (section 1).
@@ -123,10 +127,11 @@ command.
   - Dragonfly: stock ROSS `pads27` (348e12f) with `--read-buffer=1`, as in the paper. More buffers did not help there.
   - Both with `FI_CXI_RX_MATCH_MODE=software`.
   - The paper's Frontier table states this, and Stampede3's ROSS rows do not change.
-- **Node-hours used by this work:** 2.82 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19; 6121745: 0.07; 6121788: 0.41).
+- **Node-hours used by this work:** 6.10 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19; 6121745: 0.07; 6121788: 0.41; 6121965: 0.93; 6122633: 2.35).
 - **Next:**
-  - Stage B part 2: each engine's window grid on σ 2,000, uniform and dragonfly at 8 × 7 (ROSS per §289's option b), probe first against 107.1 M ev/s.
-  - ROSS's dragonfly arm takes about 10 min per run at 2 nodes; budget it in stage C.
+  - Stage B part 2c: `sbatch scripts/frontier/stageB2.sh c` (2 nodes, debug, about 70 min); results in a new section after §296.
+  - Then stage C's design, with predictions, checked with Ritvik before any multi-node series job.
+  - ROSS's dragonfly arm takes 8–10 min per run at 2 nodes (§295); budget it in stage C.
   - The dragonfly shapes for stage C are proposed in section 7.4.
 
 ## 4. Code to build

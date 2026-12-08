@@ -1,0 +1,23 @@
+engine=charades tag=probe status=ok committed=440561386 M_ev_s=102.57 exec_s=4.30 mean_window=400
+engine=ross tag=gopt_r1 status=ok rc=0 wall=61.4 committed=440561386 M_ev_s=7.87 efficiency=85.38 run_s=55.9490
+engine=ross tag=gw500_r1 status=ok rc=0 wall=66.9 committed=440561386 M_ev_s=7.19 efficiency=96.17 run_s=61.2536
+engine=ross tag=gw2000_r1 status=ok rc=0 wall=61.3 committed=440561386 M_ev_s=7.85 efficiency=85.23 run_s=56.1388
+engine=ross tag=gcons_r1 status=ok rc=0 wall=72.5 committed=440561386 M_ev_s=6.66 efficiency=100.00 run_s=66.1915
+engine=ross tag=uopt_r1 status=ok rc=0 wall=39.1 committed=440561239 M_ev_s=13.15 efficiency=94.03 run_s=33.4930
+engine=ross tag=uw500_r1 status=ok rc=0 wall=42.7 committed=440561239 M_ev_s=12.50 efficiency=98.73 run_s=35.2373
+engine=ross tag=uw2000_r1 status=ok rc=0 wall=39.3 committed=440561239 M_ev_s=13.09 efficiency=94.01 run_s=33.6687
+engine=ross tag=ucons_r1 status=ok rc=0 wall=46.4 committed=440561239 M_ev_s=10.77 efficiency=100.00 run_s=40.8920
+engine=ross tag=dw2500_r1 status=ok rc=0 wall=627.8 committed=982861907 M_ev_s=1.58 efficiency=98.34 run_s=622.2237
+engine=ross tag=dw5000_r1 status=ok rc=0 wall=565.4 committed=982861907 M_ev_s=1.76 efficiency=84.60 run_s=559.4705
+engine=ross tag=dw7500_r1 status=ok rc=0 wall=479.0 committed=982861907 M_ev_s=2.08 efficiency=53.81 run_s=472.9970
+engine=ross tag=dw7500_r2 status=ok rc=0 wall=479.1 committed=982861907 M_ev_s=2.08 efficiency=53.84 run_s=473.0206
+engine=ross tag=dw5000_r2 status=ok rc=0 wall=571.8 committed=982861907 M_ev_s=1.74 efficiency=84.59 run_s=565.4339
+engine=ross tag=dw2500_r2 status=ok rc=0 wall=632.0 committed=982861907 M_ev_s=1.57 efficiency=98.35 run_s=626.2582
+engine=ross tag=ucons_r2 status=ok rc=0 wall=46.0 committed=440561239 M_ev_s=10.77 efficiency=100.00 run_s=40.9086
+engine=ross tag=uw2000_r2 status=ok rc=0 wall=39.3 committed=440561239 M_ev_s=13.03 efficiency=93.98 run_s=33.8204
+engine=ross tag=uw500_r2 status=ok rc=0 wall=40.4 committed=440561239 M_ev_s=12.45 efficiency=98.71 run_s=35.3849
+engine=ross tag=uopt_r2 status=ok rc=0 wall=38.7 committed=440561239 M_ev_s=13.08 efficiency=94.00 run_s=33.6808
+engine=ross tag=gcons_r2 status=ok rc=0 wall=72.8 committed=440561386 M_ev_s=6.58 efficiency=100.00 run_s=66.9522
+engine=ross tag=gw2000_r2 status=ok rc=0 wall=61.3 committed=440561386 M_ev_s=7.84 efficiency=85.11 run_s=56.2297
+engine=ross tag=gw500_r2 status=ok rc=0 wall=67.6 committed=440561386 M_ev_s=7.10 efficiency=96.09 run_s=62.0579
+engine=ross tag=gopt_r2 status=ok rc=0 wall=61.8 committed=440561386 M_ev_s=7.84 efficiency=85.45 run_s=56.1733

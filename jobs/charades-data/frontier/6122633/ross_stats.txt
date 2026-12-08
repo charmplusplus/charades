@@ -1,0 +1,23 @@
+# ROSS statistics per run, job 6122633 (from each run's ROSS output); ms_per_gvt = run_s / GVT computations
+dw2500_r1 processed=999149765 rolled_back=16287858 efficiency=98.34 gvt=168146 allreduce=504670 run_s=622.2237 ms_per_gvt=3.70
+dw2500_r2 processed=999096774 rolled_back=16234867 efficiency=98.35 gvt=168018 allreduce=504250 run_s=626.2582 ms_per_gvt=3.73
+dw5000_r1 processed=1134209572 rolled_back=151347665 efficiency=84.60 gvt=121335 allreduce=364137 run_s=559.4705 ms_per_gvt=4.61
+dw5000_r2 processed=1134298163 rolled_back=151436256 efficiency=84.59 gvt=121406 allreduce=364372 run_s=565.4339 ms_per_gvt=4.66
+dw7500_r1 processed=1436800223 rolled_back=453938316 efficiency=53.81 gvt=107901 allreduce=324203 run_s=472.9970 ms_per_gvt=4.38
+dw7500_r2 processed=1436548188 rolled_back=453686281 efficiency=53.84 gvt=107871 allreduce=324205 run_s=473.0206 ms_per_gvt=4.39
+gcons_r1 processed=440561386 rolled_back=0 efficiency=100.00 gvt=20481 allreduce=61440 run_s=66.1915 ms_per_gvt=3.23
+gcons_r2 processed=440561386 rolled_back=0 efficiency=100.00 gvt=20481 allreduce=61440 run_s=66.9522 ms_per_gvt=3.27
+gopt_r1 processed=504982897 rolled_back=64421511 efficiency=85.38 gvt=4406 allreduce=15091 run_s=55.9490 ms_per_gvt=12.70
+gopt_r2 processed=504681436 rolled_back=64120050 efficiency=85.45 gvt=4404 allreduce=15097 run_s=56.1733 ms_per_gvt=12.76
+gw2000_r1 processed=505635012 rolled_back=65073626 efficiency=85.23 gvt=4411 allreduce=15128 run_s=56.1388 ms_per_gvt=12.73
+gw2000_r2 processed=506144148 rolled_back=65582762 efficiency=85.11 gvt=4416 allreduce=15148 run_s=56.2297 ms_per_gvt=12.73
+gw500_r1 processed=457416772 rolled_back=16855386 efficiency=96.17 gvt=6473 allreduce=22617 run_s=61.2536 ms_per_gvt=9.46
+gw500_r2 processed=457793179 rolled_back=17231793 efficiency=96.09 gvt=6470 allreduce=22683 run_s=62.0579 ms_per_gvt=9.59
+ucons_r1 processed=440561239 rolled_back=0 efficiency=100.00 gvt=20481 allreduce=61440 run_s=40.8920 ms_per_gvt=2.00
+ucons_r2 processed=440561239 rolled_back=0 efficiency=100.00 gvt=20481 allreduce=61440 run_s=40.9086 ms_per_gvt=2.00
+uopt_r1 processed=466860497 rolled_back=26299258 efficiency=94.03 gvt=4073 allreduce=13027 run_s=33.4930 ms_per_gvt=8.22
+uopt_r2 processed=467014515 rolled_back=26453276 efficiency=94.00 gvt=4075 allreduce=13039 run_s=33.6808 ms_per_gvt=8.27
+uw2000_r1 processed=466943120 rolled_back=26381881 efficiency=94.01 gvt=4074 allreduce=13027 run_s=33.6687 ms_per_gvt=8.26
+uw2000_r2 processed=467061079 rolled_back=26499840 efficiency=93.98 gvt=4075 allreduce=13036 run_s=33.8204 ms_per_gvt=8.30
+uw500_r1 processed=446136847 rolled_back=5575608 efficiency=98.73 gvt=5081 allreduce=15804 run_s=35.2373 ms_per_gvt=6.94
+uw500_r2 processed=446230927 rolled_back=5669688 efficiency=98.71 gvt=5084 allreduce=15844 run_s=35.3849 ms_per_gvt=6.96

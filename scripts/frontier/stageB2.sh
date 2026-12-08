@@ -7,7 +7,8 @@
 #SBATCH -t 01:55:00
 #SBATCH --network=job_vni
 #SBATCH -o /lustre/orion/csc710/proj-shared/rrao/pads27/logs/B2_%j.out
-# NOT YET VERIFIED. Stage B part 2 on Frontier (results section 292, design):
+# Verified: group a job 6121965, group b job 6122633 (results sections 293, 295).
+# Stage B part 2 on Frontier (results section 292, design; c: section 296):
 # each engine's window grid at 2 nodes, 8 x 7 per node (section 291), the
 # default NIC, on sigma 2,000, uniform and dragonfly (a = 17, h = 6) at the
 # gate's sizes. First argument:
@@ -23,13 +24,17 @@
 #      dragonfly on stock ROSS (348e12f) --read-buffer=1, optimistic batch 2 /
 #        GVT interval 64 with windows 2,500, 5,000, 7,500
 #      all with FI_CXI_RX_MATCH_MODE=software
+#   c  ROSS dragonfly only, 2 reps (sbatch stageB2.sh c; section 296): group b's
+#      best window was its largest, so the grid widens: windows 7,500 (group
+#      b's best, as an in-job control), 10,000, 20,000 and no window
 # Arms interleaved, order reversed in rep 2; an arm that stalls in rep 1 is
 # skipped after. Probe first (Charades sigma 2,000 htram W 400): stop (exit 0)
 # below 96.4 M ev/s (section 291). Every run of a workload must commit one
 # count (sigma 2,000 440,561,386; uniform 440,561,239; dragonfly 982,861,907).
 # No diagnostics. Submit from the repository root.
 set -u
-G_=${1:?usage: stageB2.sh a|b}
+G_=${1:?usage: stageB2.sh a|b|c}
+case $G_ in a|b|c) ;; *) echo "usage: stageB2.sh a|b|c"; exit 1 ;; esac
 R=/autofs/nccs-svm1_home2/$USER/charades; P=/ccs/proj/csc710/$USER/pads27; F=$R/scripts/frontier
 OUT=/lustre/orion/csc710/proj-shared/$USER/pads27/B2${G_}_${SLURM_JOB_ID:-dry}; mkdir -p $OUT/charades $OUT/deva $OUT/ross
 RES=$OUT/results.txt
@@ -120,6 +125,7 @@ if [ $G_ = a ]; then
   done
 else
   RG_ARMS="gopt gw500 gw2000 gcons uopt uw500 uw2000 ucons dw2500 dw5000 dw7500"
+  [ $G_ = c ] && RG_ARMS="dw7500 dw10000 dw20000 dopt"
   for r in 1 2; do
     list=$RG_ARMS; [ $r = 2 ] && list=$(rev "$list")
     for a in $list; do
@@ -131,6 +137,7 @@ else
         uw*)  ross ${a}_r$r u 300 $RPH --synch=3 --sigma=0 --remote=1.0 --batch=16 --gvt-interval=64 --max-opt-lookahead=${a#uw} ;;
         ucons) ross ${a}_r$r u 300 $RPH --sigma=0 --remote=1.0 --synch=2 --batch=16 --gvt-interval=16 ;;
         dw*)  ross ${a}_r$r d 900 --synch=3 --read-buffer=1 --extramem=800000 --batch=2 --gvt-interval=64 --max-opt-lookahead=${a#dw} $DM --end=310000000 ;;
+        dopt) ross ${a}_r$r d 900 --synch=3 --read-buffer=1 --extramem=800000 --batch=2 --gvt-interval=64 $DM --end=310000000 ;;
       esac
     done
     log "REP $r DONE"
@@ -141,10 +148,10 @@ fi
 log "counts per workload (each must hold one value):"
 for w in g u d; do printf '  %s: %s\n' $w "$(grep -E "tag=${w}[a-z0-9]*_" $RES | grep -o 'committed=[0-9]*' | sort | uniq -c | tr '\n' ' ')"; done
 grep -E "tag=[gud]" $RES | grep -v "status=ok" | head
-log "median M ev/s per workload and arm (higher is better):"
+log "median M ev/s per workload and arm (higher is better; of 2 reps, their mean):"
 for t in $(grep -o -E "tag=[gud][a-z0-9_]*_r[123] " $RES | sed -E 's/tag=//; s/_r[123] $//' | sort -u); do
   v=$(grep -E "tag=${t}_r[123] " $RES | grep "status=ok" | grep -o 'M_ev_s=[0-9.]*' | cut -d= -f2 | sort -n | paste -sd' ')
-  echo "  $t: ${v:--}  median $(echo "${v:-}" | awk '{n=split($0,x," "); if (n) print x[int((n+1)/2)]; else print "-"}')"
+  echo "  $t: ${v:--}  median $(echo "${v:-}" | awk '{n=split($0,x," "); if (!n) print "-"; else if (n%2) print x[(n+1)/2]; else printf "%.3f\n", (x[n/2]+x[n/2+1])/2}')"
 done
 sacct -j $SLURM_JOB_ID -X -o JobID,NodeList%40,Elapsed
 log "B2 $G_ DONE"

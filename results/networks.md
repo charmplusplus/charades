@@ -9,9 +9,9 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 289 | 2026-12-08 | current | ROSS's transport on Slingshot, results: with the anti-message fix, 64 read buffers and software matching, R… |
 | 290 | 2026-12-08 | design; results in 291 | Stage B part 1 on Frontier: each engine's process layout and NIC, and LCI's packet pool, at 2 nodes |
 | 291 | 2026-12-08 | current | Stage B part 1 on Frontier, results: both engines at 8 × 7, the default NIC, LCI's pool unchanged; 4 × 14 c… |
-| 292 | 2026-12-08 | design; results in 293 (group a) | Stage B part 2 on Frontier: each engine's window grid at 2 nodes |
+| 292 | 2026-12-08 | design; results in 293 (group a), 295 (group b) | Stage B part 2 on Frontier: each engine's window grid at 2 nodes |
 | 293 | 2026-12-08 | current | Stage B part 2a on Frontier, results: Charades' best fixed W is 300 on PHOLD and 10,000 on dragonfly, Devas… |
-| 295 | 2026-12-08 | current | Stage B part 2b on Frontier, results: ROSS's grids |
+| 295 | 2026-12-08 | current | Stage B part 2b on Frontier, results: ROSS's best PHOLD setting is optimistic without a window (W 2,000 lev… |
 | 296 | 2026-12-08 | design | Stage B part 2c on Frontier: ROSS's dragonfly window grid widened |
 
 ## Current
@@ -353,7 +353,7 @@ Part 2's window grids decide the Frontier values.
 
 ### §293 · Stage B part 2a on Frontier, results: Charades' best fixed W is 300 on PHOLD and 10,000 on dragonfly, Devastator's 2,000 / 1,000 / 20,000; at 2 nodes Charades ÷ Devastator is 1.22 (σ 2,000), 1.32 (uniform) and 0.96 (dragonfly), against 1.55, 2.03 and 1.18 on Stampede3 (2026-12-08; debug batch job 6121965, 2 nodes, frontier[05414-05415])
 
-> **Status: current.** Results of §292, group a. Group b (ROSS) is job 6122633.
+> **Status: current.** Results of §292, group a. Group b (ROSS) is in §295.
 > - **Data:** `jobs/charades-data/frontier/6121965/`. 27 min 46 s, 0.93 node-hours.
 > - **No grid needs widening:** every engine's best fixed W is inside its grid.
 
@@ -405,10 +405,80 @@ Part 2's window grids decide the Frontier values.
 - **Devastator:** W 1,000, 2,000, 4,000 on σ 2,000; W 500, 1,000, 2,000 on uniform; W 10,000, 20,000, 40,000 on dragonfly.
 - The lookahead 10 and σ 100 workloads of section 5 were not calibrated here. Their grids scale from these as on Stampede3, unless the stage C design adds a check.
 
-### §295 · Stage B part 2b on Frontier, results: ROSS's grids (2026-12-08; stub, being written)
+### §295 · Stage B part 2b on Frontier, results: ROSS's best PHOLD setting is optimistic without a window (W 2,000 level, W 500 0.91 and 0.95, conservative 0.84 and 0.82); its best dragonfly window is the grid's largest, 7,500 (2.08 M ev/s), so the grid widens (§296); Charades ÷ ROSS at 2 nodes, across jobs, is 14.2 (σ 2,000), 8.9 (uniform) and 46.9 (dragonfly, provisional) (2026-12-08; debug batch job 6122633, 2 nodes, frontier[04780-04781])
 
-> **Status: current.** Stub: this number is taken; the section follows.
+> **Status: current.** Results of §292, group b.
+> - **Data:** `jobs/charades-data/frontier/6122633/`: the log, `results.txt` and `ross_stats.txt` (ROSS's own counters for each run). 1 h 10 min 22 s, 2.35 node-hours.
+> - **ROSS's setup:** §289's option (b). PHOLD runs on ROSS-early (0151c04) with 64 read buffers, dragonfly on stock ROSS (348e12f) with 1. Both use software matching.
+> - **The dragonfly grid widens:** ROSS's best window is at the grid's edge, so §292's rule asks for a follow-up job before stage C (§296).
 
-### §296 · Stage B part 2c on Frontier: ROSS's dragonfly window grid widened (design, 2026-12-08; stub, being written)
+**Probe:** 102.57 M ev/s (stop below 96.4).
 
-> **Status: design.** Stub: this number is taken; the section follows.
+**Counts:** one per workload in all 22 runs: σ 2,000 440,561,386 (8 runs), uniform 440,561,239 (8), dragonfly 982,861,907 (6). No arm stalled.
+
+**Rates** (M ev/s, mean of 2 reps, which is their median; the two reps are within 1.3% of each other, and both are in the data; higher is better; best in bold). ROSS's efficiency is committed ÷ processed events.
+
+| workload | ROSS arm | M ev/s | ÷ best arm | efficiency |
+|---|---|---|---|---|
+| σ 2,000 | optimistic, no window | **7.86** | 1 | 85.4% |
+| | optimistic, W 2,000 | 7.85 | 0.999 | 85.2% |
+| | optimistic, W 500 | 7.15 | 0.910 | 96.1% |
+| | conservative | 6.62 | 0.843 | 100% |
+| uniform | optimistic, no window | **13.12** | 1 | 94.0% |
+| | optimistic, W 2,000 | 13.06 | 0.996 | 94.0% |
+| | optimistic, W 500 | 12.48 | 0.951 | 98.7% |
+| | conservative | 10.77 | 0.821 | 100% |
+| dragonfly (a = 17, h = 6) | optimistic, W 2,500 | 1.58 | 0.757 | 98.3% |
+| | optimistic, W 5,000 | 1.75 | 0.841 | 84.6% |
+| | optimistic, W 7,500 | **2.08** | 1 | 53.8% |
+
+**What sets ROSS's dragonfly rate** (from ROSS's counters in `ross_stats.txt`; an interpretation):
+- Each GVT round costs 3.7–4.7 ms, nearly the same whether a PE processes 53 or 119 events in it.
+- The window sets how many events a PE processes between rounds. That is 53 per PE at W 2,500, 84 at 5,000 and 119 at 7,500. Without the window binding it would be the batch × GVT interval, 2 × 64 = 128.
+- So a wider window means fewer rounds (168,000 at W 2,500, 108,000 at 7,500) and a higher rate, despite more rollbacks (efficiency 98% → 54%).
+- At W 7,500 the window binds in few rounds (119 of 128 events), so wider windows can save at most about 7% of the rounds while adding rollbacks. §296's predictions rest on this.
+- On PHOLD a round costs about 12.7 ms and covers about 1,023 events per PE (batch 16 × interval 64 = 1,024). W 500 raises the rounds from 4,406 to 6,473 and costs 9% of the rate; W 2,000 does not bind (4,411 rounds).
+
+**Charades ÷ ROSS at 2 nodes** (across jobs: Charades from 6121965, §293, probe 104.96 M ev/s; ROSS from this job, probe 102.57; higher is better for Charades):
+
+| workload | Charades controller ÷ ROSS's best | Charades' best fixed W ÷ ROSS's best | Charades ÷ ROSS on Stampede3 (F1, F5) |
+|---|---|---|---|
+| σ 2,000 | 14.2 | 14.8 | 4.60–6.46 at 1–64 nodes |
+| uniform | 8.9 | 9.4 | 3.87–5.95 at 1–64 nodes |
+| dragonfly | 46.9 (provisional, §296) | 44.7 | 2.93 at 2 nodes |
+
+- These ratios are 2–16× Stampede3's. Most of the difference is ROSS's MPI transport on Slingshot (§287, §289): on σ 2,000 ROSS's per-node rate at 2 nodes is 0.188 of its one-node rate (20.86 M ev/s, §287). On Stampede3 ROSS kept 0.60 of its per-node rate from 1 to 64 nodes on σ 2,000.
+- The paper's Frontier table must say so (PAPER.md item 8).
+
+**Predictions checked** (§292):
+- 6. Half right. W 2,000 changes ROSS's PHOLD rate by 0.1% (σ 2,000) and 0.4% (uniform), but W 500 costs 9.0% and 4.9%, against at most 3% predicted. Conservative is slower than optimistic, as predicted (0.843 and 0.821).
+- 7. Right on the window (7,500), slightly above the range on the rate (2.08 against 1.6–2.0). The best is at the grid's edge.
+- 8. Right: one count per workload in every run.
+
+**ROSS's settings for stage C** (§292's rule):
+- **PHOLD:** optimistic without a window (batch 16, GVT interval 64; ROSS-early with 64 read buffers). Conservative is below 0.9 of it on both workloads, so stage C drops it. W 2,000 is level with no window here and adds nothing at 2 nodes.
+- **Dragonfly:** decided by §296.
+
+### §296 · Stage B part 2c on Frontier: ROSS's dragonfly window grid widened (design, 2026-12-08; written before any runs)
+
+> **Status: design.** §292's rule: if an engine's best window is at a grid edge, a follow-up job widens the grid before stage C. ROSS's best dragonfly window in §295 was 7,500, the largest tried.
+> - **Job script:** `scripts/frontier/stageB2.sh c`: one `-q debug` job on 2 nodes. Its ROSS step is group b's, unchanged; the dry run passes.
+
+**Arms:** stock ROSS (348e12f) with 1 read buffer and software matching, optimistic batch 2 / GVT interval 64 as in §295. Dragonfly a = 17, h = 6 at the gate's size.
+- W 7,500, §295's best, as the in-job control.
+- W 10,000 and 20,000.
+- No window: the limit of widening. On Stampede3 W 10,000 and above ran like no window (§223).
+
+**Runs:** 2 reps, order reversed in rep 2. Cap 900 s per run; an arm that stalls in rep 1 is skipped after. Probe first: stop below 96.4 M ev/s. About 65–75 min, 2.2–2.5 node-hours.
+
+**Predictions:**
+1. W 10,000, 20,000 and no window run at 0.90–1.05 of W 7,500, with efficiency at most 54%. At W 7,500 each PE already processes 119 of its 128 events per GVT round (§295), so wider windows save few rounds and add rollbacks.
+2. W 20,000 and no window are within 3% of each other.
+3. ROSS's best dragonfly setting is W 7,500 or 10,000.
+4. W 7,500 runs within 2% of §295's 2.08 M ev/s.
+5. One count (982,861,907) in every run.
+
+**Decision rule:**
+- Stage C runs ROSS on dragonfly at its two best settings among W 5,000, 7,500, 10,000, 20,000 and no window, by this job's rates.
+- W 5,000 counts as 0.841 of this job's W 7,500, its ratio in §295.
+- No window is the widest setting, so the widening ends here whichever wins.
