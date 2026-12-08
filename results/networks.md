@@ -11,6 +11,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 291 | 2026-12-08 | current | Stage B part 1 on Frontier, results: both engines at 8 × 7, the default NIC, LCI's pool unchanged; 4 × 14 c… |
 | 292 | 2026-12-08 | design; results in 293 (group a) | Stage B part 2 on Frontier: each engine's window grid at 2 nodes |
 | 293 | 2026-12-08 | current | Stage B part 2a on Frontier, results: Charades' best fixed W is 300 on PHOLD and 10,000 on dragonfly, Devas… |
+| 295 | 2026-12-08 | current | Stage B part 2b on Frontier, results: ROSS's grids |
+| 296 | 2026-12-08 | design | Stage B part 2c on Frontier: ROSS's dragonfly window grid widened |
 
 ## Current
 
@@ -402,3 +404,11 @@ Part 2's window grids decide the Frontier values.
 - **Charades:** controller and W 200, 300, 400 on PHOLD; controller and W 5,000, 10,000, 20,000 on dragonfly. Direct sends at W 300 and 10,000.
 - **Devastator:** W 1,000, 2,000, 4,000 on σ 2,000; W 500, 1,000, 2,000 on uniform; W 10,000, 20,000, 40,000 on dragonfly.
 - The lookahead 10 and σ 100 workloads of section 5 were not calibrated here. Their grids scale from these as on Stampede3, unless the stage C design adds a check.
+
+### §295 · Stage B part 2b on Frontier, results: ROSS's grids (2026-12-08; stub, being written)
+
+> **Status: current.** Stub: this number is taken; the section follows.
+
+### §296 · Stage B part 2c on Frontier: ROSS's dragonfly window grid widened (design, 2026-12-08; stub, being written)
+
+> **Status: design.** Stub: this number is taken; the section follows.
