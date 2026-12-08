@@ -97,16 +97,14 @@ command.
   - Counts: one per workload in Charades (htram, direct sends, one process), Devastator and ROSS. σ 2,000 PHOLD commits 440,561,386, dragonfly (a = 17, h = 6) 982,861,907; one Charades digest.
   - Readbacks: right.
   - The job printed `GATE FAIL` because ROSS's dragonfly run hit the 360 s cap. Its count came from interactive allocation **6120080** (frontier[05704,05709]) with `FI_CXI_RX_MATCH_MODE=software`. The gate script now runs ROSS that way.
-- **ROSS on Slingshot (calibrated, choice open; §287–289):**
-  - With the paper's `--read-buffer=1`, the NIC's hardware matching made ROSS's GVT take 368 allreduces per GVT (§287).
-  - ROSS branch `pads27-early-anti` (0151c04 = `pads27` + the anti-message fix 332d76f, pushed to ritvikrao/ROSS) is built in `/ccs/proj/csc710/rrao/pads27/ROSS-early`.
-  - Job 6120471 (§289): on σ 2,000 PHOLD at 2 nodes, the fix with `--read-buffer=64` and `FI_CXI_RX_MATCH_MODE=software` runs 8.00 M ev/s, 1.87× stock at 1 buffer (4.29). No anti-message was held in any run.
-  - On dragonfly more buffers did not help. Neither arm finished within the 450 s cap, so dragonfly's count with the fix is not checked.
-  - **User decision:** (a) the fix at 64 buffers on every workload; (b) the fix on PHOLD and stock at 1 buffer on dragonfly; or (c) first a dragonfly job with both settings in one allocation (about 1.5 node-hours).
+- **ROSS on Slingshot (decided by Ritvik, 2026-12-08: option (b) of §289):**
+  - PHOLD workloads: ROSS `pads27-early-anti` (0151c04 = `pads27` + the anti-message fix; `/ccs/proj/csc710/rrao/pads27/ROSS-early`) with `--read-buffer=64`. This ran 1.87× stock at 1 buffer on σ 2,000 at 2 nodes (§289).
+  - Dragonfly: stock ROSS `pads27` (348e12f) with `--read-buffer=1`, as in the paper. More buffers did not help there.
+  - Both with `FI_CXI_RX_MATCH_MODE=software`.
+  - The paper's Frontier table states this, and Stampede3's ROSS rows do not change.
 - **Node-hours used by this work:** 2.34 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19).
 - **Next:**
-  - Ritvik chooses ROSS's setup (above).
-  - Then the stage B design section: 8 × 7 against 4 × 14 for Charades and Devastator; the nearest NIC against the default; the LCI pool; the window grids; the probe's reference rate (105.59–106.5 M ev/s so far, two runs).
+  - The stage B design section: 8 × 7 against 4 × 14 for Charades and Devastator; the nearest NIC against the default; the LCI pool; the window grids; the probe's reference rate (105.59–106.5 M ev/s so far, two runs).
   - ROSS's dragonfly arm takes about 10 min per run at 2 nodes; budget it in stage C.
   - The dragonfly shapes for stage C are proposed in section 7.4.
 
@@ -287,7 +285,9 @@ No Stampede3 file is needed.
   - The fork's `build_stampede3.sh` has no cxi case, so `scripts/frontier/build_stageA.sh` calls brutal itself.
   - On HPE Cray EX, GASNet's configure picks Cray PMI (`--with-pmi-version=cray`). The spawner is `pmi`, so plain `srun` should start it; the gate checks this.
 - **ROSS:** `cray-mpich` (in PrgEnv-gnu); MPI found by CMake.
-  - Run it with `FI_CXI_RX_MATCH_MODE=software` (software matching beat hardware at every read-buffer count, §289). With `--read-buffer=1` and the NIC's matching, its GVT took 368 allreduces per GVT, and dragonfly passed a 360 s cap. Even so, it runs far below its one-node rate (results §287), and stage B decides its setup.
+  - Run it with `FI_CXI_RX_MATCH_MODE=software`. Software matching beat hardware at every read-buffer count (§289); with `--read-buffer=1` and the NIC's matching, its GVT took 368 allreduces per GVT (§287).
+  - The setup per workload (Ritvik, 2026-12-08): PHOLD on `pads27-early-anti` (0151c04, the anti-message fix) with `--read-buffer=64`; dragonfly on stock `pads27` with `--read-buffer=1` (§289).
+  - Even so, ROSS runs far below its one-node rate across nodes (§289).
   - ROSS writes `ross_all_lp_stats/` into the working directory, so run it from the output directory.
 - **Charades' test runner:** `tests/test.py` hard-coded `srun --mpi=pmi2`, which on Frontier starts N one-process jobs instead of one job.
   - Fixed 2026-12-08: `--launcher srun-plain` runs plain `srun`, with `--network=single_node_vni` on one-node steps.

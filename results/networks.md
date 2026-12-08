@@ -161,7 +161,8 @@ On one node many buffers cost ROSS: up to 0.63 of one buffer at 256.
 
 ### §289 · ROSS's transport on Slingshot, results: with the anti-message fix, 64 read buffers and software matching, ROSS runs PHOLD at 1.87× the §287 setting (8.00 M ev/s), still about 0.19 of its one-node rate per node; on dragonfly more buffers do not help, and no arm finished within the cap (2026-12-08; debug batch job 6120471, 2 nodes, frontier[03814,03816])
 
-> **Status: current.** Results of the §288 design. Not settled: §288's decision rule picks the PHOLD winner, but its dragonfly runs stalled at a cap that was too short. The choice of ROSS's setup goes to the user (end of this section).
+> **Status: current.** Results of the §288 design. §288's decision rule picks the PHOLD winner, but its dragonfly runs stalled at a cap that was too short.
+> - **Decided 2026-12-08 (user): option (b).** PHOLD workloads run ROSS with the fix at 64 read buffers; dragonfly runs stock ROSS at 1 buffer; both use software matching.
 > - **Data:** `jobs/charades-data/frontier/6120471/` and `6120428/` (preflight).
 > - **Node-hours:** 1.22 (6120428: 0.03; 6120471: 1.19).
 

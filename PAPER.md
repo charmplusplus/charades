@@ -188,7 +188,7 @@ time without a reason written here first.
        - the node-exclusion disclosure (§286) and the uniform scaling wording;
        - **Anvil** (HDR InfiniBand, x86; up to 20k SUs of asc050025): builds and an equal-count gate by Dec 19, calibration at 1–2 nodes, then σ 100, σ 2,000, uniform, lookahead 10 σ 2,000 and dragonfly at 1–16 nodes with three engines (controller, fixed-W grid and direct sends in Charades).
      - **Medium:**
-       - **Frontier** (Slingshot-11, Devastator's home network type): the PHOLD workloads and dragonfly at 1–64 nodes (dragonfly added by Ritvik on 2026-12-08), at most 2,000 node-hours of csc710, run by a Claude session on a Frontier login node that Ritvik starts. If Anvil fails its gate, Frontier carries the check and becomes high.
+       - **Frontier** (Slingshot-11, Devastator's home network type): the PHOLD workloads and dragonfly at 1–64 nodes (dragonfly added by Ritvik on 2026-12-08), at most 2,000 node-hours of csc710, run by a Claude session on a Frontier login node that Ritvik starts. ROSS there runs with software matching, and on the PHOLD workloads with its anti-message fix and 64 read buffers (results §289; user decision 2026-12-08). The Frontier table says so. If Anvil fails its gate, Frontier carries the check and becomes high.
        - Anvil at 32 nodes (`wide`) if budget remains.
        - Advisor check-ins on Dec 19 and Jan 8.
      - **Low:**
