@@ -113,8 +113,12 @@ command.
   - Compiler gcc 13.3.1 (`gcc-native/13.2`) for all three.
   - Logs in `/lustre/orion/csc710/proj-shared/rrao/pads27/logs/`.
 - **Test runner:** `tests/test.py --launcher srun-plain` (section 7.3).
+- **Gate job (written, not yet submitted):** `scripts/frontier/gate_stageA.sh`, 2 nodes, `-q debug`. It covers section 8's three parts, with the test tier stopping the job on any failure:
+  - Charades runs through `scripts/stampede3/ctl_sweep.sh`, which now takes `ENV_SH=scripts/frontier/env.sh` and `SRUN_MPI=` (empty).
+  - Devastator runs through `scripts/frontier/run_deva.sh`.
+  - Dragonfly's 2-node shape is a = 17, h = 6: 1,751 routers, 15.6 per PE, h/a 0.35. The other node counts' shapes are still to be chosen before stage C.
 - **Node-hours used by this work:** 0 of 2,000, plus at most 1 for 6119842.
-- **Next:** read the build log; fix and resubmit any failed step (`sbatch scripts/frontier/build_stageA.sh <step>`); then the gate (section 8) on 2 nodes with `--launcher srun-plain`.
+- **Next:** read the build log; fix and resubmit any failed step (`sbatch scripts/frontier/build_stageA.sh <step>`); dry-run the gate on the login node (`bash scripts/frontier/gate_stageA.sh` checks the builds and exits); then `sbatch scripts/frontier/gate_stageA.sh`.
 
 ## 4. Code to build
 
@@ -304,7 +308,12 @@ No Stampede3 file is needed.
 - **Environment:**
   - `export PMI_MAX_KVS_ENTRIES=300000`. The paper's LCI (82ff447, upstream ca88ce2c) starts its ofi backend with an all-to-all that writes one PMI key per pair of processes (`src/network/ofi/backend_ofi.cpp:340`), so P processes need about P² entries. 1,000 fails at 32 processes (charm-notes `machines/frontier.md`, 2026-09-27); 64 nodes at 8 processes per node need 262,144. Upstream LCI since 06748025 writes one key per process; the paper's does not;
   - `SLURM_CPU_BIND=none SRUN_CPU_BIND=none`;
-  - `unset SLURM_CPUS_PER_TASK`.
+  - `unset SLURM_CPUS_PER_TASK`;
+  - LCI's packet pool: `LCI_ATTR_PACKET_SIZE=65536`, as on Stampede3, and `LCI_ATTR_NPACKETS=16384` (1 GB per process, 8 GB per node).
+    - LCI registers packet size × packets per process, and a node's processes share one registration budget: 28 GB per node failed (`register_memory ... No space left on device`) and 4 GB worked (ACIC, 2026-09-29). Stampede3's pool, 4 GB per process, would be 32 GB per node at 8 processes.
+    - Reconverse lowers each device's posted receives to fit half the pool, but not below 1,024.
+    - Stage B checks the pool size.
+  - All of this is in `scripts/frontier/env.sh` (Charades only). Devastator's GASNet sets its own `FI_CXI_*` values unless they are already set, so `scripts/frontier/run_deva.sh` clears Charades' values.
 - **Network:**
   - multi-node: `--network=job_vni`, as in Ritvik's FoF runs;
   - one node: `--network=single_node_vni`, because the CXI provider fails without a VNI.

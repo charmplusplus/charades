@@ -85,7 +85,10 @@
 reps=${1:-2}
 export XPORT=${XPORT:-psm2}
 [ $XPORT = psm2 ] && export LCI_ATTR_PACKET_SIZE=${LCI_ATTR_PACKET_SIZE:-65536}
-source "$(dirname "$0")/env.sh"
+# ENV_SH: the machine's run environment (default Stampede3's env.sh;
+# scripts/frontier/env.sh on Frontier). SRUN_MPI: srun's --mpi option
+# (default --mpi=pmi2; empty on Frontier, where pmi2 does not join the ranks).
+source "${ENV_SH:-$(dirname "$0")/env.sh}"
 NODES=${NODES:-4} PPN=${PPN:-2} PEPP=${PEPP:-23} CPT=${CPT:-24} LPS_PER_PE=${LPS_PER_PE:-128} LPC=${LPC:-16}
 START=${START:-15} END=${END:-64000} CAP=${CAP:-180} TREE=${TREE:-charades-exp}
 WORKLOADS=${WORKLOADS:-"steady:10:200:0.5 steady:100:1000:0.5 phases:10:200:100:1000:0.5:8000"}
@@ -147,7 +150,7 @@ run_one() {  # nodes procs pes cfg arm label
     [ -n "$apad" ] && extra+=(--agg-pp-pad=${apad#p})
   fi
   extra+=(${EXTRA_ARGS:-})
-  srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -N $N -n $n -c ${CPT:-$((pe / n))} ${SRUN_ARGS:-} -J cs_$label \
+  srun ${SRUN_MPI---mpi=pmi2} --kill-on-bad-exit=1 --wait=30 -N $N -n $n -c ${CPT:-$((pe / n))} ${SRUN_ARGS:-} -J cs_$label \
       ${BIN_WRAP:-} ${NUMA_WRAP:-} $bin +pe $pe $cfg $C/tests/test_configs/$gvtcfg "${extra[@]}" \
       > $f 2>&1 &
   local sp=$! t0=$(date +%s.%N) status=ok
