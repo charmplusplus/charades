@@ -9,7 +9,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 289 | 2026-12-08 | current | ROSS's transport on Slingshot, results: with the anti-message fix, 64 read buffers and software matching, R… |
 | 290 | 2026-12-08 | design; results in 291 | Stage B part 1 on Frontier: each engine's process layout and NIC, and LCI's packet pool, at 2 nodes |
 | 291 | 2026-12-08 | current | Stage B part 1 on Frontier, results: both engines at 8 × 7, the default NIC, LCI's pool unchanged; 4 × 14 c… |
-| 292 | 2026-12-08 | design | Stage B part 2 on Frontier: each engine's window grid at 2 nodes |
+| 292 | 2026-12-08 | design; results in 293 (group a) | Stage B part 2 on Frontier: each engine's window grid at 2 nodes |
+| 293 | 2026-12-08 | current | Stage B part 2a on Frontier, results: Charades' best fixed W is 300 on PHOLD and 10,000 on dragonfly, Devas… |
 
 ## Current
 
@@ -347,3 +348,57 @@ Part 2's window grids decide the Frontier values.
   - If an engine's best is at a grid edge, a follow-up job widens the grid before stage C.
   - For ROSS: its best PHOLD setting (window or none) and conservative if within 0.9 of it; on dragonfly its best two windows.
 - **Charades' direct sends** in stage C run at its best fixed W.
+
+### §293 · Stage B part 2a on Frontier, results: Charades' best fixed W is 300 on PHOLD and 10,000 on dragonfly, Devastator's 2,000 / 1,000 / 20,000; at 2 nodes Charades ÷ Devastator is 1.22 (σ 2,000), 1.32 (uniform) and 0.96 (dragonfly), against 1.55, 2.03 and 1.18 on Stampede3 (2026-12-08; debug batch job 6121965, 2 nodes, frontier[05414-05415])
+
+> **Status: current.** Results of §292, group a. Group b (ROSS) is job 6122633.
+> - **Data:** `jobs/charades-data/frontier/6121965/`. 27 min 46 s, 0.93 node-hours.
+> - **No grid needs widening:** every engine's best fixed W is inside its grid.
+
+**Probe:** 104.96 M ev/s (stop below 96.4).
+
+**Counts:** one per workload in every run that finished: σ 2,000 440,561,386 (42 runs), uniform 440,561,239 (39), dragonfly 982,861,907 (36).
+- Devastator at W 8,000 on uniform did not finish within the 150 s cap in any of its 3 runs. It printed its banner and no result; at W 4,000 it finished in about 5 s.
+- This is an oversized window, at the grid's edge and far from Devastator's best. It is reported as not finishing, like Devastator's capped cells in F4b (§251).
+
+**Rates by window** (M ev/s, median of 3 reps; every run is in the data; higher is better; best fixed W in bold):
+
+| workload | engine and arm | rates (window: M ev/s) |
+|---|---|---|
+| σ 2,000 | Charades htram PP 512 | 200: 105.21, **300: 115.99**, 400: 105.94, 600: 88.49, 800: 74.66, 1,200: 50.46 |
+| | Charades controller | 111.53 (mean W 303–312) |
+| | Charades direct sends | 400: 27.80 |
+| | Devastator | 250: 71.10, 500: 82.31, 1,000: 95.18, **2,000: 95.31**, 4,000: 82.26, 8,000: 59.14 |
+| uniform | Charades htram, padded local 1 | 200: 111.06, **300: 123.31**, 400: 108.08, 600: 86.94, 800: 71.74, 1,200: 50.04 |
+| | Charades controller | 116.74 (mean W 310–316) |
+| | Charades direct sends | 400: 25.43 |
+| | Devastator | 250: 67.59, 500: 79.68, **1,000: 93.70**, 2,000: 91.57, 4,000: 83.29, 8,000: did not finish (3 of 3) |
+| dragonfly (a = 17, h = 6) | Charades htram WPs 512 | 2,500: 33.93, 5,000: 67.52, **10,000: 92.99**, 20,000: 91.59, 40,000: 59.14 |
+| | Charades controller | 97.58 (mean W 14,472–14,690) |
+| | Charades direct sends | 10,000: 76.32 |
+| | Devastator | 5,000: 72.28, 10,000: 86.46, **20,000: 97.15**, 40,000: 94.80, 80,000: 87.61 |
+
+**Ratios** (higher is better for the first named; medians):
+
+| workload | Charades best fixed W ÷ Devastator best W | Charades controller ÷ Devastator best W | Charades ÷ Devastator on Stampede3 at 2 nodes (F1, F5) | controller ÷ Charades best fixed W | htram ÷ direct sends at the same W |
+|---|---|---|---|---|---|
+| σ 2,000 | 1.22 | 1.17 | 1.55 | 0.962 | 3.81 (W 400) |
+| uniform | 1.32 | 1.25 | 2.03 | 0.947 | 4.25 (W 400) |
+| dragonfly | 0.96 | 1.00 | 1.18 | 1.049 | 1.22 (W 10,000) |
+
+- **The controller** sits at about 310 on PHOLD, near the best fixed W of 300. On dragonfly it sits at about 14,500, between the grid's 10,000 and 20,000, so its 1.049 is a gap in the grid, as on Stampede3 (§259).
+- **Aggregation's gain** on Slingshot at 2 nodes is as large as on Omni-Path or larger: 3.81 and 4.25 on PHOLD, against 2.85 and 3.31 at 4 nodes on Stampede3 (§223). The smaller lead over Devastator comes from Devastator running relatively faster here, not from a smaller aggregation gain. That is an interpretation; stage C's scaling will test it.
+
+**Predictions checked** (§292):
+1. Right: Charades' best fixed W is 300 on both PHOLD workloads and 10,000 on dragonfly.
+2. Right on PHOLD (0.962, 0.947). Above the range on dragonfly (1.049) because of the gap in the grid.
+3. Right: Devastator's best is 2,000 (1,000 within 0.2%) on σ 2,000, 1,000 on uniform and 20,000 on dragonfly.
+4. Right on σ 2,000 (1.22) and dragonfly (0.96). Slightly above the range on uniform (1.32 against 1.10–1.30).
+5. Right on σ 2,000 (3.81) and dragonfly (1.22). Above the range on uniform (4.25 against 2–4).
+6. and 7. are for group b.
+8. Right for every run that finished; Devastator's uniform W 8,000 did not finish.
+
+**Grids for stage C** (§292's rule: the best fixed W and its neighbours; Charades keeps its controller):
+- **Charades:** controller and W 200, 300, 400 on PHOLD; controller and W 5,000, 10,000, 20,000 on dragonfly. Direct sends at W 300 and 10,000.
+- **Devastator:** W 1,000, 2,000, 4,000 on σ 2,000; W 500, 1,000, 2,000 on uniform; W 10,000, 20,000, 40,000 on dragonfly.
+- The lookahead 10 and σ 100 workloads of section 5 were not calibrated here. Their grids scale from these as on Stampede3, unless the stage C design adds a check.
