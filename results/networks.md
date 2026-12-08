@@ -5,6 +5,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | § | date | status | section |
 |---|---|---|---|
 | 287 | 2026-12-08 | current | Frontier stage A: builds and the gate: one committed count per workload in all three engines at 2 nodes; RO… |
+| 288 | 2026-12-08 | design | ROSS's transport on Slingshot: receive buffers, the anti-message fix and the matching mode, at 2 nodes |
 
 ## Current
 
@@ -100,3 +101,59 @@ Committed events (each row must hold one value; equal is the pass):
   - `scripts/frontier/env.sh` is Charades' run environment;
   - `run_deva.sh` runs Devastator;
   - `gate_stageA.sh` now runs ROSS with `FI_CXI_RX_MATCH_MODE=software`, a 900 s cap, and from its output directory. ROSS writes `ross_all_lp_stats/` into the working directory.
+
+### §288 · ROSS's transport on Slingshot: receive buffers, the anti-message fix and the matching mode, at 2 nodes (design, 2026-12-08; written before any runs)
+
+> **Status: design.** The user approved this calibration on 2026-12-08, after §287. Job script: `scripts/frontier/rosscal_stageB.sh`.
+
+**Why.**
+- §287 found that ROSS with the paper's `--read-buffer=1` runs far below its one-node rate across Slingshot nodes:
+  - 368 allreduces per GVT under the NIC's matching;
+  - 4.09 M ev/s with software matching, against 20.86 on one node.
+- More receive buffers need the anti-message fix: stock ROSS can abort when an anti-message completes before its event (§19).
+- This job finds ROSS's fastest correct setup on Frontier, so that Charades ÷ ROSS there compares against a fair ROSS.
+
+**Code.**
+- Stock ROSS is `pads27` (348e12f), the paper's ROSS.
+- `pads27-early-anti` (0151c04, pushed to ritvikrao/ROSS) is `pads27` plus 332d76f, the fix from branch `early-anti-messages`. It holds an anti-message that completes before its event until the event arrives, and prints how many it held.
+- Both are built with gcc 13.3.1 and cray-mpich 9.1.0 (`/ccs/proj/csc710/rrao/pads27/ROSS`, `ROSS-early`).
+
+**Preflight** (interactive allocation 6120428, 1 node, 56 ranks, 7,168 LPs; one run each; higher is better). All seven variants commit 220,284,136.
+
+| variant | M ev/s |
+|---|---|
+| stock, read buffers 1, software matching | 20.67 |
+| fix, 1, software | 20.37 |
+| fix, 16, hardware | 20.45 |
+| fix, 16, software | 20.42 |
+| fix, 64, hardware | 18.67 |
+| fix, 256, hardware | 12.95 |
+| fix, 256, software | 13.01 |
+
+On one node many buffers cost ROSS: up to 0.63 of one buffer at 256.
+
+**The job** (2 nodes × 56 ranks, `-q debug`):
+- **Probe first:** Charades σ 2,000 htram W 400 at 8 × 7, without diagnostics. The job stops (exit 0) below 95.8 M ev/s, 0.90 of the gate's 106.5 (job 6119896, the only 2-node measurement). A wrong count stops it too.
+- **Workload:** σ 2,000 PHOLD at the gate's size (14,336 LPs, end 2,048,000), optimistic, batch 16, GVT interval 64.
+- **Eight arms:**
+  - stock at read buffers 1 with software matching;
+  - the fix at 1 with software matching;
+  - the fix at 16, 64 and 256, each with hardware and with software matching.
+  - Stock ROSS at 1 with hardware matching is left out: §287 measured it.
+- **Reps:** 2, arms interleaved, order reversed in rep 2. Cap 150 s; an arm that stalls in rep 1 is skipped after.
+- **Dragonfly:** the gate's shape (a = 17, h = 6), on the two fastest PHOLD arms whose every run committed the right count. 2 reps, cap 450 s.
+- **Checks:** every run must commit 440,561,386 (PHOLD) or 982,861,907 (dragonfly). No diagnostics in any arm. The fix's count of held anti-messages is recorded.
+- **Cost:** at most 1 h 15 min on 2 nodes (2.5 node-hours); expected about 40 min.
+
+**Predictions** (written before the run):
+1. Stock at 1 buffer with software matching runs near §287's 4.09 M ev/s. The fix at 1 buffer is within 3% of it (one node: 1.5%).
+2. Across nodes more posted receives help, unlike on one node. The fix at 16 buffers with hardware matching runs at least 1.5× stock at 1 (stock ROSS at 16 buffers ran 1.66× in §287).
+3. At 64 and 256 buffers, hardware matching beats software matching: the NIC matches arriving messages against posted receives, with few unexpected ones.
+4. The fastest arm uses 64 or 256 buffers with hardware matching. It runs 2–4× stock at 1 (8–16 M ev/s), still below twice the one-node rate (41.7).
+5. Runs with more than one buffer hold some anti-messages on 2 nodes; at one buffer none.
+6. Every run commits the right count.
+
+**Decision rule** (from the user's approval of the calibration):
+- ROSS on Frontier uses the eligible arm with the highest mean PHOLD rate. An arm is eligible if every run commits the right count and none stalls.
+- If the runner-up is within 3% on PHOLD, dragonfly decides.
+- If the choice is the fix, the paper's Frontier table says that ROSS ran with the anti-message fix and how many read buffers. Stampede3's ROSS rows do not change.
