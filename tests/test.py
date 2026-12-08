@@ -7,7 +7,7 @@ synchronization configuration in test_configs/, at several PE counts, in one
 process and across processes.
 
 Usage: python3 test.py [--tier change|engine|full] [--quick] [--all]
-                       [--no-build] [--launcher lcrun|srun] [--nodes N]
+                       [--no-build] [--launcher lcrun|srun|srun-plain] [--nodes N]
                        [--launch PxQ ...] [--timeout SECONDS] [--repeat N]
                        [--model NAME ...] [test_config ...]
 
@@ -36,6 +36,7 @@ import argparse
 import glob
 import os
 import platform
+import re
 import signal
 import subprocess
 import sys
@@ -103,14 +104,20 @@ class Launch:
     # "+mempool_remote_free --agg-input-buffer-mode=2"
     run = [exe, '+pe', str(self.pes)] + args + \
         os.environ.get('CHARADES_RUN_ARGS', '').split()
-    if launcher.kind == 'srun':
+    if launcher.kind in ('srun', 'srun-plain'):
       # Even single-process runs: inside an allocation LCI reads the inherited
       # SLURM_NTASKS and would wait for peers that never start. One bad task
       # ends the step instead of leaving the others blocked. -c gives each
       # process a core per PE (by default a task gets one CPU, and all its PEs
       # would share it); -N spreads the processes over up to --nodes nodes.
       nodes = min(launcher.nodes, self.procs)
-      return ['srun', '--mpi=pmi2', '--kill-on-bad-exit=1', '--wait=30',
+      # srun-plain (Frontier): no --mpi, because --mpi=pmi2 starts every task
+      # as its own one-process job there; and a step on one node needs
+      # --network=single_node_vni, or LCI's fi_domain fails (ENOSYS).
+      mpi = ['--mpi=pmi2'] if launcher.kind == 'srun' else []
+      vni = ['--network=single_node_vni'] \
+          if launcher.kind == 'srun-plain' and nodes == 1 else []
+      return ['srun'] + mpi + vni + ['--kill-on-bad-exit=1', '--wait=30',
               '-N', str(nodes), '-n', str(self.procs),
               '-c', str(self.pes // self.procs)] + run
     if self.procs == 1:
@@ -171,9 +178,12 @@ def main():
                       help='include the known-broken GVTs (cd, phased)')
   parser.add_argument('--no-build', action='store_true',
                       help='do not rebuild the models first')
-  parser.add_argument('--launcher', choices=['lcrun', 'srun'],
+  parser.add_argument('--launcher', choices=['lcrun', 'srun', 'srun-plain'],
                       default='lcrun',
-                      help='multi-process launcher: lcrun (Mac) or srun')
+                      help='multi-process launcher: lcrun (Mac), srun '
+                      '(srun --mpi=pmi2: Stampede3, Anvil) or srun-plain '
+                      '(srun without --mpi, and --network=single_node_vni '
+                      'on one node: Frontier)')
   parser.add_argument('--nodes', type=int, default=1,
                       help='with srun: spread multi-process runs over up to '
                       'this many nodes')
@@ -330,15 +340,26 @@ def run(model, mcfg, name, tcfg, launch, launcher, env, timeout, rep=None):
       rc = None
   elapsed = time.time() - start
   with open(out_path) as out:
-    ok = 'Simulation Executed Successfully!' in out.read()
+    text = out.read()
+  ok = 'Simulation Executed Successfully!' in text
+  note = ''
+  if launcher.kind != 'lcrun':
+    # A launch whose processes never joined runs N one-process copies, each
+    # printing this line with "1 process" and each passing on its own
+    starts = re.findall(r'Starting Reconverse with (\d+) process', text)
+    if starts != [str(launch.procs)]:
+      ok = False
+      note = '  (process-count line: %s, expected one with %d)' % (
+          ', '.join(starts) or 'none', launch.procs)
   if rc is None:
     status = 'timeout'
   elif rc == 0 and ok:
     status = 'pass'
   else:
     status = 'fail'
-  print('%s %-7s %6.2fs%s' % (label, status.upper(), elapsed,
-                              '' if status == 'pass' else '  ' + out_path))
+  print('%s %-7s %6.2fs%s%s' % (label, status.upper(), elapsed,
+                                '' if status == 'pass' else '  ' + out_path,
+                                note))
   return status
 
 
