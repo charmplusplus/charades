@@ -5,7 +5,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | § | date | status | section |
 |---|---|---|---|
 | 287 | 2026-12-08 | current | Frontier stage A: builds and the gate: one committed count per workload in all three engines at 2 nodes; RO… |
-| 288 | 2026-12-08 | design | ROSS's transport on Slingshot: receive buffers, the anti-message fix and the matching mode, at 2 nodes |
+| 288 | 2026-12-08 | design; results in 289 | ROSS's transport on Slingshot: receive buffers, the anti-message fix and the matching mode, at 2 nodes |
+| 289 | 2026-12-08 | current | ROSS's transport on Slingshot, results: with the anti-message fix, 64 read buffers and software matching, R… |
 
 ## Current
 
@@ -157,3 +158,59 @@ On one node many buffers cost ROSS: up to 0.63 of one buffer at 256.
 - ROSS on Frontier uses the eligible arm with the highest mean PHOLD rate. An arm is eligible if every run commits the right count and none stalls.
 - If the runner-up is within 3% on PHOLD, dragonfly decides.
 - If the choice is the fix, the paper's Frontier table says that ROSS ran with the anti-message fix and how many read buffers. Stampede3's ROSS rows do not change.
+
+### §289 · ROSS's transport on Slingshot, results: with the anti-message fix, 64 read buffers and software matching, ROSS runs PHOLD at 1.87× the §287 setting (8.00 M ev/s), still about 0.19 of its one-node rate per node; on dragonfly more buffers do not help, and no arm finished within the cap (2026-12-08; debug batch job 6120471, 2 nodes, frontier[03814,03816])
+
+> **Status: current.** Results of the §288 design. Not settled: §288's decision rule picks the PHOLD winner, but its dragonfly runs stalled at a cap that was too short. The choice of ROSS's setup goes to the user (end of this section).
+> - **Data:** `jobs/charades-data/frontier/6120471/` and `6120428/` (preflight).
+> - **Node-hours:** 1.22 (6120428: 0.03; 6120471: 1.19).
+
+**Probe:** 105.59 M ev/s (stop below 95.8), committing 440,561,386. The allocation ran at the gate's speed.
+
+**PHOLD** (σ 2,000, 2 nodes × 56 ranks). Every run committed 440,561,386, and no run held an anti-message. The two reps agree within 1.5%. Rate is in M ev/s (higher is better); the ratio is the arm ÷ stock ROSS at 1 buffer with software matching (higher is better); allreduces per GVT are lower-is-better.
+
+| arm | rep 1 | rep 2 | mean | ÷ stock, 1 buffer, software | allreduces per GVT | rollbacks (millions) |
+|---|---|---|---|---|---|---|
+| stock, 1 buffer, software | 4.34 | 4.24 | 4.29 | 1.00 | 3.76–3.77 | 13.4–13.6 |
+| fix, 1, software | 4.32 | 4.36 | 4.34 | 1.01 | 3.75–3.76 | 13.4–13.5 |
+| fix, 16, hardware | 6.95 | 6.95 | 6.95 | 1.62 | 3.48–3.49 | 7.2 |
+| fix, 16, software | 7.44 | 7.38 | 7.41 | 1.73 | 3.52–3.53 | 7.4–7.5 |
+| fix, 64, hardware | 7.37 | 7.32 | 7.35 | 1.71 | 3.40 | 6.1–6.2 |
+| **fix, 64, software** | **8.00** | **8.00** | **8.00** | **1.87** | 3.42–3.43 | 6.2–6.3 |
+| fix, 256, hardware | 6.77 | 6.77 | 6.77 | 1.58 | 3.29–3.30 | 5.4–5.5 |
+| fix, 256, software | 7.29 | 7.27 | 7.28 | 1.70 | 3.32 | 5.5 |
+
+- **Ranking:** the runner-up (16 buffers, software) is 7.4% below the winner. §288's rule lets dragonfly decide only within 3%, so PHOLD decides.
+- **Matching mode:** software matching beats hardware at 16, 64 and 256 buffers, by 1.07–1.08×.
+- **Rollbacks:** more buffers mean fewer rollbacks, from 13.4 M at 1 buffer to 5.5 M at 256.
+- **Per node:** the best arm gives 4.00 M ev/s per node, against 20.86 on one node (§287, another allocation), about 0.19. In one node's preflight, 64 buffers cost 0.90× and 256 buffers 0.63×, so the buffers' gain is an inter-node effect.
+
+**Dragonfly** (a = 17, h = 6), the two fastest correct arms. Rep 1 of each stalled at the 450 s cap, so rep 2 was skipped and no count was checked. Seconds are from the 1% line to the 50% line (lower is better):
+
+| arm | where the cap stopped it | 1% → 50% (s) |
+|---|---|---|
+| fix, 64 buffers, software (this job) | 50% of simulated time | 348 |
+| fix, 16 buffers, software (this job) | 50% | 332 |
+| stock, 1 buffer, software (§287, allocation 6120080) | finished in 596 s | 298 |
+
+- On dragonfly, more buffers do not help. By this partial, cross-allocation comparison they run at about 0.86–0.90 of stock with 1 buffer.
+- The cap was a design error: §287 had measured 596 s for dragonfly, and the cap assumed that PHOLD's fastest arms would also be faster there.
+
+**Predictions checked** (§288):
+1. Right: stock at 1 buffer ran 4.29 (§287: 4.09), and the fix at 1 buffer ran 1.01× it.
+2. Right: 16 buffers with hardware matching ran 1.62× (predicted at least 1.5×).
+3. Wrong: software matching beat hardware at 64 and 256 buffers, and at 16 too.
+4. Wrong in the arm and the factor: the fastest arm was 64 buffers with software matching, at 1.87×, not 2–4×. Its 8.00 M ev/s sits at the bottom edge of 8–16, and below 41.7 as predicted.
+5. Wrong: no run held an anti-message. In this job cray-mpich on Slingshot completed ROSS's receives in matching order; MVAPICH on Omni-Path did not (§19). One job does not show that it never reorders, so the fix still guards.
+6. Right for PHOLD (16 of 16 runs). Not checked on dragonfly (cap).
+
+**What it means** (interpretation):
+- Receive buffers and the matching mode are worth 1.87× to ROSS on PHOLD across nodes, but its per-node rate still falls about 5× from one node to two.
+- The rest is the cost of one MPI message per remote event through cray-mpich on Slingshot, which these settings do not remove. Charades avoids that cost by aggregation (§287's diagnostic runs: htram about 3.8× direct sends).
+- Dragonfly's smaller gains and possible loss suggest its traffic depends less on receive buffers. That is not measured.
+
+**For the user** (how ROSS runs on Frontier):
+- (a) **One setting:** the fix with 64 read buffers and software matching on every workload. PHOLD gains 1.87×; dragonfly perhaps loses 10–14% (partial, across allocations).
+- (b) **Per workload:** the fix with 64 buffers on PHOLD, stock with 1 buffer on dragonfly. Both use software matching. ROSS already has per-workload batch and GVT settings, and on dragonfly a window.
+- (c) **Measure first:** dragonfly with both settings in one allocation, 2 reps, cap 900 s. About 45 min on 2 nodes, about 1.5 node-hours. This also checks the fix's dragonfly count.
+- **Either way:** ROSS's dragonfly arm takes about 10 min at 2 nodes, the longest of any engine. It will dominate stage C's cost and needs budgeting.

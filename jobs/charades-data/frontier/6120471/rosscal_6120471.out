@@ -1,0 +1,44 @@
+[12:56:05] job 6120471; nodes frontier[03814,03816]; out /lustre/orion/csc710/proj-shared/rrao/pads27/rosscal_6120471
+[12:56:05] repo 3ee7b7b §288 design: ROSS's transport on Slingshot (job scri
+[12:56:06] ROSS stock 348e12f models: Charades-matched PHOLD (; early 0151c04 network-mpi: hold anti-messages 
+[12:56:06] modules: craype-x86-trento libfabric/2.3.1 craype-network-ofi xpmem/1.0.1-1.5_1_gfb6998056825 Core/26.05 tmux/3.6a lfs-wrapper/0.0.1 DefApps cray-pmi/6.1.17 perftools-base/26.03.0 cpe/26.03 craype/2.7.36 cray-dsmml/0.3.1 PrgEnv-gnu/8.7.0 gcc-native/13.2 cray-libsci/26.03.0 cray-mpich/9.1.0 cmake/3.31.11 hwloc/2.13.0 cray-python/3.10.10 
+r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       6.41s
+[12:56:13] PROBE rate 105.59 M ev/s (stop below 95.8), committed 440561386
+model=ph arm=stock:1:software rep=1 status=ok rc=0 wall=106.8 committed=440561386 M_ev_s=4.34 allreduce_per_gvt=3.76 held_anti= rollbacks=13376393 run_s=101.4255
+model=ph arm=early:1:software rep=1 status=ok rc=0 wall=107.0 committed=440561386 M_ev_s=4.32 allreduce_per_gvt=3.76 held_anti=0 rollbacks=13480059 run_s=102.0630
+model=ph arm=early:16:hardware rep=1 status=ok rc=0 wall=70.3 committed=440561386 M_ev_s=6.95 allreduce_per_gvt=3.48 held_anti=0 rollbacks=7152747 run_s=63.4229
+model=ph arm=early:16:software rep=1 status=ok rc=0 wall=64.8 committed=440561386 M_ev_s=7.44 allreduce_per_gvt=3.52 held_anti=0 rollbacks=7377550 run_s=59.1784
+model=ph arm=early:64:hardware rep=1 status=ok rc=0 wall=64.9 committed=440561386 M_ev_s=7.37 allreduce_per_gvt=3.40 held_anti=0 rollbacks=6141543 run_s=59.7882
+model=ph arm=early:64:software rep=1 status=ok rc=0 wall=60.2 committed=440561386 M_ev_s=8.00 allreduce_per_gvt=3.43 held_anti=0 rollbacks=6273835 run_s=55.0960
+model=ph arm=early:256:hardware rep=1 status=ok rc=0 wall=71.9 committed=440561386 M_ev_s=6.77 allreduce_per_gvt=3.29 held_anti=0 rollbacks=5474946 run_s=65.0890
+model=ph arm=early:256:software rep=1 status=ok rc=0 wall=65.7 committed=440561386 M_ev_s=7.29 allreduce_per_gvt=3.32 held_anti=0 rollbacks=5455232 run_s=60.4739
+[13:06:25] PHOLD REP 1 DONE
+model=ph arm=early:256:software rep=2 status=ok rc=0 wall=65.7 committed=440561386 M_ev_s=7.27 allreduce_per_gvt=3.32 held_anti=0 rollbacks=5512746 run_s=60.5638
+model=ph arm=early:256:hardware rep=2 status=ok rc=0 wall=70.3 committed=440561386 M_ev_s=6.77 allreduce_per_gvt=3.30 held_anti=0 rollbacks=5431257 run_s=65.0903
+model=ph arm=early:64:software rep=2 status=ok rc=0 wall=62.5 committed=440561386 M_ev_s=8.00 allreduce_per_gvt=3.42 held_anti=0 rollbacks=6247571 run_s=55.0567
+model=ph arm=early:64:hardware rep=2 status=ok rc=0 wall=65.3 committed=440561386 M_ev_s=7.32 allreduce_per_gvt=3.40 held_anti=0 rollbacks=6192951 run_s=60.1694
+model=ph arm=early:16:software rep=2 status=ok rc=0 wall=64.8 committed=440561386 M_ev_s=7.38 allreduce_per_gvt=3.53 held_anti=0 rollbacks=7450530 run_s=59.6685
+model=ph arm=early:16:hardware rep=2 status=ok rc=0 wall=68.5 committed=440561386 M_ev_s=6.95 allreduce_per_gvt=3.49 held_anti=0 rollbacks=7160115 run_s=63.4302
+model=ph arm=early:1:software rep=2 status=ok rc=0 wall=106.2 committed=440561386 M_ev_s=4.36 allreduce_per_gvt=3.75 held_anti=0 rollbacks=13363444 run_s=101.1493
+model=ph arm=stock:1:software rep=2 status=ok rc=0 wall=110.8 committed=440561386 M_ev_s=4.24 allreduce_per_gvt=3.77 held_anti= rollbacks=13632001 run_s=103.7893
+[13:16:39] PHOLD REP 2 DONE
+[13:16:39] PHOLD ranking (mean M ev/s, every run right):
+  early:64:software      mean    8.00 over 2 runs; statuses ok,ok,
+  early:16:software      mean    7.41 over 2 runs; statuses ok,ok,
+  early:64:hardware      mean    7.35 over 2 runs; statuses ok,ok,
+  early:256:software     mean    7.28 over 2 runs; statuses ok,ok,
+  early:16:hardware      mean    6.95 over 2 runs; statuses ok,ok,
+  early:256:hardware     mean    6.77 over 2 runs; statuses ok,ok,
+  early:1:software       mean    4.34 over 2 runs; statuses ok,ok,
+  stock:1:software       mean    4.29 over 2 runs; statuses ok,ok,
+[13:16:39] dragonfly arms: early:64:software early:16:software
+model=df arm=early:64:software rep=1 status=stall rc=124 wall=454.4 committed= M_ev_s= allreduce_per_gvt= held_anti= rollbacks= run_s=
+model=df arm=early:16:software rep=1 status=stall rc=124 wall=456.1 committed= M_ev_s= allreduce_per_gvt= held_anti= rollbacks= run_s=
+df_early_rb16_software_r2 skipped (stalled in rep 1)
+df_early_rb64_software_r2 skipped (stalled in rep 1)
+model=df arm=early:64:software rep=1 status=stall rc=124 wall=454.4 committed= M_ev_s= allreduce_per_gvt= held_anti= rollbacks= run_s=
+model=df arm=early:16:software rep=1 status=stall rc=124 wall=456.1 committed= M_ev_s= allreduce_per_gvt= held_anti= rollbacks= run_s=
+JobID                                        NodeList    Elapsed 
+------------ ---------------------------------------- ---------- 
+6120471                         frontier[03814,03816]   00:35:47 
+[13:31:50] ROSSCAL DONE

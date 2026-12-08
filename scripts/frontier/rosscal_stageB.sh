@@ -7,7 +7,8 @@
 #SBATCH -t 01:15:00
 #SBATCH --network=job_vni
 #SBATCH -o /lustre/orion/csc710/proj-shared/rrao/pads27/logs/rosscal_%j.out
-# NOT YET VERIFIED. ROSS's transport on Slingshot (results section 288, design):
+# Ran as job 6120471 (results section 289). Its dragonfly cap (450 s) was too
+# short: raise it to 900 s for a rerun. ROSS's transport on Slingshot (results section 288, design):
 # 2 nodes x 56 ranks, sigma 2,000 PHOLD at the gate's size (14,336 LPs, end
 # 2,048,000), optimistic batch 16 / GVT interval 64, eight arms:
 #   stock ROSS pads27 (348e12f) at --read-buffer=1 with software matching, and
@@ -15,7 +16,7 @@
 #   --read-buffer 1 (software), 16, 64, 256 (hardware and software matching)
 # 2 reps, arms interleaved, order flipped each rep; an arm that stalls in
 # rep 1 is skipped after. Then dragonfly (a = 17, h = 6) on the two fastest
-# arms that committed the right count in every run, 2 reps.
+# arms that committed the right count in every run, 2 reps, cap 900 s.
 # Starts with a probe: Charades sigma 2,000 htram W 400 at 8 x 7, stopping
 # the job (exit 0) below 0.90 of the gate's 106.5 M ev/s (job 6119896, the
 # only 2-node measurement so far).
@@ -104,7 +105,7 @@ awk '/^model=ph /{split($0,f," "); for(i in f){split(f[i],kv,"="); v[kv[1]]=kv[2
 log "dragonfly arms: ${top:-none}"
 for rep in 1 2; do
   order=$top; [ $rep = 2 ] && order=$(rev "$top")
-  for a in $order; do run df $a $rep 450; done
+  for a in $order; do run df $a $rep 900; done
 done
 grep -h -E "status=(stall|wrong_count|fail)" $RES | head
 sacct -j $SLURM_JOB_ID -X -o JobID,NodeList%40,Elapsed

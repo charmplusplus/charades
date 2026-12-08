@@ -1,0 +1,7 @@
+early_rb16_hardware: events=220284136 M_ev_s=20.45 rc=0
+early_rb16_software: events=220284136 M_ev_s=20.42 rc=0
+early_rb1_software: events=220284136 M_ev_s=20.37 rc=0
+early_rb256_hardware: events=220284136 M_ev_s=12.95 rc=0
+early_rb256_software: events=220284136 M_ev_s=13.01 rc=0
+early_rb64_hardware: events=220284136 M_ev_s=18.67 rc=0
+stock_rb1_software: events=220284136 M_ev_s=20.67 rc=0
