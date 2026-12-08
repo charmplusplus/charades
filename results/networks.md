@@ -7,6 +7,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 287 | 2026-12-08 | current | Frontier stage A: builds and the gate: one committed count per workload in all three engines at 2 nodes; RO… |
 | 288 | 2026-12-08 | design; results in 289 | ROSS's transport on Slingshot: receive buffers, the anti-message fix and the matching mode, at 2 nodes |
 | 289 | 2026-12-08 | current | ROSS's transport on Slingshot, results: with the anti-message fix, 64 read buffers and software matching, R… |
+| 290 | 2026-12-08 | design | Stage B part 1 on Frontier: each engine's process layout and NIC, and LCI's packet pool, at 2 nodes |
 
 ## Current
 
@@ -215,3 +216,46 @@ On one node many buffers cost ROSS: up to 0.63 of one buffer at 256.
 - (b) **Per workload:** the fix with 64 buffers on PHOLD, stock with 1 buffer on dragonfly. Both use software matching. ROSS already has per-workload batch and GVT settings, and on dragonfly a window.
 - (c) **Measure first:** dragonfly with both settings in one allocation, 2 reps, cap 900 s. About 45 min on 2 nodes, about 1.5 node-hours. This also checks the fix's dragonfly count.
 - **Either way:** ROSS's dragonfly arm takes about 10 min at 2 nodes, the longest of any engine. It will dominate stage C's cost and needs budgeting.
+
+### §290 · Stage B part 1 on Frontier: each engine's process layout and NIC, and LCI's packet pool, at 2 nodes (design, 2026-12-08; written before the timing runs, after a 2-node preflight)
+
+> **Status: design.** MACHINES.md section 9, stage B, first part; the window grids follow in a second job.
+> - **Job script:** `scripts/frontier/stageB1.sh`; preflight `scripts/frontier/preflight_stageB.sh` (job 6121745).
+> - **ROSS** is not in this job: its layout is fixed at 56 ranks per node, and its setup was decided in §289.
+
+**Preflight** (job 6121745, frontier[07685,07689], 2 min, 0.07 node-hours; short runs, end 256,000, rates not results):
+- **NIC on each NUMA domain** (sysfs, both nodes alike): domain 0 cxi2, 1 cxi1, 2 cxi3, 3 cxi0, as in GASNet's ofi-conduit README.
+- **Charades:** `scripts/frontier/nic_wrap.sh` sets `LCI_ATTR_DEVICE_NAME` to the process's domain's NIC. Every process printed the expected NIC, at 8 × 7 and at 4 × 14.
+- **Devastator:** `run_deva.sh` with `NEAR_NIC=1` uses `GASNET_OFI_DEVICE_TYPE="HRank / (processes per node ÷ 4)"` and the same map. GASNet's device listing showed each process on its domain's NIC.
+- **Both honour the name:** a made-up device name fails in LCI ("Cannot find OFI device/domain cxi9") and in GASNet ("No OFI providers found"). Devastator then freezes until the step is cancelled.
+- **One count per workload,** in both engines and every variant:
+  - σ 2,000: 55,063,483 (Charades 8 × 7 and 4 × 14, default and nearest NIC, 32,768 LCI packets; Devastator `p16w7` and `p8w14`, default and nearest);
+  - uniform: 55,063,215 (Charades padded local 1, Devastator `--sigma=0 --remote=1.0`).
+- **LCI with 32,768 packets** (2 GB registered per process, 16 GB per node) starts.
+
+**The job** (2 nodes, `-q debug`, at most 50 min; expected about 25):
+- **Probe first:** Charades σ 2,000 htram W 400 at 8 × 7 with the default NIC. It stops the job below 95.8 M ev/s or on a wrong count.
+- **Workloads at the gate's sizes**, each engine at one fixed window, Stampede3's best:
+  - σ 2,000 PHOLD: Charades PP 512, W 400; Devastator W 1,000;
+  - uniform PHOLD: Charades padded local 1 (PP 512, `--agg-pp-local=1 --agg-pp-pad=1`), W 400; Devastator W 1,000;
+  - dragonfly (a = 17, h = 6): Charades WPs 512, buckets of 1,000 ps, W 10,000; Devastator W 20,000.
+- **Arms:**
+  - Charades at 8 × 7 and 4 × 14 (`+lci_ndevices` = PEs per process), each with the default and the nearest NIC;
+  - on the two PHOLD workloads, also Charades 8 × 7 with 8,192 and 32,768 LCI packets (16,384 elsewhere);
+  - Devastator `p16w7` (8 × 7) and `p8w14` (4 × 14), each with the default and the nearest NIC.
+- **Reps:** 3, engines and arms interleaved, order reversed in rep 2.
+- **Checks:** every run of a workload commits one count (σ 2,000 440,561,386; dragonfly 982,861,907). No diagnostics.
+
+**Predictions** (2 and 3 written after seeing the preflight's short runs, where Devastator `p8w14` ran 0.69× `p16w7`):
+1. The nearest NIC is within ±3% of the default for both engines at 2 nodes. One NIC's bandwidth is far above what 2 nodes send at these rates.
+2. Charades runs 8 × 7 at least as fast as 4 × 14 on all three workloads, by 0–10%.
+3. Devastator runs `p16w7` 1.2–1.5× `p8w14` on the PHOLD workloads.
+4. LCI with 8,192, 16,384 and 32,768 packets is within ±3% on both PHOLD workloads.
+5. One count per workload in every run.
+
+**Decision rules:**
+- **Layout and NIC:** each engine takes the arm with the best geometric mean, over the three workloads, of its median rate ÷ the best median on that workload.
+  - Within 2% of each other, the default NIC wins over the nearest, and 8 × 7 over 4 × 14 (the FoF layout).
+  - The NIC choice is made for both engines together, as section 7.4 asks: the nearest NIC only if it is the better choice for both. Otherwise the user decides.
+- **Pool:** stays at 16,384 unless another size is at least 3% faster on both PHOLD workloads.
+- **Probe's reference rate:** the median of the probe and the three Charades 8 × 7 default-NIC σ 2,000 runs. Later jobs stop below 0.90 of it.

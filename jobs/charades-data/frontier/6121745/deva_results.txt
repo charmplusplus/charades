@@ -1,0 +1,6 @@
+engine=deva label=d16_default bench=phold-gauss nodes=2 procs=16 workers=7 nic=default window=1000 status=ok rc=0 wall=1.9 committed=55063483 executed=56488228 rolled_back=1424745 run_s=0.591345 M_ev_s=93.12
+engine=deva label=d16_near bench=phold-gauss nodes=2 procs=16 workers=7 nic=near window=1000 status=ok rc=0 wall=1.9 committed=55063483 executed=56326217 rolled_back=1262734 run_s=0.587041 M_ev_s=93.80
+engine=deva label=d16_bogus bench=phold-gauss nodes=2 procs=16 workers=7 nic=default window=1000 status=stall rc=137 wall=91.5 committed= executed= rolled_back= run_s= M_ev_s=
+engine=deva label=d8_default bench=phold-gauss nodes=2 procs=8 workers=14 nic=default window=1000 status=ok rc=0 wall=2.3 committed=55063483 executed=58074328 rolled_back=3010845 run_s=0.851012 M_ev_s=64.70
+engine=deva label=d8_near bench=phold-gauss nodes=2 procs=8 workers=14 nic=near window=1000 status=ok rc=0 wall=2.5 committed=55063483 executed=58015508 rolled_back=2952025 run_s=0.849166 M_ev_s=64.84
+engine=deva label=d16_uni bench=phold-gauss nodes=2 procs=16 workers=7 nic=default window=1000 status=ok rc=0 wall=1.9 committed=55063215 executed=56709923 rolled_back=1646708 run_s=0.592958 M_ev_s=92.86

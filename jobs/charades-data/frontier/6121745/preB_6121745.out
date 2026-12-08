@@ -1,0 +1,100 @@
+[14:25:43] job 6121745; nodes frontier[07685,07689]; repo 286fdd9 ROSS on Frontier: option (b) of §289 (user
+[14:25:43] NIC -> NUMA domain on each node:
+frontier07685 cxi0 numa 3
+frontier07685 cxi1 numa 1
+frontier07685 cxi2 numa 0
+frontier07685 cxi3 numa 2
+frontier07689 cxi0 numa 3
+frontier07689 cxi1 numa 1
+frontier07689 cxi2 numa 0
+frontier07689 cxi3 numa 2
+c8_default r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       2.24s
+[14:25:46] c8_default: committed 55063483 processes '16'
+c8_near r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       2.44s
+[14:25:49] c8_near: committed 55063483 processes '16'
+nic_wrap frontier07685 local rank 0 of 8: NUMA 0 -> cxi2
+nic_wrap frontier07685 local rank 1 of 8: NUMA 0 -> cxi2
+nic_wrap frontier07685 local rank 2 of 8: NUMA 1 -> cxi1
+nic_wrap frontier07685 local rank 3 of 8: NUMA 1 -> cxi1
+nic_wrap frontier07685 local rank 4 of 8: NUMA 2 -> cxi3
+nic_wrap frontier07685 local rank 5 of 8: NUMA 2 -> cxi3
+nic_wrap frontier07685 local rank 6 of 8: NUMA 3 -> cxi0
+nic_wrap frontier07685 local rank 7 of 8: NUMA 3 -> cxi0
+nic_wrap frontier07689 local rank 0 of 8: NUMA 0 -> cxi2
+nic_wrap frontier07689 local rank 1 of 8: NUMA 0 -> cxi2
+nic_wrap frontier07689 local rank 2 of 8: NUMA 1 -> cxi1
+nic_wrap frontier07689 local rank 3 of 8: NUMA 1 -> cxi1
+nic_wrap frontier07689 local rank 4 of 8: NUMA 2 -> cxi3
+nic_wrap frontier07689 local rank 5 of 8: NUMA 2 -> cxi3
+nic_wrap frontier07689 local rank 6 of 8: NUMA 3 -> cxi0
+nic_wrap frontier07689 local rank 7 of 8: NUMA 3 -> cxi0
+c8_bogus r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   fail     1.79s
+[14:25:51] c8_bogus: committed  processes ''
+  what():  8:474085:0:/ccs/proj/csc710/rrao/pads27/lci-pads27/src/network/ofi/backend_ofi.cpp:ofi_net_context_impl_t:118<lci:Assert failed: false> Cannot find OFI device/domain cxi9: No data available
+  what():  9:474086:0:/ccs/proj/csc710/rrao/pads27/lci-pads27/src/network/ofi/backend_ofi.cpp:ofi_net_context_impl_t:118<lci:Assert failed: false> Cannot find OFI device/domain cxi9: No data available
+  what():  10:474087:0:/ccs/proj/csc710/rrao/pads27/lci-pads27/src/network/ofi/backend_ofi.cpp:ofi_net_context_impl_t:118<lci:Assert failed: false> Cannot find OFI device/domain cxi9: No data available
+c8_np32768 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       2.88s
+[14:25:54] c8_np32768: committed 55063483 processes '16'
+c4_default r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       2.44s
+[14:25:56] c4_default: committed 55063483 processes '8'
+c4_near r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       2.98s
+[14:25:59] c4_near: committed 55063483 processes '8'
+nic_wrap frontier07685 local rank 0 of 4: NUMA 0 -> cxi2
+nic_wrap frontier07685 local rank 1 of 4: NUMA 1 -> cxi1
+nic_wrap frontier07685 local rank 2 of 4: NUMA 2 -> cxi3
+nic_wrap frontier07685 local rank 3 of 4: NUMA 3 -> cxi0
+nic_wrap frontier07689 local rank 0 of 4: NUMA 0 -> cxi2
+nic_wrap frontier07689 local rank 1 of 4: NUMA 1 -> cxi1
+nic_wrap frontier07689 local rank 2 of 4: NUMA 2 -> cxi3
+nic_wrap frontier07689 local rank 3 of 4: NUMA 3 -> cxi0
+c8_uni r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w400               ok       2.54s
+[14:26:02] c8_uni: committed 55063215 processes '16'
+engine=deva label=d16_default bench=phold-gauss nodes=2 procs=16 workers=7 nic=default window=1000 status=ok rc=0 wall=1.9 committed=55063483 executed=56488228 rolled_back=1424745 run_s=0.591345 M_ev_s=93.12
+engine=deva label=d16_near bench=phold-gauss nodes=2 procs=16 workers=7 nic=near window=1000 status=ok rc=0 wall=1.9 committed=55063483 executed=56326217 rolled_back=1262734 run_s=0.587041 M_ev_s=93.80
+engine=deva label=d16_bogus bench=phold-gauss nodes=2 procs=16 workers=7 nic=default window=1000 status=stall rc=137 wall=91.5 committed= executed= rolled_back= run_s= M_ev_s=
+--- tail of /lustre/orion/csc710/proj-shared/rrao/pads27/preB_6121745/deva/d16_bogus.out
+  at /tmp/deva_build_rrao/ofi-cxi/devastator/.brutal/art/0@GASNet-2025.8.0.tar.d/GASNet-2025.8.0/ofi-conduit/gasnet_ofi.c:1171
+  reason: No OFI providers found that could support the OFI conduit
+*** WARNING (proc 7): GASNet gex_Client_Init_GASNET_202580SEQpshmFASTnodebugnotracenostatsnodebugmallocnosrclines returning an error code: GASNET_ERR_RESOURCE (Problem with requested resource)
+  at /tmp/deva_build_rrao/ofi-cxi/devastator/.brutal/art/0@GASNet-2025.8.0.tar.d/GASNet-2025.8.0/ofi-conduit/gasnet_core.c:277
+//////////////////////////////////////////////////
+ASSERT FAILED rank=-559038737 at=/tmp/deva_build_rrao/ofi-cxi/devastator/src/devastator/world/world_gasnet.cxx:154
+
+Failed condition: ok == 0
+
+To freeze during these errors so you can attach a debugger, rerun the program with GASNET_FREEZE_ON_ERROR=1 in the environment.
+//////////////////////////////////////////////////
+*** Process frozen for debugger (proc 7): host=frontier07685  pid=2490158
+    To unfreeze, attach a debugger and set 'deva_frozen' to 0, or send a SIGCONT
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-08T14:27:37.684] error: *** STEP 6121745.10 ON frontier07685 CANCELLED AT 2026-12-08T14:27:37 DUE to SIGNAL Killed ***
+[2026-12-08T14:27:37.684] error: *** STEP 6121745.10 ON frontier07685 CANCELLED AT 2026-12-08T14:27:37 DUE to SIGNAL Killed ***
+[2026-12-08T14:27:37.685] error: *** STEP 6121745.10 ON frontier07685 CANCELLED AT 2026-12-08T14:27:37 DUE to SIGNAL Killed ***
+srun: error: frontier07685: tasks 0-7: Killed
+srun: Terminating StepId=6121745.10
+srun: error: frontier07689: tasks 8-15: Killed
+engine=deva label=d8_default bench=phold-gauss nodes=2 procs=8 workers=14 nic=default window=1000 status=ok rc=0 wall=2.3 committed=55063483 executed=58074328 rolled_back=3010845 run_s=0.851012 M_ev_s=64.70
+engine=deva label=d8_near bench=phold-gauss nodes=2 procs=8 workers=14 nic=near window=1000 status=ok rc=0 wall=2.5 committed=55063483 executed=58015508 rolled_back=2952025 run_s=0.849166 M_ev_s=64.84
+engine=deva label=d16_uni bench=phold-gauss nodes=2 procs=16 workers=7 nic=default window=1000 status=ok rc=0 wall=1.9 committed=55063215 executed=56709923 rolled_back=1646708 run_s=0.592958 M_ev_s=92.86
+[14:27:44] GASNet device readback (d16_near):
+# cmd: srun --network=job_vni --kill-on-bad-exit=1 --wait=30 -J dv_d16_near -N 2 -n 16 --ntasks-per-node=8 -c 7 --cpu-bind=cores -m block:block /ccs/proj/csc710/rrao/pads27/deva/bin/ofi-cxi/phold-gauss-p16w7 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=2000 --end-time=256000 --rng=clcg4
+*** INFO (proc 15): Detected the following provider and device pair(s)
+        cxi              cxi0             distance ranking 1
+*** INFO (proc 4): Detected the following provider and device pair(s)
+        cxi              cxi3             distance ranking 1
+*** INFO (proc 2): Detected the following provider and device pair(s)
+        cxi              cxi1             distance ranking 1
+*** INFO (proc 5): Detected the following provider and device pair(s)
+        cxi              cxi3             distance ranking 1
+*** INFO (proc 6): Detected the following provider and device pair(s)
+        cxi              cxi0             distance ranking 1
+*** INFO (proc 0): Detected the following provider and device pair(s)
+        cxi              cxi2             distance ranking 1
+*** INFO (proc 8): Detected the following provider and device pair(s)
+        cxi              cxi2             distance ranking 1
+*** INFO (proc 9): Detected the following provider and device pair(s)
+        cxi              cxi2             distance ranking 1
+*** INFO (proc 10): Detected the following provider and device pair(s)
+        cxi              cxi1             distance ranking 1
+*** INFO (proc 12): Detected the following provider and device pair(s)
+[14:27:44] PREFLIGHT B DONE
