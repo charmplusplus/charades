@@ -1087,7 +1087,7 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
 ### §306 · Stage B part 2 on Anvil: each engine's window grid at 2 nodes, Devastator also at 32 × 3, and ROSS under `mpiexec` (design, 2026-12-09; written before any runs)
 
 > **Status: design.** MACHINES.md section 9, stage B, second part, at the layouts Ritvik chose after part 1 (§304, option (a)).
-> - **Job script:** `scripts/anvil/stageB2.sh`, one 2-node job on `wide`, at most 1 h 45 min.
+> - **Job script:** `scripts/anvil/stageB2.sh` (md5 769b78a1), one 2-node job on `wide`, at most 1 h 45 min. Its dry run passed on Anvil; **submitted as 22631836** on 2026-12-09 at 16:47 EST (`sbatch --test-only` projected a 17:06 start).
 > - **Checked on the Mac:** the preflight checks and the timing loop's 73 runs per rep, with every run stubbed (`bash -n` and a stub harness); `check_job_script.sh` passes.
 
 **Layouts:**
