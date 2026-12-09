@@ -78,7 +78,8 @@ command.
 
 ### Anvil
 
-- **Stage:** A. Builds done (job 22616018, 2026-12-08); the gate (section 8) submitted as **22625646** on 2026-12-09 (2 whole `debug` nodes; design and predictions in results §298).
+- **Stage:** A. Builds done (job 22616018, 2026-12-08); the gate (section 8) submitted as 22625646 on `debug` on 2026-12-09, then moved to `wide` as **22626665** (2 whole nodes; design and predictions in results §298). `debug` projected a start on Dec 12 and `wholenode` on Dec 11; `wide` (no minimum node count, same priority settings) projected 19:16 EST the same day.
+- **Outage: Anvil is down from 2027-01-08 16:00 to 2027-01-15 16:00 EST** (reservation `Jan08Outage`: every compute and login node). Finish all Anvil runs and copy their data to the Mac before Jan 8.
 - **Access:** works from the Mac with key auth (`ssh anvil`, an alias in the Mac's `~/.ssh/config` for anvil.rcac.purdue.edu; user x-rrao).
 - **Sources:** cloned into `/anvil/scratch/x-rrao/pads27/` by `scripts/anvil/clone_stageA.sh`. Every commit matches section 4; the GASNet-EX 2025.8.0 tarball is in `downloads/`.
 - **Build job:** `scripts/anvil/build_stageA.sh` (runtime, Charades r6, ROSS with mvapich2 2.3.6, Devastator ibv p2w63 and p4w63; gcc 11.2.0), on `debug` with 32 cores. Log in `pads27/logs/build_<job>.out`, step logs beside it.
@@ -99,9 +100,9 @@ command.
   - `charades-r5` is the same.
 
   `build_stageA.sh` writes these flags from the template on every run and checks them.
-- **SUs used by this work:** about 4 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores), plus at most 384 for 22625646.
+- **SUs used by this work:** about 4 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores), plus at most 384 for 22626665 (22625646 was cancelled before it started).
 - **Gate scripts:** `scripts/anvil/env.sh` (Charades: LCI ibv, 64 KB packets, modules), `run_deva.sh` (GASNet ibv, `srun --mpi=pmi2`, `GASNET_IBV_SPAWNER=pmi`) and `gate_stageA.sh`, copied with `scripts/stampede3/ctl_sweep.sh` and `tests/test.py` into `pads27/scripts/` (Anvil has no clone of main; the gate logs each file's md5).
-- **Next:** read `pads27/logs/gate_22625646.out`; write the results section; on a pass, stage B (calibration) design.
+- **Next:** read `pads27/logs/gate_22626665.out`; write the results section; on a pass, stage B (calibration) design.
 
 ### Frontier
 
