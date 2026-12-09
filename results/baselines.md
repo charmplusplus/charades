@@ -81,7 +81,8 @@ ROSS optimistic, batch 16 / GVT interval 64, A0's run length (end time 512,000; 
 >   - Traffic at 4 × 11 exited at start with `traffic: 5888 intersections not divisible by 88 ranks`. Devastator's traffic port requires the grid to divide by the rank count (`bench/traffic.cxx`, line 344). F5's 2-node grid (64 × 92) divides by 92 ranks, but not by 88, 84 or 80. I had assumed traffic's partition need not divide, as dragonfly's does.
 >   - **Design change:** traffic keeps 64 intersections per rank in every layout (`--num-y` = the rank count: 92 / 88 / 84 / 80), the same weak-scaling rule as PHOLD. 2 × 23 keeps F5's 2-node grid and count. Only dragonfly must now commit one count across layouts.
 >   - The other benches' size rules, read from the sources: phold-gauss needs `--num-lps` divisible by the ranks (the job passes LPs per rank instead); dragonfly needs at least as many routers as ranks (1,365 against at most 92).
->   - **Before resubmitting:** the fake `srun` now applies those three rules (it rejects the old traffic arguments with the same message), and the whole fixed job (preflight, probe, 360 runs, summary) passed against it. `run_phold.sh`'s output is now read to the end, so its "broken pipe" messages are gone. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
+>   - **Before resubmitting:** the fake `srun` now applies those three rules (it rejects the old traffic arguments with the same message), and the whole fixed job (preflight, probe, 360 runs, summary) passed against it. `run_phold.sh`'s output is now read to the end, so its "broken pipe" messages are gone.
+> - **Resubmitted as 3811180** (md5 d22c208a) on 2026-12-09 at 16:05 CST. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
 > - **Output on `$SCRATCH`** (`/scratch/09863/rrao/charades-runs/dl305/`). The binaries and `run_phold.sh` are copied there before any run, so the runs read nothing from `$WORK`.
 
 **Why.**
