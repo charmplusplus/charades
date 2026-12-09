@@ -1,0 +1,28 @@
+[17:11:47] job 6123739 group c; nodes frontier[08996,09040]; out /lustre/orion/csc710/proj-shared/rrao/pads27/B2c_6123739
+[17:11:47] repo 4ee428d §295: stage B part 2b on Frontier, results (ROSS's g
+probe r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       6.12s
+engine=charades tag=probe status=ok committed=440561386 M_ev_s=105.35 exec_s=4.18 mean_window=400
+[17:11:54] PROBE 105.35 M ev/s (stop below 96.4)
+engine=ross tag=dw7500_r1 status=ok rc=0 wall=491.9 committed=982861907 M_ev_s=2.02 efficiency=53.82 run_s=485.5889
+engine=ross tag=dw10000_r1 status=ok rc=0 wall=459.3 committed=982861907 M_ev_s=2.17 efficiency=47.66 run_s=453.1927
+engine=ross tag=dw20000_r1 status=ok rc=0 wall=458.0 committed=982861907 M_ev_s=2.17 efficiency=47.29 run_s=451.9048
+engine=ross tag=dopt_r1 status=ok rc=0 wall=461.4 committed=982861907 M_ev_s=2.16 efficiency=47.30 run_s=454.9205
+[17:43:04] REP 1 DONE
+engine=ross tag=dopt_r2 status=ok rc=0 wall=461.1 committed=982861907 M_ev_s=2.16 efficiency=47.35 run_s=455.0820
+engine=ross tag=dw20000_r2 status=ok rc=0 wall=459.1 committed=982861907 M_ev_s=2.17 efficiency=47.31 run_s=452.8990
+engine=ross tag=dw10000_r2 status=ok rc=0 wall=461.0 committed=982861907 M_ev_s=2.16 efficiency=47.66 run_s=454.8997
+engine=ross tag=dw7500_r2 status=ok rc=0 wall=495.7 committed=982861907 M_ev_s=2.01 efficiency=53.78 run_s=489.6214
+[18:14:21] REP 2 DONE
+[18:14:21] counts per workload (each must hold one value):
+  g: 
+  u: 
+  d:       8 committed=982861907 
+[18:14:21] median M ev/s per workload and arm (higher is better; of 2 reps, their mean):
+  dopt: 2.16 2.16  median 2.160
+  dw10000: 2.16 2.17  median 2.165
+  dw20000: 2.17 2.17  median 2.170
+  dw7500: 2.01 2.02  median 2.015
+JobID                                        NodeList    Elapsed 
+------------ ---------------------------------------- ---------- 
+6123739                         frontier[08996,09040]   01:02:37 
+[18:14:21] B2 c DONE

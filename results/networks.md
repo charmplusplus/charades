@@ -12,10 +12,10 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 292 | 2026-12-08 | design; results in 293 (group a), 295 (group b) | Stage B part 2 on Frontier: each engine's window grid at 2 nodes |
 | 293 | 2026-12-08 | current | Stage B part 2a on Frontier, results: Charades' best fixed W is 300 on PHOLD and 10,000 on dragonfly, Devas… |
 | 295 | 2026-12-08 | current | Stage B part 2b on Frontier, results: ROSS's best PHOLD setting is optimistic without a window (W 2,000 lev… |
-| 296 | 2026-12-08 | design | Stage B part 2c on Frontier: ROSS's dragonfly window grid widened |
+| 296 | 2026-12-08 | design; results in 299 | Stage B part 2c on Frontier: ROSS's dragonfly window grid widened |
 | 297 | 2026-12-08 | design | Stage C on Frontier: the series at 1–64 nodes |
 | 298 | 2026-12-09 | design | Anvil stage A: builds and the gate |
-| 299 | 2026-12-09 | current | Stage B part 2c on Frontier, results: ROSS's dragonfly grid widened |
+| 299 | 2026-12-09 | current | Stage B part 2c on Frontier, results: above W 7,500 ROSS's dragonfly window stops binding; W 10,000, W 20,0… |
 
 ## Current
 
@@ -460,7 +460,7 @@ Part 2's window grids decide the Frontier values.
 
 **ROSS's settings for stage C** (§292's rule):
 - **PHOLD:** optimistic without a window (batch 16, GVT interval 64; ROSS-early with 64 read buffers). Conservative is below 0.9 of it on both workloads, so stage C drops it. W 2,000 is level with no window here and adds nothing at 2 nodes.
-- **Dragonfly:** decided by §296.
+- **Dragonfly:** decided by §296's job: W 20,000 and 10,000 (§299).
 
 ### §296 · Stage B part 2c on Frontier: ROSS's dragonfly window grid widened (design, 2026-12-08; written before any runs)
 
@@ -488,10 +488,10 @@ Part 2's window grids decide the Frontier values.
 
 ### §297 · Stage C on Frontier: the series at 1–64 nodes (design, 2026-12-08; written before any runs)
 
-> **Status: design.** MACHINES.md section 9, stage C. Nothing has run; Ritvik approves before the first job.
+> **Status: design, approved by Ritvik on 2026-12-09:** the side-by-side layout and the rep counts as below, with builds and a pre-test at a smaller size before the 64-node jobs. MACHINES.md section 9, stage C.
 > - **Scripts:** `scripts/frontier/build_stageC.sh` (Devastator binaries) and `scripts/frontier/stageC.sh <job>`, both to be written after approval.
 > - **Settings from stage B:** 8 × 7 per node, the default NIC, LCI's pool of 16,384 (§291); window grids from §293, §295 and §296; ROSS per §289's option (b).
-> - **Open:** ROSS's two dragonfly settings come from §296's job (6123739, running).
+> - **ROSS's two dragonfly settings:** W 20,000 and 10,000 (§299).
 
 **What it answers** (MACHINES.md section 1): whether Charades' leads over Devastator and ROSS, and their growth with node count, hold on Slingshot. The comparison is Stampede3's F1 and F5 tables in `RESULTS.md`, which do not change.
 
@@ -507,14 +507,15 @@ Part 2's window grids decide the Frontier values.
 | job | workloads | phase 1 (1–32 nodes) | phase 2 (64 nodes) | estimate |
 |---|---|---|---|---|
 | build | Devastator `phold-gauss` and `dragonfly` at p8, p32, p64, p128, p256 and p512 (workers 7) | — | — | 1 node, about 10 min |
+| Cpre16 | all five, short runs, in a 16-node job: 8, 4, 2 and 1 nodes side by side, then 16 alone | each arm once | — | 20–30 min, 5–8 node-hours |
 | Cpre | all five, short runs | each arm once | the same, only if phase 1 passed | 20–30 min, 21–32 node-hours |
 | Cp1 | σ 2,000, uniform | 5 reps | 5 reps | 60–80 min, 64–85 node-hours |
 | Cp2 | σ 100, lookahead 10 σ 2,000 | 5 reps | 5 reps | 80–100 min, 85–107 node-hours |
 | Cd | dragonfly | 5 reps | — | 75–110 min, 80–117 node-hours |
 | Cd64 | dragonfly | — | 5 reps | 45–85 min, 48–91 node-hours |
 
-- **Total:** about 300–430 node-hours for stage C, against the 2,000 cap (6.10 used through §295, plus §296's job).
-- **Order:** build, then Cpre, then Cp1, each after the one before has been read.
+- **Total:** about 305–440 node-hours for stage C, against the 2,000 cap (8.19 used through §299).
+- **Order:** build, then Cpre16, then Cpre, then Cp1, each after the one before has been read (Ritvik, 2026-12-09: builds and a pre-test before the larger counts).
   - Cp1 verifies the timing script. Cp2, Cd and Cd64 may then be queued together, Cd64 after Cd (`--dependency=afterok`).
   - Cd writes ROSS's dragonfly setting for 64 nodes to a file. Cd64 reads it and exits if it is missing.
 
@@ -554,7 +555,8 @@ Part 2's window grids decide the Frontier values.
 - on nodes 1–2: stop below 96.4 M ev/s (§291);
 - on all 64 nodes: Cpre records the reference, and later jobs stop below 0.90 of it.
 
-**Preflight (Cpre):**
+**Preflight (Cpre16, then Cpre):**
+- **Cpre16** runs the same script in a 16-node job first: streams of 8, 4, 2 and 1 nodes side by side, then 16 alone. Cpre follows only if Cpre16 passes.
 - **Phase 1:** each arm of the table once per workload, at 1, 2, 4, 8, 16 and 32 nodes side by side. Runs are a quarter of the end time: PHOLD 512,000, lookahead 10 128,000, dragonfly 77,500,000 ps.
 - **Phase 2:** the same at 64 nodes, only if phase 1 had no failure. With phase 1 this is section 7.4's ramp for Charades' first runs at 8 processes per node beyond 2 nodes.
 - **It passes if:**
@@ -588,7 +590,7 @@ Part 2's window grids decide the Frontier values.
    - at least 8 on every PHOLD workload and at least 30 on dragonfly, at every count from 2 nodes;
    - at 1 node, 2–7 on every workload (Stampede3 at 1 node: 2.73–4.89 on these PHOLD workloads, 3.11 on dragonfly).
 10. ROSS's best 1-node arm on every PHOLD workload is a stock ROSS arm (1 read buffer), 5–15% ahead of ROSS-early's best.
-11. Stage C costs 300–430 node-hours.
+11. Stage C costs 305–440 node-hours (300–430 before Cpre16 was added on 2026-12-09).
 
 **Decision rules:**
 - **Cpre fails:** diagnose and report to Ritvik before any timing job.
@@ -640,6 +642,35 @@ Part 2's window grids decide the Frontier values.
 
 **If it fails:** the job stops at the failing step. I diagnose before any resubmission, and record what happened in the results section.
 
-### §299 · Stage B part 2c on Frontier, results: ROSS's dragonfly grid widened (2026-12-09; stub, being written)
+### §299 · Stage B part 2c on Frontier, results: above W 7,500 ROSS's dragonfly window stops binding; W 10,000, W 20,000 and no window run level at 2.16–2.17 M ev/s, 1.07–1.08× W 7,500, so stage C runs ROSS at W 10,000 and 20,000 (2026-12-09; debug batch job 6123739, 2 nodes, frontier[08996,09040])
 
-> **Status: current.** Stub: this number is taken; the section follows.
+> **Status: current.** Results of §296.
+> - **Data:** `jobs/charades-data/frontier/6123739/`: the log, `results.txt` and `ross_stats.txt` (ROSS's own counters for each run). 1 h 2 min 37 s, 2.09 node-hours.
+> - **Stage C's ROSS dragonfly settings** (§296's rule): W 20,000 and W 10,000 at 1–32 nodes; at 64 nodes the better of the two at 32 (§297).
+
+**Probe:** 105.35 M ev/s (stop below 96.4).
+
+**Counts:** 982,861,907 in all 8 runs. No arm stalled.
+
+**Rates** (stock ROSS, 1 read buffer, software matching, optimistic batch 2 / GVT interval 64; M ev/s, mean of 2 reps; higher is better; best in bold):
+
+| arm | M ev/s | ÷ W 7,500 in this job | efficiency | GVT rounds | events per PE per round | ms per round |
+|---|---|---|---|---|---|---|
+| W 7,500 | 2.015 | 1 | 53.8% | 107,928 | 118.9 | 4.52 |
+| W 10,000 | 2.165 | 1.074 | 47.7% | 105,088 | 127.2 | 4.32 |
+| W 20,000 | **2.170** | 1.077 | 47.3% | 104,743 | 127.9 | 4.32 |
+| no window | 2.160 | 1.072 | 47.3% | 104,712 | 128.0 | 4.35 |
+
+- **The window stops binding above W 7,500.** From W 10,000 up, each PE processes 127–128 events per GVT round, the batch × GVT interval of 128. The three arms run within 0.5% of each other, as on Stampede3, where 10,000 and above ran like no window (§223).
+- **Their gain over W 7,500 is twice what the round count explains.** Rounds fall 3% (107,900 → 104,700), and each round costs 4% less (4.52 → 4.32 ms). §295 expected at most about 7% fewer rounds, which held, and took the cost per round as fixed, which did not.
+- **W 7,500 ran 3.1% slower than in §295** (2.015 against 2.08) with the same rounds (107,928 against 107,901), at 4.52 ms per round against 4.38. So the cost per round changes between allocations. The Charades probe went the other way: 105.35 here, 102.57 in §295.
+- **Best of every arm tried at 2 nodes:** W 5,000 counts as 0.841 × 2.015 = 1.69 (§296's rule), so W 20,000 and W 10,000 are the best two. They are level with no window.
+
+**Predictions checked** (§296):
+1. Half right. Efficiency fell to 47.3–47.7% (at most 54% predicted), but the wider windows ran at 1.072–1.077 of W 7,500, above the 0.90–1.05 predicted.
+2. Right: W 20,000 and no window are within 0.5%.
+3. Wrong: the best is W 20,000. W 10,000 and no window are within 0.3% of it.
+4. Wrong: W 7,500 ran 3.1% below §295's rate (within 2% predicted).
+5. Right: one count in every run.
+
+**Charades ÷ ROSS on dragonfly at 2 nodes** (across jobs: Charades' controller 97.58 M ev/s, §293; higher is better for Charades): 45.0 against ROSS at W 20,000. §295's provisional 46.9 used W 7,500. Stampede3 at 2 nodes: 2.93.

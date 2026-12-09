@@ -1,0 +1,9 @@
+engine=charades tag=probe status=ok committed=440561386 M_ev_s=105.35 exec_s=4.18 mean_window=400
+engine=ross tag=dw7500_r1 status=ok rc=0 wall=491.9 committed=982861907 M_ev_s=2.02 efficiency=53.82 run_s=485.5889
+engine=ross tag=dw10000_r1 status=ok rc=0 wall=459.3 committed=982861907 M_ev_s=2.17 efficiency=47.66 run_s=453.1927
+engine=ross tag=dw20000_r1 status=ok rc=0 wall=458.0 committed=982861907 M_ev_s=2.17 efficiency=47.29 run_s=451.9048
+engine=ross tag=dopt_r1 status=ok rc=0 wall=461.4 committed=982861907 M_ev_s=2.16 efficiency=47.30 run_s=454.9205
+engine=ross tag=dopt_r2 status=ok rc=0 wall=461.1 committed=982861907 M_ev_s=2.16 efficiency=47.35 run_s=455.0820
+engine=ross tag=dw20000_r2 status=ok rc=0 wall=459.1 committed=982861907 M_ev_s=2.17 efficiency=47.31 run_s=452.8990
+engine=ross tag=dw10000_r2 status=ok rc=0 wall=461.0 committed=982861907 M_ev_s=2.16 efficiency=47.66 run_s=454.8997
+engine=ross tag=dw7500_r2 status=ok rc=0 wall=495.7 committed=982861907 M_ev_s=2.01 efficiency=53.78 run_s=489.6214

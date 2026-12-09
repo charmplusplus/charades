@@ -1,0 +1,9 @@
+# ROSS statistics per run, job 6123739 (from each run's ROSS output); ms_per_gvt = run_s / GVT computations
+dopt_r1 processed=1500865896 rolled_back=518003989 efficiency=47.30 gvt=104727 allreduce=315055 run_s=454.9205 ms_per_gvt=4.34 ev_per_pe_round=128.0
+dopt_r2 processed=1500374539 rolled_back=517512632 efficiency=47.35 gvt=104697 allreduce=314926 run_s=455.0820 ms_per_gvt=4.35 ev_per_pe_round=128.0
+dw10000_r1 processed=1497298337 rolled_back=514436430 efficiency=47.66 gvt=105087 allreduce=316021 run_s=453.1927 ms_per_gvt=4.31 ev_per_pe_round=127.2
+dw10000_r2 processed=1497274773 rolled_back=514412866 efficiency=47.66 gvt=105088 allreduce=316074 run_s=454.8997 ms_per_gvt=4.33 ev_per_pe_round=127.2
+dw20000_r1 processed=1500955370 rolled_back=518093463 efficiency=47.29 gvt=104748 allreduce=315035 run_s=451.9048 ms_per_gvt=4.31 ev_per_pe_round=127.9
+dw20000_r2 processed=1500764688 rolled_back=517902781 efficiency=47.31 gvt=104737 allreduce=315059 run_s=452.8990 ms_per_gvt=4.32 ev_per_pe_round=127.9
+dw7500_r1 processed=1436724752 rolled_back=453862845 efficiency=53.82 gvt=107930 allreduce=324353 run_s=485.5889 ms_per_gvt=4.50 ev_per_pe_round=118.9
+dw7500_r2 processed=1437134993 rolled_back=454273086 efficiency=53.78 gvt=107926 allreduce=324318 run_s=489.6214 ms_per_gvt=4.54 ev_per_pe_round=118.9
