@@ -925,4 +925,74 @@ The one-process runs used 1 node (126 PEs).
 
 ### §303 · Stage B part 1 on Anvil: each engine's process layout at 2 nodes (design, 2026-12-09; written before any runs)
 
-> **Status: stub.** Number taken; the design follows.
+> **Status: design.** MACHINES.md section 9, stage B, first part; the window grids follow in a second job.
+> - **Job script:** `scripts/anvil/stageB1.sh`, one 2-node job on `wide`, at most 1.5 h. `sbatch --test-only` at 13:09 EST projected 13:25 on `wide`, Dec 11 on `wholenode` and Dec 12 on `debug`.
+> - **Build, preflight and probe are steps inside the job,** each stopping it on failure. A separate preflight job would wait in the queue a second time.
+> - **ROSS** is not in this job: its ranks per node follow the chosen layout.
+> - **Change from the gate:** `run_deva.sh` sets `GASNET_PHYSMEM_MAX='167 GB'`, the value the probe found, so GASNet skips its 72 s probe of pinnable memory (§302).
+
+**Layouts** (processes per node × PEs per process; one core per process left free, where Devastator puts its extra thread):
+
+| layout | Charades `+pemap` | `+lci_ndevices` | Devastator | PEs per node | PHOLD LPs at 2 nodes |
+|---|---|---|---|---|---|
+| 2 × 63 | 1-63,65-127 | 63 | `p4w63`, `-c 64` | 126 | 32,256 |
+| 4 × 31 | 1-31,33-63,65-95,97-127 | 31 | `p8w31`, `-c 32` | 124 | 31,744 |
+| 8 × 15 | 1-15,17-31,…,113-127 | 15 | `p16w15`, `-c 16` | 120 | 30,720 |
+| 16 × 7 | 1-7,9-15,…,121-127 | 7 | `p32w7`, `-c 8` | 112 | 28,672 |
+
+- **What each layout is:**
+  - 2 × 63: one process per socket, the gate's layout, like Stampede3's 2 × 23.
+  - 8 × 15: one process per NUMA domain (8 domains of 16 cores).
+  - 16 × 7: one process per L3 cache. An EPYC 7763 socket has 8 core complexes of 8 cores, each with its own L3. This is the shape that won on Frontier (8 × 7, §291).
+- **Why 128 LPs per PE, not one LP count for all layouts:**
+  - Charades places chares of 16 LPs, so 32,256 LPs over 248 or 240 PEs would give some PEs a chare more than others, up to 1.11× the mean. Devastator takes LPs per worker.
+  - At 128 per PE every PE carries the same load, and the 2-node rate measures what the nodes deliver with the cores each layout uses. Stage C also runs 128 per PE.
+  - So the PHOLD counts differ by layout, and the two engines must agree at each layout.
+- **Dragonfly's size is set by its shape** (a = 22, h = 8: 3,894 routers), so every layout simulates the same network. Routers per PE run from 15.45 (126 PEs per node) to 17.38 (112).
+
+**Workloads and windows:** the gate's sizes, each engine at one fixed window, Stampede3's best (as the gate and Frontier's §290):
+- σ 2,000 PHOLD: Charades htram PP 512, W 400; Devastator W 1,000.
+- Uniform PHOLD: Charades padded local 1 (PP 512, `--agg-pp-local=1 --agg-pp-pad=1`), W 400; Devastator `--sigma=0 --remote=1.0`, W 1,000.
+- Dragonfly (a = 22, h = 8, p = 4): Charades WPs 512 and direct sends, W 10,000, buckets of 1,000 ps; Devastator W 20,000. Direct sends are an arm at every layout because they beat htram at the gate (0.71×, §302).
+
+**Steps** (the job stops at the first failure):
+0. **Devastator binaries** `p8w31`, `p16w15` and `p32w7` (phold-gauss and dragonfly), built on the batch node by `build_stageA.sh`'s `deva` step.
+1. **Preflight:** for every layout and workload, one short run per engine (PHOLD to 64,000, dragonfly to 31,000,000 ps), 24 runs. Each must:
+   - finish;
+   - for Charades, print the launched process count;
+   - commit the same count in both engines;
+   - for Devastator, not probe pinnable memory.
+2. **Probe:** Charades σ 2,000 htram W 400 at 2 × 63. The job stops below 166.3 M ev/s (0.90 of the gate's 184.8), or on a count other than 991,333,099.
+3. **Timing runs:** 3 reps of 28 runs each (8 per PHOLD workload, 12 on dragonfly). Engines and layouts are interleaved, in reverse order in rep 2. No diagnostics.
+
+**Predictions** (written before any run):
+1. **Devastator's startup:**
+   - no probe, and under 15 s per run outside the simulation (73–81 s in the gate);
+   - its σ 2,000 rate at 2 × 63 within ±5% of the gate's 91.4 M ev/s, since the setting only skips the probe.
+2. **Counts:**
+   - at 2 × 63, σ 2,000 commits the gate's 991,333,099;
+   - at each layout, σ 2,000 and uniform commit one count each, across both engines;
+   - dragonfly commits 2,201,339,892 in every run.
+3. **Charades on PHOLD:** more processes per node are faster, up to 8 × 15.
+   - 8 × 15 runs at 1.05–1.20× 2 × 63 on σ 2,000 and uniform.
+   - 16 × 7 runs at 0.90–1.05× 8 × 15.
+   - Why: a 63-PE process spans four NUMA domains, and its shared structures (Reconverse's memory pools, htram's per-process buffers) cross them. On Frontier, 4 × 14 ran up to 16% slower than 8 × 7 (§291). 16 × 7 has 7% fewer PEs than 8 × 15.
+4. **Devastator on PHOLD:** 8 × 15 or 16 × 7 is best, at 1.2–1.6× its 2 × 63 rate. On Frontier, `p8w14` ran up to 40% below `p16w7` (§291). Devastator's paper ran 8 processes per node on Perlmutter, whose nodes have the same CPUs as Anvil's.
+5. **Dragonfly, Charades:**
+   - direct sends are faster than htram at 2 × 63 (htram ÷ direct 0.6–0.9; the gate's was 0.71);
+   - htram gains in smaller processes: htram ÷ direct 0.85–1.25 at 8 × 15 (Frontier at 8 × 7: 1.22, §293).
+6. **Charades ÷ Devastator,** each at its best layout, at these windows (not final; higher is better for Charades): 1.2–1.8 on σ 2,000 and uniform, 1.5–3.0 on dragonfly. The gate's, at 2 × 63: 2.02 and 2.86.
+7. **Cost:** 35–55 min, 150–235 SUs; at most 384.
+
+**Decision rules** (as in §290):
+- **Layout:** each engine takes the layout with the best geometric mean, over the three workloads, of its median rate ÷ the best median on that workload.
+  - For Charades on dragonfly, the better of htram and direct sends at each layout counts.
+  - Within 2% of each other, the layout with more PEs per node wins, since it simulates more LPs per node.
+- **If the engines choose layouts with different PE counts,** their PHOLD models differ in size at every node count (128 LPs per PE). Ritvik then decides between:
+  - (a) each engine at its own layout, with LP counts that differ;
+  - (b) both at one layout: the one that loses least, summed over both engines.
+- **Probe's reference rate:** the median of the three Charades σ 2,000 runs at its chosen layout. Later jobs probe at that layout and stop below 0.90 of it.
+- **ROSS** runs as many ranks per node as the chosen layout has PEs.
+- **Aggregation on dragonfly:** if direct sends win at Charades' chosen layout, part 2's grid runs them at every W.
+
+**If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened in the results section.

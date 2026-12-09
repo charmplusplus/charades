@@ -107,7 +107,8 @@ command.
   `build_stageA.sh` writes these flags from the template on every run and checks them.
 - **SUs used by this work:** about 58 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores; 22626665: 12 min 37 s × 256 cores = 53.8). `mybalance` on 2026-12-09: asc050025 has 43,965.9 left.
 - **Gate scripts:** `scripts/anvil/env.sh` (Charades: LCI ibv, 64 KB packets, modules), `run_deva.sh` (GASNet ibv, `srun --mpi=pmi2`, `GASNET_IBV_SPAWNER=pmi`) and `gate_stageA.sh`, copied with `scripts/stampede3/ctl_sweep.sh` and `tests/test.py` into `pads27/scripts/` (Anvil has no clone of main; the gate logs each file's md5).
-- **Next:** stage B design (section 9) as a new results section: per-node layouts 2 × 63, 4 × 31, 8 × 15 for Charades and Devastator; the window grids; aggregation on and off on dragonfly (off was 1.41× faster at the gate's W); ROSS under `mpiexec`.
+- **Next:** stage B part 1 (results §303, `scripts/anvil/stageB1.sh`): layouts 2 × 63, 4 × 31, 8 × 15 and 16 × 7 for Charades and Devastator at 2 nodes. Then part 2, the window grids at the chosen layout, with ROSS under `mpiexec`.
+- **Devastator's startup:** `run_deva.sh` sets `GASNET_PHYSMEM_MAX='167 GB'`. Without it, GASNet's ibv conduit spends 72 s per run probing pinnable memory (§302).
 
 ### Frontier
 

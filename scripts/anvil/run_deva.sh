@@ -43,11 +43,16 @@ out=$RUNS/$LABEL.out
 unset LCI_ATTR_BACKEND LCI_ATTR_OFI_PROVIDER_NAME LCI_ATTR_PACKET_SIZE LCI_ATTR_NPACKETS FI_PROVIDER
 unset SLURM_CPU_BIND SRUN_CPU_BIND SLURM_CPUS_PER_TASK
 export GASNET_BACKTRACE=1 GASNET_IBV_SPAWNER=pmi
+# Without it, the ibv conduit probes the pinnable memory at every start: 72 s
+# on Anvil's nodes, which yielded 167 GB (results section 302). GASNet's
+# README ("Slow PHYSMEM probe at start-up") gives this setting to skip the
+# probe; only startup changes.
+export GASNET_PHYSMEM_MAX="${GASNET_PHYSMEM_MAX:-167 GB}"
 [ -n "${WINDOW:-}" ] && export deva_static_look_dt=$WINDOW || unset deva_static_look_dt
 SRUN=(srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_$LABEL -N $N -n $P --ntasks-per-node=$ppn
       -c $C --cpu-bind=cores -m block:block)
 {
-  echo "# $(date '+%F %T') job $SLURM_JOB_ID on $(hostname -s); $bench: $P procs x $W workers on $N nodes, -c $C; window ${deva_static_look_dt:-adaptive}"
+  echo "# $(date '+%F %T') job $SLURM_JOB_ID on $(hostname -s); $bench: $P procs x $W workers on $N nodes, -c $C; window ${deva_static_look_dt:-adaptive}; GASNET_PHYSMEM_MAX=$GASNET_PHYSMEM_MAX"
   if [ "${AFFINITY:-0}" = 1 ]; then
     "${SRUN[@]/#dv_$LABEL/aff_$LABEL}" bash -c 'echo "# affinity $(hostname -s) task $SLURM_PROCID: $(taskset -cp $$ | cut -d: -f2)"' 2>&1 | sort -t' ' -k5n
   fi
