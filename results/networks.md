@@ -736,7 +736,7 @@ Part 2's window grids decide the Frontier values.
 - **Two redundant ROSS arms are dropped:**
   - on σ 100 from 2 nodes on, ROSS runs conservative only; optimistic stays at 1 node;
   - on dragonfly it runs W 20,000 only, so Cd64 no longer takes a setting from Cd.
-  - Both stand only if Cpre shows the same at 32 and 64 nodes: optimistic below 0.5 of conservative, and the two windows within 3%.
+  - Ritvik approved both drops on 2026-12-09. Cpre still checks them at 32 and 64 nodes (optimistic below 0.5 of conservative, the two windows within 3%), and a contrary result goes back to him.
 - **The jobs are rebalanced:** p1 runs σ 2,000, uniform and σ 100; p2 runs lookahead 10.
 - **Time guard:** each rep's need now adds its Charades and Devastator part and, in reps 1–3 only, its ROSS part. Reps 4 and 5 have no ROSS and are no longer judged by reps 1–3.
 - **Projected lengths** (these runs scaled to full length, before Cpre's 32- and 64-node times): p1 about 75 min, p2 about 62, Cd about 60, Cd64 about 70; each under 100. Stage C's estimate stays within §297's 305–440 node-hours.
