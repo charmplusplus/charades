@@ -76,7 +76,12 @@ ROSS optimistic, batch 16 / GVT interval 64, A0's run length (end time 512,000; 
 >   - Fix: the binaries are staged in `$OUT/bin/ofi-psm2/`. Also, an empty argument array is now expanded in a form that works under `set -u` in any bash.
 >   - Before resubmitting, the preflight, probe, timing loop (360 runs) and summary ran on the Mac against a fake `srun` and placeholder binaries, with the real `run_phold.sh`. Everything passed.
 >   - The rerun finds the new binaries and skips the build.
-> - **Resubmitted as 3811157** (md5 7dde156b) on 2026-12-09 at 16:00 CST. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
+> - **Resubmitted as 3811157** (md5 7dde156b) on 2026-12-09 at 16:00 CST. **It FAILED after 39 s (my design error), in the preflight.**
+>   - What worked: 2 × 23 ran σ 2,000, dragonfly and traffic; 4 × 11 ran σ 2,000 and dragonfly. The CPU lists show one process per socket at 2 × 23.
+>   - Traffic at 4 × 11 exited at start with `traffic: 5888 intersections not divisible by 88 ranks`. Devastator's traffic port requires the grid to divide by the rank count (`bench/traffic.cxx`, line 344). F5's 2-node grid (64 × 92) divides by 92 ranks, but not by 88, 84 or 80. I had assumed traffic's partition need not divide, as dragonfly's does.
+>   - **Design change:** traffic keeps 64 intersections per rank in every layout (`--num-y` = the rank count: 92 / 88 / 84 / 80), the same weak-scaling rule as PHOLD. 2 × 23 keeps F5's 2-node grid and count. Only dragonfly must now commit one count across layouts.
+>   - The other benches' size rules, read from the sources: phold-gauss needs `--num-lps` divisible by the ranks (the job passes LPs per rank instead); dragonfly needs at least as many routers as ranks (1,365 against at most 92).
+>   - **Before resubmitting:** the fake `srun` now applies those three rules (it rejects the old traffic arguments with the same message), and the whole fixed job (preflight, probe, 360 runs, summary) passed against it. `run_phold.sh`'s output is now read to the end, so its "broken pipe" messages are gone. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
 > - **Output on `$SCRATCH`** (`/scratch/09863/rrao/charades-runs/dl305/`). The binaries and `run_phold.sh` are copied there before any run, so the runs read nothing from `$WORK`.
 
 **Why.**
@@ -98,7 +103,7 @@ ROSS optimistic, batch 16 / GVT interval 64, A0's run length (end time 512,000; 
   - They must come from the source of the paper's binaries: the job stops if any source file is newer than the bench's 2 × 23 binary, apart from the other benches' sources.
   - Timestamps checked on 2026-12-09: engine sources 2026-10-21, `phold-gauss.cxx` 10-22, `traffic.cxx` and `dragonfly.cxx` 11-01; binaries `phold-gauss-p4w23` 10-25 and the application `p4w23` 11-01 13:48.
 - PHOLD keeps 128 LPs per worker, as Ritvik decided for Anvil (§304, (a)). So the PHOLD size follows the layout, and rates are per node.
-- Dragonfly (15, 6) and traffic (64 × 92) keep F5's 2-node sizes in every layout.
+- Dragonfly (15, 6) keeps F5's 2-node shape in every layout. Traffic keeps 64 intersections per rank, 64 × 92 at 2 × 23 as in F5 (changed after job 3811157; see the status notes).
 
 **Workloads and windows:** F1's eight PHOLD workloads and F5's dragonfly and traffic, each with F1's or F5's sizes, launch and window grid, and `--rng=clcg4`:
 - PHOLD: W 500 / 1,000 / 2,000; lookahead 10: W 100 / 200 / 400.
@@ -116,7 +121,7 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 1. **Build and counts.**
    - The nine binaries build, link libfabric, PSM2 and PMI2, and read nothing from `/work2`.
    - At 2 × 23 every workload commits F1's or F5's 2-node count: σ 100 361,890,620; σ 500 361,889,760; σ 1,000 361,892,642; σ 2,000 361,891,283; σ 4,000 361,889,243; uniform 361,891,305; lookahead 10 σ 500 453,283,257; lookahead 10 σ 2,000 453,282,851; dragonfly 763,505,232; traffic 1,131,048,282.
-   - Each PHOLD workload commits one count per layout. Dragonfly and traffic commit those counts in every layout.
+   - Each PHOLD workload and traffic commit one count per layout. Dragonfly commits its count in every layout. (Changed after job 3811157: traffic's grid follows the rank count.)
 2. **Control:** 2 × 23 at its best W is within ±7% of F1's or F5's 2-node median: 84.8 / 74.9 / 66.2 / 50.1 / 40.8 / 39.1 / 73.6 / 48.0 M ev/s (the eight PHOLD workloads, in order), dragonfly 62.6, traffic 114.4.
 3. **Smaller processes help Devastator much less here than on Anvil.**
    - Devastator's best layout ÷ 2 × 23, each at its best W: 1.00–1.25 on the remote-heavy workloads (σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000, dragonfly), and 0.90–1.10 on σ 100, σ 500, σ 1,000, lookahead 10 σ 500 and traffic.

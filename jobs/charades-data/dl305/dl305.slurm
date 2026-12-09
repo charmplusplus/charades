@@ -21,7 +21,8 @@
 #      with build_stampede3.sh on node 0, from the source the F1 binaries were
 #      built from; stage every binary and run_phold.sh on $SCRATCH
 #   1. preflight: per layout, short sigma 2,000, dragonfly and traffic runs;
-#      each finishes, and dragonfly and traffic commit one count across layouts
+#      each finishes, and dragonfly commits one count across layouts (traffic's
+#      grid follows the rank count: 64 intersections per rank)
 #   2. probe: sigma 2,000 at 2 x 23, W 1,000, full length; stop below 45.1 M
 #      ev/s (0.90 of F1's 2-node median, 50.1) or on a count other than F1's
 #   3. timing: 3 reps; layouts and windows in reverse order in rep 2; a rep
@@ -97,10 +98,12 @@ dph() { # tag workload ppn workers window end [affinity]
   local extra=(); spec $2
   [ "$REM" != 0 ] && extra=(--remote=$REM)
   ( export WINDOW=$5 RUNS=$OUT/deva LPS_PER_RANK=128 START=15 LOOKAHEAD=$LA MEAN=$MEAN SIGMA=$SIG END=$6 CAP=200 AFFINITY=${7:-0} LABEL=$1
-    bash $OUT/run_phold.sh $SB/phold-gauss-p$(($3 * N))w$4 $N --rng=clcg4 ${extra[@]+"${extra[@]}"} | head -1 | cut -c1-110 ); }
+    bash $OUT/run_phold.sh $SB/phold-gauss-p$(($3 * N))w$4 $N --rng=clcg4 ${extra[@]+"${extra[@]}"} | awk 'NR == 1' | cut -c1-110 ); }   # awk reads to the end: no broken pipe
 DF_GEN=300000 DF_END=310000000 TR_END=12000000 CAPX=300
-margs() { # model (F5's 2-node sizes; fixed across layouts)
-  if [ $1 = traffic ]; then echo "--num-x=64 --num-y=$((46 * N)) --total-cars=$((46 * N * 64 * 16)) --lookahead=100 --mean=1000 --trip-radius=3"
+margs() { # model ranks. Dragonfly: F5's 2-node shape in every layout. Traffic: 64
+  # intersections per rank (Devastator's port needs the grid to divide by the
+  # rank count), so num-y = ranks; at 2 x 23 that is F5's 2-node grid (64 x 92)
+  if [ $1 = traffic ]; then echo "--num-x=64 --num-y=$2 --total-cars=$(($2 * 64 * 16)) --lookahead=100 --mean=1000 --trip-radius=3"
   else echo "--routers-per-group=15 --global-channels=6 --terminals-per-router=4 --traffic=1 --routing=0 --arrive-rate=500 --gen-time=$DF_GEN"; fi; }
 dap() { # tag model ppn workers window end
   local f=$OUT/apps/$1.out t0 rc wall line st
@@ -108,7 +111,7 @@ dap() { # tag model ppn workers window end
     t0=$(date +%s.%N)
     timeout -s TERM $CAPX srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_$1 -N $N -n $(($3 * N)) \
       --ntasks-per-node=$3 -c $(($4 + 1)) --cpu-bind=cores -m block:block \
-      stdbuf -oL $SB/$2-p$(($3 * N))w$4 $(margs $2) --end-time=$6 --rng=clcg4 > $f 2>&1
+      stdbuf -oL $SB/$2-p$(($3 * N))w$4 $(margs $2 $(($3 * $4 * N))) --end-time=$6 --rng=clcg4 > $f 2>&1
     rc=$?; wall=$(printf %.1f "$(echo "$(date +%s.%N) - $t0" | bc)")
     line=$(grep -m1 -E '^(TRAFFIC|DRAGONFLY)_RESULT' $f)
     v() { tr ' ' '\n' <<< "$line" | sed -n "s/^$1=//p"; }
@@ -131,10 +134,8 @@ for lw in $LAYOUTS; do
   dap pf_tr_${p}x$w traffic $p $w 2000 1200000;     apok pf_tr_${p}x$w || { log "PREFLIGHT FAILED: traffic at $p x $w"; exit 1; }
   grep -h "^# affinity" $OUT/deva/pf_g2000_${p}x$w.out | head -$((p * N))
 done
-for m in df tr; do
-  k=$(grep -E "label=pf_${m}_" $OUT/apps/results.txt | grep -oE "committed=[0-9]+" | sort -u | wc -l)
-  [ $k = 1 ] || { log "PREFLIGHT FAILED: $m commits $k different counts across layouts"; exit 1; }
-done
+k=$(grep -E "label=pf_df_" $OUT/apps/results.txt | grep -oE "committed=[0-9]+" | sort -u | wc -l)
+[ $k = 1 ] || { log "PREFLIGHT FAILED: dragonfly commits $k different counts across layouts"; exit 1; }
 log "PREFLIGHT PASS"
 
 # ---- 2. probe
