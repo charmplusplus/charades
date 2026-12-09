@@ -842,3 +842,7 @@ Part 2's window grids decide the Frontier values.
 - Ritvik approved these changes on 2026-12-09, including the two not covered by §297's rules (Charades and Devastator caps of 240 s; Devastator W 5,000 on dragonfly).
 
 **Next:** Cp1 (`sbatch -N 64 scripts/frontier/stageC.sh p1`). When it has verified the timing script, Cp2, Cd and Cd64 are queued, with Cd64 after Cd.
+
+### §302 · Anvil stage A, results: the gate passed (2026-12-09; batch job 22626665, 2 nodes, a[683,687])
+
+> **Status: stub.** Number taken; the section follows.
