@@ -839,5 +839,6 @@ Part 2's window grids decide the Frontier values.
 - **Projected lengths at full length** (`projection.txt`): p1 87 min (93 node-hours), p2 80 (85), Cd 66 (70), Cd64 73 (78).
   - Stage C then totals about 380 node-hours with the pre jobs (Cpre16 8.80, Cpre 45.30, build 0.03), inside prediction 11's 305–440.
 - The pre jobs keep the arms and caps they ran with, so `stageC.sh pre` still reproduces this job.
+- Ritvik approved these changes on 2026-12-09, including the two not covered by §297's rules (Charades and Devastator caps of 240 s; Devastator W 5,000 on dragonfly).
 
 **Next:** Cp1 (`sbatch -N 64 scripts/frontier/stageC.sh p1`). When it has verified the timing script, Cp2, Cd and Cd64 are queued, with Cd64 after Cd.
