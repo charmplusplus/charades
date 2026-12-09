@@ -84,7 +84,7 @@ command.
 - **Build job:** `scripts/anvil/build_stageA.sh` (runtime, Charades r6, ROSS with mvapich2 2.3.6, Devastator ibv p2w63 and p4w63; gcc 11.2.0), on `debug` with 32 cores. Log in `pads27/logs/build_<job>.out`, step logs beside it.
   - **22609967 FAILED** after 94 s (2026-12-08, node a010). The runtime's CMake generate step stopped at LCI's vendored ucx: `C_STANDARD is set to invalid value '17'`. That needs CMake ≥ 3.21, and Anvil's only module is `cmake/3.20.0` (charm-notes `machines/anvil.md`, "LCI pin b5d9ea97"). The charades step then failed for lack of `charmxi`; ROSS and Devastator did not run.
   - **Fix:** a user-level pip CMake, `module load python/3.9.5; python3 -m pip install --user "cmake==3.28.*"` (installed for x-rrao 2026-12-08: 3.28.4 in `~/.local/bin`). The script now puts it first on `PATH` and stops if CMake is older than 3.21.
-  - The failed tree was renamed to `charm-pads/reconverse-linux-x86_64.failed-22609967` (131 MB, not deleted; delete only with Ritvik's confirmation). Charm's `./build` refuses an existing build directory and with `--force` empties it, so the script now stops if the directory exists.
+  - The failed tree was renamed to `charm-pads/reconverse-linux-x86_64.failed-22609967` and, with Ritvik's confirmation, deleted (2026-12-08). Charm's `./build` refuses an existing build directory and with `--force` empties it, so the script now stops if the directory exists.
   - **Resubmitted as 22616018** (all four steps, `debug`, 32 cores) on 2026-12-08 at 18:07 (Anvil time, EST).
 - **Queue on 2026-12-08** (`sbatch --test-only`):
   - `shared` projected a start on 2027-01-13;
