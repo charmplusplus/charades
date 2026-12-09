@@ -14,6 +14,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 295 | 2026-12-08 | current | Stage B part 2b on Frontier, results: ROSS's best PHOLD setting is optimistic without a window (W 2,000 lev… |
 | 296 | 2026-12-08 | design | Stage B part 2c on Frontier: ROSS's dragonfly window grid widened |
 | 297 | 2026-12-08 | design | Stage C on Frontier: the series at 1–64 nodes |
+| 298 | 2026-12-09 | design | Anvil stage A: builds and the gate |
 
 ## Current
 
@@ -593,3 +594,7 @@ Part 2's window grids decide the Frontier values.
 - **The job split** follows the preflight's timings, as above.
 - **Cd64's ROSS setting** is the better of §296's two at 32 nodes in Cd.
 - **A best fixed W at a grid edge** on σ 100 or lookahead 10 is reported as such. A widening job runs only if Ritvik asks: the controller is the headline arm, and the grid only checks it.
+
+### §298 · Anvil stage A: builds and the gate (design, 2026-12-09; stub, being written)
+
+> **Status: design.** Stub: this number is taken; the section follows.
