@@ -69,7 +69,7 @@ ROSS optimistic, batch 16 / GVT interval 64, A0's run length (end time 512,000; 
 ### §305 · Devastator's process layout on Stampede3: 2 × 23 against 4 × 11, 6 × 7 and 8 × 5 per node at 2 nodes (design, 2026-12-09; written before any runs)
 
 > **Status: design.** User decision 2026-12-09, after §304: check whether 2 × 23, the only multi-process layout Devastator ran in the Stampede3 tables, is its best.
-> - **Job script:** `jobs/charades-data/dl305/dl305.slurm`, one 2-node job on `skx-dev`, at most 1 h 55 min. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
+> - **Job script:** `jobs/charades-data/dl305/dl305.slurm` (md5 d5c48ed7), one 2-node job on `skx-dev`, at most 1 h 55 min. **Submitted as 3811135** on 2026-12-09 at 15:47 CST (`sbatch --test-only` projected an immediate start). No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
 > - **Output on `$SCRATCH`** (`/scratch/09863/rrao/charades-runs/dl305/`). The binaries and `run_phold.sh` are copied there before any run, so the runs read nothing from `$WORK`.
 
 **Why.**
