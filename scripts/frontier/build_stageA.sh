@@ -16,13 +16,15 @@
 # $P (project home), logs go to Lustre ($L).
 # Usage: sbatch build_stageA.sh [steps]   steps: any of runtime charades ross deva
 #   (default: all four, in that order; a later step needs the runtime only).
-# Devastator layouts: DEVA_LAYOUTS (procs:workers per binary, set in this file:
-# sbatch --export is not used). Default: 2 nodes at 8 x 7 and at 4 x 14.
+# Devastator layouts: DEVA_LAYOUTS (procs:workers per binary; sbatch --export is
+# not used, so a wrapper sets it: build_stageC.sh). Default: 2 nodes at 8 x 7
+# and at 4 x 14. DEVA_LOG names the Devastator step's log (default deva_build.log).
 set -u
 P=/ccs/proj/csc710/$USER/pads27
 L=/lustre/orion/csc710/proj-shared/$USER/pads27/logs
 STEPS=${*:-runtime charades ross deva}
-DEVA_LAYOUTS="16:7 8:14"
+DEVA_LAYOUTS=${DEVA_LAYOUTS:-"16:7 8:14"}
+DEVA_LOG=${DEVA_LOG:-deva_build.log}
 NCPU=32
 log() { echo "[$(date +%T)] $*"; }
 case "$(hostname -s)" in login*) echo "refusing to build on a login node"; exit 1 ;; esac
@@ -134,8 +136,8 @@ deva)
     done
     # GASNet's configure result: the PMI it found
     grep -h -E "PMI spawner|pmi-version|PMI_SPAWNER_LIBS" $(find .brutal -name config.log -path '*gasnet-build*' | head -1) 2>/dev/null | head -5
-  ) > $L/deva_build.log 2>&1
-  log "devastator build rc=$?"; grep -E "^(OK|FAIL)" $L/deva_build.log
+  ) > $L/$DEVA_LOG 2>&1
+  log "devastator build rc=$?"; grep -E "^(OK|FAIL)" $L/$DEVA_LOG
   ;;
 *) log "unknown step $step" ;;
 esac
