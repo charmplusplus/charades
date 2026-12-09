@@ -16,6 +16,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 297 | 2026-12-08 | design | Stage C on Frontier: the series at 1–64 nodes |
 | 298 | 2026-12-09 | design | Anvil stage A: builds and the gate |
 | 299 | 2026-12-09 | current | Stage B part 2c on Frontier, results: above W 7,500 ROSS's dragonfly window stops binding; W 10,000, W 20,0… |
+| 300 | 2026-12-09 | current | Stage C on Frontier, pre-test at 1–16 nodes |
 
 ## Current
 
@@ -674,3 +675,7 @@ Part 2's window grids decide the Frontier values.
 5. Right: one count in every run.
 
 **Charades ÷ ROSS on dragonfly at 2 nodes** (across jobs: Charades' controller 97.58 M ev/s, §293; higher is better for Charades): 45.0 against ROSS at W 20,000. §295's provisional 46.9 used W 7,500. Stampede3 at 2 nodes: 2.93.
+
+### §300 · Stage C on Frontier, pre-test at 1–16 nodes (2026-12-09; stub, being written)
+
+> **Status: current.** Stub: this number is taken; the section follows.
