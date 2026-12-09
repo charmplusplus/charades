@@ -679,7 +679,7 @@ Part 2's window grids decide the Frontier values.
 
 ### §300 · Stage C on Frontier, pre-test at 1–16 nodes: all 298 quarter-length runs finish with one count per workload and node count; ROSS keeps 0.02–0.09 of its one-node per-node rate from 2 nodes on (uniform 0.13–0.27); the timing jobs widen five grids and drop two redundant ROSS arms (2026-12-09; debug batch job 6130840, 16 nodes, frontier[09045-09052,09054-09059,09061-09062])
 
-> **Status: current.** The pre-test Ritvik asked for before the larger counts (§297, Cpre16). It passed, and the 64-node preflight (Cpre) comes next.
+> **Status: current.** The pre-test Ritvik asked for before the larger counts (§297, Cpre16). It passed; the 64-node preflight (Cpre) is §301.
 > - **Data:** `jobs/charades-data/frontier/6130840/`: the log, `results.txt`, `probes.txt` and `summary.txt` (`stageC_summary.py`). 33 min, 8.80 node-hours.
 > - **Devastator build:** job 6130813 built `phold-gauss` and `dragonfly` at p8, p32, p64, p128, p256 and p512 (workers 7) in 93 s on one node (0.03 node-hours; log `jobs/charades-data/frontier/buildC_6130813.out`).
 > - **What ran:** `scripts/frontier/stageC.sh pre16`. Streams of 8, 4, 2 and 1 nodes ran side by side on nodes 1–15, then 16 nodes alone. Each ran all five workloads with every arm of §297 once, at a quarter of the end time.
@@ -741,6 +741,103 @@ Part 2's window grids decide the Frontier values.
 - **Time guard:** each rep's need now adds its Charades and Devastator part and, in reps 1–3 only, its ROSS part. Reps 4 and 5 have no ROSS and are no longer judged by reps 1–3.
 - **Projected lengths** (these runs scaled to full length, before Cpre's 32- and 64-node times): p1 about 75 min, p2 about 62, Cd about 60, Cd64 about 70; each under 100. Stage C's estimate stays within §297's 305–440 node-hours.
 
-### §301 · Stage C on Frontier, preflight at 1–64 nodes (stub; 2026-12-09; batch job 6131213, 64 nodes)
+### §301 · Stage C on Frontier, preflight at 1–64 nodes: all 449 quarter-length runs finish with one count per workload and node count, and the 1–16-node counts match Cpre16's; both ROSS drops hold at 32 and 64 nodes; p1 and p2 are split by workload, and ROSS's caps are set (2026-12-09; batch job 6131213, 64 nodes, frontier[01137-01138,01256,01386,02022,02529,03174,03176,03178-03179,03307,03696-03697,03824-03825,04195,04592,04595,04957-04958,05349-05350,05746,05760,05872,06013,06016,06118-06119,06370,06374,06519-06520,06627,06633,06652,07243,07247,07249,07462-07463,07467,07515,08014,08016-08018,08157,08161-08162,08417-08418,08445,08549-08550,09064,09066,09125,09134,09145-09146,09437-09439])
 
-> **Status: being written.**
+> **Status: current.** §297's Cpre. It passed, and the timing jobs come next, starting with Cp1.
+> - **Data:** `jobs/charades-data/frontier/6131213/`: the log, `results.txt`, `probes.txt`, `summary.txt` (`stageC_summary.py`) and `projection.txt` (`stageC_project.py`). 42 min 28 s, 45.30 node-hours.
+> - **What ran:** `scripts/frontier/stageC.sh pre` at c105c9a. Streams of 32, 16, 8, 4, 2 and 1 nodes ran side by side on nodes 1–63 (19 min 23 s), then 64 nodes alone (22 min 42 s). Each ran all five workloads with every arm of §297 once, at a quarter of the end time, as Cpre16 did.
+
+**Probes:**
+- 105.37 M ev/s on nodes 1–2 (stop below 96.4).
+- 2,947.44 M ev/s on all 64 nodes, recorded as the 64-node reference (`stageC_refs/probe_n64.txt`). The timing jobs stop below 2,652.7.
+
+**Correctness:**
+- All 449 runs finished (Charades 252, Devastator 133, ROSS 64). None stalled or failed.
+- Every run reported the right process count: Charades' `Starting Reconverse with <8 × nodes> processes` once per run, and Devastator's and ROSS's own counts.
+- Each workload and node count committed one count across all three engines and every arm.
+- At 1–16 nodes, all 25 counts equal Cpre16's (§300), in another allocation. The 32- and 64-node counts:
+
+| workload (quarter-length) | 32 nodes | 64 nodes |
+|---|---|---|
+| σ 100 | 1,762,147,906 | 3,524,290,170 |
+| σ 2,000 | 1,762,148,550 | 3,524,293,521 |
+| uniform | 1,762,152,517 | 3,524,285,377 |
+| lookahead 10, σ 2,000 | 2,207,349,931 | 4,414,690,371 |
+| dragonfly (section 7.4's shapes) | 4,178,383,022 | 8,352,845,768 |
+
+**The side-by-side layout holds.** Arm by arm, this job's 1–16-node rates match Cpre16's: the median ratio per engine and node count is 0.977–1.023 for Charades and Devastator and 0.984–1.050 for ROSS. That is across allocations, with a 32-node stream beside them here and none in Cpre16.
+- One exception: Charades' uniform controller on WPs 512 at 16 nodes ran at 222.1 M ev/s, against 387.4 in Cpre16. Its mean window drifted to 790 (620 in Cpre16).
+- That arm is not uniform's headline, padded local 1, which matched Cpre16 within 4%.
+
+**Rates, for checking and planning only** (quarter-length runs, one rep: not results). Charades runs its controller; Devastator and ROSS each run their best arm. Higher is better.
+
+| workload | Charades, M ev/s at 1 / 2 / 4 / 8 / 16 / 32 / 64 nodes | Charades ÷ Devastator | Charades ÷ ROSS |
+|---|---|---|---|
+| σ 100 | 71.8 / 143.2 / 285.0 / 565.5 / 1,130.0 / 2,214.8 / 4,282.9 | 1.32 / 1.32 / 1.32 / 1.36 / 1.34 / 1.34 / 1.32 | 1.95 / 20.3 / 21.9 / 23.3 / 24.2 / 25.2 / 25.5 |
+| σ 2,000 | 56.7 / 107.9 / 211.5 / 413.1 / 811.0 / 1,588.4 / 2,998.1 | 1.13 / 1.14 / 1.12 / 1.14 / 1.16 / 1.17 / 1.12 | 2.16 / 25.3 / 27.1 / 28.1 / 28.6 / 29.5 / 28.8 |
+| uniform | 58.3 / 109.8 / 210.6 / 372.2 / 671.0 / 1,104.6 / 1,724.8 | 1.13 / 1.18 / 1.25 / 1.38 / 1.77 / 2.15 / 2.43 | 2.16 / 15.0 / 9.79 / 6.86 / 5.64 / 4.20 / 3.13 |
+| lookahead 10, σ 2,000 | 46.5 / 90.0 / 179.2 / 347.6 / 692.0 / 1,328.2 / 2,538.1 | 0.94 / 0.96 / 0.97 / 0.99 / 1.02 / 1.01 / 0.97 | 1.95 / 23.1 / 25.7 / 27.6 / 29.2 / 29.7 / 29.6 |
+| dragonfly | 51.0 / 97.3 / 184.8 / 337.8 / 611.9 / 1,164.5 / 2,138.4 | 0.85 / 1.00 / 1.30 / 1.65 / 1.91 / 2.01 / 1.96 | 1.70 / 61.2 / 70.3 / 79.7 / 80.1 / 80.0 / 80.9 |
+
+**Per-node rate, 1 to 64 nodes** (each engine at its best arm; 1.0 is perfect):
+
+| workload | Charades | Devastator | ROSS |
+|---|---|---|---|
+| σ 100 | 0.93 | 0.93 | 0.07 |
+| σ 2,000 | 0.83 | 0.83 | 0.06 |
+| uniform | 0.46 | 0.21 | 0.32 |
+| lookahead 10, σ 2,000 | 0.85 | 0.82 | 0.06 |
+| dragonfly | 0.66 | 0.28 | 0.01 |
+
+**Charades' controller ÷ its best fixed W, and htram ÷ direct sends** (1 / 2 / 4 / 8 / 16 / 32 / 64 nodes):
+
+| workload | controller ÷ best fixed W | htram ÷ direct sends, both at W 300 (dragonfly W 10,000) |
+|---|---|---|
+| σ 100 | 0.96 / 0.94 / 0.93 / 0.92 / 0.96 / 0.98 / 0.96 | 1.99 / 2.03 / 2.02 / 1.87 / 1.73 / 1.49 / 1.30 |
+| σ 2,000 | 0.95 / 0.92 / 0.92 / 0.92 / 0.94 / 1.00 / 0.95 | 4.35 / 4.20 / 4.15 / 3.79 / 3.58 / 3.32 / 3.00 |
+| uniform | 0.92 / 0.89 / 0.93 / 0.92 / 0.96 / 0.99 / 0.96 | 4.77 / 4.31 / 3.68 / 2.97 / 2.43 / 0.62 / 0.45 |
+| lookahead 10, σ 2,000 | 0.96 / 0.97 / 0.96 / 0.94 / 0.95 / 0.96 / 0.98 | — |
+| dragonfly | 0.99 / 1.04 / 1.05 / 1.03 / 1.00 / 0.96 / 0.92 | 1.25 / 1.22 / 1.22 / 1.15 / 1.16 / 1.06 / 0.97 |
+
+- **On uniform, aggregation needs padded local 1 past 16 nodes.** Plain PPs 512 and WPs 512 fall at 32 and 64 nodes:
+  - controller on PPs 512: 399.7 → 210.7 → 239.6 M ev/s;
+  - controller on WPs 512: 222.1 → 212.5 → 119.8;
+  - both fall below direct sends (363.6, 719.5).
+  - Padded local 1 keeps scaling: controller 671.0 → 1,104.6 → 1,724.8; W 300 at 2.22× direct sends at 64 nodes.
+  - The htram column above uses plain PPs 512, as §293 did.
+- **Short runs understate two things,** as §300 noted: Charades' controller (less time to settle) and ROSS (its slow early phase).
+- **Early signs only, against §297's predictions; full length decides:**
+  - 2: Charades ÷ Devastator grows on uniform (1.18 → 2.43) and dragonfly (1.00 → 1.96), but not on σ 2,000 (1.14 → 1.12). On σ 100 it is 1.32–1.36, just above the 1.35 bound at 8 nodes.
+  - 4: on lookahead 10 Charades is level with Devastator (0.94–1.02).
+  - 5: the controller runs at 0.89–1.00 of the best fixed W on PHOLD and 0.92–1.05 on dragonfly, against 0.93–1.03 and 0.93–1.07. Short runs understate it.
+  - 6: htram ÷ direct sends on uniform is below 2.0 from 32 nodes on plain PPs 512 (2.22 with padded local 1); on dragonfly it is 0.97 at 64 nodes.
+  - 8: ROSS keeps 0.08 of its per-node rate from 1 to 2 nodes on σ 2,000, below the 0.15–0.30 predicted (as in §300).
+  - 9: Charades ÷ ROSS on uniform falls below 8 from 8 nodes (3.13 at 64). ROSS on uniform is the one case where its per-node rate recovers with node count (0.14 at 2 nodes, 0.32 at 64). At 1 node σ 100, lookahead 10 and dragonfly are just below 2 (1.70–1.95).
+  - 3 and 7 hold so far.
+
+**Grid edges at 32 and 64 nodes** (§297's rule: reported, not widened, since the controller is the headline arm):
+- Charades' best fixed W at the top of its grid at 64 nodes: W 600 on σ 100 (also at 32), σ 2,000 and uniform (padded local 1); W 100 on lookahead 10.
+- Devastator's best on dragonfly was W 10,000, the bottom of its grid, at 32 (0.9% above W 20,000) and 64 nodes (3.6% above). That W is Devastator's headline arm, so the timing jobs add W 5,000. It ran clean at 2 nodes in job 6121965.
+
+**The two ROSS drops (§300) hold at 32 and 64 nodes:**
+- **σ 100:** optimistic runs at 0.246 of conservative at both counts (21.58 against 87.79 M ev/s at 32 nodes; 41.33 against 168.09 at 64). The bound was 0.5.
+- **Dragonfly:** W 20,000, the window kept, is the faster one: 2.0% above W 10,000 at 32 nodes (14.55 against 14.27 M ev/s), 3.2% at 64 (26.44 against 25.62). The 64-node gap is just over the 3% bound, but in the kept window's favour, so the drop stands.
+
+**Time** (quarter-length, one rep, per stream):
+- Phase 1 took 19 min 23 s, set by the 32-node stream; phase 2 took 22 min 42 s.
+- ROSS's dragonfly runs are the longest single runs: 287–293 s at 32 nodes, 316–326 s at 64.
+- Charades' runs total 313 s at 64 nodes (uniform 123 s of it), Devastator's 99 s.
+
+**Changes for the timing jobs** (made after this job; committed with this section):
+- **ROSS caps** (`scripts/frontier/stageC_caps.txt`, §297's rule): 3× the slowest kept ROSS arm, scaled to the full end time. The scale factors are stage B's full ÷ quarter times at 2 nodes: 2.17 on σ 2,000 and 2.22 on uniform (optimistic, used as 2.3), 2.83 on dragonfly (used as 2.9); 4 for conservative and at 1 node. The floors are 600 s on PHOLD and 900 s on dragonfly.
+  - PHOLD: 600 s everywhere, except lookahead 10 at 32 and 64 nodes (660 and 720 s).
+  - Dragonfly: 900 / 1,440 / 1,740 / 2,160 / 2,220 / 2,520 / 2,820 s at 1 / 2 / 4 / 8 / 16 / 32 / 64 nodes.
+- **Charades and Devastator caps rise from 150 to 240 s.** Charades' controller on WPs 512 on uniform at 64 nodes projects to 122 s at full length. A cap only matters when a run hangs, and a capped run counts as a stall (skipped after rep 1), not a stop.
+- **Devastator gains W 5,000 on dragonfly** (above).
+- **p1 and p2 are split by workload.** p1 as σ 2,000, uniform and σ 100 projected 109 min, over §297's 100-min line, mostly from uniform's 64-node stream (39 min).
+  - p1 now runs σ 2,000 and uniform; p2 runs σ 100 and lookahead 10. That is §297's original split, back from §300's rebalance. Its longer job is within 1 min of the most even of the seven two-job splits (σ 100 with uniform, 86 min, and σ 2,000 with lookahead 10, 80).
+- **Projected lengths at full length** (`projection.txt`): p1 87 min (93 node-hours), p2 80 (85), Cd 66 (70), Cd64 73 (78).
+  - Stage C then totals about 380 node-hours with the pre jobs (Cpre16 8.80, Cpre 45.30, build 0.03), inside prediction 11's 305–440.
+- The pre jobs keep the arms and caps they ran with, so `stageC.sh pre` still reproduces this job.
+
+**Next:** Cp1 (`sbatch -N 64 scripts/frontier/stageC.sh p1`). When it has verified the timing script, Cp2, Cd and Cd64 are queued, with Cd64 after Cd.

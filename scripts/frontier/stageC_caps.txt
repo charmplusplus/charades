@@ -1,0 +1,39 @@
+# ROSS caps (s) for the stage C timing jobs: <workload> <nodes> <cap>. 3x the time of
+# the slowest ROSS arm kept, from Cpre (job 6131213, section 301) scaled to the full end
+# time (x2.3 optimistic PHOLD, x4 conservative and at 1 node, x2.9 dragonfly, from
+# stage B's 2-node runs), rounded up to a minute; at least 600 s PHOLD, 900 s dragonfly.
+g100 1 600
+g100 2 600
+g100 4 600
+g100 8 600
+g100 16 600
+g100 32 600
+g100 64 600
+g2000 1 600
+g2000 2 600
+g2000 4 600
+g2000 8 600
+g2000 16 600
+g2000 32 600
+g2000 64 600
+uni 1 600
+uni 2 600
+uni 4 600
+uni 8 600
+uni 16 600
+uni 32 600
+uni 64 600
+l10 1 600
+l10 2 600
+l10 4 600
+l10 8 600
+l10 16 600
+l10 32 660
+l10 64 720
+df 1 900
+df 2 1440
+df 4 1740
+df 8 2160
+df 16 2220
+df 32 2520
+df 64 2820

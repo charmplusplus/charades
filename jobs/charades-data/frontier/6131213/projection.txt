@@ -1,0 +1,38 @@
+ROSS caps (3x projected full length; floor 600 PHOLD, 900 dragonfly):
+  g100 1:13->600 2:68->600 4:73->600 8:77->600 16:81->600 32:85->600 64:89->600
+  g2000 1:16->600 2:64->600 4:70->600 8:74->600 16:77->600 32:80->600 64:83->600
+  uni 1:16->600 2:40->600 4:29->600 8:24->600 16:22->600 32:20->600 64:20->600
+  l10 1:19->600 2:146->600 4:163->600 8:180->600 16:191->600 32:207->660 64:220->720
+  df 1:22->900 2:468->1440 4:579->1740 8:700->2160 16:734->2220 32:838->2520 64:921->2820
+Charades/Devastator runs projected over 100 s (cap 150):
+  charades n=64 uni_cctl_wps512 122 s
+projected stream lengths (min) = 5 x C/D rep + 3 x ROSS part:
+  p1   1:24 2:28 4:29 8:30 16:34 32:45 64:63  | phase1 45 + phase2 63 + 2 (probes) = 109 min, 116 node-h
+       n=32 per rep: C/D 422 s, ROSS 186 s
+       n=64 per rep: C/D 636 s, ROSS 191 s
+  p2   1:11 2:20 4:22 8:23 16:24 32:26 64:29  | phase1 26 + phase2 29 + 2 (probes) = 58 min, 62 node-h
+       n=32 per rep: C/D 120 s, ROSS 326 s
+       n=64 per rep: C/D 148 s, ROSS 344 s
+  d    1:10 2:34 4:41 8:50 16:53 32:61 64:68  | phase1 61 + phase2 0 + 2 (probes) = 63 min, 67 node-h
+       n=32 per rep: C/D 230 s, ROSS 838 s
+       n=64 per rep: C/D 264 s, ROSS 921 s
+  d64  1:10 2:34 4:41 8:50 16:53 32:61 64:68  | phase1 0 + phase2 68 + 2 (probes) = 70 min, 75 node-h
+       n=32 per rep: C/D 230 s, ROSS 838 s
+       n=64 per rep: C/D 264 s, ROSS 921 s
+per workload stream minutes (5 C/D reps + 3 ROSS reps):
+  g100  1:7.1 2:8.5 4:8.9 8:9.3 16:9.7 32:10.4 64:11.4
+  g2000 1:7.5 2:8.8 4:9.4 8:9.6 16:9.8 32:10.5 64:12.1
+  uni   1:9.6 2:10.3 4:10.6 8:11.6 16:14.7 32:23.6 64:39.1
+  l10   1:11.1 2:20.0 4:21.8 8:23.3 16:24.4 32:26.3 64:29.5
+  df    1:10.0 2:33.7 4:41.3 8:49.6 16:53.1 32:61.1 64:68.1
+two-job splits of g100 g2000 uni l10 (phase1 max + phase2 + 2):
+  g100                   24 | g2000 uni l10         143
+  g2000                  25 | g100 uni l10          142
+  uni                    65 | g100 g2000 l10        102
+  l10                    58 | g100 g2000 uni        109
+  g100 g2000             46 | uni l10               120
+  g100 uni               86 | g2000 l10              80
+  g100 l10               80 | g2000 uni              87
+  g2000 uni              87 | g100 l10               80
+  g2000 l10              80 | g100 uni               86
+  uni l10               120 | g100 g2000             46

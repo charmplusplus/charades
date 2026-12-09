@@ -106,7 +106,7 @@ command.
 
 ### Frontier
 
-- **Stage:** B done (2026-12-09); C designed (results §297) and approved by Ritvik on 2026-12-09.
+- **Stage:** B done (2026-12-09); C designed (results §297) and approved by Ritvik on 2026-12-09; C's preflights passed (§300, §301), timing jobs next.
   - Part 1 (§291): 8 × 7 for both engines, the default NIC, LCI pool 16,384, probe reference 107.1 M ev/s (stop below 96.4).
   - Part 2a (§293, job 6121965): Charades' and Devastator's grids for stage C are chosen there.
   - Part 2b (§295, job 6122633): ROSS on PHOLD runs optimistic without a window in stage C (conservative is below 0.9 of it). Its best dragonfly window, 7,500, was the grid's edge.
@@ -134,10 +134,10 @@ command.
   - Dragonfly: stock ROSS `pads27` (348e12f) with `--read-buffer=1`, as in the paper. More buffers did not help there.
   - Both with `FI_CXI_RX_MATCH_MODE=software`.
   - The paper's Frontier table states this, and Stampede3's ROSS rows do not change.
-- **Node-hours used by this work:** 17.02 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19; 6121745: 0.07; 6121788: 0.41; 6121965: 0.93; 6122633: 2.35; 6123739: 2.09; 6130813: 0.03; 6130840: 8.80).
+- **Node-hours used by this work:** 62.32 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19; 6121745: 0.07; 6121788: 0.41; 6121965: 0.93; 6122633: 2.35; 6123739: 2.09; 6130813: 0.03; 6130840: 8.80; 6131213: 45.30).
 - **Next:**
-  - Stage C (§297): the Devastator build (job 6130813) and Cpre16 (job 6130840, §300) are done and passed. Next: Cpre, `sbatch -N 64 -t 01:30:00 scripts/frontier/stageC.sh pre`; then Cp1, and after it Cp2, Cd and Cd64 (64 nodes each). Estimated 305–440 node-hours in all.
-  - ROSS's dragonfly arm takes 7.5–8 min per run at 2 nodes (§299); budget it in stage C.
+  - Stage C (§297): the Devastator build (job 6130813), Cpre16 (job 6130840, §300) and Cpre (job 6131213, §301) are done and passed. Next: Cp1, `sbatch -N 64 scripts/frontier/stageC.sh p1`; after it verifies the timing script, Cp2, Cd and Cd64 (64 nodes each, Cd64 after Cd). Projected 87 / 80 / 66 / 73 min; about 380 node-hours for stage C in all.
+  - ROSS's caps for the timing jobs are in `scripts/frontier/stageC_caps.txt` (§301); its dragonfly run takes about 15 min at 64 nodes.
   - The dragonfly shapes for stage C are proposed in section 7.4.
 
 ## 4. Code to build

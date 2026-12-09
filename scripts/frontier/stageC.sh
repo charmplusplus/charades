@@ -5,8 +5,8 @@
 #SBATCH -t 02:00:00
 #SBATCH --network=job_vni
 #SBATCH -o /lustre/orion/csc710/proj-shared/rrao/pads27/logs/C_%j.out
-# Verified in part: pre16 ran clean (job 6130840, results section 300); the
-# arms and time guard changed after it. Stage C on Frontier (results section 297, design): the
+# Verified in part: pre16 and pre ran clean (jobs 6130840 and 6131213, results
+# sections 300 and 301); the timing jobs are not yet verified. Stage C on Frontier (results section 297, design): the
 # series at 1-64 nodes, three engines, the F1 pattern. First argument, the job:
 #   pre16  sbatch -N 16 -q debug scripts/frontier/stageC.sh pre16
 #          preflight in 16 nodes: streams of 8, 4, 2 and 1 nodes side by side
@@ -14,8 +14,8 @@
 #          quarter-length runs; phase 2 only if phase 1 had no failure
 #   pre    sbatch -N 64 scripts/frontier/stageC.sh pre
 #          the same in 64 nodes: 32, 16, 8, 4, 2 and 1 side by side, then 64
-#   p1     sbatch -N 64 ... p1   sigma 2,000, uniform and sigma 100, 5 reps (ROSS 3)
-#   p2     sbatch -N 64 ... p2   lookahead 10 sigma 2,000
+#   p1     sbatch -N 64 ... p1   sigma 2,000 and uniform, 5 reps (ROSS 3)
+#   p2     sbatch -N 64 ... p2   sigma 100 and lookahead 10 sigma 2,000
 #   d      sbatch -N 64 ... d    dragonfly at 1-32 nodes (phase 1 only)
 #   d64    sbatch -N 64 ... d64  dragonfly at 64 nodes (phase 2 only)
 # After pre16 (section 300) the timing jobs drop two ROSS arms that pre16 showed
@@ -23,7 +23,13 @@
 # second dragonfly window: W 10,000 within 1% of 20,000), and every grid whose
 # best sat at an edge gains a step (Charades W 600 on sigma 2,000 and uniform,
 # 40,000 on dragonfly; Devastator 250 on sigma 100, 4,000 on uniform). The pre
-# jobs keep every arm.
+# jobs keep every arm. After pre (section 301): p1 and p2 are split by
+# workload as above (p1 projected 109 min as sigma 2,000, uniform and sigma
+# 100), Charades and Devastator caps rise from 150 to 240 s (Charades'
+# controller on wps:512, uniform, 64 nodes projected 122 s), Devastator gains
+# W 5,000 on dragonfly (its best was W 10,000, the grid's edge, at 32 and 64
+# nodes; W 5,000 ran clean at 2 nodes in job 6121965), and ROSS's caps come
+# from stageC_caps.txt.
 # Dry run (login node): bash scripts/frontier/stageC.sh <job> [nodes]: checks
 # the builds and prints every run the job would make, without running any.
 # Settings (section 297): 8 x 7 per node, default NIC, LCI pool 16,384
@@ -57,8 +63,8 @@ if [ $NA = 16 ]; then PH1="8:1 4:9 2:13 1:15"; PH2="16:0"; else PH1="32:1 16:33 
 REPS=5 RREPS=3 Q=1 DO1=1 DO2=1 WLS=""
 case $JOB in
   pre16|pre) WLS="g100 g2000 uni l10 df"; REPS=1 RREPS=1 Q=4 ;;
-  p1) WLS="g2000 uni g100" ;;
-  p2) WLS="l10" ;;
+  p1) WLS="g2000 uni" ;;
+  p2) WLS="g100 l10" ;;
   d)  WLS="df"; DO2=0 ;;
   d64) WLS="df"; DO1=0 ;;
 esac
@@ -74,6 +80,8 @@ for b in $C/models/phold/simple/phold $C/models/dragonfly/dragonfly $RE $RS $RD;
 for n in $NODELIST; do for bench in phold-gauss dragonfly; do
   [ -x $DB/$bench-p$((8 * n))w7 ] || { log "missing $DB/$bench-p$((8 * n))w7"; exit 1; }
 done; done
+# Charades and Devastator cap (s): 150 in the pre jobs, 240 after (section 301)
+CDCAP=240; [ $Q != 1 ] && CDCAP=150
 # ROSS caps (s): pre jobs fixed; timing jobs from stageC_caps.txt (set from the
 # preflight's times; lines "<workload> <nodes> <cap>", workload g100 g2000 uni l10 df)
 CAPS=$F/stageC_caps.txt
@@ -99,7 +107,7 @@ cs() { # tag nodes rel workload agg charades-workload arm end buckets
   [ $N = 1 ] && net=--network=single_node_vni
   mkdir -p $d
   ( export ENV_SH=$F/env.sh SRUN_MPI= WORK=$P TREE=charades-r6 NODES=$N PPN=8 PEPP=7 CPT=7 LPS_PER_PE=128 LPC=16 \
-      START=15 AGG=$agg WORKLOADS=$cw ARMS=$arm END=$end BUCKETS=$bk CAP=150 RUNS=$d/$tag \
+      START=15 AGG=$agg WORKLOADS=$cw ARMS=$arm END=$end BUCKETS=$bk CAP=$CDCAP RUNS=$d/$tag \
       SRUN_ARGS="--relative=$rel --ntasks-per-node=8 --cpu-bind=none -m block:block $net" EXTRA_ARGS="$L8"
     bash $S 1 $d/$tag.csv > $d/$tag.sweep.log 2>&1 )
   local lf=$(ls $d/$tag/ctl_sweep/logs/*.out 2>/dev/null | head -1)
@@ -113,7 +121,7 @@ dv() { # tag nodes rel workload window args...
   local tag=$1 N=$2 rel=$3 wl=$4 w=$5; shift 5
   local bin=$DB/phold-gauss-p$((8 * N))w7; [ $wl = df ] && bin=$DB/dragonfly-p$((8 * N))w7
   [ $DRY = 1 ] && { echo "plan n=$N rel=$rel deva $tag $(basename $bin) W=$w $*"; return; }
-  local line=$( ( export RUNS=$OUT/n$N/deva CAP=150 WINDOW=$w NEAR_NIC=0 LABEL=$tag SRUN_EXTRA="--relative=$rel"
+  local line=$( ( export RUNS=$OUT/n$N/deva CAP=$CDCAP WINDOW=$w NEAR_NIC=0 LABEL=$tag SRUN_EXTRA="--relative=$rel"
       bash $F/run_deva.sh $bin $N "$@" ) | head -1)
   local st=$(sed -n 's/.* status=\([^ ]*\).*/\1/p' <<< "$line") co=$(sed -n 's/.* committed=\([^ ]*\).*/\1/p' <<< "$line")
   st=${st:-fail}
@@ -148,7 +156,7 @@ arms() { # workload nodes rep
     uni) c="ctl:pp:512:l1:p1 w200:pp:512:l1:p1 w300:pp:512:l1:p1 w400:pp:512:l1:p1 w600:pp:512:l1:p1 ctl:wps:512 w300:wps:512 ctl:pp:512 w300:pp:512 dir300:off"; d="500 1000 2000 4000"; o="opt" ;;
     l10) c="ctl:wps:512 w25:wps:512 w35:wps:512 w50:wps:512 w70:wps:512 w100:wps:512 ctl:pp:512 w50:pp:512"; d="100 200 400 800"; o="opt cons" ;;
     df) c="ctl:wps:512 w5000:wps:512 w10000:wps:512 w20000:wps:512 w40000:wps:512 dir10000:off"; d="10000 20000 40000"; o="dw20000 dw10000"
-        [ $Q = 1 ] && o="dw20000" ;;
+        [ $Q = 1 ] && o="dw20000" && d="5000 $d" ;;
   esac
   [ $N = 1 ] && [ $wl != df ] && o="$o sopt scons"
   [ $r -gt $RREPS ] && o=""
@@ -194,7 +202,7 @@ run_tok() { # token workload nodes rel rep
        esac ;;
   esac; }
 tok_cap() { # token workload nodes: the run's cap (s), for the time guard
-  case ${1%%:*} in c|d) echo 150 ;; r) [ $DRY = 1 ] && echo 0 || rcap $2 $3 ;; esac; }
+  case ${1%%:*} in c|d) echo $CDCAP ;; r) [ $DRY = 1 ] && echo 0 || rcap $2 $3 ;; esac; }
 END_EPOCH=0
 if [ $DRY = 0 ]; then END_EPOCH=$(date -d "$(squeue -h -j $SLURM_JOB_ID -o %e)" +%s) || { log "no job end time"; exit 1; }; fi
 left() { echo $((END_EPOCH - $(date +%s))); }

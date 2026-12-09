@@ -1,0 +1,503 @@
+[11:40:07] job 6131213 pre; 64 nodes frontier[01137-01138,01256,01386,02022,02529,03174,03176,03178-03179,03307,03696-03697,03824-03825,04195,04592,04595,04957-04958,05349-05350,05746,05760,05872,06013,06016,06118-06119,06370,06374,06519-06520,06627,06633,06652,07243,07247,07249,07462-07463,07467,07515,08014,08016-08018,08157,08161-08162,08417-08418,08445,08549-08550,09064,09066,09125,09134,09145-09146,09437-09439]; out /lustre/orion/csc710/proj-shared/rrao/pads27/Cpre_6131213; workloads g100 g2000 uni l10 df; node counts 32 16 8 4 2 1  64; reps 1 (ROSS 1); end / 4
+[11:40:07] repo c105c9a §300: Ritvik approved dropping the two redundant ROS
+engine=charades n=2 tag=probe_n2 status=ok committed=440561386 M_ev_s=105.37 exec_s=4.18 wall=5.99 mean_window=400
+[11:40:14] PROBE 2 nodes: 105.37 M ev/s (stop below 96.4)
+engine=charades n=64 tag=probe_n64 status=ok committed=14099202974 M_ev_s=2947.44 exec_s=4.78 wall=10.20 mean_window=400
+[11:40:25] PROBE 64 nodes: 2947.44 M ev/s (recorded as the reference)
+[11:40:25] PHASE 1: 32:1 16:33 8:49 4:57 2:61 1:63
+[11:59:48] PHASE 1 DONE
+[11:59:48] PHASE 2: 64:0
+[12:22:30] PHASE 2 DONE
+[12:22:30] counts per workload and node count (each must hold one value):
+  df_n1: 125165681
+  df_n16: 1921017474
+  df_n2: 253025064
+  df_n32: 4178383022
+  df_n4: 515992228
+  df_n64: 8352845768
+  df_n8: 1011952716
+  g100_n1: 55077217
+  g100_n16: 881087591
+  g100_n2: 110134826
+  g100_n32: 1762147906
+  g100_n4: 220265337
+  g100_n64: 3524290170
+  g100_n8: 440543581
+  g2000_n1: 55077618
+  g2000_n16: 881087788
+  g2000_n2: 110135271
+  g2000_n32: 1762148550
+  g2000_n4: 220265345
+  g2000_n64: 3524293521
+  g2000_n8: 440543657
+  l10_n1: 68991187
+  l10_n16: 1103686692
+  l10_n2: 137963435
+  l10_n32: 2207349931
+  l10_n4: 275922343
+  l10_n64: 4414690371
+  l10_n8: 551853473
+  probe_n2: 440561386
+  probe_n64: 14099202974
+  uni_n1: 55077283
+  uni_n16: 881089304
+  uni_n2: 110135912
+  uni_n32: 1762152517
+  uni_n4: 220264089
+  uni_n64: 3524285377
+  uni_n8: 440542253
+[12:22:30] median M ev/s per arm (higher is better):
+  n=32  df_cctl_wps512           1164.46  median 1164.46
+  n=32  df_cdir10000_off         911.41  median 911.41
+  n=32  df_cw10000_wps512        965.64  median 965.64
+  n=32  df_cw20000_wps512        1215.52  median 1215.52
+  n=32  df_cw40000_wps512        680.44  median 680.44
+  n=32  df_cw5000_wps512         584.60  median 584.60
+  n=32  df_d10000                578.92  median 578.92
+  n=32  df_d20000                573.65  median 573.65
+  n=32  df_d40000                471.97  median 471.97
+  n=32  df_rdw10000              14.27  median 14.27
+  n=32  df_rdw20000              14.55  median 14.55
+  n=32  g100_cctl_pp2048         2214.81  median 2214.81
+  n=32  g100_cdir300_off         1157.21  median 1157.21
+  n=32  g100_cw200_pp2048        1323.65  median 1323.65
+  n=32  g100_cw300_pp2048        1727.18  median 1727.18
+  n=32  g100_cw400_pp2048        2096.12  median 2096.12
+  n=32  g100_cw600_pp2048        2255.79  median 2255.79
+  n=32  g100_d1000               1415.87  median 1415.87
+  n=32  g100_d2000               1384.55  median 1384.55
+  n=32  g100_d250                1415.28  median 1415.28
+  n=32  g100_d4000               1398.99  median 1398.99
+  n=32  g100_d500                1649.80  median 1649.80
+  n=32  g100_rcons               87.79  median 87.79
+  n=32  g100_ropt                21.58  median 21.58
+  n=32  g2000_cctl_pp512         1588.40  median 1588.40
+  n=32  g2000_cdir300_off        413.24  median 413.24
+  n=32  g2000_cw200_pp512        1092.05  median 1092.05
+  n=32  g2000_cw300_pp512        1373.70  median 1373.70
+  n=32  g2000_cw400_pp512        1586.03  median 1586.03
+  n=32  g2000_cw600_pp512        1549.64  median 1549.64
+  n=32  g2000_d1000              1285.82  median 1285.82
+  n=32  g2000_d2000              1359.37  median 1359.37
+  n=32  g2000_d4000              1282.07  median 1282.07
+  n=32  g2000_ropt               53.89  median 53.89
+  n=32  l10_cctl_pp512           1328.24  median 1328.24
+  n=32  l10_cctl_wps512          1321.06  median 1321.06
+  n=32  l10_cw100_wps512         1321.51  median 1321.51
+  n=32  l10_cw25_wps512          776.05  median 776.05
+  n=32  l10_cw35_wps512          924.46  median 924.46
+  n=32  l10_cw50_pp512           1135.81  median 1135.81
+  n=32  l10_cw50_wps512          1145.03  median 1145.03
+  n=32  l10_cw70_wps512          1378.11  median 1378.11
+  n=32  l10_d100                 986.69  median 986.69
+  n=32  l10_d200                 1255.58  median 1255.58
+  n=32  l10_d400                 1321.57  median 1321.57
+  n=32  l10_d800                 1237.68  median 1237.68
+  n=32  l10_rcons                43.63  median 43.63
+  n=32  l10_ropt                 44.70  median 44.70
+  n=32  uni_cctl_pp512           210.68  median 210.68
+  n=32  uni_cctl_pp512l1p1       1104.62  median 1104.62
+  n=32  uni_cctl_wps512          212.47  median 212.47
+  n=32  uni_cdir300_off          363.61  median 363.61
+  n=32  uni_cw200_pp512l1p1      876.27  median 876.27
+  n=32  uni_cw300_pp512          223.94  median 223.94
+  n=32  uni_cw300_pp512l1p1      1022.02  median 1022.02
+  n=32  uni_cw300_wps512         275.73  median 275.73
+  n=32  uni_cw400_pp512l1p1      1112.53  median 1112.53
+  n=32  uni_cw600_pp512l1p1      1100.80  median 1100.80
+  n=32  uni_d1000                497.11  median 497.11
+  n=32  uni_d2000                514.93  median 514.93
+  n=32  uni_d4000                378.52  median 378.52
+  n=32  uni_d500                 422.42  median 422.42
+  n=32  uni_ropt                 262.91  median 262.91
+  n=16  df_cctl_wps512           611.93  median 611.93
+  n=16  df_cdir10000_off         454.05  median 454.05
+  n=16  df_cw10000_wps512        525.14  median 525.14
+  n=16  df_cw20000_wps512        610.71  median 610.71
+  n=16  df_cw40000_wps512        341.44  median 341.44
+  n=16  df_cw5000_wps512         319.58  median 319.58
+  n=16  df_d10000                313.21  median 313.21
+  n=16  df_d20000                320.15  median 320.15
+  n=16  df_d40000                272.35  median 272.35
+  n=16  df_rdw10000              7.55  median 7.55
+  n=16  df_rdw20000              7.64  median 7.64
+  n=16  g100_cctl_pp2048         1129.96  median 1129.96
+  n=16  g100_cdir300_off         589.00  median 589.00
+  n=16  g100_cw200_pp2048        783.32  median 783.32
+  n=16  g100_cw300_pp2048        1020.49  median 1020.49
+  n=16  g100_cw400_pp2048        1181.47  median 1181.47
+  n=16  g100_cw600_pp2048        1086.02  median 1086.02
+  n=16  g100_d1000               750.40  median 750.40
+  n=16  g100_d2000               704.58  median 704.58
+  n=16  g100_d250                771.29  median 771.29
+  n=16  g100_d4000               706.65  median 706.65
+  n=16  g100_d500                841.03  median 841.03
+  n=16  g100_rcons               46.68  median 46.68
+  n=16  g100_ropt                11.39  median 11.39
+  n=16  g2000_cctl_pp512         810.99  median 810.99
+  n=16  g2000_cdir300_off        213.97  median 213.97
+  n=16  g2000_cw200_pp512        623.56  median 623.56
+  n=16  g2000_cw300_pp512        766.23  median 766.23
+  n=16  g2000_cw400_pp512        864.69  median 864.69
+  n=16  g2000_cw600_pp512        703.25  median 703.25
+  n=16  g2000_d1000              672.37  median 672.37
+  n=16  g2000_d2000              696.60  median 696.60
+  n=16  g2000_d4000              637.45  median 637.45
+  n=16  g2000_ropt               28.34  median 28.34
+  n=16  l10_cctl_pp512           689.73  median 689.73
+  n=16  l10_cctl_wps512          692.02  median 692.02
+  n=16  l10_cw100_wps512         669.56  median 669.56
+  n=16  l10_cw25_wps512          440.87  median 440.87
+  n=16  l10_cw35_wps512          524.15  median 524.15
+  n=16  l10_cw50_pp512           637.13  median 637.13
+  n=16  l10_cw50_wps512          634.09  median 634.09
+  n=16  l10_cw70_wps512          727.73  median 727.73
+  n=16  l10_d100                 525.63  median 525.63
+  n=16  l10_d200                 654.09  median 654.09
+  n=16  l10_d400                 677.43  median 677.43
+  n=16  l10_d800                 646.40  median 646.40
+  n=16  l10_rcons                23.71  median 23.71
+  n=16  l10_ropt                 23.64  median 23.64
+  n=16  uni_cctl_pp512           399.66  median 399.66
+  n=16  uni_cctl_pp512l1p1       670.95  median 670.95
+  n=16  uni_cctl_wps512          222.06  median 222.06
+  n=16  uni_cdir300_off          186.53  median 186.53
+  n=16  uni_cw200_pp512l1p1      543.33  median 543.33
+  n=16  uni_cw300_pp512          453.37  median 453.37
+  n=16  uni_cw300_pp512l1p1      642.22  median 642.22
+  n=16  uni_cw300_wps512         390.81  median 390.81
+  n=16  uni_cw400_pp512l1p1      697.52  median 697.52
+  n=16  uni_cw600_pp512l1p1      595.83  median 595.83
+  n=16  uni_d1000                359.09  median 359.09
+  n=16  uni_d2000                378.90  median 378.90
+  n=16  uni_d4000                280.25  median 280.25
+  n=16  uni_d500                 300.06  median 300.06
+  n=16  uni_ropt                 118.89  median 118.89
+  n=8   df_cctl_wps512           337.82  median 337.82
+  n=8   df_cdir10000_off         260.36  median 260.36
+  n=8   df_cw10000_wps512        299.98  median 299.98
+  n=8   df_cw20000_wps512        329.22  median 329.22
+  n=8   df_cw40000_wps512        188.35  median 188.35
+  n=8   df_cw5000_wps512         189.43  median 189.43
+  n=8   df_d10000                190.85  median 190.85
+  n=8   df_d20000                204.95  median 204.95
+  n=8   df_d40000                186.78  median 186.78
+  n=8   df_rdw10000              4.24  median 4.24
+  n=8   df_rdw20000              4.22  median 4.22
+  n=8   g100_cctl_pp2048         565.55  median 565.55
+  n=8   g100_cdir300_off         296.40  median 296.40
+  n=8   g100_cw200_pp2048        431.16  median 431.16
+  n=8   g100_cw300_pp2048        555.24  median 555.24
+  n=8   g100_cw400_pp2048        617.31  median 617.31
+  n=8   g100_cw600_pp2048        523.64  median 523.64
+  n=8   g100_d1000               359.50  median 359.50
+  n=8   g100_d2000               350.96  median 350.96
+  n=8   g100_d250                416.86  median 416.86
+  n=8   g100_d4000               357.12  median 357.12
+  n=8   g100_d500                414.94  median 414.94
+  n=8   g100_rcons               24.32  median 24.32
+  n=8   g100_ropt                6.16  median 6.16
+  n=8   g2000_cctl_pp512         413.15  median 413.15
+  n=8   g2000_cdir300_off        107.84  median 107.84
+  n=8   g2000_cw200_pp512        340.17  median 340.17
+  n=8   g2000_cw300_pp512        409.19  median 409.19
+  n=8   g2000_cw400_pp512        451.06  median 451.06
+  n=8   g2000_cw600_pp512        349.55  median 349.55
+  n=8   g2000_d1000              349.52  median 349.52
+  n=8   g2000_d2000              363.38  median 363.38
+  n=8   g2000_d4000              317.30  median 317.30
+  n=8   g2000_ropt               14.70  median 14.70
+  n=8   l10_cctl_pp512           347.51  median 347.51
+  n=8   l10_cctl_wps512          347.61  median 347.61
+  n=8   l10_cw100_wps512         333.71  median 333.71
+  n=8   l10_cw25_wps512          244.10  median 244.10
+  n=8   l10_cw35_wps512          284.70  median 284.70
+  n=8   l10_cw50_pp512           337.15  median 337.15
+  n=8   l10_cw50_wps512          337.07  median 337.07
+  n=8   l10_cw70_wps512          371.30  median 371.30
+  n=8   l10_d100                 280.34  median 280.34
+  n=8   l10_d200                 340.31  median 340.31
+  n=8   l10_d400                 351.97  median 351.97
+  n=8   l10_d800                 325.22  median 325.22
+  n=8   l10_rcons                12.59  median 12.59
+  n=8   l10_ropt                 12.41  median 12.41
+  n=8   uni_cctl_pp512           276.21  median 276.21
+  n=8   uni_cctl_pp512l1p1       372.25  median 372.25
+  n=8   uni_cctl_wps512          282.70  median 282.70
+  n=8   uni_cdir300_off          95.10  median 95.10
+  n=8   uni_cw200_pp512l1p1      316.81  median 316.81
+  n=8   uni_cw300_pp512          282.02  median 282.02
+  n=8   uni_cw300_pp512l1p1      376.23  median 376.23
+  n=8   uni_cw300_wps512         286.23  median 286.23
+  n=8   uni_cw400_pp512l1p1      405.02  median 405.02
+  n=8   uni_cw600_pp512l1p1      315.35  median 315.35
+  n=8   uni_d1000                254.03  median 254.03
+  n=8   uni_d2000                269.56  median 269.56
+  n=8   uni_d4000                201.56  median 201.56
+  n=8   uni_d500                 201.46  median 201.46
+  n=8   uni_ropt                 54.26  median 54.26
+  n=4   df_cctl_wps512           184.79  median 184.79
+  n=4   df_cdir10000_off         143.75  median 143.75
+  n=4   df_cw10000_wps512        175.39  median 175.39
+  n=4   df_cw20000_wps512        176.69  median 176.69
+  n=4   df_cw40000_wps512        101.24  median 101.24
+  n=4   df_cw5000_wps512         119.62  median 119.62
+  n=4   df_d10000                127.41  median 127.41
+  n=4   df_d20000                142.00  median 142.00
+  n=4   df_d40000                133.70  median 133.70
+  n=4   df_rdw10000              2.63  median 2.63
+  n=4   df_rdw20000              2.60  median 2.60
+  n=4   g100_cctl_pp2048         284.97  median 284.97
+  n=4   g100_cdir300_off         150.99  median 150.99
+  n=4   g100_cw200_pp2048        265.11  median 265.11
+  n=4   g100_cw300_pp2048        305.72  median 305.72
+  n=4   g100_cw400_pp2048        300.74  median 300.74
+  n=4   g100_cw600_pp2048        256.50  median 256.50
+  n=4   g100_d1000               182.98  median 182.98
+  n=4   g100_d2000               179.55  median 179.55
+  n=4   g100_d250                215.92  median 215.92
+  n=4   g100_d4000               182.45  median 182.45
+  n=4   g100_d500                211.69  median 211.69
+  n=4   g100_rcons               13.04  median 13.04
+  n=4   g100_ropt                3.22  median 3.22
+  n=4   g2000_cctl_pp512         211.50  median 211.50
+  n=4   g2000_cdir300_off        55.35  median 55.35
+  n=4   g2000_cw200_pp512        197.34  median 197.34
+  n=4   g2000_cw300_pp512        229.75  median 229.75
+  n=4   g2000_cw400_pp512        210.89  median 210.89
+  n=4   g2000_cw600_pp512        178.94  median 178.94
+  n=4   g2000_d1000              182.19  median 182.19
+  n=4   g2000_d2000              188.16  median 188.16
+  n=4   g2000_d4000              160.96  median 160.96
+  n=4   g2000_ropt               7.81  median 7.81
+  n=4   l10_cctl_pp512           178.93  median 178.93
+  n=4   l10_cctl_wps512          179.23  median 179.23
+  n=4   l10_cw100_wps512         169.19  median 169.19
+  n=4   l10_cw25_wps512          141.99  median 141.99
+  n=4   l10_cw35_wps512          161.16  median 161.16
+  n=4   l10_cw50_pp512           183.23  median 183.23
+  n=4   l10_cw50_wps512          182.93  median 182.93
+  n=4   l10_cw70_wps512          186.61  median 186.61
+  n=4   l10_d100                 150.30  median 150.30
+  n=4   l10_d200                 178.75  median 178.75
+  n=4   l10_d400                 183.89  median 183.89
+  n=4   l10_d800                 162.97  median 162.97
+  n=4   l10_rcons                6.98  median 6.98
+  n=4   l10_ropt                 6.65  median 6.65
+  n=4   uni_cctl_pp512           171.19  median 171.19
+  n=4   uni_cctl_pp512l1p1       210.59  median 210.59
+  n=4   uni_cctl_wps512          176.99  median 176.99
+  n=4   uni_cdir300_off          49.20  median 49.20
+  n=4   uni_cw200_pp512l1p1      196.04  median 196.04
+  n=4   uni_cw300_pp512          180.90  median 180.90
+  n=4   uni_cw300_pp512l1p1      226.21  median 226.21
+  n=4   uni_cw300_wps512         186.01  median 186.01
+  n=4   uni_cw400_pp512l1p1      203.11  median 203.11
+  n=4   uni_cw600_pp512l1p1      168.57  median 168.57
+  n=4   uni_d1000                160.41  median 160.41
+  n=4   uni_d2000                167.93  median 167.93
+  n=4   uni_d4000                129.25  median 129.25
+  n=4   uni_d500                 132.82  median 132.82
+  n=4   uni_ropt                 21.52  median 21.52
+  n=2   df_cctl_wps512           97.32  median 97.32
+  n=2   df_cdir10000_off         76.55  median 76.55
+  n=2   df_cw10000_wps512        93.15  median 93.15
+  n=2   df_cw20000_wps512        90.94  median 90.94
+  n=2   df_cw40000_wps512        59.27  median 59.27
+  n=2   df_cw5000_wps512         67.42  median 67.42
+  n=2   df_d10000                85.97  median 85.97
+  n=2   df_d20000                97.06  median 97.06
+  n=2   df_d40000                95.11  median 95.11
+  n=2   df_rdw10000              1.59  median 1.59
+  n=2   df_rdw20000              1.58  median 1.58
+  n=2   g100_cctl_pp2048         143.22  median 143.22
+  n=2   g100_cdir300_off         75.36  median 75.36
+  n=2   g100_cw200_pp2048        140.52  median 140.52
+  n=2   g100_cw300_pp2048        152.64  median 152.64
+  n=2   g100_cw400_pp2048        144.57  median 144.57
+  n=2   g100_cw600_pp2048        128.53  median 128.53
+  n=2   g100_d1000               92.54  median 92.54
+  n=2   g100_d2000               90.88  median 90.88
+  n=2   g100_d250                108.41  median 108.41
+  n=2   g100_d4000               91.52  median 91.52
+  n=2   g100_d500                105.00  median 105.00
+  n=2   g100_rcons               7.04  median 7.04
+  n=2   g100_ropt                1.84  median 1.84
+  n=2   g2000_cctl_pp512         107.87  median 107.87
+  n=2   g2000_cdir300_off        27.75  median 27.75
+  n=2   g2000_cw200_pp512        104.75  median 104.75
+  n=2   g2000_cw300_pp512        116.66  median 116.66
+  n=2   g2000_cw400_pp512        105.28  median 105.28
+  n=2   g2000_cw600_pp512        89.75  median 89.75
+  n=2   g2000_d1000              94.31  median 94.31
+  n=2   g2000_d2000              94.30  median 94.30
+  n=2   g2000_d4000              79.27  median 79.27
+  n=2   g2000_ropt               4.27  median 4.27
+  n=2   l10_cctl_pp512           89.58  median 89.58
+  n=2   l10_cctl_wps512          89.97  median 89.97
+  n=2   l10_cw100_wps512         82.61  median 82.61
+  n=2   l10_cw25_wps512          75.23  median 75.23
+  n=2   l10_cw35_wps512          84.27  median 84.27
+  n=2   l10_cw50_pp512           92.93  median 92.93
+  n=2   l10_cw50_wps512          93.12  median 93.12
+  n=2   l10_cw70_wps512          89.74  median 89.74
+  n=2   l10_d100                 79.59  median 79.59
+  n=2   l10_d200                 92.47  median 92.47
+  n=2   l10_d400                 93.79  median 93.79
+  n=2   l10_d800                 82.07  median 82.07
+  n=2   l10_rcons                3.90  median 3.90
+  n=2   l10_ropt                 3.64  median 3.64
+  n=2   uni_cctl_pp512           103.10  median 103.10
+  n=2   uni_cctl_pp512l1p1       109.80  median 109.80
+  n=2   uni_cctl_wps512          98.49  median 98.49
+  n=2   uni_cdir300_off          25.32  median 25.32
+  n=2   uni_cw200_pp512l1p1      110.05  median 110.05
+  n=2   uni_cw300_pp512          109.04  median 109.04
+  n=2   uni_cw300_pp512l1p1      123.61  median 123.61
+  n=2   uni_cw300_wps512         107.71  median 107.71
+  n=2   uni_cw400_pp512l1p1      109.98  median 109.98
+  n=2   uni_cw600_pp512l1p1      87.21  median 87.21
+  n=2   uni_d1000                93.28  median 93.28
+  n=2   uni_d2000                91.09  median 91.09
+  n=2   uni_d4000                81.04  median 81.04
+  n=2   uni_d500                 79.56  median 79.56
+  n=2   uni_ropt                 7.32  median 7.32
+  n=1   df_cctl_wps512           51.01  median 51.01
+  n=1   df_cdir10000_off         41.22  median 41.22
+  n=1   df_cw10000_wps512        51.35  median 51.35
+  n=1   df_cw20000_wps512        48.13  median 48.13
+  n=1   df_cw40000_wps512        31.94  median 31.94
+  n=1   df_cw5000_wps512         39.20  median 39.20
+  n=1   df_d10000                59.93  median 59.93
+  n=1   df_d20000                59.90  median 59.90
+  n=1   df_d40000                56.71  median 56.71
+  n=1   df_rdw10000              30.07  median 30.07
+  n=1   df_rdw20000              29.81  median 29.81
+  n=1   g100_cctl_pp2048         71.82  median 71.82
+  n=1   g100_cdir300_off         37.53  median 37.53
+  n=1   g100_cw200_pp2048        72.28  median 72.28
+  n=1   g100_cw300_pp2048        74.68  median 74.68
+  n=1   g100_cw400_pp2048        71.74  median 71.74
+  n=1   g100_cw600_pp2048        63.18  median 63.18
+  n=1   g100_d1000               47.42  median 47.42
+  n=1   g100_d2000               47.60  median 47.60
+  n=1   g100_d250                54.54  median 54.54
+  n=1   g100_d4000               46.96  median 46.96
+  n=1   g100_d500                52.41  median 52.41
+  n=1   g100_rcons               32.15  median 32.15
+  n=1   g100_ropt                26.80  median 26.80
+  n=1   g100_rscons              36.76  median 36.76
+  n=1   g100_rsopt               30.76  median 30.76
+  n=1   g2000_cctl_pp512         56.66  median 56.66
+  n=1   g2000_cdir300_off        13.72  median 13.72
+  n=1   g2000_cw200_pp512        57.52  median 57.52
+  n=1   g2000_cw300_pp512        59.67  median 59.67
+  n=1   g2000_cw400_pp512        53.34  median 53.34
+  n=1   g2000_cw600_pp512        45.09  median 45.09
+  n=1   g2000_d1000              50.18  median 50.18
+  n=1   g2000_d2000              44.33  median 44.33
+  n=1   g2000_d4000              38.71  median 38.71
+  n=1   g2000_ropt               19.57  median 19.57
+  n=1   g2000_rscons             26.21  median 26.21
+  n=1   g2000_rsopt              21.52  median 21.52
+  n=1   l10_cctl_pp512           46.50  median 46.50
+  n=1   l10_cctl_wps512          46.31  median 46.31
+  n=1   l10_cw100_wps512         42.06  median 42.06
+  n=1   l10_cw25_wps512          41.21  median 41.21
+  n=1   l10_cw35_wps512          45.45  median 45.45
+  n=1   l10_cw50_pp512           48.23  median 48.23
+  n=1   l10_cw50_wps512          48.56  median 48.56
+  n=1   l10_cw70_wps512          46.14  median 46.14
+  n=1   l10_d100                 44.37  median 44.37
+  n=1   l10_d200                 49.70  median 49.70
+  n=1   l10_d400                 44.71  median 44.71
+  n=1   l10_d800                 39.58  median 39.58
+  n=1   l10_rcons                21.42  median 21.42
+  n=1   l10_ropt                 19.18  median 19.18
+  n=1   l10_rscons               23.86  median 23.86
+  n=1   l10_rsopt                21.09  median 21.09
+  n=1   uni_cctl_pp512           58.32  median 58.32
+  n=1   uni_cctl_pp512l1p1       57.94  median 57.94
+  n=1   uni_cctl_wps512          54.37  median 54.37
+  n=1   uni_cdir300_off          13.21  median 13.21
+  n=1   uni_cw200_pp512l1p1      60.43  median 60.43
+  n=1   uni_cw300_pp512          63.07  median 63.07
+  n=1   uni_cw300_pp512l1p1      61.98  median 61.98
+  n=1   uni_cw300_wps512         57.97  median 57.97
+  n=1   uni_cw400_pp512l1p1      57.35  median 57.35
+  n=1   uni_cw600_pp512l1p1      43.99  median 43.99
+  n=1   uni_d1000                51.68  median 51.68
+  n=1   uni_d2000                47.31  median 47.31
+  n=1   uni_d4000                37.31  median 37.31
+  n=1   uni_d500                 45.71  median 45.71
+  n=1   uni_ropt                 19.70  median 19.70
+  n=1   uni_rscons               26.94  median 26.94
+  n=1   uni_rsopt                21.71  median 21.71
+  n=64  df_cctl_wps512           2138.42  median 2138.42
+  n=64  df_cdir10000_off         1750.40  median 1750.40
+  n=64  df_cw10000_wps512        1706.61  median 1706.61
+  n=64  df_cw20000_wps512        2313.04  median 2313.04
+  n=64  df_cw40000_wps512        1332.77  median 1332.77
+  n=64  df_cw5000_wps512         1003.90  median 1003.90
+  n=64  df_d10000                1092.70  median 1092.70
+  n=64  df_d20000                1055.05  median 1055.05
+  n=64  df_d40000                843.50  median 843.50
+  n=64  df_rdw10000              25.62  median 25.62
+  n=64  df_rdw20000              26.44  median 26.44
+  n=64  g100_cctl_pp2048         4282.90  median 4282.90
+  n=64  g100_cdir300_off         2289.03  median 2289.03
+  n=64  g100_cw200_pp2048        2261.24  median 2261.24
+  n=64  g100_cw300_pp2048        2978.65  median 2978.65
+  n=64  g100_cw400_pp2048        3657.93  median 3657.93
+  n=64  g100_cw600_pp2048        4464.80  median 4464.80
+  n=64  g100_d1000               2968.52  median 2968.52
+  n=64  g100_d2000               2857.09  median 2857.09
+  n=64  g100_d250                2634.13  median 2634.13
+  n=64  g100_d4000               2902.20  median 2902.20
+  n=64  g100_d500                3254.55  median 3254.55
+  n=64  g100_rcons               168.09  median 168.09
+  n=64  g100_ropt                41.33  median 41.33
+  n=64  g2000_cctl_pp512         2998.11  median 2998.11
+  n=64  g2000_cdir300_off        825.60  median 825.60
+  n=64  g2000_cw200_pp512        1942.33  median 1942.33
+  n=64  g2000_cw300_pp512        2478.19  median 2478.19
+  n=64  g2000_cw400_pp512        2918.52  median 2918.52
+  n=64  g2000_cw600_pp512        3160.90  median 3160.90
+  n=64  g2000_d1000              2483.55  median 2483.55
+  n=64  g2000_d2000              2668.79  median 2668.79
+  n=64  g2000_d4000              2488.61  median 2488.61
+  n=64  g2000_ropt               104.16  median 104.16
+  n=64  l10_cctl_pp512           2538.11  median 2538.11
+  n=64  l10_cctl_wps512          2533.32  median 2533.32
+  n=64  l10_cw100_wps512         2591.89  median 2591.89
+  n=64  l10_cw25_wps512          1381.14  median 1381.14
+  n=64  l10_cw35_wps512          1660.99  median 1660.99
+  n=64  l10_cw50_pp512           2071.50  median 2071.50
+  n=64  l10_cw50_wps512          2137.98  median 2137.98
+  n=64  l10_cw70_wps512          2541.22  median 2541.22
+  n=64  l10_d100                 1874.19  median 1874.19
+  n=64  l10_d200                 2410.94  median 2410.94
+  n=64  l10_d400                 2610.12  median 2610.12
+  n=64  l10_d800                 2458.43  median 2458.43
+  n=64  l10_rcons                82.05  median 82.05
+  n=64  l10_ropt                 85.62  median 85.62
+  n=64  uni_cctl_pp512           239.61  median 239.61
+  n=64  uni_cctl_pp512l1p1       1724.78  median 1724.78
+  n=64  uni_cctl_wps512          119.83  median 119.83
+  n=64  uni_cdir300_off          719.53  median 719.53
+  n=64  uni_cw200_pp512l1p1      1377.18  median 1377.18
+  n=64  uni_cw300_pp512          320.83  median 320.83
+  n=64  uni_cw300_pp512l1p1      1595.25  median 1595.25
+  n=64  uni_cw300_wps512         442.32  median 442.32
+  n=64  uni_cw400_pp512l1p1      1716.61  median 1716.61
+  n=64  uni_cw600_pp512l1p1      1791.95  median 1791.95
+  n=64  uni_d1000                709.36  median 709.36
+  n=64  uni_d2000                708.80  median 708.80
+  n=64  uni_d4000                493.22  median 493.22
+  n=64  uni_d500                 602.26  median 602.26
+  n=64  uni_ropt                 551.58  median 551.58
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+6131213      frontier[01137-01138,01256,01386,02022,02529,03174,03176,03+   00:42:28 
+[12:22:33] PREFLIGHT runs done: check counts, stalls and the plan of every node count
+[12:22:33] STAGE C pre DONE
