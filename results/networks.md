@@ -14,7 +14,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 295 | 2026-12-08 | current | Stage B part 2b on Frontier, results: ROSS's best PHOLD setting is optimistic without a window (W 2,000 lev… |
 | 296 | 2026-12-08 | design | Stage B part 2c on Frontier: ROSS's dragonfly window grid widened |
 | 297 | 2026-12-08 | design | Stage C on Frontier: the series at 1–64 nodes |
-| 298 | 2026-12-09 | current | Anvil stage A: builds and the gate |
+| 298 | 2026-12-09 | design | Anvil stage A: builds and the gate |
+| 299 | 2026-12-09 | current | Stage B part 2c on Frontier, results: ROSS's dragonfly grid widened |
 
 ## Current
 
@@ -639,6 +640,6 @@ Part 2's window grids decide the Frontier values.
 
 **If it fails:** the job stops at the failing step. I diagnose before any resubmission, and record what happened in the results section.
 
-### §298 · Stage B part 2c on Frontier, results: ROSS's dragonfly grid widened (2026-12-09; stub, being written)
+### §299 · Stage B part 2c on Frontier, results: ROSS's dragonfly grid widened (2026-12-09; stub, being written)
 
 > **Status: current.** Stub: this number is taken; the section follows.
