@@ -740,3 +740,7 @@ Part 2's window grids decide the Frontier values.
 - **The jobs are rebalanced:** p1 runs σ 2,000, uniform and σ 100; p2 runs lookahead 10.
 - **Time guard:** each rep's need now adds its Charades and Devastator part and, in reps 1–3 only, its ROSS part. Reps 4 and 5 have no ROSS and are no longer judged by reps 1–3.
 - **Projected lengths** (these runs scaled to full length, before Cpre's 32- and 64-node times): p1 about 75 min, p2 about 62, Cd about 60, Cd64 about 70; each under 100. Stage C's estimate stays within §297's 305–440 node-hours.
+
+### §301 · Stage C on Frontier, preflight at 1–64 nodes (stub; 2026-12-09; batch job 6131213, 64 nodes)
+
+> **Status: being written.**
