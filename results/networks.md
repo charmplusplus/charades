@@ -998,7 +998,7 @@ The one-process runs used 1 node (126 PEs).
 
 **If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened in the results section.
 
-### §304 · Stage B part 1 on Anvil, results: Devastator's best layout is 16 × 7 (2.5–5.6× its 2 × 63 rate) and Charades' is 8 × 15; each at its own best, Charades ÷ Devastator at 2 nodes is 0.99 (σ 2,000), 1.02 (uniform) and 0.81 (dragonfly); the engines' layouts differ, so Ritvik decides (2026-12-09; wide batch job 22629172, 2 nodes)
+### §304 · Stage B part 1 on Anvil, results: Devastator's best layout is 16 × 7 (2.5–5.6× its 2 × 63 rate) and Charades' is 8 × 15; each at its own best, Charades ÷ Devastator at 2 nodes is 0.99 (σ 2,000), 1.02 (uniform) and 0.81 (dragonfly); Ritvik chose each engine at its own best layout (2026-12-09; wide batch job 22629172, 2 nodes)
 
 > **Status: current.** Design and predictions in §303.
 > - **Job:** 22629172 on `wide`, a[251,271], 15:44:57–16:16:22 EST, 31 min 25 s, 256 cores: **134.0 SUs**.
@@ -1078,7 +1078,7 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
 
 **What it means for the check.** At 2 nodes on InfiniBand, with Devastator at its best layout, Charades is level on PHOLD and behind on dragonfly. On Frontier the 2-node ratios were also small (1.22 / 1.32 / 0.96, §293) and grew with node count on uniform and dragonfly (§301), so stage C's scaling decides claim 3 on Anvil, not these 2-node rates. The windows are calibrated in part 2.
 
-**Open before part 2:**
-- The layout choice, (a) or (b) above (Ritvik).
-- Devastator's best is the grid's edge. A layout with smaller processes (32 × 3) may be faster still; it needs `p64w3` builds.
-- Charades' 16 × 7 slow reps are unexplained. That matters only if (b) puts Charades there.
+**Decided (Ritvik, 2026-12-09):**
+- **(a) each engine at its own best layout:** Charades 8 × 15, Devastator 16 × 7, at 128 LPs per PE, so the PHOLD sizes differ (30,720 against 28,672 LPs at 2 nodes). The Anvil table states it.
+- **Part 2 also runs Devastator at 32 × 3** (`p64w3`), past the grid's edge. If 32 × 3 wins, it becomes Devastator's layout.
+- Charades' 16 × 7 slow reps stay unexplained; (a) does not use that layout.
