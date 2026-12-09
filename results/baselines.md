@@ -5,6 +5,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | § | date | status | section |
 |---|---|---|---|
 | 241 | 2026-11-06 | current | RW results: ROSS's window gains PHOLD only 1.00–1.04× at 4 nodes, because ROSS without it already commits 9… |
+| 305 | 2026-12-09 | design | Devastator's process layout on Stampede3 |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -64,6 +65,10 @@ ROSS optimistic, batch 16 / GVT interval 64, A0's run length (end time 512,000; 
   - That answers the fairness question for every workload: ROSS's window was tried on PHOLD, traffic, dragonfly and VLSI.
   - On PHOLD it hardly changes ROSS's rate, except σ 100 at 1 node.
 - **Nothing to rerun.**
+
+### §305 · Devastator's process layout on Stampede3 (design, 2026-12-09)
+
+> **Status: stub.** Number taken; design follows.
 
 ## Checks on the Mac
 
