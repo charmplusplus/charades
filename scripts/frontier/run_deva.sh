@@ -20,6 +20,8 @@
 #   AFFINITY=1   first print each task's CPU list (one extra short srun)
 #   NEAR_NIC=1   each process uses the NIC on its NUMA domain (default: GASNet's
 #                first device for every process)
+#   SRUN_EXTRA   extra srun options, e.g. --relative=<i> to place the step on
+#                the allocation's nodes from node i (stage C's streams)
 # Prints one line (also appended to $RUNS/results.txt):
 #   engine=deva label= bench= nodes= procs= workers= window= status= rc= wall=
 #   committed= executed= rolled_back= run_s= M_ev_s=
@@ -63,7 +65,7 @@ fi
 # A step on one node needs single_node_vni (GASNet bug 4652, as for LCI)
 [ "$N" = 1 ] && net=--network=single_node_vni || net=--network=job_vni
 SRUN=(srun $net --kill-on-bad-exit=1 --wait=30 -J dv_$LABEL -N $N -n $P --ntasks-per-node=$ppn
-      -c $C --cpu-bind=cores -m block:block)
+      -c $C --cpu-bind=cores -m block:block ${SRUN_EXTRA:-})
 {
   echo "# $(date '+%F %T') job $SLURM_JOB_ID on $(hostname -s); $bench: $P procs x $W workers on $N nodes, -c $C; window ${deva_static_look_dt:-adaptive}"
   if [ "${AFFINITY:-0}" = 1 ]; then
