@@ -1,0 +1,2 @@
+rep,nodes,procs,pes,lps,workload,agg,bucket,margin,arm,status,wall_s,exec_s,committed,rolled_back,efficiency,event_rate,gvts,remote_sends,agg_events_per_msg,ctl_rounds,final_window,mean_window,stragglers_per_event,alpha,count_waves,kappa,ts_rollbacks,late_stragglers,gvt_lag,blocked_pct,blocked_min_pct,blocked_max_pct,spell_us,max_events,htram_events,htram_msgs,digest
+1,2,32,224,28672,dragonfly:22:8:4:1:500:300000,off,1000,8,w:10000,ok,29.47,20.82,2201339892,40842551,98.18,105742072.82,123168,880017851,,,10000,10000,,,123267,,23124148,0,7544.64,,,,,1544,,,

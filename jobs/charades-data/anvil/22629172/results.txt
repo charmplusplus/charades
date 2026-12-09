@@ -1,0 +1,109 @@
+engine=charades tag=pf_g_c2 status=ok procs=4 lps=32256 committed=30934444 M_ev_s=98.04 exec_s=0.32 wall_s=10.00
+engine=deva tag=pf_g_d2 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=1.3 committed=30934444 executed=31710494 rolled_back=776050 run_s=0.411328 M_ev_s=75.21
+engine=charades tag=pf_u_c2 status=ok procs=4 lps=32256 committed=30935074 M_ev_s=85.51 exec_s=0.36 wall_s=8.06
+engine=deva tag=pf_u_d2 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=2.0 committed=30935074 executed=36886845 rolled_back=5951771 run_s=0.936871 M_ev_s=33.02
+engine=charades tag=pf_d_c2 status=ok procs=4 lps=32256 committed=225189680 M_ev_s=99.59 exec_s=2.26 wall_s=9.52
+engine=deva tag=pf_d_d2 bench=dragonfly nodes=2 procs=4 workers=63 window=20000 status=ok rc=0 wall=5.1 committed=225189680 executed=335744475 rolled_back=110554795 run_s=4.265209 M_ev_s=52.80
+engine=charades tag=pf_g_c4 status=ok procs=8 lps=31744 committed=30444417 M_ev_s=162.91 exec_s=0.19 wall_s=4.31
+engine=deva tag=pf_g_d4 bench=phold-gauss nodes=2 procs=8 workers=31 window=1000 status=ok rc=0 wall=1.3 committed=30444417 executed=31047124 rolled_back=602707 run_s=0.245046 M_ev_s=124.24
+engine=charades tag=pf_u_c4 status=ok procs=8 lps=31744 committed=30445765 M_ev_s=131.09 exec_s=0.23 wall_s=4.31
+engine=deva tag=pf_u_d4 bench=phold-gauss nodes=2 procs=8 workers=31 window=1000 status=ok rc=0 wall=3.2 committed=30445765 executed=33345384 rolled_back=2899619 run_s=0.453338 M_ev_s=67.16
+engine=charades tag=pf_d_c4 status=ok procs=8 lps=31744 committed=225189680 M_ev_s=119.76 exec_s=1.88 wall_s=9.55
+engine=deva tag=pf_d_d4 bench=dragonfly nodes=2 procs=8 workers=31 window=20000 status=ok rc=0 wall=4.8 committed=225189680 executed=311928456 rolled_back=86738776 run_s=2.376674 M_ev_s=94.75
+engine=charades tag=pf_g_c8 status=ok procs=16 lps=30720 committed=29461881 M_ev_s=166.41 exec_s=0.18 wall_s=6.99
+engine=deva tag=pf_g_d8 bench=phold-gauss nodes=2 procs=16 workers=15 window=1000 status=ok rc=0 wall=2.5 committed=29461881 executed=29769620 rolled_back=307739 run_s=0.183735 M_ev_s=160.35
+engine=charades tag=pf_u_c8 status=ok procs=16 lps=30720 committed=29461465 M_ev_s=58.57 exec_s=0.50 wall_s=6.99
+engine=deva tag=pf_u_d8 bench=phold-gauss nodes=2 procs=16 workers=15 window=1000 status=ok rc=0 wall=4.6 committed=29461465 executed=31346828 rolled_back=1885363 run_s=0.230406 M_ev_s=127.87
+engine=charades tag=pf_d_c8 status=ok procs=16 lps=30720 committed=225189680 M_ev_s=115.79 exec_s=1.94 wall_s=9.48
+engine=deva tag=pf_d_d8 bench=dragonfly nodes=2 procs=16 workers=15 window=20000 status=ok rc=0 wall=2.8 committed=225189680 executed=270729529 rolled_back=45539849 run_s=1.496000 M_ev_s=150.53
+engine=charades tag=pf_g_c16 status=ok procs=32 lps=28672 committed=27497435 M_ev_s=66.02 exec_s=0.42 wall_s=9.04
+engine=deva tag=pf_g_d16 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=2.3 committed=27497435 executed=27705676 rolled_back=208241 run_s=0.126234 M_ev_s=217.83
+engine=charades tag=pf_u_c16 status=ok procs=32 lps=28672 committed=27498707 M_ev_s=181.60 exec_s=0.15 wall_s=7.08
+engine=deva tag=pf_u_d16 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=2.5 committed=27498707 executed=28068686 rolled_back=569979 run_s=0.248087 M_ev_s=110.84
+engine=charades tag=pf_d_c16 status=ok procs=32 lps=28672 committed=225189680 M_ev_s=158.98 exec_s=1.42 wall_s=9.49
+engine=deva tag=pf_d_d16 bench=dragonfly nodes=2 procs=32 workers=7 window=20000 status=ok rc=0 wall=5.0 committed=225189680 executed=257890663 rolled_back=32700983 run_s=1.170496 M_ev_s=192.39
+engine=charades tag=probe status=ok procs=4 lps=32256 committed=991333099 M_ev_s=185.36 exec_s=5.35 wall_s=14.78
+engine=charades tag=g_c2_r1 status=ok procs=4 lps=32256 committed=991333099 M_ev_s=190.31 exec_s=5.21 wall_s=13.90
+engine=deva tag=g_d2_r1 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=13.2 committed=991333099 executed=1021105290 rolled_back=29772191 run_s=12.066002 M_ev_s=82.16
+engine=charades tag=g_c4_r1 status=ok procs=8 lps=31744 committed=975593729 M_ev_s=206.95 exec_s=4.71 wall_s=8.97
+engine=deva tag=g_d4_r1 bench=phold-gauss nodes=2 procs=8 workers=31 window=1000 status=ok rc=0 wall=10.1 committed=975593729 executed=1004989831 rolled_back=29396102 run_s=9.204163 M_ev_s=105.99
+engine=charades tag=g_c8_r1 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=200.49 exec_s=4.71 wall_s=8.47
+engine=deva tag=g_d8_r1 bench=phold-gauss nodes=2 procs=16 workers=15 window=1000 status=ok rc=0 wall=8.2 committed=944120483 executed=955245591 rolled_back=11125108 run_s=7.031538 M_ev_s=134.27
+engine=charades tag=g_c16_r1 status=ok procs=32 lps=28672 committed=881171148 M_ev_s=183.27 exec_s=4.81 wall_s=9.24
+engine=deva tag=g_d16_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=6.7 committed=881171148 executed=885842635 rolled_back=4671487 run_s=5.013355 M_ev_s=175.76
+engine=charades tag=u_c2_r1 status=ok procs=4 lps=32256 committed=991329302 M_ev_s=103.39 exec_s=9.59 wall_s=17.88
+engine=deva tag=u_d2_r1 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=35.9 committed=991329302 executed=1167968972 rolled_back=176639670 run_s=33.858356 M_ev_s=29.28
+engine=charades tag=u_c4_r1 status=ok procs=8 lps=31744 committed=975592227 M_ev_s=154.38 exec_s=6.32 wall_s=12.43
+engine=deva tag=u_d4_r1 bench=phold-gauss nodes=2 procs=8 workers=31 window=1000 status=ok rc=0 wall=19.7 committed=975592227 executed=1056675189 rolled_back=81082962 run_s=15.590025 M_ev_s=62.58
+engine=charades tag=u_c8_r1 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=176.39 exec_s=5.35 wall_s=11.89
+engine=deva tag=u_d8_r1 bench=phold-gauss nodes=2 procs=16 workers=15 window=1000 status=ok rc=0 wall=9.9 committed=944118423 executed=985896365 rolled_back=41777942 run_s=7.815026 M_ev_s=120.81
+engine=charades tag=u_c16_r1 status=ok procs=32 lps=28672 committed=881170719 M_ev_s=124.16 exec_s=7.10 wall_s=14.71
+engine=deva tag=u_d16_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=9.6 committed=881170719 executed=891369475 rolled_back=10198756 run_s=4.490353 M_ev_s=196.24
+engine=charades tag=d_c2_r1 status=ok procs=4 lps=32256 committed=2201339892 M_ev_s=101.25 exec_s=21.74 wall_s=32.30
+engine=charades tag=d_cx2_r1 status=ok procs=4 lps=32256 committed=2201339892 M_ev_s=158.82 exec_s=13.86 wall_s=23.14
+engine=deva tag=d_d2_r1 bench=dragonfly nodes=2 procs=4 workers=63 window=20000 status=ok rc=0 wall=46.1 committed=2201339892 executed=3257114746 rolled_back=1055774854 run_s=45.300715 M_ev_s=48.59
+engine=charades tag=d_c4_r1 status=ok procs=8 lps=31744 committed=2201339892 M_ev_s=136.48 exec_s=16.13 wall_s=20.27
+engine=charades tag=d_cx4_r1 status=ok procs=8 lps=31744 committed=2201339892 M_ev_s=138.52 exec_s=15.89 wall_s=19.72
+engine=deva tag=d_d4_r1 bench=dragonfly nodes=2 procs=8 workers=31 window=20000 status=ok rc=0 wall=28.9 committed=2201339892 executed=2995943556 rolled_back=794603664 run_s=26.871763 M_ev_s=81.92
+engine=charades tag=d_c8_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=141.60 exec_s=15.55 wall_s=22.38
+engine=charades tag=d_cx8_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=142.01 exec_s=15.50 wall_s=22.00
+engine=deva tag=d_d8_r1 bench=dragonfly nodes=2 procs=16 workers=15 window=20000 status=ok rc=0 wall=22.1 committed=2201339892 executed=2649339298 rolled_back=447999406 run_s=17.054296 M_ev_s=129.08
+engine=charades tag=d_c16_r1 status=ok procs=32 lps=28672 committed=2201339892 M_ev_s=98.42 exec_s=22.37 wall_s=32.05
+engine=charades tag=d_cx16_r1 status=ok procs=32 lps=28672 committed=2201339892 M_ev_s=142.42 exec_s=15.46 wall_s=20.65
+engine=deva tag=d_d16_r1 bench=dragonfly nodes=2 procs=32 workers=7 window=20000 status=ok rc=0 wall=14.7 committed=2201339892 executed=2519497204 rolled_back=318157312 run_s=12.802598 M_ev_s=171.94
+engine=deva tag=g_d16_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=6.0 committed=881171148 executed=885419785 rolled_back=4248637 run_s=4.264607 M_ev_s=206.62
+engine=charades tag=g_c16_r2 status=ok procs=32 lps=28672 committed=881171148 M_ev_s=90.31 exec_s=9.76 wall_s=16.16
+engine=deva tag=g_d8_r2 bench=phold-gauss nodes=2 procs=16 workers=15 window=1000 status=ok rc=0 wall=7.5 committed=944120483 executed=956215040 rolled_back=12094557 run_s=6.181743 M_ev_s=152.73
+engine=charades tag=g_c8_r2 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=200.86 exec_s=4.70 wall_s=9.12
+engine=deva tag=g_d4_r2 bench=phold-gauss nodes=2 procs=8 workers=31 window=1000 status=ok rc=0 wall=10.1 committed=975593729 executed=1004460634 rolled_back=28866905 run_s=9.085932 M_ev_s=107.37
+engine=charades tag=g_c4_r2 status=ok procs=8 lps=31744 committed=975593729 M_ev_s=204.93 exec_s=4.76 wall_s=9.29
+engine=deva tag=g_d2_r2 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=13.9 committed=991333099 executed=1020154955 rolled_back=28821856 run_s=13.070062 M_ev_s=75.85
+engine=charades tag=g_c2_r2 status=ok procs=4 lps=32256 committed=991333099 M_ev_s=192.28 exec_s=5.16 wall_s=15.40
+engine=deva tag=u_d16_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=7.6 committed=881170719 executed=891326285 rolled_back=10155566 run_s=5.387127 M_ev_s=163.57
+engine=charades tag=u_c16_r2 status=ok procs=32 lps=28672 committed=881170719 M_ev_s=105.22 exec_s=8.37 wall_s=16.78
+engine=deva tag=u_d8_r2 bench=phold-gauss nodes=2 procs=16 workers=15 window=1000 status=ok rc=0 wall=10.2 committed=944118423 executed=985573039 rolled_back=41454616 run_s=7.917220 M_ev_s=119.25
+engine=charades tag=u_c8_r2 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=158.28 exec_s=5.96 wall_s=11.93
+engine=deva tag=u_d4_r2 bench=phold-gauss nodes=2 procs=8 workers=31 window=1000 status=ok rc=0 wall=17.7 committed=975592227 executed=1057352702 rolled_back=81760475 run_s=16.404639 M_ev_s=59.47
+engine=charades tag=u_c4_r2 status=ok procs=8 lps=31744 committed=975592227 M_ev_s=151.22 exec_s=6.45 wall_s=14.56
+engine=deva tag=u_d2_r2 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=35.4 committed=991329302 executed=1170638337 rolled_back=179309035 run_s=34.632264 M_ev_s=28.62
+engine=charades tag=u_c2_r2 status=ok procs=4 lps=32256 committed=991329302 M_ev_s=98.54 exec_s=10.06 wall_s=18.04
+engine=deva tag=d_d16_r2 bench=dragonfly nodes=2 procs=32 workers=7 window=20000 status=ok rc=0 wall=13.2 committed=2201339892 executed=2518892994 rolled_back=317553102 run_s=11.519234 M_ev_s=191.10
+engine=charades tag=d_cx16_r2 status=ok procs=32 lps=28672 committed=2201339892 M_ev_s=95.32 exec_s=23.09 wall_s=28.83
+engine=charades tag=d_c16_r2 status=ok procs=32 lps=28672 committed=2201339892 M_ev_s=128.48 exec_s=17.13 wall_s=22.13
+engine=deva tag=d_d8_r2 bench=dragonfly nodes=2 procs=16 workers=15 window=20000 status=ok rc=0 wall=17.5 committed=2201339892 executed=2651326819 rolled_back=449986927 run_s=16.440484 M_ev_s=133.90
+engine=charades tag=d_cx8_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=138.63 exec_s=15.88 wall_s=21.13
+engine=charades tag=d_c8_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=142.25 exec_s=15.48 wall_s=19.20
+engine=deva tag=d_d4_r2 bench=dragonfly nodes=2 procs=8 workers=31 window=20000 status=ok rc=0 wall=27.2 committed=2201339892 executed=2976172400 rolled_back=774832508 run_s=26.301080 M_ev_s=83.70
+engine=charades tag=d_cx4_r2 status=ok procs=8 lps=31744 committed=2201339892 M_ev_s=132.75 exec_s=16.58 wall_s=20.86
+engine=charades tag=d_c4_r2 status=ok procs=8 lps=31744 committed=2201339892 M_ev_s=130.63 exec_s=16.85 wall_s=21.14
+engine=deva tag=d_d2_r2 bench=dragonfly nodes=2 procs=4 workers=63 window=20000 status=ok rc=0 wall=47.0 committed=2201339892 executed=3264505821 rolled_back=1063165929 run_s=44.534361 M_ev_s=49.43
+engine=charades tag=d_cx2_r2 status=ok procs=4 lps=32256 committed=2201339892 M_ev_s=143.06 exec_s=15.39 wall_s=24.71
+engine=charades tag=d_c2_r2 status=ok procs=4 lps=32256 committed=2201339892 M_ev_s=99.05 exec_s=22.22 wall_s=32.22
+engine=charades tag=g_c2_r3 status=ok procs=4 lps=32256 committed=991333099 M_ev_s=192.36 exec_s=5.15 wall_s=14.45
+engine=deva tag=g_d2_r3 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=12.9 committed=991333099 executed=1021413552 rolled_back=30080453 run_s=10.878770 M_ev_s=91.13
+engine=charades tag=g_c4_r3 status=ok procs=8 lps=31744 committed=975593729 M_ev_s=204.73 exec_s=4.77 wall_s=11.77
+engine=deva tag=g_d4_r3 bench=phold-gauss nodes=2 procs=8 workers=31 window=1000 status=ok rc=0 wall=9.4 committed=975593729 executed=1006563623 rolled_back=30969894 run_s=8.511277 M_ev_s=114.62
+engine=charades tag=g_c8_r3 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=202.19 exec_s=4.67 wall_s=8.37
+engine=deva tag=g_d8_r3 bench=phold-gauss nodes=2 procs=16 workers=15 window=1000 status=ok rc=0 wall=8.2 committed=944120483 executed=955491941 rolled_back=11371458 run_s=6.986065 M_ev_s=135.14
+engine=charades tag=g_c16_r3 status=ok procs=32 lps=28672 committed=881171148 M_ev_s=150.82 exec_s=5.84 wall_s=10.55
+engine=deva tag=g_d16_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=5.9 committed=881171148 executed=885459155 rolled_back=4288007 run_s=4.182315 M_ev_s=210.69
+engine=charades tag=u_c2_r3 status=ok procs=4 lps=32256 committed=991329302 M_ev_s=108.88 exec_s=9.10 wall_s=16.71
+engine=deva tag=u_d2_r3 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=34.2 committed=991329302 executed=1176576819 rolled_back=185247517 run_s=33.408746 M_ev_s=29.67
+engine=charades tag=u_c4_r3 status=ok procs=8 lps=31744 committed=975592227 M_ev_s=147.51 exec_s=6.61 wall_s=10.53
+engine=deva tag=u_d4_r3 bench=phold-gauss nodes=2 procs=8 workers=31 window=1000 status=ok rc=0 wall=19.4 committed=975592227 executed=1052938242 rolled_back=77346015 run_s=16.613629 M_ev_s=58.72
+engine=charades tag=u_c8_r3 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=167.06 exec_s=5.65 wall_s=11.91
+engine=deva tag=u_d8_r3 bench=phold-gauss nodes=2 procs=16 workers=15 window=1000 status=ok rc=0 wall=10.1 committed=944118423 executed=986289045 rolled_back=42170622 run_s=7.309467 M_ev_s=129.16
+engine=charades tag=u_c16_r3 status=ok procs=32 lps=28672 committed=881170719 M_ev_s=142.98 exec_s=6.16 wall_s=14.65
+engine=deva tag=u_d16_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=9.9 committed=881170719 executed=891638792 rolled_back=10468073 run_s=5.535349 M_ev_s=159.19
+engine=charades tag=d_c2_r3 status=ok procs=4 lps=32256 committed=2201339892 M_ev_s=104.84 exec_s=21.00 wall_s=31.93
+engine=charades tag=d_cx2_r3 status=ok procs=4 lps=32256 committed=2201339892 M_ev_s=142.77 exec_s=15.42 wall_s=24.81
+engine=deva tag=d_d2_r3 bench=dragonfly nodes=2 procs=4 workers=63 window=20000 status=ok rc=0 wall=47.2 committed=2201339892 executed=3250624714 rolled_back=1049284822 run_s=44.377762 M_ev_s=49.60
+engine=charades tag=d_c4_r3 status=ok procs=8 lps=31744 committed=2201339892 M_ev_s=133.37 exec_s=16.51 wall_s=20.70
+engine=charades tag=d_cx4_r3 status=ok procs=8 lps=31744 committed=2201339892 M_ev_s=137.67 exec_s=15.99 wall_s=19.95
+engine=deva tag=d_d4_r3 bench=dragonfly nodes=2 procs=8 workers=31 window=20000 status=ok rc=0 wall=27.0 committed=2201339892 executed=2992244416 rolled_back=790904524 run_s=26.232072 M_ev_s=83.92
+engine=charades tag=d_c8_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=144.89 exec_s=15.19 wall_s=19.47
+engine=charades tag=d_cx8_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=141.90 exec_s=15.51 wall_s=22.02
+engine=deva tag=d_d8_r3 bench=dragonfly nodes=2 procs=16 workers=15 window=20000 status=ok rc=0 wall=17.5 committed=2201339892 executed=2640661767 rolled_back=439321875 run_s=16.240923 M_ev_s=135.54
+engine=charades tag=d_c16_r3 status=ok procs=32 lps=28672 committed=2201339892 M_ev_s=129.77 exec_s=16.96 wall_s=24.60
+engine=charades tag=d_cx16_r3 status=ok procs=32 lps=28672 committed=2201339892 M_ev_s=105.74 exec_s=20.82 wall_s=29.47
+engine=deva tag=d_d16_r3 bench=dragonfly nodes=2 procs=32 workers=7 window=20000 status=ok rc=0 wall=15.0 committed=2201339892 executed=2517147069 rolled_back=315807177 run_s=12.410017 M_ev_s=177.38

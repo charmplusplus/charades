@@ -1,0 +1,28 @@
+[15:45:03] node a251; steps: deva; gcc (Spack GCC) 11.2.0; cmake version 3.28.4; Python 3.9.5
+[15:45:03] charm-pads                     9d6a55780 Allow user-driven interop on Reconverse (#4055)
+[15:45:03] charm-pads/contrib/reconverse  75719d5 One-process runs skip the scheduler's network poll; 
+[15:45:03] lci-pads27                     82ff447 ofi: native psm2 provider support, as built for the 
+[15:45:03] htram                          978e065 PP shared counters' layout as a setting (htram_pp_pa
+[15:45:03] charades-r6                    9f7480a Merge branch 'pp-pad': PP local buffer size (--agg-p
+[15:45:03] devastator-src                 c73dec6 Charades-matched benchmarks and Stampede3 build for 
+[15:45:03] ROSS                           348e12f models: Charades-matched PHOLD (Gaussian), traffic, 
+[15:45:03] devastator: ibv conduit, layouts 8:31 16:15 32:7
+python for brutal: Python 3.9.5 (/apps/spack/anvil/apps/python/3.9.5-gcc-11.2.0-vtey2yv/bin/python3)
+compiler: /apps/spack/anvil/apps/openmpi/4.0.6-gcc-11.2.0-3navcwb/bin/mpiCC 11.2.0
+ibv: built in 150 s (log /anvil/scratch/x-rrao/pads27/deva/logs/build-ibv.log)
+
+Summary of this run (appended to /anvil/scratch/x-rrao/pads27/deva/logs/build-summary.txt):
+OK   ibv phold-gauss p8w31 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p8w31
+OK   ibv dragonfly p8w31 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/dragonfly-p8w31
+OK   ibv phold-gauss p16w15 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p16w15
+OK   ibv dragonfly p16w15 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/dragonfly-p16w15
+OK   ibv phold-gauss p32w7 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p32w7
+OK   ibv dragonfly p32w7 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/dragonfly-p32w7
+first multi-node conduit (priority order) that BUILT: ibv; whether it RUNS: smoke_conduits.sh
+OK   ibv phold-gauss p8w31 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p8w31
+OK   ibv dragonfly p8w31 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/dragonfly-p8w31
+OK   ibv phold-gauss p16w15 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p16w15
+OK   ibv dragonfly p16w15 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/dragonfly-p16w15
+OK   ibv phold-gauss p32w7 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p32w7
+OK   ibv dragonfly p32w7 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/dragonfly-p32w7
+[15:47:33] BUILD_STAGEA DONE

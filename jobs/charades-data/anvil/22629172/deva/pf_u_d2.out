@@ -1,0 +1,25 @@
+# 2026-12-09 15:47:54 job 22629172 on a251; phold-gauss: 4 procs x 63 workers on 2 nodes, -c 64; window 1000; GASNET_PHYSMEM_MAX=167 GB
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_pf_u_d2 -N 2 -n 4 --ntasks-per-node=2 -c 64 --cpu-bind=cores -m block:block /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p4w63 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=0 --remote=1.0 --end-time=64000 --rng=clcg4
+========================================
+Devastator Gaussian PHOLD (Charades-compatible)
+   World..................gasnet, 4 process(es) x 63 worker(s) = 252 ranks
+   Total LPs..............32256 (128 per rank)
+   Start events...........15
+   Lookahead..............100
+   Mean (total)...........1000
+   Remote.................1
+   End time...............64000
+   RNG....................clcg4 (Charades/ROSS streams)
+   Window.................static deva_static_look_dt=1000
+========================================
+Committed events.........30935074
+Executed events..........36886845
+Rolled-back events.......5951771
+Efficiency...............0.838648 (committed / executed)
+Remote sends.............30330221 (99.60% of committed events' sends; other rank)
+Dropped at end time......483840
+Wall time................0.936871 s (max over ranks, drain only)
+Committed events/s.......3.301957e+07
+Deterministic............0 (engine's subtime-tie flag)
+Window (look_dt).........last 1000, mean 1000, geo-mean 1000, min 1000, max 1000, updates 188
+PHOLD_GAUSS_RESULT world=gasnet procs=4 workers=63 ranks=252 num_lps=32256 start_events=15 lookahead=100 mean=1000 sigma=0 remote=1 end_time=64000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=100 alt_mean=1000 alt_remote=1 window=1000 committed=30935074 executed=36886845 rolled_back=5951771 efficiency=0.838648 remote_sends=30330221 remote_pct=99.603 dropped=483840 wall_s=0.936871 committed_per_s=3.301957e+07 window_last=1000 window_mean=1000 window_geomean=1000 window_min=1000 window_max=1000 window_updates=188 deterministic=0

@@ -20,7 +20,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 301 | 2026-12-09 | current | Stage C on Frontier, preflight at 1–64 nodes: all 449 quarter-length runs finish with one count per workloa… |
 | 302 | 2026-12-09 | current | Anvil stage A, results: the gate passed: one committed count per workload in all three engines and one-proc… |
 | 303 | 2026-12-09 | design | Stage B part 1 on Anvil: each engine's process layout at 2 nodes |
-| 304 | 2026-12-09 | current | Stage B part 1 on Anvil, results |
+| 304 | 2026-12-09 | current | Stage B part 1 on Anvil, results: Devastator's best layout is 16 × 7 (2.5–5.6× its 2 × 63 rate) and Charade… |
 
 ## Current
 
@@ -998,6 +998,87 @@ The one-process runs used 1 node (126 PEs).
 
 **If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened in the results section.
 
-### §304 · Stage B part 1 on Anvil, results (2026-12-09; wide batch job 22629172, 2 nodes)
+### §304 · Stage B part 1 on Anvil, results: Devastator's best layout is 16 × 7 (2.5–5.6× its 2 × 63 rate) and Charades' is 8 × 15; each at its own best, Charades ÷ Devastator at 2 nodes is 0.99 (σ 2,000), 1.02 (uniform) and 0.81 (dragonfly); the engines' layouts differ, so Ritvik decides (2026-12-09; wide batch job 22629172, 2 nodes)
 
-> **Status: stub.** Number taken; results follow.
+> **Status: current.** Design and predictions in §303.
+> - **Job:** 22629172 on `wide`, a[251,271], 15:44:57–16:16:22 EST, 31 min 25 s, 256 cores: **134.0 SUs**.
+> - **Steps:** the Devastator layouts `p8w31`, `p16w15` and `p32w7` built in 2.5 min. Preflight passed: 24 runs, one count per layout and workload in both engines, the launched process count right, no memory probe. The probe ran at 185.36 M ev/s (stop below 166.3), with the gate's count. All 84 timing runs finished; 109 runs in all.
+> - **Data:** `jobs/charades-data/anvil/22629172/`: the job log `B1_22629172.out`, `results.txt`, `deva_build.log`, Devastator's outputs (`deva/`), Charades' per-run CSVs (`charades/*.csv`). The summary script is `b1_summary.py`, with its output in `b1_summary.txt`.
+
+**Counts.** One value per workload and layout in all six runs (3 reps × 2 engines), and 2,201,339,892 in all 36 dragonfly runs:
+
+| layout | PHOLD LPs | σ 2,000 committed | uniform committed |
+|---|---|---|---|
+| 2 × 63 | 32,256 | 991,333,099 (the gate's) | 991,329,302 |
+| 4 × 31 | 31,744 | 975,593,729 | 975,592,227 |
+| 8 × 15 | 30,720 | 944,120,483 | 944,118,423 |
+| 16 × 7 | 28,672 | 881,171,148 | 881,170,719 |
+
+**Rates** (M committed ev/s at 2 nodes, median of 3 reps; in parentheses, max ÷ min of the reps; higher is better. Charades: σ 2,000 PP 512 W 400; uniform padded local 1 W 400; dragonfly WPs 512 (htram) or direct sends, W 10,000. Devastator: W 1,000; dragonfly W 20,000):
+
+| workload | engine | 2 × 63 | 4 × 31 | 8 × 15 | 16 × 7 |
+|---|---|---|---|---|---|
+| σ 2,000 | Charades | 192.28 (1.01) | **204.93** (1.01) | 200.86 (1.01) | 150.82 (2.03) |
+| | Devastator | 82.16 (1.20) | 107.37 (1.08) | 135.14 (1.14) | **206.62** (1.20) |
+| uniform | Charades | 103.39 (1.10) | 151.22 (1.05) | **167.06** (1.11) | 124.16 (1.36) |
+| | Devastator | 29.28 (1.04) | 59.47 (1.07) | 120.81 (1.08) | **163.57** (1.23) |
+| dragonfly | Charades, htram | 101.25 (1.06) | 133.37 (1.04) | 142.25 (1.02) | 128.48 (1.32) |
+| | Charades, direct sends | **143.06** (1.11) | 137.67 (1.04) | 141.90 (1.02) | 105.74 (1.49) |
+| | Devastator | 49.43 (1.02) | 83.70 (1.02) | 133.90 (1.05) | **177.38** (1.11) |
+
+(Bold: each engine's best layout per workload. Spreads above 1.10 are flagged by the plan's rule: every Charades cell at 16 × 7, and Devastator at 2 × 63, 8 × 15 and 16 × 7 on σ 2,000 and at 16 × 7 on uniform.)
+
+**Layout scores** (§303's rule: each layout's median ÷ the engine's best median on that workload, and their geometric mean; for Charades on dragonfly, the better of htram and direct sends):
+
+| layout | Charades: σ 2,000 / uniform / dragonfly | Charades, geometric mean | Devastator: σ 2,000 / uniform / dragonfly | Devastator, geometric mean |
+|---|---|---|---|---|
+| 2 × 63 | 0.938 / 0.619 / 1.000 | 0.834 | 0.398 / 0.179 / 0.279 | 0.271 |
+| 4 × 31 | 1.000 / 0.905 / 0.962 | 0.955 | 0.520 / 0.364 / 0.472 | 0.447 |
+| 8 × 15 | 0.980 / 1.000 / 0.994 | **0.991** | 0.654 / 0.739 / 0.755 | 0.714 |
+| 16 × 7 | 0.736 / 0.743 / 0.898 | 0.789 | 1.000 / 1.000 / 1.000 | **1.000** |
+
+- **Charades chooses 8 × 15** (120 PEs per node). **Devastator chooses 16 × 7** (112 PEs per node), best on every workload.
+- **The PE counts differ, so §303 gives the choice to Ritvik:**
+  - (a) each engine at its own layout, with PHOLD LP counts that differ (30,720 against 28,672 at 2 nodes);
+  - (b) both at the layout that loses least summed over the two engines. That is 16 × 7 (summed loss 0.211; 8 × 15: 0.294), where Charades runs at 0.789 of its best and every Charades cell is noisy.
+- **Dragonfly in Charades:** at 8 × 15, htram and direct sends are level (1.00), so part 2 runs both at every W only if (b) moves Charades to 16 × 7 or direct sends win there.
+
+**Charades ÷ Devastator** (higher is better for Charades; these windows are not calibrated, so the values are not final):
+
+| workload | each at its own best layout | at 2 × 63 | at 4 × 31 | at 8 × 15 | at 16 × 7 |
+|---|---|---|---|---|---|
+| σ 2,000 | 0.99 (4 × 31 against 16 × 7) | 2.34 | 1.91 | 1.49 | 0.73 |
+| uniform | 1.02 (8 × 15 against 16 × 7) | 3.53 | 2.54 | 1.38 | 0.76 |
+| dragonfly | 0.81 (2 × 63 direct sends against 16 × 7) | 2.89 | 1.64 | 1.06 | 0.72 |
+
+At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. At 2 nodes on the other machines (each engine at its calibrated window): Stampede3 1.55 / 2.03 / 1.18 (F1, F5), Frontier 1.22 / 1.32 / 0.96 (§293).
+
+**Findings:**
+- **Devastator gains 2.5–5.6× from 2 × 63 to 16 × 7** (σ 2,000 2.51, uniform 5.59, dragonfly 3.59), and its best is the grid's edge.
+  - Per PE it runs 0.92 / 0.73 / 0.79 M ev/s at 16 × 7 against 0.33 / 0.12 / 0.20 at 2 × 63.
+  - It also rolls back less in smaller processes. Committed ÷ executed: dragonfly 0.676 at 2 × 63, 0.874 at 16 × 7; uniform 0.847 and 0.989; σ 2,000 0.971 and 0.995.
+  - Each Devastator process runs its workers plus a master thread on the free core, so 16 × 7 has 16 master threads per node against 2 at 2 × 63. Whether those threads are what grows is not measured.
+- **The gate's ratios (2.02 and 2.86, §302) were against Devastator's slowest layout**, not a property of the network.
+- **Charades gains from 2 × 63 to 8 × 15 on uniform (1.62×), not on σ 2,000 (1.045×).** Per PE, its rate is level from 4 × 31 to 8 × 15 (σ 2,000 0.826 and 0.837).
+- **Charades at 16 × 7 is bimodal.**
+  - σ 2,000 reps: 183.27, 150.82 and 90.31 M ev/s (preflight: 66.02); uniform 105.22–142.98 (preflight: 181.60).
+  - The slow rep does the same work: 24,109 GVT updates against 24,731 in the fast rep, and 99.36% against 99.42% committed. Only the time per GVT update grows, from 194 to 405 µs.
+  - Its fastest rep per PE (0.818 M ev/s) matches 8 × 15 (0.837), so Charades gains nothing from processes smaller than 8 × 15 even when 16 × 7 runs well. The cause of the slow reps is not measured; this job ran no diagnostics.
+- **Dragonfly, htram ÷ direct sends,** rises as processes shrink: 0.71 / 0.97 / 1.00 / 1.22 at 2 × 63 / 4 × 31 / 8 × 15 / 16 × 7 (the last from noisy cells).
+- **Devastator's time outside the simulation** is 0.8–5.1 s per run (median 1.7 s; 36 timing runs), down from 73–81 s in the gate.
+
+**Predictions** (§303):
+1. Devastator's startup: **right** on startup (no probe in any run; at most 5.1 s outside the simulation). **Wrong** on the rate: σ 2,000 at 2 × 63 is 82.16, 0.90 of the gate's 91.4 (reps 75.85–91.13; the gate's value is the top of that range).
+2. Counts: **right** on all three parts.
+3. Charades on PHOLD: **right** on the direction (8 × 15 beats 2 × 63, and 16 × 7 falls back), **wrong** on the sizes. 8 × 15 ÷ 2 × 63 is 1.045 on σ 2,000 and 1.62 on uniform (predicted 1.05–1.20). 16 × 7 ÷ 8 × 15 is 0.75 and 0.74 (predicted 0.90–1.05). σ 2,000's best layout is 4 × 31, with 8 × 15 at 0.98 of it.
+4. Devastator on PHOLD: **right** on the layout (16 × 7), **wrong** on the size. 2.51× and 5.59× its 2 × 63 rate (predicted 1.2–1.6).
+5. Dragonfly in Charades: **right.** htram ÷ direct sends is 0.71 at 2 × 63 and 1.00 at 8 × 15.
+6. Charades ÷ Devastator, each at its best layout: **wrong.** 0.99, 1.02 and 0.81 (predicted 1.2–1.8 on PHOLD and 1.5–3.0 on dragonfly). The prediction carried the gate's ratios over; the gate had run Devastator at its slowest layout.
+7. Cost: **wrong**, on the low side. 31 min and 134 SUs (predicted 35–55 min and 150–235 SUs).
+
+**What it means for the check.** At 2 nodes on InfiniBand, with Devastator at its best layout, Charades is level on PHOLD and behind on dragonfly. On Frontier the 2-node ratios were also small (1.22 / 1.32 / 0.96, §293) and grew with node count on uniform and dragonfly (§301), so stage C's scaling decides claim 3 on Anvil, not these 2-node rates. The windows are calibrated in part 2.
+
+**Open before part 2:**
+- The layout choice, (a) or (b) above (Ritvik).
+- Devastator's best is the grid's edge. A layout with smaller processes (32 × 3) may be faster still; it needs `p64w3` builds.
+- Charades' 16 × 7 slow reps are unexplained. That matters only if (b) puts Charades there.

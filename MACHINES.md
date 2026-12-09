@@ -105,9 +105,10 @@ command.
   - `charades-r5` is the same.
 
   `build_stageA.sh` writes these flags from the template on every run and checks them.
-- **SUs used by this work:** about 58 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores; 22626665: 12 min 37 s × 256 cores = 53.8). `mybalance` on 2026-12-09: asc050025 has 43,965.9 left.
+- **SUs used by this work:** about 192 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores; 22626665: 12 min 37 s × 256 cores = 53.8; 22629172: 31 min 25 s × 256 cores = 134.0). `mybalance` on 2026-12-09 (before 22629172): asc050025 had 43,965.9 left.
 - **Gate scripts:** `scripts/anvil/env.sh` (Charades: LCI ibv, 64 KB packets, modules), `run_deva.sh` (GASNet ibv, `srun --mpi=pmi2`, `GASNET_IBV_SPAWNER=pmi`) and `gate_stageA.sh`, copied with `scripts/stampede3/ctl_sweep.sh` and `tests/test.py` into `pads27/scripts/` (Anvil has no clone of main; the gate logs each file's md5).
-- **Next:** stage B part 1 (results §303, `scripts/anvil/stageB1.sh`), **submitted as 22629172** on `wide` on 2026-12-09 13:14 EST; read `pads27/logs/B1_22629172.out` when it ends: layouts 2 × 63, 4 × 31, 8 × 15 and 16 × 7 for Charades and Devastator at 2 nodes. Then part 2, the window grids at the chosen layout, with ROSS under `mpiexec`.
+- **Stage B part 1 done** (job 22629172, results §304): one count per layout in both engines. Best layouts: Devastator 16 × 7 (`p32w7`; the grid's edge), Charades 8 × 15. Each at its own best, Charades ÷ Devastator at 2 nodes is 0.99 / 1.02 / 0.81 (σ 2,000 / uniform / dragonfly) at uncalibrated windows.
+- **Next:** Ritvik chooses (a) each engine at its own layout or (b) one common layout (16 × 7 by §303's rule); then part 2, the window grids at the chosen layouts, with ROSS under `mpiexec`.
 - **Devastator's startup:** `run_deva.sh` sets `GASNET_PHYSMEM_MAX='167 GB'`. Without it, GASNet's ibv conduit spends 72 s per run probing pinnable memory (§302).
 
 ### Frontier
