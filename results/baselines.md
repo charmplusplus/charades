@@ -5,7 +5,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | § | date | status | section |
 |---|---|---|---|
 | 241 | 2026-11-06 | current | RW results: ROSS's window gains PHOLD only 1.00–1.04× at 4 nodes, because ROSS without it already commits 9… |
-| 305 | 2026-12-09 | design | Devastator's process layout on Stampede3 |
+| 305 | 2026-12-09 | design | Devastator's process layout on Stampede3: 2 × 23 against 4 × 11, 6 × 7 and 8 × 5 per node at 2 nodes |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -66,9 +66,67 @@ ROSS optimistic, batch 16 / GVT interval 64, A0's run length (end time 512,000; 
   - On PHOLD it hardly changes ROSS's rate, except σ 100 at 1 node.
 - **Nothing to rerun.**
 
-### §305 · Devastator's process layout on Stampede3 (design, 2026-12-09)
+### §305 · Devastator's process layout on Stampede3: 2 × 23 against 4 × 11, 6 × 7 and 8 × 5 per node at 2 nodes (design, 2026-12-09; written before any runs)
 
-> **Status: stub.** Number taken; design follows.
+> **Status: design.** User decision 2026-12-09, after §304: check whether 2 × 23, the only multi-process layout Devastator ran in the Stampede3 tables, is its best.
+> - **Job script:** `jobs/charades-data/dl305/dl305.slurm`, one 2-node job on `skx-dev`, at most 1 h 55 min. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
+> - **Output on `$SCRATCH`** (`/scratch/09863/rrao/charades-runs/dl305/`). The binaries and `run_phold.sh` are copied there before any run, so the runs read nothing from `$WORK`.
+
+**Why.**
+- Every Stampede3 table ran Devastator at 2 × 23 per node, one process per socket, the layout of Devastator's own Frontera runs. VLSI also tried 1 × 46 (§209: 0.87 of 2 × 23). No layout with smaller processes was tried.
+- On Anvil's AMD nodes Devastator ran 2.5–5.6× faster at 16 × 7 than at 2 × 63 (§304). On Frontier, p8w14 ran up to 40% below p16w7 (§291).
+- If smaller processes also pay on Stampede3, the paper's Charades ÷ Devastator ratios are too high.
+
+**Layouts** (per node; each process has its workers plus one core for its master thread; Slurm places each process's cores in one socket):
+
+| layout | binary at 2 nodes | `-c` | workers per node | PHOLD LPs at 2 nodes (128 per worker) |
+|---|---|---|---|---|
+| 2 × 23 | `p4w23` (F1's and F5's) | 24 | 46 | 11,776 |
+| 4 × 11 | `p8w11` (new) | 12 | 44 | 11,264 |
+| 6 × 7 | `p12w7` (new) | 8 | 42 | 10,752 |
+| 8 × 5 | `p16w5` (new) | 6 | 40 | 10,240 |
+
+- 6 × 7 has Anvil's best worker count (7 per process).
+- The new binaries are built in the job by `build_stampede3.sh` (ofi-psm2, the paper's GASNet build).
+  - They must come from the source of the paper's binaries: the job stops if any source file is newer than the bench's 2 × 23 binary, apart from the other benches' sources.
+  - Timestamps checked on 2026-12-09: engine sources 2026-10-21, `phold-gauss.cxx` 10-22, `traffic.cxx` and `dragonfly.cxx` 11-01; binaries `phold-gauss-p4w23` 10-25 and the application `p4w23` 11-01 13:48.
+- PHOLD keeps 128 LPs per worker, as Ritvik decided for Anvil (§304, (a)). So the PHOLD size follows the layout, and rates are per node.
+- Dragonfly (15, 6) and traffic (64 × 92) keep F5's 2-node sizes in every layout.
+
+**Workloads and windows:** F1's eight PHOLD workloads and F5's dragonfly and traffic, each with F1's or F5's sizes, launch and window grid, and `--rng=clcg4`:
+- PHOLD: W 500 / 1,000 / 2,000; lookahead 10: W 100 / 200 / 400.
+- Dragonfly: W 10,000 / 20,000 / 40,000. Traffic: W 1,000 / 2,000 / 4,000.
+
+**Steps** (the job stops at the first failure):
+0. Checks, the build and staging. Every binary must link libfabric, PSM2 and PMI2, find all its libraries, and read none from `/work2`.
+1. **Preflight**, per layout: short σ 2,000 (to 128,000, with each process's CPU list printed), dragonfly (to 31,000,000) and traffic (to 1,200,000) runs. Each must finish, and dragonfly and traffic must commit one count across layouts.
+2. **Probe:** σ 2,000 at 2 × 23, W 1,000, full length. The job stops below 45.1 M ev/s (0.90 of F1's 2-node median, 50.1) or on a count other than F1's 361,891,283.
+3. **Timing:** 3 reps of 10 workloads × 4 layouts × 3 windows (120 runs per rep). Layouts and windows run in reverse order in rep 2. A rep starts only if 30 minutes remain.
+
+One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
+
+**Predictions** (written before any run):
+1. **Build and counts.**
+   - The nine binaries build, link libfabric, PSM2 and PMI2, and read nothing from `/work2`.
+   - At 2 × 23 every workload commits F1's or F5's 2-node count: σ 100 361,890,620; σ 500 361,889,760; σ 1,000 361,892,642; σ 2,000 361,891,283; σ 4,000 361,889,243; uniform 361,891,305; lookahead 10 σ 500 453,283,257; lookahead 10 σ 2,000 453,282,851; dragonfly 763,505,232; traffic 1,131,048,282.
+   - Each PHOLD workload commits one count per layout. Dragonfly and traffic commit those counts in every layout.
+2. **Control:** 2 × 23 at its best W is within ±7% of F1's or F5's 2-node median: 84.8 / 74.9 / 66.2 / 50.1 / 40.8 / 39.1 / 73.6 / 48.0 M ev/s (the eight PHOLD workloads, in order), dragonfly 62.6, traffic 114.4.
+3. **Smaller processes help Devastator much less here than on Anvil.**
+   - Devastator's best layout ÷ 2 × 23, each at its best W: 1.00–1.25 on the remote-heavy workloads (σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000, dragonfly), and 0.90–1.10 on σ 100, σ 500, σ 1,000, lookahead 10 σ 500 and traffic.
+   - Why: Skylake has one L3 cache per socket, so a 23-worker process already stays inside one cache, unlike a 63- or 31-worker process on Anvil's AMD nodes (8 cores per L3). Smaller processes still add master threads for messages to other processes, which can help where most events are remote, but they cost 4–13% of the workers.
+   - A second sign: Devastator's per-worker rate on uniform at 2 nodes on Stampede3 is 0.43 M ev/s at 2 × 23 (F1), against 0.12 at Anvil's 2 × 63 and 0.50 at 8 × 15 on faster cores (§304).
+4. **Devastator's best W** at its best layout is F1's or F5's, or one grid step away.
+5. **Effect on the tables:** at 2 nodes, Charades ÷ Devastator stays above 1.0 on every PHOLD workload. Dragonfly (1.18 in F5) may fall to 0.95–1.18.
+6. **Time:** 70–100 min in all, of which 10–25 min is the build.
+
+**Decision rules:**
+- **If Devastator's best layout ÷ 2 × 23 is at most 1.05 on every workload,** the tables stand. The paper says Devastator ran at the best of 2, 4, 6 and 8 processes per node, checked at 2 nodes.
+- **If it exceeds 1.05 on any workload,** the affected cells are reported with the factor, and Ritvik decides between:
+  - a scaling check at 8 and 16 nodes of the winning layout against 2 × 23 (one job; new builds per node count), which I would recommend first;
+  - or rerunning Devastator's columns of the affected workloads at 1–64 nodes in that layout.
+- **VLSI is not in this job.** Its layout was checked once (1 × 46, §209), and its partition depends on the rank count. It goes in the scaling check if the PHOLD and application results call for one.
+
+**If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened in the results section.
 
 ## Checks on the Mac
 
