@@ -21,6 +21,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 302 | 2026-12-09 | current | Anvil stage A, results: the gate passed: one committed count per workload in all three engines and one-proc… |
 | 303 | 2026-12-09 | design | Stage B part 1 on Anvil: each engine's process layout at 2 nodes |
 | 304 | 2026-12-09 | current | Stage B part 1 on Anvil, results: Devastator's best layout is 16 × 7 (2.5–5.6× its 2 × 63 rate) and Charade… |
+| 306 | 2026-12-09 | design | Stage B part 2 on Anvil: each engine's window grid at 2 nodes, Devastator also at 32 × 3, and ROSS under `m… |
 
 ## Current
 
@@ -1082,3 +1083,57 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
 - **(a) each engine at its own best layout:** Charades 8 × 15, Devastator 16 × 7, at 128 LPs per PE, so the PHOLD sizes differ (30,720 against 28,672 LPs at 2 nodes). The Anvil table states it.
 - **Part 2 also runs Devastator at 32 × 3** (`p64w3`), past the grid's edge. If 32 × 3 wins, it becomes Devastator's layout.
 - Charades' 16 × 7 slow reps stay unexplained; (a) does not use that layout.
+
+### §306 · Stage B part 2 on Anvil: each engine's window grid at 2 nodes, Devastator also at 32 × 3, and ROSS under `mpiexec` (design, 2026-12-09; written before any runs)
+
+> **Status: design.** MACHINES.md section 9, stage B, second part, at the layouts Ritvik chose after part 1 (§304, option (a)).
+> - **Job script:** `scripts/anvil/stageB2.sh`, one 2-node job on `wide`, at most 1 h 45 min.
+> - **Checked on the Mac:** the preflight checks and the timing loop's 73 runs per rep, with every run stubbed (`bash -n` and a stub harness); `check_job_script.sh` passes.
+
+**Layouts:**
+- Charades 8 × 15 per node (`+pemap 1-15,17-31,…,113-127 +lci_ndevices 15`).
+- Devastator 16 × 7 (`p32w7`) and 32 × 3 (`p64w3`, new). 32 × 3 is past part 1's edge, as Ritvik asked; each process has 3 workers and its master thread.
+- ROSS: 120 ranks per node under mvapich2's `mpiexec`, bound to Charades' 120 cores (`MV2_CPU_MAPPING`). At 128 LPs per rank it simulates Charades' 30,720 LPs, so its PHOLD counts must equal Charades'.
+
+**Workloads:** the gate's sizes: σ 2,000 PHOLD, uniform PHOLD and dragonfly (a = 22, h = 8, p = 4), at 128 LPs per PE or worker.
+
+**Arms** (3 reps; engines and windows in reverse order in rep 2):
+- **Charades,** with part 1's htram settings (PP 512; uniform padded local 1; dragonfly WPs 512):
+  - the controller and fixed W 200, 300, 400, 600, 800 and 1,200 on PHOLD;
+  - the controller and fixed W 2,500, 5,000, 10,000, 20,000 and 40,000 on dragonfly;
+  - direct sends at W 400 on PHOLD and at every dragonfly W (they were level with htram at 8 × 15 in part 1).
+- **Devastator,** at both layouts: W 250 to 8,000 on PHOLD and 5,000 to 80,000 on dragonfly, in factors of 2.
+- **ROSS** (stock `pads27`, `--read-buffer=1`):
+  - PHOLD: optimistic (batch 16, GVT interval 64) without a window and with windows 500 and 2,000, and conservative;
+  - dragonfly: optimistic (batch 2, GVT interval 64) without a window and with windows 2,500, 5,000 and 7,500.
+  - An arm that stalls is skipped in later reps.
+
+**Steps** (the job stops at the first failure):
+0. Devastator `p64w3` (phold-gauss, dragonfly), built by `build_stageA.sh`.
+1. **Preflight,** short runs of each workload in every engine and layout. Each must finish. Charades must launch 16 processes. ROSS must print one summary and commit Charades' count (σ 2,000 29,461,881, uniform 29,461,465). Devastator 16 × 7 must commit part 1's counts. Dragonfly must commit 225,189,680 everywhere. Devastator must not probe memory.
+2. **Probe:** Charades σ 2,000 htram W 400 at 8 × 15. The job stops below 180.8 M ev/s (0.90 of part 1's median there, 200.86), or on a count other than 944,120,483.
+3. **Timing:** 73 runs per rep.
+
+**Predictions** (written before any run):
+1. **Counts:** one per workload and engine layout. In PHOLD, ROSS equals Charades (944,120,483 and 944,118,423). Devastator 16 × 7 commits part 1's counts (881,171,148 and 881,170,719). Dragonfly commits 2,201,339,892 everywhere.
+2. **Charades' best fixed W** is 300–400 on σ 2,000 and uniform, and 10,000–20,000 on dragonfly (Frontier: 300 and 10,000; Stampede3: 300–400 and 15,000–20,000).
+3. **Charades' controller** runs at 0.93–1.03 of its best fixed W on each workload.
+4. **Devastator's best W** at 16 × 7 is 1,000–2,000 on PHOLD and 20,000–40,000 on dragonfly (Frontier: 2,000 / 1,000 / 20,000).
+5. **Devastator 32 × 3 ÷ 16 × 7,** each at its best W: 0.90–1.20. 16 × 7 stays Devastator's layout on at least two of the three workloads.
+   - Why: 32 × 3 has 96 workers per node against 112 (0.86), so each worker must run 1.17× faster just to break even. From 8 × 15 to 16 × 7 the gain per worker was 1.42–1.64× (§304), and that gain should shrink as processes get smaller.
+6. **Charades ÷ Devastator,** each at its best layout and best fixed W (higher is better for Charades): 0.90–1.15 on σ 2,000, 0.95–1.20 on uniform, 0.70–0.95 on dragonfly. Part 1 measured 0.97, 1.02 and 0.80 at Stampede3's windows.
+7. **Aggregation** (htram ÷ direct sends at W 400): 2–4 on σ 2,000 and uniform. Frontier's was 3.81 and 4.25 at 2 nodes (§293), Stampede3's 2.85 and 3.31 at 4 nodes. On dragonfly 0.9–1.1 at every W.
+8. **ROSS:**
+   - On PHOLD, optimistic is best, its windows change the rate by at most 5%, and conservative is slower.
+   - On dragonfly the best is a window of 5,000 or 7,500, or none, within 10% of each other.
+   - Charades ÷ ROSS: 3–6 on PHOLD and 2–4 on dragonfly (gate, at 2 × 63: 4.64 and 2.85).
+9. **Cost:** 60–90 min, 260–390 SUs.
+
+**Decision rules** (as Frontier's §292):
+- **Stage C's grid** is each engine's best fixed W and its two neighbours in the grid; Charades keeps its controller. If an engine's best is at a grid edge, a follow-up job widens the grid before stage C.
+- **Devastator's layout for stage C** is the better of 16 × 7 and 32 × 3 by §303's geometric-mean rule. Within 2%, 16 × 7 wins (more workers, more LPs per node).
+  - If 32 × 3 wins, its PHOLD LP count (24,576 at 2 nodes) has no Charades or ROSS run, so stage C adds a Charades count run at that LP count to keep the cross-engine check.
+- **ROSS:** its best PHOLD setting, plus conservative if within 0.9 of it; on dragonfly its best two settings.
+- **Charades' direct sends** run in stage C at its best fixed W. On dragonfly, if direct sends beat htram by more than 2% at the best W, Charades' dragonfly setting becomes direct sends.
+
+**If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened in the results section.
