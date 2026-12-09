@@ -69,7 +69,13 @@ ROSS optimistic, batch 16 / GVT interval 64, A0's run length (end time 512,000; 
 ### §305 · Devastator's process layout on Stampede3: 2 × 23 against 4 × 11, 6 × 7 and 8 × 5 per node at 2 nodes (design, 2026-12-09; written before any runs)
 
 > **Status: design.** User decision 2026-12-09, after §304: check whether 2 × 23, the only multi-process layout Devastator ran in the Stampede3 tables, is its best.
-> - **Job script:** `jobs/charades-data/dl305/dl305.slurm` (md5 d5c48ed7), one 2-node job on `skx-dev`, at most 1 h 55 min. **Submitted as 3811135** on 2026-12-09 at 15:47 CST (`sbatch --test-only` projected an immediate start). No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
+> - **Job script:** `jobs/charades-data/dl305/dl305.slurm` (md5 d5c48ed7), one 2-node job on `skx-dev`, at most 1 h 55 min. **Submitted as 3811135** on 2026-12-09 at 15:47 CST (`sbatch --test-only` projected an immediate start).
+> - **3811135 FAILED after 5 min 8 s (my bug), at the first preflight run, before any `srun`.**
+>   - What worked: the checks passed (Devastator source 2c32fda; no source file newer than the 2 × 23 binaries), and all nine new binaries built in 2 min (`p8w11`, `p12w7`, `p16w5`; now in `$WORK/devastator/bin/ofi-psm2/`).
+>   - The bug: `run_phold.sh` reads the conduit from the binary's folder name, and the job had staged the binaries in `$OUT/bin`. It printed `unknown conduit dir 'bin'` and exited.
+>   - Fix: the binaries are staged in `$OUT/bin/ofi-psm2/`. Also, an empty argument array is now expanded in a form that works under `set -u` in any bash.
+>   - Before resubmitting, the preflight, probe, timing loop (360 runs) and summary ran on the Mac against a fake `srun` and placeholder binaries, with the real `run_phold.sh`. Everything passed.
+>   - The rerun finds the new binaries and skips the build. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
 > - **Output on `$SCRATCH`** (`/scratch/09863/rrao/charades-runs/dl305/`). The binaries and `run_phold.sh` are copied there before any run, so the runs read nothing from `$WORK`.
 
 **Why.**

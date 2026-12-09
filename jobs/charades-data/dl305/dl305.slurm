@@ -40,7 +40,8 @@ log() { echo "[$(date +%T)] $*"; }
 case "$(hostname -s)" in login*) echo "not on a login node"; exit 1 ;; esac
 module use /opt/apps/modulefiles >/dev/null 2>&1
 module load gcc/13.2.0 cmake >/dev/null 2>&1
-mkdir -p $OUT/bin $OUT/deva $OUT/apps || exit 1
+SB=$OUT/bin/ofi-psm2   # run_phold.sh reads the conduit from the binary's folder name
+mkdir -p $SB $OUT/deva $OUT/apps || exit 1
 NL=($(scontrol show hostnames $SLURM_JOB_NODELIST))
 log "job $SLURM_JOB_ID; nodes ${NL[*]}; out $OUT"
 [ ${#NL[@]} = $N ] || { log "need $N nodes, got ${#NL[@]}"; exit 1; }
@@ -72,14 +73,14 @@ else log "some new-layout binaries exist and some do not ($present of 9): stoppi
 for lw in $LAYOUTS; do for b in $BENCHES; do
   f=$(bin $b ${lw%%:*} ${lw##*:})
   [ -x $f ] || { log "BUILD FAILED: missing $f"; exit 1; }
-  cp $f $OUT/bin/ || exit 1
-  g=$OUT/bin/$(basename $f)
+  cp $f $SB/ || exit 1
+  g=$SB/$(basename $f)
   ldd $g | grep -q "not found" && { log "$g: library not found"; ldd $g; exit 1; }
   ldd $g | grep -q /work2 && { log "$g reads a library from /work2"; exit 1; }
   for l in libfabric libpsm2 libpmi2; do ldd $g | grep -q $l || { log "$g lacks $l"; exit 1; }; done
 done; done
 cp $D/run_phold.sh $OUT/run_phold.sh || exit 1
-log "staged $(ls $OUT/bin | wc -l) binaries and run_phold.sh in $OUT"
+log "staged $(ls $SB | wc -l) binaries in $SB and run_phold.sh in $OUT"
 
 # ---- run helpers
 PH="g100 g500 g1000 g2000 g4000 uni l10g500 l10g2000"
@@ -96,7 +97,7 @@ dph() { # tag workload ppn workers window end [affinity]
   local extra=(); spec $2
   [ "$REM" != 0 ] && extra=(--remote=$REM)
   ( export WINDOW=$5 RUNS=$OUT/deva LPS_PER_RANK=128 START=15 LOOKAHEAD=$LA MEAN=$MEAN SIGMA=$SIG END=$6 CAP=200 AFFINITY=${7:-0} LABEL=$1
-    bash $OUT/run_phold.sh $OUT/bin/phold-gauss-p$(($3 * N))w$4 $N --rng=clcg4 "${extra[@]}" | head -1 | cut -c1-110 ); }
+    bash $OUT/run_phold.sh $SB/phold-gauss-p$(($3 * N))w$4 $N --rng=clcg4 ${extra[@]+"${extra[@]}"} | head -1 | cut -c1-110 ); }
 DF_GEN=300000 DF_END=310000000 TR_END=12000000 CAPX=300
 margs() { # model (F5's 2-node sizes; fixed across layouts)
   if [ $1 = traffic ]; then echo "--num-x=64 --num-y=$((46 * N)) --total-cars=$((46 * N * 64 * 16)) --lookahead=100 --mean=1000 --trip-radius=3"
@@ -107,7 +108,7 @@ dap() { # tag model ppn workers window end
     t0=$(date +%s.%N)
     timeout -s TERM $CAPX srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_$1 -N $N -n $(($3 * N)) \
       --ntasks-per-node=$3 -c $(($4 + 1)) --cpu-bind=cores -m block:block \
-      stdbuf -oL $OUT/bin/$2-p$(($3 * N))w$4 $(margs $2) --end-time=$6 --rng=clcg4 > $f 2>&1
+      stdbuf -oL $SB/$2-p$(($3 * N))w$4 $(margs $2) --end-time=$6 --rng=clcg4 > $f 2>&1
     rc=$?; wall=$(printf %.1f "$(echo "$(date +%s.%N) - $t0" | bc)")
     line=$(grep -m1 -E '^(TRAFFIC|DRAGONFLY)_RESULT' $f)
     v() { tr ' ' '\n' <<< "$line" | sed -n "s/^$1=//p"; }
