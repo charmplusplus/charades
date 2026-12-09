@@ -78,7 +78,7 @@ command.
 
 ### Anvil
 
-- **Stage:** A, builds (2026-12-08).
+- **Stage:** A. Builds done (job 22616018, 2026-12-08); the gate (section 8) submitted as **22625646** on 2026-12-09 (2 whole `debug` nodes; design and predictions in results §298).
 - **Access:** works from the Mac with key auth (`ssh anvil`, an alias in the Mac's `~/.ssh/config` for anvil.rcac.purdue.edu; user x-rrao).
 - **Sources:** cloned into `/anvil/scratch/x-rrao/pads27/` by `scripts/anvil/clone_stageA.sh`. Every commit matches section 4; the GASNet-EX 2025.8.0 tarball is in `downloads/`.
 - **Build job:** `scripts/anvil/build_stageA.sh` (runtime, Charades r6, ROSS with mvapich2 2.3.6, Devastator ibv p2w63 and p4w63; gcc 11.2.0), on `debug` with 32 cores. Log in `pads27/logs/build_<job>.out`, step logs beside it.
@@ -86,6 +86,7 @@ command.
   - **Fix:** a user-level pip CMake, `module load python/3.9.5; python3 -m pip install --user "cmake==3.28.*"` (installed for x-rrao 2026-12-08: 3.28.4 in `~/.local/bin`). The script now puts it first on `PATH` and stops if CMake is older than 3.21.
   - The failed tree was renamed to `charm-pads/reconverse-linux-x86_64.failed-22609967` and, with Ritvik's confirmation, deleted (2026-12-08). Charm's `./build` refuses an existing build directory and with `--force` empties it, so the script now stops if the directory exists.
   - **Resubmitted as 22616018** (all four steps, `debug`, 32 cores) on 2026-12-08 at 18:07 (Anvil time, EST).
+  - **22616018 COMPLETED** in 5 min (a001): runtime, Charades r6 with the paper's flags, ROSS (mvapich2 2.3.6), Devastator ibv `p2w63` and `p4w63`. Its `strings` markers read 0 for `ctl-reach-buckets` and the spare-list text: GCC 11 splits short strings, not a wrong build (results §298); the gate checks symbols with `nm` instead.
 - **Queue on 2026-12-08** (`sbatch --test-only`):
   - `shared` projected a start on 2027-01-13;
   - `debug` with 32 cores started within about 2 h;
@@ -98,8 +99,9 @@ command.
   - `charades-r5` is the same.
 
   `build_stageA.sh` writes these flags from the template on every run and checks them.
-- **SUs used by this work:** about 1 of 20,000 (22609967: 94 s × 32 cores), plus at most 64 for 22616018.
-- **Next:** read the build log; fix and resubmit any failed step (`sbatch ... build_stageA.sh <step>`); then the gate (section 8) on 2 `debug` nodes.
+- **SUs used by this work:** about 4 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores), plus at most 384 for 22625646.
+- **Gate scripts:** `scripts/anvil/env.sh` (Charades: LCI ibv, 64 KB packets, modules), `run_deva.sh` (GASNet ibv, `srun --mpi=pmi2`, `GASNET_IBV_SPAWNER=pmi`) and `gate_stageA.sh`, copied with `scripts/stampede3/ctl_sweep.sh` and `tests/test.py` into `pads27/scripts/` (Anvil has no clone of main; the gate logs each file's md5).
+- **Next:** read `pads27/logs/gate_22625646.out`; write the results section; on a pass, stage B (calibration) design.
 
 ### Frontier
 

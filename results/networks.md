@@ -14,7 +14,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 295 | 2026-12-08 | current | Stage B part 2b on Frontier, results: ROSS's best PHOLD setting is optimistic without a window (W 2,000 lev… |
 | 296 | 2026-12-08 | design | Stage B part 2c on Frontier: ROSS's dragonfly window grid widened |
 | 297 | 2026-12-08 | design | Stage C on Frontier: the series at 1–64 nodes |
-| 298 | 2026-12-09 | design | Anvil stage A: builds and the gate |
+| 298 | 2026-12-09 | design | Anvil stage A: builds and the gate (design; built in job 22616018) |
 
 ## Current
 
@@ -595,6 +595,46 @@ Part 2's window grids decide the Frontier values.
 - **Cd64's ROSS setting** is the better of §296's two at 32 nodes in Cd.
 - **A best fixed W at a grid edge** on σ 100 or lookahead 10 is reported as such. A widening job runs only if Ritvik asks: the controller is the headline arm, and the grid only checks it.
 
-### §298 · Anvil stage A: builds and the gate (design, 2026-12-09; stub, being written)
+### §298 · Anvil stage A: builds and the gate (design, 2026-12-09; written after the builds, before the gate runs)
 
-> **Status: design.** Stub: this number is taken; the section follows.
+> **Status: design.** Stage A of MACHINES.md on Anvil (sections 4, 6 and 8). Builds done (job 22616018); the gate is `scripts/anvil/gate_stageA.sh`, one 2-node `debug` job. Results will follow in a new section.
+
+**What was built** (job 22616018, a001, 5 min, 32 cores of `debug`; `scripts/anvil/build_stageA.sh`):
+- **Commits:** section 4's, cloned by `scripts/anvil/clone_stageA.sh` into `/anvil/scratch/x-rrao/pads27/`.
+- **Compiler and modules:** gcc 11.2.0 for all three engines; python 3.9.5, hwloc 1.11.13, and CMake 3.28.4 from pip.
+  - The first build job (22609967) failed: LCI's vendored ucx sets `C_STANDARD 17`, which needs CMake ≥ 3.21. Anvil's only module is `cmake/3.20.0` (MACHINES.md, section 3).
+- **Runtime:** Release, `RECONVERSE_ENABLE_CPU_AFFINITY=ON`, `LCI_NETWORK_BACKENDS=ibv;ofi`, `LCI_USE_REG_CACHE=ON`.
+- **Charades r6:** the paper's flags (`-O3 -DNDEBUG`; htram `-DPDES -DBUCKETS_BY_DEST -DPDES_PAYLOAD_BYTES=24 -DNDEBUG`).
+  - The strings check of F1's jobs fails here, falsely. GCC 11 at `-O3` builds short option names such as `ctl-reach-buckets` from 16-byte pieces, so `strings` cannot find them; Frontier's GCC 13 kept them whole.
+  - The tree is clean at 9f7480a, and the variables are in the binaries (`nm`: `g_tw_ctl_reach_buckets`, `g_tw_msg_pool`). The gate checks those instead.
+- **ROSS:** Release, mvapich2 2.3.6 (`ch3:mrail`).
+- **Devastator:** GASNet-EX 2025.8.0, ibv conduit, PMI spawner over Slurm's `/usr/lib64/libpmi2`; `phold-gauss` and `dragonfly` at `p2w63` and `p4w63`.
+
+**The gate** (2 whole nodes on `debug`, at most 1.5 h):
+- **Preflight,** stopping at the first failure: one short run per engine at 2 nodes (PHOLD to 64,000).
+  - Charades must print "Starting Reconverse with 4 processes" once.
+  - ROSS runs first under `srun --mpi=pmi2` and must print one summary for 252 ranks. If mvapich2's ranks do not join under Slurm's PMI2, every rank runs alone and prints its own summary; the script then tries mvapich2's `mpiexec` and keeps whichever works.
+- **Test tier:** F1's six configs on Simple PHOLD, `--launcher srun` (`srun --mpi=pmi2`).
+- **Layouts:**
+  - Charades at 2 × 63 per node: `+pemap 1-63,65-127 +lci_ndevices 63`, the first core of each socket free, as Stampede3's 2 × 23;
+  - Devastator at `p4w63` (2 processes per node, `-c 64`, Slurm core binding);
+  - ROSS at 126 ranks per node (as many as the other engines' PEs, so the LP count matches);
+  - Charades in one process: 126 PEs, `+lci_ndevices 63 +backend_poll_thread 2`.
+- **Sizes:**
+  - σ 2,000: 32,256 LPs (252 PEs × 128), end 2,048,000.
+  - Dragonfly: a = 22, h = 8, p = 4: 3,894 routers, 15.45 per PE, h/a 0.36, most-loaded PE ÷ mean 1.036. This is the best shape for 252 PEs by the criteria of section 7.4's table.
+- **Arms:** as in §287:
+  - Charades W 400 (PHOLD, htram PP 512) and W 10,000 (dragonfly, htram WPs 512), plus direct sends;
+  - Devastator W 1,000 and 20,000;
+  - ROSS optimistic: batch 16 and GVT interval 64 on PHOLD; batch 2, GVT interval 64 and window 5,000 on dragonfly.
+- **Pass:** each workload has one committed count across the five runs; dragonfly's digest is one value in the three Charades runs; the process-count line appears once per run with 4 (or 1) processes.
+
+**Predictions** (written before any run):
+1. **Counts:** equal across engines, as on Frontier. A PHOLD LP commits about 30,731 events by 2,048,000 (§287: 440,561,386 for 14,336 LPs), so σ 2,000 should give about **991 M**. Dragonfly should give about **2.19 G** (§287: 982.9 M for 7,004 terminals, scaled to 15,576), within a few percent, since traffic per terminal depends a little on the shape.
+2. **Charades' startup:** with 63 devices per process, Reconverse raises LCI's pool to 1,024 × 63 × 2 = 129,024 packets of 64 KB, 8.1 GB per process (`comm_backend_lci2.cpp:211`). LCI registers it once per device (`packet_pool.cpp:57`), 63 registrations of the same memory. Expected: startup within the 180 s preflight cap, likely under 60 s; no failure. This is the most likely place for something new to break, as Anvil has never run more than 15 devices per process.
+3. **ROSS's launch:** uncertain. `mpiname -a` shows `ch3:mrail` but no Slurm PMI option, so `srun --mpi=pmi2` may start 252 one-rank jobs; then `mpiexec` should work.
+4. **ROSS on InfiniBand:** mvapich2 matches messages on the host, as PSM2 does on Stampede3. So no Frontier-style slowdown (§287), and the dragonfly run should finish well inside its 900 s cap (at 5 M ev/s or more, under 450 s).
+5. **Test tier:** all runs pass.
+6. **Cost:** about 30–45 minutes, so 130–190 SUs (256 cores); at most 384.
+
+**If it fails:** the job stops at the failing step. I diagnose before any resubmission, and record what happened in the results section.
