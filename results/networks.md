@@ -19,6 +19,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 300 | 2026-12-09 | current | Stage C on Frontier, pre-test at 1–16 nodes: all 298 quarter-length runs finish with one count per workload… |
 | 301 | 2026-12-09 | current | Stage C on Frontier, preflight at 1–64 nodes: all 449 quarter-length runs finish with one count per workloa… |
 | 302 | 2026-12-09 | current | Anvil stage A, results: the gate passed: one committed count per workload in all three engines and one-proc… |
+| 303 | 2026-12-09 | design | Stage B part 1 on Anvil: each engine's process layout at 2 nodes |
 
 ## Current
 
@@ -921,3 +922,7 @@ The one-process runs used 1 node (126 PEs).
 - the window grids;
 - aggregation on and off on dragonfly;
 - ROSS under `mpiexec`.
+
+### §303 · Stage B part 1 on Anvil: each engine's process layout at 2 nodes (design, 2026-12-09; written before any runs)
+
+> **Status: stub.** Number taken; the design follows.
