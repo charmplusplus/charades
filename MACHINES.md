@@ -134,9 +134,9 @@ command.
   - Dragonfly: stock ROSS `pads27` (348e12f) with `--read-buffer=1`, as in the paper. More buffers did not help there.
   - Both with `FI_CXI_RX_MATCH_MODE=software`.
   - The paper's Frontier table states this, and Stampede3's ROSS rows do not change.
-- **Node-hours used by this work:** 8.19 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19; 6121745: 0.07; 6121788: 0.41; 6121965: 0.93; 6122633: 2.35; 6123739: 2.09).
+- **Node-hours used by this work:** 17.02 of 2,000 (6119842: 0.07; 6119896: 0.40; 6120080: 0.66; 6120428: 0.03; 6120471: 1.19; 6121745: 0.07; 6121788: 0.41; 6121965: 0.93; 6122633: 2.35; 6123739: 2.09; 6130813: 0.03; 6130840: 8.80).
 - **Next:**
-  - Stage C (§297), in order, each read before the next: the Devastator build (`scripts/frontier/build_stageC.sh`, 1 node), Cpre16 (16 nodes), Cpre (64), then Cp1, Cp2, Cd and Cd64 (64 each). Estimated 305–440 node-hours.
+  - Stage C (§297): the Devastator build (job 6130813) and Cpre16 (job 6130840, §300) are done and passed. Next: Cpre, `sbatch -N 64 -t 01:30:00 scripts/frontier/stageC.sh pre`; then Cp1, and after it Cp2, Cd and Cd64 (64 nodes each). Estimated 305–440 node-hours in all.
   - ROSS's dragonfly arm takes 7.5–8 min per run at 2 nodes (§299); budget it in stage C.
   - The dragonfly shapes for stage C are proposed in section 7.4.
 

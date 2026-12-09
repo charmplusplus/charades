@@ -5,7 +5,8 @@
 #SBATCH -t 02:00:00
 #SBATCH --network=job_vni
 #SBATCH -o /lustre/orion/csc710/proj-shared/rrao/pads27/logs/C_%j.out
-# NOT YET VERIFIED. Stage C on Frontier (results section 297, design): the
+# Verified in part: pre16 ran clean (job 6130840, results section 300); the
+# arms and time guard changed after it. Stage C on Frontier (results section 297, design): the
 # series at 1-64 nodes, three engines, the F1 pattern. First argument, the job:
 #   pre16  sbatch -N 16 -q debug scripts/frontier/stageC.sh pre16
 #          preflight in 16 nodes: streams of 8, 4, 2 and 1 nodes side by side
@@ -13,16 +14,21 @@
 #          quarter-length runs; phase 2 only if phase 1 had no failure
 #   pre    sbatch -N 64 scripts/frontier/stageC.sh pre
 #          the same in 64 nodes: 32, 16, 8, 4, 2 and 1 side by side, then 64
-#   p1     sbatch -N 64 ... p1   sigma 2,000 and uniform, 5 reps (ROSS 3)
-#   p2     sbatch -N 64 ... p2   sigma 100 and lookahead 10 sigma 2,000
-#   d      sbatch -N 64 ... d    dragonfly at 1-32 nodes (phase 1 only); writes
-#                                ROSS's 64-node setting for d64
+#   p1     sbatch -N 64 ... p1   sigma 2,000, uniform and sigma 100, 5 reps (ROSS 3)
+#   p2     sbatch -N 64 ... p2   lookahead 10 sigma 2,000
+#   d      sbatch -N 64 ... d    dragonfly at 1-32 nodes (phase 1 only)
 #   d64    sbatch -N 64 ... d64  dragonfly at 64 nodes (phase 2 only)
+# After pre16 (section 300) the timing jobs drop two ROSS arms that pre16 showed
+# redundant (sigma 100 optimistic at 2+ nodes: 0.24-0.25 of conservative; the
+# second dragonfly window: W 10,000 within 1% of 20,000), and every grid whose
+# best sat at an edge gains a step (Charades W 600 on sigma 2,000 and uniform,
+# 40,000 on dragonfly; Devastator 250 on sigma 100, 4,000 on uniform). The pre
+# jobs keep every arm.
 # Dry run (login node): bash scripts/frontier/stageC.sh <job> [nodes]: checks
 # the builds and prints every run the job would make, without running any.
 # Settings (section 297): 8 x 7 per node, default NIC, LCI pool 16,384
 # (env.sh); ROSS per section 289's option (b) with software matching; ROSS's
-# dragonfly windows 20,000 and 10,000 (section 299). Engines and arms are
+# dragonfly window 20,000 (sections 299, 300). Engines and arms are
 # interleaved per workload, the order reversed in even reps. Probes first:
 # Charades sigma 2,000 htram W 400 on nodes 1-2 (stop below 96.4 M ev/s) and
 # on every node (pre jobs record the reference; later jobs stop below 0.90 of
@@ -51,8 +57,8 @@ if [ $NA = 16 ]; then PH1="8:1 4:9 2:13 1:15"; PH2="16:0"; else PH1="32:1 16:33 
 REPS=5 RREPS=3 Q=1 DO1=1 DO2=1 WLS=""
 case $JOB in
   pre16|pre) WLS="g100 g2000 uni l10 df"; REPS=1 RREPS=1 Q=4 ;;
-  p1) WLS="g2000 uni" ;;
-  p2) WLS="g100 l10" ;;
+  p1) WLS="g2000 uni g100" ;;
+  p2) WLS="l10" ;;
   d)  WLS="df"; DO2=0 ;;
   d64) WLS="df"; DO1=0 ;;
 esac
@@ -77,8 +83,6 @@ rcap() { # workload nodes
 if [ $Q = 1 ] && [ $DRY = 0 ]; then for w in $WLS; do for n in $NODELIST; do
   rcap $w $n >/dev/null || { log "no ROSS cap for $w at $n nodes in $CAPS"; exit 1; }
 done; done; fi
-DF64=""
-if [ $JOB = d64 ]; then DF64=$(cat $REF/ross_df64.txt 2>/dev/null); [ -n "$DF64" ] || [ $DRY = 1 ] || { log "no $REF/ross_df64.txt (written by job d)"; exit 1; }; DF64=${DF64:-X}; fi
 [ $DRY = 1 ] && log "dry run: checks passed; the runs:"
 mkdir -p $OUT $REF
 
@@ -138,12 +142,13 @@ ross() { # tag nodes rel workload cap binary args...
 arms() { # workload nodes rep
   local wl=$1 N=$2 r=$3 c="" d="" o="" a
   case $wl in
-    g100) c="ctl:pp:2048 w200:pp:2048 w300:pp:2048 w400:pp:2048 w600:pp:2048 dir300:off"; d="500 1000 2000 4000"; o="opt cons" ;;
-    g2000) c="ctl:pp:512 w200:pp:512 w300:pp:512 w400:pp:512 dir300:off"; d="1000 2000 4000"; o="opt" ;;
-    uni) c="ctl:pp:512:l1:p1 w200:pp:512:l1:p1 w300:pp:512:l1:p1 w400:pp:512:l1:p1 ctl:wps:512 w300:wps:512 ctl:pp:512 w300:pp:512 dir300:off"; d="500 1000 2000"; o="opt" ;;
+    g100) c="ctl:pp:2048 w200:pp:2048 w300:pp:2048 w400:pp:2048 w600:pp:2048 dir300:off"; d="250 500 1000 2000 4000"; o="opt cons"
+          [ $Q = 1 ] && [ $N -gt 1 ] && o="cons" ;;
+    g2000) c="ctl:pp:512 w200:pp:512 w300:pp:512 w400:pp:512 w600:pp:512 dir300:off"; d="1000 2000 4000"; o="opt" ;;
+    uni) c="ctl:pp:512:l1:p1 w200:pp:512:l1:p1 w300:pp:512:l1:p1 w400:pp:512:l1:p1 w600:pp:512:l1:p1 ctl:wps:512 w300:wps:512 ctl:pp:512 w300:pp:512 dir300:off"; d="500 1000 2000 4000"; o="opt" ;;
     l10) c="ctl:wps:512 w25:wps:512 w35:wps:512 w50:wps:512 w70:wps:512 w100:wps:512 ctl:pp:512 w50:pp:512"; d="100 200 400 800"; o="opt cons" ;;
-    df) c="ctl:wps:512 w5000:wps:512 w10000:wps:512 w20000:wps:512 dir10000:off"; d="10000 20000 40000"; o="dw20000 dw10000"
-        [ $N = 64 ] && [ $JOB != pre ] && o="dw$DF64" ;;
+    df) c="ctl:wps:512 w5000:wps:512 w10000:wps:512 w20000:wps:512 w40000:wps:512 dir10000:off"; d="10000 20000 40000"; o="dw20000 dw10000"
+        [ $Q = 1 ] && o="dw20000" ;;
   esac
   [ $N = 1 ] && [ $wl != df ] && o="$o sopt scons"
   [ $r -gt $RREPS ] && o=""
@@ -196,13 +201,15 @@ left() { echo $((END_EPOCH - $(date +%s))); }
 
 # ---- a stream: the job's workloads at N nodes, all reps
 stream() { # nodes rel
-  local N=$1 rel=$2 r wl t list longest=0 t0 tag arm
+  local N=$1 rel=$2 r wl t list longest=0 lcd=0 lr=0 tcd tr t0 t1 tag arm need
   RES=$OUT/results_n$N.txt
   for ((r = 1; r <= REPS; r++)); do
-    if [ $DRY = 0 ] && [ $r -gt 1 ] && [ $(left) -lt $(( longest * 13 / 10 + 300 )) ]; then
-      log "TIME GUARD n=$N: $(left) s left, longest rep ${longest} s: reps $r-$REPS dropped"; break
+    # the next rep needs 1.3 x (its Charades and Devastator part + its ROSS part, if any) + 5 min
+    need=$lcd; [ $r -le $RREPS ] && need=$((need + lr)); need=$((need * 13 / 10 + 300))
+    if [ $DRY = 0 ] && [ $r -gt 1 ] && [ $(left) -lt $need ]; then
+      log "TIME GUARD n=$N: $(left) s left, rep needs about $need s: reps $r-$REPS dropped"; echo "n=$N reps $r-$REPS" >> $OUT/time_guard; break
     fi
-    t0=$(date +%s)
+    t0=$(date +%s) tcd=0 tr=0
     local wls=$WLS; [ $((r % 2)) = 0 ] && wls=$(rev "$WLS")
     for wl in $wls; do
       list=$(arms $wl $N $r); [ $((r % 2)) = 0 ] && list=$(rev "$list")
@@ -213,8 +220,10 @@ stream() { # nodes rel
         if [ $DRY = 0 ] && [ $(left) -lt $(( $(tok_cap $t $wl $N) + 180 )) ]; then
           log "TIME GUARD n=$N: $(left) s left, below this run's cap + 180 s: stream ends"; echo "n=$N" >> $OUT/time_guard; return
         fi
+        t1=$(date +%s)
         local line=$(run_tok $t $wl $N $rel $r)
         echo "$line"
+        case $t in r:*) tr=$((tr + $(date +%s) - t1)) ;; *) tcd=$((tcd + $(date +%s) - t1)) ;; esac
         [ $DRY = 1 ] && continue
         case "$line" in
           *status=ok\ *) ;;
@@ -224,6 +233,7 @@ stream() { # nodes rel
       done
     done
     local dt=$(( $(date +%s) - t0 )); [ $dt -gt $longest ] && longest=$dt
+    [ $tcd -gt $lcd ] && lcd=$tcd; [ $tr -gt $lr ] && lr=$tr
     echo $longest > $OUT/longest_rep_n$N
     log "n=$N REP $r DONE (${dt} s)"
   done; }
@@ -284,10 +294,6 @@ for n in $NODELIST; do
     printf '  n=%-3s %-24s %s  median %s\n' $n $t "${v:--}" "$(echo "${v:-}" | awk '{n=split($0,x," "); if (!n) print "-"; else if (n%2) print x[(n+1)/2]; else printf "%.3f\n", (x[n/2]+x[n/2+1])/2}')"
   done
 done
-if [ $JOB = d ]; then
-  w=$(for a in dw20000 dw10000; do echo "$a $(grep -E " n=32 tag=df_r${a}_r[0-9] " $OUT/results.txt | grep 'status=ok ' | grep -o 'M_ev_s=[0-9.]*' | cut -d= -f2 | sort -n | awk '{x[NR]=$1} END{if (NR) print (NR%2 ? x[(NR+1)/2] : (x[NR/2]+x[NR/2+1])/2)}')"; done | sort -k2 -g | tail -1 | awk 'NF == 2 {sub(/^dw/, "", $1); print $1}')
-  [ -n "$w" ] && { echo $w > $REF/ross_df64.txt; log "ROSS's dragonfly window for d64 (better at 32 nodes): $w"; }
-fi
 [ -e $OUT/STOP ] && log "STOPPED: $(cat $OUT/STOP)"
 [ -e $OUT/time_guard ] && log "time guard ended streams: $(tr '\n' ' ' < $OUT/time_guard)"
 sacct -j $SLURM_JOB_ID -X -o JobID,NodeList%60,Elapsed

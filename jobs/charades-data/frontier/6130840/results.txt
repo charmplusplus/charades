@@ -1,0 +1,298 @@
+engine=charades n=16 tag=g100_cctl_pp2048_r1 status=ok committed=881087591 M_ev_s=1106.03 exec_s=0.80 wall=3.18 mean_window=469.8
+engine=deva n=16 tag=g100_d500_r1 status=ok rc=0 wall=2.5 committed=881087591 executed=881304418 rolled_back=216827 run_s=1.059010 M_ev_s=831.99
+engine=ross n=16 tag=g100_ropt_r1 status=ok rc=0 committed=881087591 M_ev_s=11.18 efficiency=-0.35 run_s=78.8132
+engine=charades n=16 tag=g100_cw200_pp2048_r1 status=ok committed=881087591 M_ev_s=804.50 exec_s=1.10 wall=3.41 mean_window=200
+engine=deva n=16 tag=g100_d1000_r1 status=ok rc=0 wall=4.3 committed=881087591 executed=883654829 rolled_back=2567238 run_s=1.217286 M_ev_s=723.81
+engine=ross n=16 tag=g100_rcons_r1 status=ok rc=0 committed=881087591 M_ev_s=45.56 efficiency=100.00 run_s=19.3381
+engine=charades n=16 tag=g100_cw300_pp2048_r1 status=ok committed=881087591 M_ev_s=1034.72 exec_s=0.85 wall=3.09 mean_window=300
+engine=deva n=16 tag=g100_d2000_r1 status=ok rc=0 wall=2.5 committed=881087591 executed=901660103 rolled_back=20572512 run_s=1.228976 M_ev_s=716.93
+engine=charades n=16 tag=g100_cw400_pp2048_r1 status=ok committed=881087591 M_ev_s=1175.86 exec_s=0.75 wall=3.32 mean_window=400
+engine=deva n=16 tag=g100_d4000_r1 status=ok rc=0 wall=2.5 committed=881087591 executed=1145289723 rolled_back=264202132 run_s=1.224939 M_ev_s=719.29
+engine=charades n=16 tag=g100_cw600_pp2048_r1 status=ok committed=881087591 M_ev_s=1075.96 exec_s=0.82 wall=2.77 mean_window=600
+engine=charades n=16 tag=g100_cdir300_off_r1 status=ok committed=881087591 M_ev_s=582.72 exec_s=1.51 wall=3.20 mean_window=300
+engine=charades n=16 tag=g2000_cctl_pp512_r1 status=ok committed=881087788 M_ev_s=804.39 exec_s=1.10 wall=3.40 mean_window=491.8
+engine=deva n=16 tag=g2000_d1000_r1 status=ok rc=0 wall=2.7 committed=881087788 executed=890097678 rolled_back=9009890 run_s=1.304349 M_ev_s=675.50
+engine=ross n=16 tag=g2000_ropt_r1 status=ok rc=0 committed=881087788 M_ev_s=27.57 efficiency=67.36 run_s=31.9588
+engine=charades n=16 tag=g2000_cw200_pp512_r1 status=ok committed=881087788 M_ev_s=639.18 exec_s=1.38 wall=3.61 mean_window=200
+engine=deva n=16 tag=g2000_d2000_r1 status=ok rc=0 wall=2.5 committed=881087788 executed=959315780 rolled_back=78227992 run_s=1.276260 M_ev_s=690.37
+engine=charades n=16 tag=g2000_cw300_pp512_r1 status=ok committed=881087788 M_ev_s=778.35 exec_s=1.13 wall=3.31 mean_window=300
+engine=deva n=16 tag=g2000_d4000_r1 status=ok rc=0 wall=3.9 committed=881087788 executed=1004443100 rolled_back=123355312 run_s=1.424689 M_ev_s=618.44
+engine=charades n=16 tag=g2000_cw400_pp512_r1 status=ok committed=881087788 M_ev_s=856.19 exec_s=1.03 wall=3.29 mean_window=400
+engine=charades n=16 tag=g2000_cdir300_off_r1 status=ok committed=881087788 M_ev_s=211.54 exec_s=4.17 wall=9.57 mean_window=300
+engine=charades n=16 tag=uni_cctl_pp512l1p1_r1 status=ok committed=881089304 M_ev_s=649.64 exec_s=1.36 wall=3.53 mean_window=466.8
+engine=deva n=16 tag=uni_d500_r1 status=ok rc=0 wall=4.1 committed=881089304 executed=920729172 rolled_back=39639868 run_s=2.918527 M_ev_s=301.90
+engine=ross n=16 tag=uni_ropt_r1 status=ok rc=0 committed=881089304 M_ev_s=116.44 efficiency=95.95 run_s=7.5666
+engine=charades n=16 tag=uni_cw200_pp512l1p1_r1 status=ok committed=881089304 M_ev_s=553.79 exec_s=1.59 wall=3.74 mean_window=200
+engine=deva n=16 tag=uni_d1000_r1 status=ok rc=0 wall=3.7 committed=881089304 executed=1017564262 rolled_back=136474958 run_s=2.452562 M_ev_s=359.25
+engine=charades n=16 tag=uni_cw300_pp512l1p1_r1 status=ok committed=881089304 M_ev_s=649.19 exec_s=1.36 wall=3.62 mean_window=300
+engine=deva n=16 tag=uni_d2000_r1 status=ok rc=0 wall=3.5 committed=881089304 executed=1227915111 rolled_back=346825807 run_s=2.315033 M_ev_s=380.59
+engine=charades n=16 tag=uni_cw400_pp512l1p1_r1 status=ok committed=881089304 M_ev_s=692.69 exec_s=1.27 wall=3.53 mean_window=400
+engine=charades n=16 tag=uni_cctl_wps512_r1 status=ok committed=881089304 M_ev_s=387.43 exec_s=2.27 wall=4.42 mean_window=620.1
+engine=charades n=16 tag=uni_cw300_wps512_r1 status=ok committed=881089304 M_ev_s=413.06 exec_s=2.13 wall=4.38 mean_window=300
+engine=charades n=16 tag=uni_cctl_pp512_r1 status=ok committed=881089304 M_ev_s=430.07 exec_s=2.05 wall=3.95 mean_window=442.5
+engine=charades n=16 tag=uni_cw300_pp512_r1 status=ok committed=881089304 M_ev_s=455.05 exec_s=1.94 wall=4.16 mean_window=300
+engine=charades n=16 tag=uni_cdir300_off_r1 status=ok committed=881089304 M_ev_s=184.76 exec_s=4.77 wall=6.86 mean_window=300
+engine=charades n=16 tag=l10_cctl_wps512_r1 status=ok committed=1103686692 M_ev_s=678.97 exec_s=1.63 wall=3.97 mean_window=81.3
+engine=deva n=16 tag=l10_d100_r1 status=ok rc=0 wall=2.9 committed=1103686692 executed=1109339084 rolled_back=5652392 run_s=2.071801 M_ev_s=532.72
+engine=ross n=16 tag=l10_ropt_r1 status=ok rc=0 committed=1103686692 M_ev_s=22.90 efficiency=46.13 run_s=48.1960
+engine=charades n=16 tag=l10_cw25_wps512_r1 status=ok committed=1103686692 M_ev_s=461.66 exec_s=2.39 wall=4.77 mean_window=25
+engine=deva n=16 tag=l10_d200_r1 status=ok rc=0 wall=2.5 committed=1103686692 executed=1129037739 rolled_back=25351047 run_s=1.678054 M_ev_s=657.72
+engine=ross n=16 tag=l10_rcons_r1 status=ok rc=0 committed=1103686692 M_ev_s=23.16 efficiency=100.00 run_s=47.6645
+engine=charades n=16 tag=l10_cw35_wps512_r1 status=ok committed=1103686692 M_ev_s=537.60 exec_s=2.05 wall=3.76 mean_window=35
+engine=deva n=16 tag=l10_d400_r1 status=ok rc=0 wall=3.1 committed=1103686692 executed=1251356682 rolled_back=147669990 run_s=1.628990 M_ev_s=677.53
+engine=charades n=16 tag=l10_cw50_wps512_r1 status=ok committed=1103686692 M_ev_s=638.10 exec_s=1.73 wall=3.95 mean_window=50
+engine=deva n=16 tag=l10_d800_r1 status=ok rc=0 wall=3.1 committed=1103686692 executed=1333528875 rolled_back=229842183 run_s=1.735053 M_ev_s=636.11
+engine=charades n=16 tag=l10_cw70_wps512_r1 status=ok committed=1103686692 M_ev_s=709.21 exec_s=1.56 wall=3.73 mean_window=70
+engine=charades n=16 tag=l10_cw100_wps512_r1 status=ok committed=1103686692 M_ev_s=647.34 exec_s=1.70 wall=3.95 mean_window=100
+engine=charades n=16 tag=l10_cctl_pp512_r1 status=ok committed=1103686692 M_ev_s=674.00 exec_s=1.64 wall=3.76 mean_window=81.6
+engine=charades n=16 tag=l10_cw50_pp512_r1 status=ok committed=1103686692 M_ev_s=637.89 exec_s=1.73 wall=3.97 mean_window=50
+engine=charades n=16 tag=df_cctl_wps512_r1 status=ok committed=1921017474 M_ev_s=612.26 exec_s=3.14 wall=5.66 mean_window=15072.1
+engine=deva n=16 tag=df_d10000_r1 status=ok rc=0 wall=7.4 committed=1921017474 executed=2129919781 rolled_back=208902307 run_s=6.069091 M_ev_s=316.52
+engine=ross n=16 tag=df_rdw20000_r1 status=ok rc=0 committed=1921017474 M_ev_s=7.41 efficiency=-1.85 run_s=259.3805
+engine=charades n=16 tag=df_cw5000_wps512_r1 status=ok committed=1921017474 M_ev_s=332.82 exec_s=5.77 wall=7.98 mean_window=5000
+engine=deva n=16 tag=df_d20000_r1 status=ok rc=0 wall=7.4 committed=1921017474 executed=2780320702 rolled_back=859303228 run_s=5.971710 M_ev_s=321.69
+engine=ross n=16 tag=df_rdw10000_r1 status=ok rc=0 committed=1921017474 M_ev_s=7.35 efficiency=2.29 run_s=261.3689
+engine=charades n=16 tag=df_cw10000_wps512_r1 status=ok committed=1921017474 M_ev_s=539.78 exec_s=3.56 wall=5.68 mean_window=10000
+engine=deva n=16 tag=df_d40000_r1 status=ok rc=0 wall=8.3 committed=1921017474 executed=5105036481 rolled_back=3184019007 run_s=7.055725 M_ev_s=272.26
+engine=charades n=16 tag=df_cw20000_wps512_r1 status=ok committed=1921017474 M_ev_s=606.69 exec_s=3.17 wall=5.35 mean_window=20000
+engine=charades n=16 tag=df_cdir10000_off_r1 status=ok committed=1921017474 M_ev_s=452.25 exec_s=4.25 wall=6.31 mean_window=10000
+engine=charades n=1 tag=g100_cctl_pp2048_r1 status=ok committed=55077217 M_ev_s=71.70 exec_s=0.77 wall=2.12 mean_window=337.8
+engine=deva n=1 tag=g100_d500_r1 status=ok rc=0 wall=2.5 committed=55077217 executed=55591727 rolled_back=514510 run_s=1.026308 M_ev_s=53.67
+engine=ross n=1 tag=g100_ropt_r1 status=ok rc=0 committed=55077217 M_ev_s=27.51 efficiency=98.38 run_s=2.0021
+engine=charades n=1 tag=g100_cw200_pp2048_r1 status=ok committed=55077217 M_ev_s=73.98 exec_s=0.74 wall=2.11 mean_window=200
+engine=deva n=1 tag=g100_d1000_r1 status=ok rc=0 wall=1.8 committed=55077217 executed=57843993 rolled_back=2766776 run_s=1.131707 M_ev_s=48.67
+engine=ross n=1 tag=g100_rcons_r1 status=ok rc=0 committed=55077217 M_ev_s=33.07 efficiency=100.00 run_s=1.6653
+engine=charades n=1 tag=g100_cw300_pp2048_r1 status=ok committed=55077217 M_ev_s=76.11 exec_s=0.72 wall=2.00 mean_window=300
+engine=deva n=1 tag=g100_d2000_r1 status=ok rc=0 wall=1.8 committed=55077217 executed=77153598 rolled_back=22076381 run_s=1.150532 M_ev_s=47.87
+engine=ross n=1 tag=g100_rsopt_r1 status=ok rc=0 committed=55077217 M_ev_s=31.13 efficiency=98.32 run_s=1.7693
+engine=charades n=1 tag=g100_cw400_pp2048_r1 status=ok committed=55077217 M_ev_s=72.58 exec_s=0.76 wall=2.10 mean_window=400
+engine=deva n=1 tag=g100_d4000_r1 status=ok rc=0 wall=1.8 committed=55077217 executed=80668402 rolled_back=25591185 run_s=1.148148 M_ev_s=47.97
+engine=ross n=1 tag=g100_rscons_r1 status=ok rc=0 committed=55077217 M_ev_s=37.39 efficiency=100.00 run_s=1.4729
+engine=charades n=1 tag=g100_cw600_pp2048_r1 status=ok committed=55077217 M_ev_s=64.27 exec_s=0.86 wall=2.31 mean_window=600
+engine=charades n=1 tag=g100_cdir300_off_r1 status=ok committed=55077217 M_ev_s=38.31 exec_s=1.44 wall=2.83 mean_window=300
+engine=charades n=1 tag=g2000_cctl_pp512_r1 status=ok committed=55077618 M_ev_s=57.16 exec_s=0.96 wall=2.32 mean_window=335.1
+engine=deva n=1 tag=g2000_d1000_r1 status=ok rc=0 wall=1.9 committed=55077618 executed=56401043 rolled_back=1323425 run_s=1.076900 M_ev_s=51.14
+engine=ross n=1 tag=g2000_ropt_r1 status=ok rc=0 committed=55077618 M_ev_s=19.96 efficiency=99.29 run_s=2.7594
+engine=charades n=1 tag=g2000_cw200_pp512_r1 status=ok committed=55077618 M_ev_s=58.78 exec_s=0.94 wall=2.63 mean_window=200
+engine=deva n=1 tag=g2000_d2000_r1 status=ok rc=0 wall=2.1 committed=55077618 executed=68397706 rolled_back=13320088 run_s=1.216823 M_ev_s=45.26
+engine=ross n=1 tag=g2000_rsopt_r1 status=ok rc=0 committed=55077618 M_ev_s=21.85 efficiency=99.27 run_s=2.5202
+engine=charades n=1 tag=g2000_cw300_pp512_r1 status=ok committed=55077618 M_ev_s=61.35 exec_s=0.90 wall=2.21 mean_window=300
+engine=deva n=1 tag=g2000_d4000_r1 status=ok rc=0 wall=2.1 committed=55077618 executed=84458848 rolled_back=29381230 run_s=1.366492 M_ev_s=40.31
+engine=ross n=1 tag=g2000_rscons_r1 status=ok rc=0 committed=55077618 M_ev_s=26.73 efficiency=100.00 run_s=2.0603
+engine=charades n=1 tag=g2000_cw400_pp512_r1 status=ok committed=55077618 M_ev_s=56.86 exec_s=0.97 wall=2.31 mean_window=400
+engine=charades n=1 tag=g2000_cdir300_off_r1 status=ok committed=55077618 M_ev_s=14.01 exec_s=3.93 wall=7.03 mean_window=300
+engine=charades n=1 tag=uni_cctl_pp512l1p1_r1 status=ok committed=55077283 M_ev_s=58.63 exec_s=0.94 wall=2.52 mean_window=349.9
+engine=deva n=1 tag=uni_d500_r1 status=ok rc=0 wall=1.8 committed=55077283 executed=55410158 rolled_back=332875 run_s=1.188001 M_ev_s=46.36
+engine=ross n=1 tag=uni_ropt_r1 status=ok rc=0 committed=55077283 M_ev_s=20.02 efficiency=99.32 run_s=2.7512
+engine=charades n=1 tag=uni_cw200_pp512l1p1_r1 status=ok committed=55077283 M_ev_s=62.04 exec_s=0.89 wall=2.21 mean_window=200
+engine=deva n=1 tag=uni_d1000_r1 status=ok rc=0 wall=1.8 committed=55077283 executed=56877141 rolled_back=1799858 run_s=1.050983 M_ev_s=52.41
+engine=ross n=1 tag=uni_rsopt_r1 status=ok rc=0 committed=55077283 M_ev_s=21.80 efficiency=99.28 run_s=2.5265
+engine=charades n=1 tag=uni_cw300_pp512l1p1_r1 status=ok committed=55077283 M_ev_s=61.69 exec_s=0.89 wall=2.21 mean_window=300
+engine=deva n=1 tag=uni_d2000_r1 status=ok rc=0 wall=1.8 committed=55077283 executed=64740992 rolled_back=9663709 run_s=1.131950 M_ev_s=48.66
+engine=ross n=1 tag=uni_rscons_r1 status=ok rc=0 committed=55077283 M_ev_s=27.11 efficiency=100.00 run_s=2.0317
+engine=charades n=1 tag=uni_cw400_pp512l1p1_r1 status=ok committed=55077283 M_ev_s=58.14 exec_s=0.95 wall=2.31 mean_window=400
+engine=charades n=1 tag=uni_cctl_wps512_r1 status=ok committed=55077283 M_ev_s=55.38 exec_s=0.99 wall=2.42 mean_window=337.5
+engine=charades n=1 tag=uni_cw300_wps512_r1 status=ok committed=55077283 M_ev_s=59.95 exec_s=0.92 wall=2.73 mean_window=300
+engine=charades n=1 tag=uni_cctl_pp512_r1 status=ok committed=55077283 M_ev_s=59.56 exec_s=0.92 wall=2.31 mean_window=344.4
+engine=charades n=1 tag=uni_cw300_pp512_r1 status=ok committed=55077283 M_ev_s=64.66 exec_s=0.85 wall=2.31 mean_window=300
+engine=charades n=1 tag=uni_cdir300_off_r1 status=ok committed=55077283 M_ev_s=13.69 exec_s=4.02 wall=5.37 mean_window=300
+engine=charades n=1 tag=l10_cctl_wps512_r1 status=ok committed=68991187 M_ev_s=47.08 exec_s=1.47 wall=2.94 mean_window=65.4
+engine=deva n=1 tag=l10_d100_r1 status=ok rc=0 wall=2.3 committed=68991187 executed=69835240 rolled_back=844053 run_s=1.540173 M_ev_s=44.79
+engine=ross n=1 tag=l10_ropt_r1 status=ok rc=0 committed=68991187 M_ev_s=19.53 efficiency=98.99 run_s=3.5320
+engine=charades n=1 tag=l10_cw25_wps512_r1 status=ok committed=68991187 M_ev_s=42.15 exec_s=1.64 wall=2.94 mean_window=25
+engine=deva n=1 tag=l10_d200_r1 status=ok rc=0 wall=2.1 committed=68991187 executed=72121158 rolled_back=3129971 run_s=1.364756 M_ev_s=50.55
+engine=ross n=1 tag=l10_rcons_r1 status=ok rc=0 committed=68991187 M_ev_s=21.81 efficiency=100.00 run_s=3.1632
+engine=charades n=1 tag=l10_cw35_wps512_r1 status=ok committed=68991187 M_ev_s=46.50 exec_s=1.48 wall=2.83 mean_window=35
+engine=deva n=1 tag=l10_d400_r1 status=ok rc=0 wall=2.3 committed=68991187 executed=85346397 rolled_back=16355210 run_s=1.503585 M_ev_s=45.88
+engine=ross n=1 tag=l10_rsopt_r1 status=ok rc=0 committed=68991187 M_ev_s=21.33 efficiency=98.91 run_s=3.2344
+engine=charades n=1 tag=l10_cw50_wps512_r1 status=ok committed=68991187 M_ev_s=48.84 exec_s=1.41 wall=2.83 mean_window=50
+engine=deva n=1 tag=l10_d800_r1 status=ok rc=0 wall=2.5 committed=68991187 executed=105764667 rolled_back=36773480 run_s=1.699430 M_ev_s=40.60
+engine=ross n=1 tag=l10_rscons_r1 status=ok rc=0 committed=68991187 M_ev_s=24.03 efficiency=100.00 run_s=2.8712
+engine=charades n=1 tag=l10_cw70_wps512_r1 status=ok committed=68991187 M_ev_s=47.86 exec_s=1.44 wall=2.83 mean_window=70
+engine=charades n=1 tag=l10_cw100_wps512_r1 status=ok committed=68991187 M_ev_s=43.50 exec_s=1.59 wall=2.94 mean_window=100
+engine=charades n=1 tag=l10_cctl_pp512_r1 status=ok committed=68991187 M_ev_s=47.44 exec_s=1.45 wall=2.84 mean_window=63.3
+engine=charades n=1 tag=l10_cw50_pp512_r1 status=ok committed=68991187 M_ev_s=49.70 exec_s=1.39 wall=3.47 mean_window=50
+engine=charades n=1 tag=df_cctl_wps512_r1 status=ok committed=125165681 M_ev_s=52.94 exec_s=2.36 wall=3.78 mean_window=15180.1
+engine=deva n=1 tag=df_d10000_r1 status=ok rc=0 wall=2.9 committed=125165681 executed=129548659 rolled_back=4382978 run_s=2.031158 M_ev_s=61.62
+engine=ross n=1 tag=df_rdw20000_r1 status=ok rc=0 committed=125165681 M_ev_s=30.23 efficiency=68.25 run_s=4.1409
+engine=charades n=1 tag=df_cw5000_wps512_r1 status=ok committed=125165681 M_ev_s=40.21 exec_s=3.11 wall=4.52 mean_window=5000
+engine=deva n=1 tag=df_d20000_r1 status=ok rc=0 wall=2.7 committed=125165681 executed=145899782 rolled_back=20734101 run_s=2.019324 M_ev_s=61.98
+engine=ross n=1 tag=df_rdw10000_r1 status=ok rc=0 committed=125165681 M_ev_s=30.32 efficiency=68.62 run_s=4.1287
+engine=charades n=1 tag=df_cw10000_wps512_r1 status=ok committed=125165681 M_ev_s=52.13 exec_s=2.40 wall=3.68 mean_window=10000
+engine=deva n=1 tag=df_d40000_r1 status=ok rc=0 wall=2.9 committed=125165681 executed=198404817 rolled_back=73239136 run_s=2.144792 M_ev_s=58.36
+engine=charades n=1 tag=df_cw20000_wps512_r1 status=ok committed=125165681 M_ev_s=49.23 exec_s=2.54 wall=3.89 mean_window=20000
+engine=charades n=1 tag=df_cdir10000_off_r1 status=ok committed=125165681 M_ev_s=41.54 exec_s=3.01 wall=4.41 mean_window=10000
+engine=charades n=2 tag=g100_cctl_pp2048_r1 status=ok committed=110134826 M_ev_s=140.99 exec_s=0.78 wall=4.62 mean_window=331.6
+engine=deva n=2 tag=g100_d500_r1 status=ok rc=0 wall=1.8 committed=110134826 executed=110561481 rolled_back=426655 run_s=1.077081 M_ev_s=102.25
+engine=ross n=2 tag=g100_ropt_r1 status=ok rc=0 committed=110134826 M_ev_s=1.68 efficiency=0.40 run_s=65.5163
+engine=charades n=2 tag=g100_cw200_pp2048_r1 status=ok committed=110134826 M_ev_s=140.71 exec_s=0.78 wall=2.21 mean_window=200
+engine=deva n=2 tag=g100_d1000_r1 status=ok rc=0 wall=2.1 committed=110134826 executed=112801639 rolled_back=2666813 run_s=1.210217 M_ev_s=91.00
+engine=ross n=2 tag=g100_rcons_r1 status=ok rc=0 committed=110134826 M_ev_s=6.68 efficiency=100.00 run_s=16.4765
+engine=charades n=2 tag=g100_cw300_pp2048_r1 status=ok committed=110134826 M_ev_s=148.44 exec_s=0.74 wall=2.10 mean_window=300
+engine=deva n=2 tag=g100_d2000_r1 status=ok rc=0 wall=2.5 committed=110134826 executed=124307894 rolled_back=14173068 run_s=1.223261 M_ev_s=90.03
+engine=charades n=2 tag=g100_cw400_pp2048_r1 status=ok committed=110134826 M_ev_s=140.79 exec_s=0.78 wall=2.21 mean_window=400
+engine=deva n=2 tag=g100_d4000_r1 status=ok rc=0 wall=2.1 committed=110134826 executed=155713440 rolled_back=45578614 run_s=1.212913 M_ev_s=90.80
+engine=charades n=2 tag=g100_cw600_pp2048_r1 status=ok committed=110134826 M_ev_s=124.98 exec_s=0.88 wall=2.31 mean_window=600
+engine=charades n=2 tag=g100_cdir300_off_r1 status=ok committed=110134826 M_ev_s=74.77 exec_s=1.47 wall=3.06 mean_window=300
+engine=charades n=2 tag=g2000_cctl_pp512_r1 status=ok committed=110135271 M_ev_s=106.54 exec_s=1.03 wall=2.54 mean_window=342.7
+engine=deva n=2 tag=g2000_d1000_r1 status=ok rc=0 wall=1.8 committed=110135271 executed=112635692 rolled_back=2500421 run_s=1.172482 M_ev_s=93.93
+engine=ross n=2 tag=g2000_ropt_r1 status=ok rc=0 committed=110135271 M_ev_s=4.04 efficiency=68.22 run_s=27.2468
+engine=charades n=2 tag=g2000_cw200_pp512_r1 status=ok committed=110135271 M_ev_s=104.14 exec_s=1.06 wall=2.53 mean_window=200
+engine=deva n=2 tag=g2000_d2000_r1 status=ok rc=0 wall=1.8 committed=110135271 executed=119625972 rolled_back=9490701 run_s=1.202849 M_ev_s=91.56
+engine=charades n=2 tag=g2000_cw300_pp512_r1 status=ok committed=110135271 M_ev_s=113.55 exec_s=0.97 wall=2.95 mean_window=300
+engine=deva n=2 tag=g2000_d4000_r1 status=ok rc=0 wall=2.3 committed=110135271 executed=157245201 rolled_back=47109930 run_s=1.387049 M_ev_s=79.40
+engine=charades n=2 tag=g2000_cw400_pp512_r1 status=ok committed=110135271 M_ev_s=106.69 exec_s=1.03 wall=2.94 mean_window=400
+engine=charades n=2 tag=g2000_cdir300_off_r1 status=ok committed=110135271 M_ev_s=27.30 exec_s=4.03 wall=5.46 mean_window=300
+engine=charades n=2 tag=uni_cctl_pp512l1p1_r1 status=ok committed=110135912 M_ev_s=111.24 exec_s=0.99 wall=2.84 mean_window=343.1
+engine=deva n=2 tag=uni_d500_r1 status=ok rc=0 wall=2.7 committed=110135912 executed=110503110 rolled_back=367198 run_s=1.396009 M_ev_s=78.89
+engine=ross n=2 tag=uni_ropt_r1 status=ok rc=0 committed=110135912 M_ev_s=7.00 efficiency=80.87 run_s=15.7358
+engine=charades n=2 tag=uni_cw200_pp512l1p1_r1 status=ok committed=110135912 M_ev_s=110.14 exec_s=1.00 wall=2.95 mean_window=200
+engine=deva n=2 tag=uni_d1000_r1 status=ok rc=0 wall=1.8 committed=110135912 executed=113801163 rolled_back=3665251 run_s=1.189718 M_ev_s=92.57
+engine=charades n=2 tag=uni_cw300_pp512l1p1_r1 status=ok committed=110135912 M_ev_s=121.72 exec_s=0.90 wall=2.31 mean_window=300
+engine=deva n=2 tag=uni_d2000_r1 status=ok rc=0 wall=2.1 committed=110135912 executed=126725278 rolled_back=16589366 run_s=1.205826 M_ev_s=91.34
+engine=charades n=2 tag=uni_cw400_pp512l1p1_r1 status=ok committed=110135912 M_ev_s=104.89 exec_s=1.05 wall=2.96 mean_window=400
+engine=charades n=2 tag=uni_cctl_wps512_r1 status=ok committed=110135912 M_ev_s=98.82 exec_s=1.11 wall=2.73 mean_window=340.4
+engine=charades n=2 tag=uni_cw300_wps512_r1 status=ok committed=110135912 M_ev_s=107.01 exec_s=1.03 wall=2.42 mean_window=300
+engine=charades n=2 tag=uni_cctl_pp512_r1 status=ok committed=110135912 M_ev_s=102.13 exec_s=1.08 wall=3.05 mean_window=338.2
+engine=charades n=2 tag=uni_cw300_pp512_r1 status=ok committed=110135912 M_ev_s=108.81 exec_s=1.01 wall=2.94 mean_window=300
+engine=charades n=2 tag=uni_cdir300_off_r1 status=ok committed=110135912 M_ev_s=24.76 exec_s=4.45 wall=5.78 mean_window=300
+engine=charades n=2 tag=l10_cctl_wps512_r1 status=ok committed=137963435 M_ev_s=88.85 exec_s=1.55 wall=3.47 mean_window=63.3
+engine=deva n=2 tag=l10_d100_r1 status=ok rc=0 wall=2.5 committed=137963435 executed=139047206 rolled_back=1083771 run_s=1.747422 M_ev_s=78.95
+engine=ross n=2 tag=l10_ropt_r1 status=ok rc=0 committed=137963435 M_ev_s=3.43 efficiency=48.22 run_s=40.1943
+engine=charades n=2 tag=l10_cw25_wps512_r1 status=ok committed=137963435 M_ev_s=74.75 exec_s=1.85 wall=3.89 mean_window=25
+engine=deva n=2 tag=l10_d200_r1 status=ok rc=0 wall=2.3 committed=137963435 executed=144318954 rolled_back=6355519 run_s=1.493860 M_ev_s=92.35
+engine=ross n=2 tag=l10_rcons_r1 status=ok rc=0 committed=137963435 M_ev_s=3.76 efficiency=100.00 run_s=36.6745
+engine=charades n=2 tag=l10_cw35_wps512_r1 status=ok committed=137963435 M_ev_s=83.97 exec_s=1.64 wall=3.57 mean_window=35
+engine=deva n=2 tag=l10_d400_r1 status=ok rc=0 wall=2.3 committed=137963435 executed=153283650 rolled_back=15320215 run_s=1.494973 M_ev_s=92.28
+engine=charades n=2 tag=l10_cw50_wps512_r1 status=ok committed=137963435 M_ev_s=92.08 exec_s=1.50 wall=2.84 mean_window=50
+engine=deva n=2 tag=l10_d800_r1 status=ok rc=0 wall=2.9 committed=137963435 executed=198474046 rolled_back=60510611 run_s=1.697289 M_ev_s=81.28
+engine=charades n=2 tag=l10_cw70_wps512_r1 status=ok committed=137963435 M_ev_s=89.68 exec_s=1.54 wall=3.04 mean_window=70
+engine=charades n=2 tag=l10_cw100_wps512_r1 status=ok committed=137963435 M_ev_s=82.06 exec_s=1.68 wall=3.17 mean_window=100
+engine=charades n=2 tag=l10_cctl_pp512_r1 status=ok committed=137963435 M_ev_s=88.48 exec_s=1.56 wall=3.47 mean_window=65.3
+engine=charades n=2 tag=l10_cw50_pp512_r1 status=ok committed=137963435 M_ev_s=91.83 exec_s=1.50 wall=4.20 mean_window=50
+engine=charades n=2 tag=df_cctl_wps512_r1 status=ok committed=253025064 M_ev_s=96.78 exec_s=2.61 wall=4.44 mean_window=14527.3
+engine=deva n=2 tag=df_d10000_r1 status=ok rc=0 wall=4.3 committed=253025064 executed=269995782 rolled_back=16970718 run_s=2.932501 M_ev_s=86.28
+engine=ross n=2 tag=df_rdw20000_r1 status=ok rc=0 committed=253025064 M_ev_s=1.52 efficiency=7.47 run_s=166.4353
+engine=charades n=2 tag=df_cw5000_wps512_r1 status=ok committed=253025064 M_ev_s=67.92 exec_s=3.73 wall=5.68 mean_window=5000
+engine=deva n=2 tag=df_d20000_r1 status=ok rc=0 wall=3.3 committed=253025064 executed=302974036 rolled_back=49948972 run_s=2.620294 M_ev_s=96.56
+engine=ross n=2 tag=df_rdw10000_r1 status=ok rc=0 committed=253025064 M_ev_s=1.52 efficiency=9.20 run_s=166.1411
+engine=charades n=2 tag=df_cw10000_wps512_r1 status=ok committed=253025064 M_ev_s=93.20 exec_s=2.71 wall=4.19 mean_window=10000
+engine=deva n=2 tag=df_d40000_r1 status=ok rc=0 wall=4.1 committed=253025064 executed=400393276 rolled_back=147368212 run_s=2.681062 M_ev_s=94.37
+engine=charades n=2 tag=df_cw20000_wps512_r1 status=ok committed=253025064 M_ev_s=90.16 exec_s=2.81 wall=4.71 mean_window=20000
+engine=charades n=2 tag=df_cdir10000_off_r1 status=ok committed=253025064 M_ev_s=75.94 exec_s=3.33 wall=4.71 mean_window=10000
+engine=charades n=4 tag=g100_cctl_pp2048_r1 status=ok committed=220265337 M_ev_s=284.01 exec_s=0.78 wall=2.43 mean_window=388.7
+engine=deva n=4 tag=g100_d500_r1 status=ok rc=0 wall=2.5 committed=220265337 executed=220614639 rolled_back=349302 run_s=1.079827 M_ev_s=203.98
+engine=ross n=4 tag=g100_ropt_r1 status=ok rc=0 committed=220265337 M_ev_s=3.24 efficiency=2.52 run_s=67.8796
+engine=charades n=4 tag=g100_cw200_pp2048_r1 status=ok committed=220265337 M_ev_s=257.73 exec_s=0.85 wall=2.84 mean_window=200
+engine=deva n=4 tag=g100_d1000_r1 status=ok rc=0 wall=2.5 committed=220265337 executed=223048159 rolled_back=2782822 run_s=1.235769 M_ev_s=178.24
+engine=ross n=4 tag=g100_rcons_r1 status=ok rc=0 committed=220265337 M_ev_s=12.97 efficiency=100.00 run_s=16.9775
+engine=charades n=4 tag=g100_cw300_pp2048_r1 status=ok committed=220265337 M_ev_s=304.39 exec_s=0.72 wall=2.74 mean_window=300
+engine=deva n=4 tag=g100_d2000_r1 status=ok rc=0 wall=2.5 committed=220265337 executed=239890421 rolled_back=19625084 run_s=1.240678 M_ev_s=177.54
+engine=charades n=4 tag=g100_cw400_pp2048_r1 status=ok committed=220265337 M_ev_s=283.93 exec_s=0.78 wall=2.94 mean_window=400
+engine=deva n=4 tag=g100_d4000_r1 status=ok rc=0 wall=2.1 committed=220265337 executed=299507936 rolled_back=79242599 run_s=1.244901 M_ev_s=176.93
+engine=charades n=4 tag=g100_cw600_pp2048_r1 status=ok committed=220265337 M_ev_s=256.93 exec_s=0.86 wall=2.84 mean_window=600
+engine=charades n=4 tag=g100_cdir300_off_r1 status=ok committed=220265337 M_ev_s=147.78 exec_s=1.49 wall=3.47 mean_window=300
+engine=charades n=4 tag=g2000_cctl_pp512_r1 status=ok committed=220265345 M_ev_s=208.68 exec_s=1.06 wall=3.05 mean_window=392.2
+engine=deva n=4 tag=g2000_d1000_r1 status=ok rc=0 wall=2.5 committed=220265345 executed=224066435 rolled_back=3801090 run_s=1.230443 M_ev_s=179.01
+engine=ross n=4 tag=g2000_ropt_r1 status=ok rc=0 committed=220265345 M_ev_s=7.75 efficiency=68.22 run_s=28.4362
+engine=charades n=4 tag=g2000_cw200_pp512_r1 status=ok committed=220265345 M_ev_s=193.21 exec_s=1.14 wall=3.05 mean_window=200
+engine=deva n=4 tag=g2000_d2000_r1 status=ok rc=0 wall=1.8 committed=220265345 executed=231641285 rolled_back=11375940 run_s=1.185009 M_ev_s=185.88
+engine=charades n=4 tag=g2000_cw300_pp512_r1 status=ok committed=220265345 M_ev_s=224.48 exec_s=0.98 wall=2.94 mean_window=300
+engine=deva n=4 tag=g2000_d4000_r1 status=ok rc=0 wall=2.7 committed=220265345 executed=281558410 rolled_back=61293065 run_s=1.386823 M_ev_s=158.83
+engine=charades n=4 tag=g2000_cw400_pp512_r1 status=ok committed=220265345 M_ev_s=210.19 exec_s=1.05 wall=3.05 mean_window=400
+engine=charades n=4 tag=g2000_cdir300_off_r1 status=ok committed=220265345 M_ev_s=53.66 exec_s=4.11 wall=6.00 mean_window=300
+engine=charades n=4 tag=uni_cctl_pp512l1p1_r1 status=ok committed=220264089 M_ev_s=203.22 exec_s=1.08 wall=3.05 mean_window=390.1
+engine=deva n=4 tag=uni_d500_r1 status=ok rc=0 wall=2.5 committed=220264089 executed=221558637 rolled_back=1294548 run_s=1.677655 M_ev_s=131.29
+engine=ross n=4 tag=uni_ropt_r1 status=ok rc=0 committed=220264089 M_ev_s=21.42 efficiency=90.26 run_s=10.2817
+engine=charades n=4 tag=uni_cw200_pp512l1p1_r1 status=ok committed=220264089 M_ev_s=191.29 exec_s=1.15 wall=3.15 mean_window=200
+engine=deva n=4 tag=uni_d1000_r1 status=ok rc=0 wall=2.7 committed=220264089 executed=228425444 rolled_back=8161355 run_s=1.393270 M_ev_s=158.09
+engine=charades n=4 tag=uni_cw300_pp512l1p1_r1 status=ok committed=220264089 M_ev_s=220.36 exec_s=1.00 wall=2.42 mean_window=300
+engine=deva n=4 tag=uni_d2000_r1 status=ok rc=0 wall=2.1 committed=220264089 executed=250207615 rolled_back=29943526 run_s=1.328223 M_ev_s=165.83
+engine=charades n=4 tag=uni_cw400_pp512l1p1_r1 status=ok committed=220264089 M_ev_s=202.89 exec_s=1.09 wall=3.05 mean_window=400
+engine=charades n=4 tag=uni_cctl_wps512_r1 status=ok committed=220264089 M_ev_s=172.55 exec_s=1.28 wall=3.16 mean_window=378.3
+engine=charades n=4 tag=uni_cw300_wps512_r1 status=ok committed=220264089 M_ev_s=182.55 exec_s=1.21 wall=2.63 mean_window=300
+engine=charades n=4 tag=uni_cctl_pp512_r1 status=ok committed=220264089 M_ev_s=166.39 exec_s=1.32 wall=4.21 mean_window=385.3
+engine=charades n=4 tag=uni_cw300_pp512_r1 status=ok committed=220264089 M_ev_s=176.81 exec_s=1.25 wall=3.25 mean_window=300
+engine=charades n=4 tag=uni_cdir300_off_r1 status=ok committed=220264089 M_ev_s=48.17 exec_s=4.57 wall=6.61 mean_window=300
+engine=charades n=4 tag=l10_cctl_wps512_r1 status=ok committed=275922343 M_ev_s=174.99 exec_s=1.58 wall=3.57 mean_window=70.2
+engine=deva n=4 tag=l10_d100_r1 status=ok rc=0 wall=3.1 committed=275922343 executed=277469174 rolled_back=1546831 run_s=1.854843 M_ev_s=148.76
+engine=ross n=4 tag=l10_ropt_r1 status=ok rc=0 committed=275922343 M_ev_s=6.49 efficiency=47.14 run_s=42.4889
+engine=charades n=4 tag=l10_cw25_wps512_r1 status=ok committed=275922343 M_ev_s=138.34 exec_s=1.99 wall=3.89 mean_window=25
+engine=deva n=4 tag=l10_d200_r1 status=ok rc=0 wall=2.9 committed=275922343 executed=285504601 rolled_back=9582258 run_s=1.572293 M_ev_s=175.49
+engine=ross n=4 tag=l10_rcons_r1 status=ok rc=0 committed=275922343 M_ev_s=6.96 efficiency=100.00 run_s=39.6645
+engine=charades n=4 tag=l10_cw35_wps512_r1 status=ok committed=275922343 M_ev_s=158.08 exec_s=1.75 wall=3.78 mean_window=35
+engine=deva n=4 tag=l10_d400_r1 status=ok rc=0 wall=2.9 committed=275922343 executed=303326941 rolled_back=27404598 run_s=1.521191 M_ev_s=181.39
+engine=charades n=4 tag=l10_cw50_wps512_r1 status=ok committed=275922343 M_ev_s=178.78 exec_s=1.54 wall=3.78 mean_window=50
+engine=deva n=4 tag=l10_d800_r1 status=ok rc=0 wall=3.1 committed=275922343 executed=367821948 rolled_back=91899605 run_s=1.747139 M_ev_s=157.93
+engine=charades n=4 tag=l10_cw70_wps512_r1 status=ok committed=275922343 M_ev_s=182.42 exec_s=1.51 wall=2.95 mean_window=70
+engine=charades n=4 tag=l10_cw100_wps512_r1 status=ok committed=275922343 M_ev_s=165.25 exec_s=1.67 wall=3.57 mean_window=100
+engine=charades n=4 tag=l10_cctl_pp512_r1 status=ok committed=275922343 M_ev_s=175.87 exec_s=1.57 wall=3.57 mean_window=70.2
+engine=charades n=4 tag=l10_cw50_pp512_r1 status=ok committed=275922343 M_ev_s=178.96 exec_s=1.54 wall=3.47 mean_window=50
+engine=charades n=4 tag=df_cctl_wps512_r1 status=ok committed=515992228 M_ev_s=180.93 exec_s=2.85 wall=4.73 mean_window=15292.2
+engine=deva n=4 tag=df_d10000_r1 status=ok rc=0 wall=4.9 committed=515992228 executed=561455192 rolled_back=45462964 run_s=4.138050 M_ev_s=124.69
+engine=ross n=4 tag=df_rdw20000_r1 status=ok rc=0 committed=515992228 M_ev_s=2.55 efficiency=11.11 run_s=202.7029
+engine=charades n=4 tag=df_cw5000_wps512_r1 status=ok committed=515992228 M_ev_s=117.19 exec_s=4.40 wall=6.40 mean_window=5000
+engine=deva n=4 tag=df_d20000_r1 status=ok rc=0 wall=4.9 committed=515992228 executed=661291075 rolled_back=145298847 run_s=3.690340 M_ev_s=139.82
+engine=ross n=4 tag=df_rdw10000_r1 status=ok rc=0 committed=515992228 M_ev_s=2.53 efficiency=12.58 run_s=203.9191
+engine=charades n=4 tag=df_cw10000_wps512_r1 status=ok committed=515992228 M_ev_s=169.75 exec_s=3.04 wall=5.14 mean_window=10000
+engine=deva n=4 tag=df_d40000_r1 status=ok rc=0 wall=4.5 committed=515992228 executed=972283043 rolled_back=456290815 run_s=3.852744 M_ev_s=133.93
+engine=charades n=4 tag=df_cw20000_wps512_r1 status=ok committed=515992228 M_ev_s=171.08 exec_s=3.02 wall=4.94 mean_window=20000
+engine=charades n=4 tag=df_cdir10000_off_r1 status=ok committed=515992228 M_ev_s=140.23 exec_s=3.68 wall=5.66 mean_window=10000
+engine=charades n=8 tag=g100_cctl_pp2048_r1 status=ok committed=440543581 M_ev_s=572.61 exec_s=0.77 wall=4.63 mean_window=445.1
+engine=deva n=8 tag=g100_d500_r1 status=ok rc=0 wall=2.5 committed=440543581 executed=440847305 rolled_back=303724 run_s=1.053333 M_ev_s=418.24
+engine=ross n=8 tag=g100_ropt_r1 status=ok rc=0 committed=440543581 M_ev_s=6.12 efficiency=3.32 run_s=71.9546
+engine=charades n=8 tag=g100_cw200_pp2048_r1 status=ok committed=440543581 M_ev_s=447.33 exec_s=0.98 wall=3.05 mean_window=200
+engine=deva n=8 tag=g100_d1000_r1 status=ok rc=0 wall=2.5 committed=440543581 executed=443313948 rolled_back=2770367 run_s=1.207022 M_ev_s=364.98
+engine=ross n=8 tag=g100_rcons_r1 status=ok rc=0 committed=440543581 M_ev_s=24.25 efficiency=100.00 run_s=18.1669
+engine=charades n=8 tag=g100_cw300_pp2048_r1 status=ok committed=440543581 M_ev_s=564.72 exec_s=0.78 wall=2.84 mean_window=300
+engine=deva n=8 tag=g100_d2000_r1 status=ok rc=0 wall=2.7 committed=440543581 executed=478299113 rolled_back=37755532 run_s=1.245115 M_ev_s=353.82
+engine=charades n=8 tag=g100_cw400_pp2048_r1 status=ok committed=440543581 M_ev_s=611.77 exec_s=0.72 wall=2.73 mean_window=400
+engine=deva n=8 tag=g100_d4000_r1 status=ok rc=0 wall=2.5 committed=440543581 executed=586690851 rolled_back=146147270 run_s=1.232395 M_ev_s=357.47
+engine=charades n=8 tag=g100_cw600_pp2048_r1 status=ok committed=440543581 M_ev_s=514.37 exec_s=0.86 wall=2.94 mean_window=600
+engine=charades n=8 tag=g100_cdir300_off_r1 status=ok committed=440543581 M_ev_s=295.94 exec_s=1.49 wall=4.72 mean_window=300
+engine=charades n=8 tag=g2000_cctl_pp512_r1 status=ok committed=440543657 M_ev_s=409.56 exec_s=1.08 wall=2.63 mean_window=434.4
+engine=deva n=8 tag=g2000_d1000_r1 status=ok rc=0 wall=2.5 committed=440543657 executed=446419494 rolled_back=5875837 run_s=1.262225 M_ev_s=349.02
+engine=ross n=8 tag=g2000_ropt_r1 status=ok rc=0 committed=440543657 M_ev_s=14.53 efficiency=67.77 run_s=30.3130
+engine=charades n=8 tag=g2000_cw200_pp512_r1 status=ok committed=440543657 M_ev_s=350.36 exec_s=1.26 wall=3.36 mean_window=200
+engine=deva n=8 tag=g2000_d2000_r1 status=ok rc=0 wall=2.5 committed=440543657 executed=474108730 rolled_back=33565073 run_s=1.220975 M_ev_s=360.81
+engine=charades n=8 tag=g2000_cw300_pp512_r1 status=ok committed=440543657 M_ev_s=420.79 exec_s=1.05 wall=3.05 mean_window=300
+engine=deva n=8 tag=g2000_d4000_r1 status=ok rc=0 wall=2.7 committed=440543657 executed=524225055 rolled_back=83681398 run_s=1.360324 M_ev_s=323.85
+engine=charades n=8 tag=g2000_cw400_pp512_r1 status=ok committed=440543657 M_ev_s=456.21 exec_s=0.97 wall=3.05 mean_window=400
+engine=charades n=8 tag=g2000_cdir300_off_r1 status=ok committed=440543657 M_ev_s=108.20 exec_s=4.07 wall=7.35 mean_window=300
+engine=charades n=8 tag=uni_cctl_pp512l1p1_r1 status=ok committed=440542253 M_ev_s=372.88 exec_s=1.18 wall=3.26 mean_window=418.2
+engine=deva n=8 tag=uni_d500_r1 status=ok rc=0 wall=3.5 committed=440542253 executed=450808602 rolled_back=10266349 run_s=2.169753 M_ev_s=203.04
+engine=ross n=8 tag=uni_ropt_r1 status=ok rc=0 committed=440542253 M_ev_s=55.47 efficiency=95.59 run_s=7.9419
+engine=charades n=8 tag=uni_cw200_pp512l1p1_r1 status=ok committed=440542253 M_ev_s=324.94 exec_s=1.36 wall=3.37 mean_window=200
+engine=deva n=8 tag=uni_d1000_r1 status=ok rc=0 wall=2.9 committed=440542253 executed=485246319 rolled_back=44704066 run_s=1.676779 M_ev_s=262.73
+engine=charades n=8 tag=uni_cw300_pp512l1p1_r1 status=ok committed=440542253 M_ev_s=379.76 exec_s=1.16 wall=4.62 mean_window=300
+engine=deva n=8 tag=uni_d2000_r1 status=ok rc=0 wall=2.9 committed=440542253 executed=538926664 rolled_back=98384411 run_s=1.616319 M_ev_s=272.56
+engine=charades n=8 tag=uni_cw400_pp512l1p1_r1 status=ok committed=440542253 M_ev_s=407.96 exec_s=1.08 wall=3.15 mean_window=400
+engine=charades n=8 tag=uni_cctl_wps512_r1 status=ok committed=440542253 M_ev_s=285.12 exec_s=1.55 wall=3.68 mean_window=449.4
+engine=charades n=8 tag=uni_cw300_wps512_r1 status=ok committed=440542253 M_ev_s=288.84 exec_s=1.53 wall=3.57 mean_window=300
+engine=charades n=8 tag=uni_cctl_pp512_r1 status=ok committed=440542253 M_ev_s=277.51 exec_s=1.59 wall=3.68 mean_window=427.2
+engine=charades n=8 tag=uni_cw300_pp512_r1 status=ok committed=440542253 M_ev_s=284.17 exec_s=1.55 wall=3.57 mean_window=300
+engine=charades n=8 tag=uni_cdir300_off_r1 status=ok committed=440542253 M_ev_s=94.73 exec_s=4.65 wall=6.62 mean_window=300
+engine=charades n=8 tag=l10_cctl_wps512_r1 status=ok committed=551853473 M_ev_s=347.39 exec_s=1.59 wall=3.68 mean_window=74.3
+engine=deva n=8 tag=l10_d100_r1 status=ok rc=0 wall=3.3 committed=551853473 executed=554866738 rolled_back=3013265 run_s=1.958935 M_ev_s=281.71
+engine=ross n=8 tag=l10_ropt_r1 status=ok rc=0 committed=551853473 M_ev_s=12.19 efficiency=46.94 run_s=45.2543
+engine=charades n=8 tag=l10_cw25_wps512_r1 status=ok committed=551853473 M_ev_s=252.52 exec_s=2.19 wall=4.21 mean_window=25
+engine=deva n=8 tag=l10_d200_r1 status=ok rc=0 wall=2.5 committed=551853473 executed=566750943 rolled_back=14897470 run_s=1.619336 M_ev_s=340.79
+engine=ross n=8 tag=l10_rcons_r1 status=ok rc=0 committed=551853473 M_ev_s=12.61 efficiency=100.00 run_s=43.7531
+engine=charades n=8 tag=l10_cw35_wps512_r1 status=ok committed=551853473 M_ev_s=292.91 exec_s=1.88 wall=4.00 mean_window=35
+engine=deva n=8 tag=l10_d400_r1 status=ok rc=0 wall=2.9 committed=551853473 executed=618464119 rolled_back=66610646 run_s=1.564817 M_ev_s=352.66
+engine=charades n=8 tag=l10_cw50_wps512_r1 status=ok committed=551853473 M_ev_s=342.09 exec_s=1.61 wall=3.58 mean_window=50
+engine=deva n=8 tag=l10_d800_r1 status=ok rc=0 wall=3.1 committed=551853473 executed=687125111 rolled_back=135271638 run_s=1.716024 M_ev_s=321.59
+engine=charades n=8 tag=l10_cw70_wps512_r1 status=ok committed=551853473 M_ev_s=370.45 exec_s=1.49 wall=3.57 mean_window=70
+engine=charades n=8 tag=l10_cw100_wps512_r1 status=ok committed=551853473 M_ev_s=331.50 exec_s=1.66 wall=3.79 mean_window=100
+engine=charades n=8 tag=l10_cctl_pp512_r1 status=ok committed=551853473 M_ev_s=346.22 exec_s=1.59 wall=3.68 mean_window=74.3
+engine=charades n=8 tag=l10_cw50_pp512_r1 status=ok committed=551853473 M_ev_s=338.66 exec_s=1.63 wall=3.67 mean_window=50
+engine=charades n=8 tag=df_cctl_wps512_r1 status=ok committed=1011952716 M_ev_s=340.97 exec_s=2.97 wall=5.04 mean_window=14390.5
+engine=deva n=8 tag=df_d10000_r1 status=ok rc=0 wall=6.6 committed=1011952716 executed=1112535520 rolled_back=100582804 run_s=5.215063 M_ev_s=194.04
+engine=ross n=8 tag=df_rdw20000_r1 status=ok rc=0 committed=1011952716 M_ev_s=4.18 efficiency=7.14 run_s=242.1217
+engine=charades n=8 tag=df_cw5000_wps512_r1 status=ok committed=1011952716 M_ev_s=198.13 exec_s=5.11 wall=7.23 mean_window=5000
+engine=deva n=8 tag=df_d20000_r1 status=ok rc=0 wall=6.1 committed=1011952716 executed=1397761265 rolled_back=385808549 run_s=4.884613 M_ev_s=207.17
+engine=ross n=8 tag=df_rdw10000_r1 status=ok rc=0 committed=1011952716 M_ev_s=4.19 efficiency=9.88 run_s=241.5412
+engine=charades n=8 tag=df_cw10000_wps512_r1 status=ok committed=1011952716 M_ev_s=309.27 exec_s=3.27 wall=5.35 mean_window=10000
+engine=deva n=8 tag=df_d40000_r1 status=ok rc=0 wall=6.6 committed=1011952716 executed=2209554998 rolled_back=1197602282 run_s=5.290156 M_ev_s=191.29
+engine=charades n=8 tag=df_cw20000_wps512_r1 status=ok committed=1011952716 M_ev_s=326.56 exec_s=3.10 wall=5.14 mean_window=20000
+engine=charades n=8 tag=df_cdir10000_off_r1 status=ok committed=1011952716 M_ev_s=260.66 exec_s=3.88 wall=6.18 mean_window=10000
