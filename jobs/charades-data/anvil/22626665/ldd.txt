@@ -1,0 +1,26 @@
+== ldd phold
+	libreconverse.so => /anvil/scratch/x-rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/libreconverse.so (0x000014cfb5200000)
+	liblci.so => /anvil/scratch/x-rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblci.so (0x000014cfb3be7000)
+	libhwloc.so.5 => /apps/spack/anvil/apps/hwloc/1.11.13-gcc-8.4.1-qwuu3tq/lib/libhwloc.so.5 (0x000014cfb39a6000)
+	liblct.so => /anvil/scratch/x-rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblct.so (0x000014cfb3764000)
+	libibverbs.so.1 => /lib64/libibverbs.so.1 (0x000014cfb2c5d000)
+	liblci-ucx.so => /anvil/scratch/x-rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblci-ucx.so (0x000014cfb273b000)
+	libpmi.so.0 => /lib64/libpmi.so.0 (0x000014cfb1dba000)
+	libpmi2.so.0 => /lib64/libpmi2.so.0 (0x000014cfb1ba2000)
+	libpmix.so.2 => /lib64/libpmix.so.2 (0x000014cfb18b8000)
+	libhwloc.so.15 => /apps/spack/anvil/apps/hwloc/2.5.0-gcc-11.2.0-zzxt6un/lib/libhwloc.so.15 (0x000014cfaff7b000)
+	libslurm_pmi.so => /usr/lib64/slurm/libslurm_pmi.so (0x000014cfaed09000)
+== ldd liblci
+	libibverbs.so.1 => /lib64/libibverbs.so.1 (0x00001547f123d000)
+	libfabric.so.1 => /apps/spack/anvil/apps/libfabric/1.12.0-gcc-8.4.1-xj6lmd4/lib/libfabric.so.1 (0x00001547f0f8b000)
+	libpmi.so.0 => /lib64/libpmi.so.0 (0x00001547ef28c000)
+	libpmi2.so.0 => /lib64/libpmi2.so.0 (0x00001547ef074000)
+	libpmix.so.2 => /lib64/libpmix.so.2 (0x00001547eed8a000)
+	libslurm_pmi.so => /usr/lib64/slurm/libslurm_pmi.so (0x00001547ec4e7000)
+== ldd devastator
+	libibverbs.so.1 => /lib64/libibverbs.so.1 (0x000014e958d93000)
+	libpmi2.so.0 => /lib64/libpmi2.so.0 (0x000014e958b7b000)
+	libpmi.so.0 => /lib64/libpmi.so.0 (0x000014e9546cc000)
+	libslurm_pmi.so => /usr/lib64/slurm/libslurm_pmi.so (0x000014e953299000)
+== ldd ROSS
+	libmpi.so.12 => /apps/spack/anvil/apps/mvapich2/2.3.6-gcc-11.2.0-eyurc2c/lib/libmpi.so.12 (0x00001522c5c8b000)

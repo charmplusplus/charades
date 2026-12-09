@@ -1,0 +1,4 @@
+engine=ross label=pf_srun launcher=srun rc=124 summaries=0 committed= M_ev_s= run_s=
+engine=ross label=pf_mpiexec launcher=mpiexec rc=0 summaries=1 committed=30934444 M_ev_s=20.70 run_s=1.4943
+engine=ross label=ph_opt launcher=mpiexec rc=0 summaries=1 committed=991333099 M_ev_s=39.81 run_s=24.9001
+engine=ross label=df_optw5000 launcher=mpiexec rc=0 summaries=1 committed=2201339892 M_ev_s=51.29 run_s=42.9218

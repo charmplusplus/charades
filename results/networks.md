@@ -14,9 +14,11 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 295 | 2026-12-08 | current | Stage B part 2b on Frontier, results: ROSS's best PHOLD setting is optimistic without a window (W 2,000 lev… |
 | 296 | 2026-12-08 | design; results in 299 | Stage B part 2c on Frontier: ROSS's dragonfly window grid widened |
 | 297 | 2026-12-08 | design | Stage C on Frontier: the series at 1–64 nodes |
-| 298 | 2026-12-09 | design | Anvil stage A: builds and the gate |
+| 298 | 2026-12-09 | design; results in 302 | Anvil stage A: builds and the gate |
 | 299 | 2026-12-09 | current | Stage B part 2c on Frontier, results: above W 7,500 ROSS's dragonfly window stops binding; W 10,000, W 20,0… |
 | 300 | 2026-12-09 | current | Stage C on Frontier, pre-test at 1–16 nodes: all 298 quarter-length runs finish with one count per workload… |
+| 301 | 2026-12-09 | current | Stage C on Frontier, preflight at 1–64 nodes: all 449 quarter-length runs finish with one count per workloa… |
+| 302 | 2026-12-09 | current | Anvil stage A, results: the gate passed: one committed count per workload in all three engines and one-proc… |
 
 ## Current
 
@@ -602,7 +604,7 @@ Part 2's window grids decide the Frontier values.
 
 ### §298 · Anvil stage A: builds and the gate (design, 2026-12-09; written after the builds, before the gate runs)
 
-> **Status: design.** Stage A of MACHINES.md on Anvil (sections 4, 6 and 8). Builds done (job 22616018); the gate is `scripts/anvil/gate_stageA.sh`, one 2-node `debug` job. Results will follow in a new section.
+> **Status: design.** Stage A of MACHINES.md on Anvil (sections 4, 6 and 8). Builds done (job 22616018); the gate is `scripts/anvil/gate_stageA.sh`, one 2-node `debug` job. Results in §302.
 
 **What was built** (job 22616018, a001, 5 min, 32 cores of `debug`; `scripts/anvil/build_stageA.sh`):
 - **Commits:** section 4's, cloned by `scripts/anvil/clone_stageA.sh` into `/anvil/scratch/x-rrao/pads27/`.
@@ -843,6 +845,79 @@ Part 2's window grids decide the Frontier values.
 
 **Next:** Cp1 (`sbatch -N 64 scripts/frontier/stageC.sh p1`). When it has verified the timing script, Cp2, Cd and Cd64 are queued, with Cd64 after Cd.
 
-### §302 · Anvil stage A, results: the gate passed (2026-12-09; batch job 22626665, 2 nodes, a[683,687])
+### §302 · Anvil stage A, results: the gate passed: one committed count per workload in all three engines and one-process Charades at 2 nodes, test tier 36/36; ROSS starts only under mvapich2's `mpiexec` (2026-12-09; batch job 22626665, 2 nodes on `wide`, a[683,687])
 
-> **Status: stub.** Number taken; the section follows.
+> **Status: current.** Results of §298, stage A of MACHINES.md on Anvil (sections 6 and 8).
+> - **Gate verdict:** passed; the job printed `GATE PASS`.
+> - **Changed from §298:**
+>   - The job ran on `wide`, not `debug`, because `debug` projected a start on Dec 12. The script is unchanged; the partition was set on the `sbatch` command line.
+>   - ROSS runs under mvapich2's `mpiexec` from now on: under `srun --mpi=pmi2` it hangs (prediction 3).
+> - **Data:** `jobs/charades-data/anvil/22626665/`. Raw output, with the three per-gid dragonfly digest files (1 MB each), is in `/anvil/scratch/x-rrao/pads27/gate_22626665/`.
+> - **SUs:** 53.8 (12 min 37 s × 256 cores). Stage A has used about 58 of the 20,000 budget, builds included.
+
+**The job:** submitted 09:50 EST, started 12:42, ended 12:55. The log records each script's md5: `env.sh` 108c9321, `run_deva.sh` b34fd0e7, `ctl_sweep.sh` e808c58a, `test.py` b27efc1b, `gate_stageA.sh` 1d19cccf.
+
+**Steps, in order** (times from the log):
+1. **Checks** (12:42): the r6 tree is clean at 9f7480a, and `nm` finds `g_tw_ctl_reach_buckets` and `g_tw_msg_pool`. `ldd`:
+   - Charades links the stage A runtime in `pads27/charm-pads/reconverse-linux-x86_64/lib` (`libreconverse`, `liblci`, `liblct`, `liblci-ucx`), `libibverbs` and Slurm's PMI libraries;
+   - Devastator links `libibverbs` and Slurm's `libpmi2`;
+   - ROSS links mvapich2 2.3.6.
+2. **Preflight** (PHOLD to 64,000; 12:42–12:47):
+   - Charades: 10.4 s wall, 4 processes.
+   - Devastator: 81 s wall.
+   - ROSS under `srun --mpi=pmi2`: printed nothing in 180 s and was killed at the cap. Under `mpiexec -n 252 -ppn 126`: one summary for 252 ranks.
+3. **Test tier** (12:47–12:48): F1's six configs on Simple PHOLD with `--launcher srun`; 36/36 passed in 64 s.
+4. **Count runs** (12:48–12:55): three Charades runs per workload, then Devastator and ROSS.
+
+Committed events (each row must hold one value; equal is the pass):
+
+| workload | Charades htram | Charades direct | Charades, one process | Devastator | ROSS |
+|---|---|---|---|---|---|
+| preflight: PHOLD to 64,000, 2 nodes | 30,934,444 | – | – | 30,934,444 | 30,934,444 |
+| σ 2,000 PHOLD, 32,256 LPs, 2 nodes | 991,333,099 | 991,333,099 | 991,333,099 | 991,333,099 | 991,333,099 |
+| dragonfly (22, 8), 2 nodes | 2,201,339,892 | 2,201,339,892 | 2,201,339,892 | 2,201,339,892 | 2,201,339,892 |
+
+The one-process runs used 1 node (126 PEs).
+
+- **Digests:** dragonfly's commit digest is one value in the three Charades runs (a6e3791ac92d2c8c). Their per-gid digest files (35,046 rows each) are byte-identical (md5 028f74f2…).
+- **Process-count line:** once per Charades run, with 4 processes (2 nodes) or 1.
+- **Affinity:**
+  - Charades: "PE-core map (OS indices): 1-63,65-127", with PE i of a node's first process on core i + 1. Cores 0 and 64 stay free, as designed.
+  - Devastator: on each node Slurm gave the first task cores 0–63 and the second 64–127.
+
+**Predictions (§298), scored:**
+1. **Counts: right.**
+   - σ 2,000 committed 991,333,099 against about 991 M. That is 30,733.3 per LP, 1.00007× Frontier's 30,731.1 (§287).
+   - Dragonfly committed 2.201 G against about 2.19 G, 0.5% above.
+   - The plan's gate also asked for equality with Stampede3's count at the same LP count. No earlier run on any machine has 32,256 LPs or this dragonfly shape, so that check can only be made per LP, as above.
+2. **Charades' startup with 63 devices: right.** The preflight run took 10.4 s wall for 0.19 s of simulation, so startup and shutdown took about 10 s, under the predicted 60 s. That includes the 8.1 GB packet pool, which §298 expects from the code to be registered 63 times; this job did not measure it separately.
+3. **ROSS's launch: right on the outcome, wrong on the mechanism.**
+   - As predicted, `srun --mpi=pmi2` fails and `mpiexec` works.
+   - But `srun` did not start 252 one-rank jobs: it printed nothing and was killed at the 180 s cap, which cost 3 minutes of the job.
+   - Later jobs start ROSS with `mpiexec` directly.
+4. **ROSS on InfiniBand: right.** There was no slowdown like Frontier's: dragonfly finished in 42.9 s at 51.3 M ev/s and σ 2,000 in 24.9 s at 39.8 M ev/s, against a predicted floor of 5 M ev/s.
+5. **Test tier: right,** 36/36.
+6. **Cost: wrong, too high.** The job took 12 min 37 s and 54 SUs, against 30–45 min and 130–190 SUs. Every run was faster than assumed; the longest, Devastator's dragonfly run, took 116 s.
+
+**Rates at the gate's settings.** One run each, at §287's windows, which were not calibrated on Anvil; not for the paper. Rates are in M committed events/s (higher is better); ratios are Charades ÷ other.
+
+| workload, 2 nodes | Charades htram | Charades direct | Charades, one process (1 node) | Devastator | ROSS |
+|---|---|---|---|---|---|
+| σ 2,000 PHOLD | 184.8 (W 400) | 77.5 (W 400) | 97.9 (W 400) | 91.4 (W 1,000) | 39.8 (no window) |
+| dragonfly (22, 8) | 103.4 (W 10,000) | 146.0 (W 10,000) | 172.3 (W 10,000) | 51.0 (W 20,000) | 51.3 (W 5,000) |
+
+- **Ratios:** Charades' faster 2-node run ÷ Devastator is 2.02 on σ 2,000 (htram) and 2.86 on dragonfly (direct sends). Charades ÷ ROSS is 4.64 and 2.85.
+- **Against the other machines:**
+  - Charades ÷ Devastator at calibrated 2-node settings was 1.55 and 1.18 on Stampede3, and 1.22 and 0.96 on Frontier (§293). The Anvil numbers are uncalibrated, so they don't yet compare.
+  - ROSS is much closer to Charades here than on Frontier, where Charades ÷ ROSS at 2 nodes was 14.2 and 46.9 (§295).
+- **For stage B:**
+  - **Dragonfly:** aggregation was slower than direct sends (0.71×). It rolled back 2.6× as many events (103.6 M against 40.2 M). One process on 1 node (172.3) was faster than both 2-node runs. Stage B needs the direct-send arm on dragonfly, and Charades' process layouts there.
+  - **Devastator's dragonfly window:** at W 20,000 it rolled back 1.06 G of 3.26 G executed events (efficiency 67.6%, against Charades' 95.5–99.1%), so its grid must go below 20,000.
+  - **σ 2,000:** aggregation gave 2.38× direct sends at 2 nodes.
+  - **Devastator's fixed cost:** each run spent 73–81 s outside the simulation (wall minus its run time: 81.0 − 0.5, 83.9 − 10.8, 116.3 − 43.2 s). Stage B's time budget must allow about 80 s per Devastator run.
+
+**Next:** stage B design (calibration at 1–2 nodes, MACHINES.md section 9):
+- each engine's process layout (2 × 63, 4 × 31, 8 × 15 per node);
+- the window grids;
+- aggregation on and off on dragonfly;
+- ROSS under `mpiexec`.

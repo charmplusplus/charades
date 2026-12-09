@@ -1,0 +1,40 @@
+Simple PHOLD      base     agg_bucket_pp       1     PASS      2.22s
+Simple PHOLD      base     agg_bucket_pp       4     PASS      2.57s
+Simple PHOLD      base     agg_bucket_pp       2x2   PASS      2.42s
+Simple PHOLD      base     agg_ctl_measured_bucket_pp 1     PASS      2.52s
+Simple PHOLD      base     agg_ctl_measured_bucket_pp 4     PASS      2.47s
+Simple PHOLD      base     agg_ctl_measured_bucket_pp 2x2   PASS      2.52s
+Simple PHOLD      base     agg_deadline_bucket_pp 1     PASS      2.52s
+Simple PHOLD      base     agg_deadline_bucket_pp 4     PASS      2.47s
+Simple PHOLD      base     agg_deadline_bucket_pp 2x2   PASS      2.52s
+Simple PHOLD      base     agg_inputbuf_bucket_wps 1     PASS      2.57s
+Simple PHOLD      base     agg_inputbuf_bucket_wps 4     PASS      2.47s
+Simple PHOLD      base     agg_inputbuf_bucket_wps 2x2   PASS      2.62s
+Simple PHOLD      base     bucket_window       1     PASS      2.47s
+Simple PHOLD      base     bucket_window       4     PASS      2.42s
+Simple PHOLD      base     bucket_window       2x2   PASS      2.57s
+Simple PHOLD      base     ctl_measured_bucket 1     PASS      2.52s
+Simple PHOLD      base     ctl_measured_bucket 4     PASS      2.52s
+Simple PHOLD      base     ctl_measured_bucket 2x2   PASS      4.27s
+Simple PHOLD      phases   agg_bucket_pp       1     PASS      1.42s
+Simple PHOLD      phases   agg_bucket_pp       4     PASS      0.97s
+Simple PHOLD      phases   agg_bucket_pp       2x2   PASS      0.82s
+Simple PHOLD      phases   agg_ctl_measured_bucket_pp 1     PASS      0.82s
+Simple PHOLD      phases   agg_ctl_measured_bucket_pp 4     PASS      0.77s
+Simple PHOLD      phases   agg_ctl_measured_bucket_pp 2x2   PASS      0.87s
+Simple PHOLD      phases   agg_deadline_bucket_pp 1     PASS      1.12s
+Simple PHOLD      phases   agg_deadline_bucket_pp 4     PASS      1.07s
+Simple PHOLD      phases   agg_deadline_bucket_pp 2x2   PASS      0.87s
+Simple PHOLD      phases   agg_inputbuf_bucket_wps 1     PASS      1.27s
+Simple PHOLD      phases   agg_inputbuf_bucket_wps 4     PASS      0.82s
+Simple PHOLD      phases   agg_inputbuf_bucket_wps 2x2   PASS      0.97s
+Simple PHOLD      phases   bucket_window       1     PASS      0.97s
+Simple PHOLD      phases   bucket_window       4     PASS      0.87s
+Simple PHOLD      phases   bucket_window       2x2   PASS      1.22s
+Simple PHOLD      phases   ctl_measured_bucket 1     PASS      0.87s
+Simple PHOLD      phases   ctl_measured_bucket 4     PASS      0.77s
+Simple PHOLD      phases   ctl_measured_bucket 2x2   PASS      0.82s
+================
+Passed:    36/36
+Failed:    0/36
+Timed out: 0/36

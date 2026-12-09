@@ -1,0 +1,95 @@
+[12:42:31] job 22626665; nodes a[683,687]; cores here 128; out /anvil/scratch/x-rrao/pads27/gate_22626665
+[12:42:31] charades-r6 9f7480a Merge branch 'pp-pad': PP local 
+[12:42:31] modules: xalt/2.10.45 modtree/cpu gmp/6.2.1 mpfr/4.0.2 mpc/1.1.0 gcc/11.2.0 zlib/1.2.11 libfabric/1.12.0 openmpi/4.0.6 python/3.9.5 hwloc/1.11.13 numactl/2.0.14 
+[12:42:31] scripts: env.sh 108c9321; run_deva.sh b34fd0e7; ctl_sweep.sh e808c58a; test.py b27efc1b; gate_stageA.sh 1d19cccf; 
+== ldd phold
+	libreconverse.so => /anvil/scratch/x-rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/libreconverse.so (0x000014cfb5200000)
+	liblci.so => /anvil/scratch/x-rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblci.so (0x000014cfb3be7000)
+	libhwloc.so.5 => /apps/spack/anvil/apps/hwloc/1.11.13-gcc-8.4.1-qwuu3tq/lib/libhwloc.so.5 (0x000014cfb39a6000)
+	liblct.so => /anvil/scratch/x-rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblct.so (0x000014cfb3764000)
+	libibverbs.so.1 => /lib64/libibverbs.so.1 (0x000014cfb2c5d000)
+	liblci-ucx.so => /anvil/scratch/x-rrao/pads27/charm-pads/reconverse-linux-x86_64/lib/liblci-ucx.so (0x000014cfb273b000)
+	libpmi.so.0 => /lib64/libpmi.so.0 (0x000014cfb1dba000)
+	libpmi2.so.0 => /lib64/libpmi2.so.0 (0x000014cfb1ba2000)
+	libpmix.so.2 => /lib64/libpmix.so.2 (0x000014cfb18b8000)
+	libhwloc.so.15 => /apps/spack/anvil/apps/hwloc/2.5.0-gcc-11.2.0-zzxt6un/lib/libhwloc.so.15 (0x000014cfaff7b000)
+	libslurm_pmi.so => /usr/lib64/slurm/libslurm_pmi.so (0x000014cfaed09000)
+== ldd liblci
+	libibverbs.so.1 => /lib64/libibverbs.so.1 (0x00001547f123d000)
+	libfabric.so.1 => /apps/spack/anvil/apps/libfabric/1.12.0-gcc-8.4.1-xj6lmd4/lib/libfabric.so.1 (0x00001547f0f8b000)
+	libpmi.so.0 => /lib64/libpmi.so.0 (0x00001547ef28c000)
+	libpmi2.so.0 => /lib64/libpmi2.so.0 (0x00001547ef074000)
+	libpmix.so.2 => /lib64/libpmix.so.2 (0x00001547eed8a000)
+	libslurm_pmi.so => /usr/lib64/slurm/libslurm_pmi.so (0x00001547ec4e7000)
+== ldd devastator
+	libibverbs.so.1 => /lib64/libibverbs.so.1 (0x000014e958d93000)
+	libpmi2.so.0 => /lib64/libpmi2.so.0 (0x000014e958b7b000)
+	libpmi.so.0 => /lib64/libpmi.so.0 (0x000014e9546cc000)
+	libslurm_pmi.so => /usr/lib64/slurm/libslurm_pmi.so (0x000014e953299000)
+== ldd ROSS
+	libmpi.so.12 => /apps/spack/anvil/apps/mvapich2/2.3.6-gcc-11.2.0-eyurc2c/lib/libmpi.so.12 (0x00001522c5c8b000)
+pf r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok      10.44s
+[12:42:43] preflight charades: status=ok processes='4' committed=30934444
+engine=deva label=pf bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=81.0 committed=30934444 executed=31769349 rolled_back=834905 run_s=0.468957 M_ev_s=65.96
+engine=ross label=pf_srun launcher=srun rc=124 summaries=0 committed= M_ev_s= run_s=
+[12:47:09] ROSS under srun --mpi=pmi2 did not give one run of 252 ranks; trying mvapich2's mpiexec
+srun: got SIGCONT
+srun: forcing job termination
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-09T12:47:07.320] error: *** STEP 22626665.3 ON a683 CANCELLED AT 2026-12-09T12:47:07 DUE to SIGNAL Killed ***
+srun: error: a683: tasks 0-125: Killed
+srun: Terminating StepId=22626665.3
+srun: error: a687: tasks 126-251: Killed
+engine=ross label=pf_mpiexec launcher=mpiexec rc=0 summaries=1 committed=30934444 M_ev_s=20.70 run_s=1.4943
+[12:47:17] PREFLIGHT PASS (ROSS launcher: mpiexec)
+copied main's tests/test.py into charades-r6
+================
+Passed:    36/36
+Failed:    0/36
+Timed out: 0/36
+[12:48:21] TIER PASS
+ph_htram r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok      13.02s
+ph_direct r1_n2_gauss_100_1000_2000_off_b8_m8_w400                     ok      20.23s
+ph_one r1_n1_gauss_100_1000_2000_off_b8_m8_w400                     ok      14.41s
+df_htram r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w10000   ok      28.87s
+df_direct r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w10000      ok      22.13s
+df_one r1_n1_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w10000      ok      20.05s
+engine=deva label=ph_w1000 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=83.9 committed=991333099 executed=1021754281 rolled_back=30421182 run_s=10.841616 M_ev_s=91.44
+engine=deva label=df_w20000 bench=dragonfly nodes=2 procs=4 workers=63 window=20000 status=ok rc=0 wall=116.3 committed=2201339892 executed=3256996347 rolled_back=1055656455 run_s=43.192339 M_ev_s=50.97
+engine=ross label=ph_opt launcher=mpiexec rc=0 summaries=1 committed=991333099 M_ev_s=39.81 run_s=24.9001
+engine=ross label=df_optw5000 launcher=mpiexec rc=0 summaries=1 committed=2201339892 M_ev_s=51.29 run_s=42.9218
+[12:55:02] ph charades htram: status=ok committed=991333099 digest=-
+[12:55:02] ph charades direct: status=ok committed=991333099 digest=-
+[12:55:02] ph charades one: status=ok committed=991333099 digest=-
+[12:55:02] ph devastator: committed=991333099
+[12:55:02] ph ross: committed=991333099
+[12:55:02] ph COUNTS EQUAL: 991333099
+[12:55:02] df charades htram: status=ok committed=2201339892 digest=a6e3791ac92d2c8c
+[12:55:02] df charades direct: status=ok committed=2201339892 digest=a6e3791ac92d2c8c
+[12:55:02] df charades one: status=ok committed=2201339892 digest=a6e3791ac92d2c8c
+[12:55:02] df devastator: committed=2201339892
+[12:55:02] df ross: committed=2201339892
+[12:55:02] df COUNTS EQUAL: 2201339892
+[12:55:02] df DIGESTS EQUAL: a6e3791ac92d2c8c
+[12:55:02] affinity readback (/anvil/scratch/x-rrao/pads27/gate_22626665/charades/ph_htram/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out):
+Charm++> cpu affinity enabled. 
+Charm++> cpuaffinity PE-core map (OS indices): 1-63,65-127
+Charm++> set PE 11 on node 0 to PU P#12
+Charm++> set PE 10 on node 0 to PU P#11
+Charm++> set PE 61 on node 0 to PU P#62
+Charm++> set PE 30 on node 0 to PU P#31
+Charm++> set PE 32 on node 0 to PU P#33
+Charm++> set PE 22 on node 0 to PU P#23
+Charm++> set PE 16 on node 0 to PU P#17
+Charm++> set PE 34 on node 0 to PU P#35
+Charm++> set PE 53 on node 0 to PU P#54
+Charm++> set PE 18 on node 0 to PU P#19
+grep: write error: Broken pipe
+# affinity a683 task 0:  0-63
+# affinity a683 task 1:  64-127
+# affinity a687 task 2:  0-63
+# affinity a687 task 3:  64-127
+JobID                                        NodeList    Elapsed 
+------------ ---------------------------------------- ---------- 
+22626665                                   a[683,687]   00:12:35 
+[12:55:02] GATE PASS

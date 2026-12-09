@@ -78,7 +78,12 @@ command.
 
 ### Anvil
 
-- **Stage:** A. Builds done (job 22616018, 2026-12-08); the gate (section 8) submitted as 22625646 on `debug` on 2026-12-09, then moved to `wide` as **22626665** (2 whole nodes; design and predictions in results §298). `debug` projected a start on Dec 12 and `wholenode` on Dec 11; `wide` (no minimum node count, same priority settings) projected 19:16 EST the same day.
+- **Stage:** A done (2026-12-09); B (calibration) next, design not yet written.
+  - Builds: job 22616018 (2026-12-08).
+  - Gate (section 8): **22626665 PASSED** on `wide` (a[683,687], 12 min 37 s; results §302, design §298). One committed count per workload in all three engines and one-process Charades; test tier 36/36.
+  - It was first submitted as 22625646 on `debug`, cancelled before it started because `debug` projected Dec 12. `wide` (no minimum node count, same priority settings) started it about 3 h after submission.
+  - **ROSS starts only under mvapich2's `mpiexec -n <ranks> -ppn <per node>`:** under `srun --mpi=pmi2` it prints nothing and hangs (§302). Stage B and C scripts call `mpiexec` directly.
+  - **Devastator costs about 80 s per run outside the simulation** (§302); budget job time for it.
 - **Outage: Anvil is down from 2027-01-08 16:00 to 2027-01-15 16:00 EST** (reservation `Jan08Outage`: every compute and login node). Finish all Anvil runs and copy their data to the Mac before Jan 8.
 - **Access:** works from the Mac with key auth (`ssh anvil`, an alias in the Mac's `~/.ssh/config` for anvil.rcac.purdue.edu; user x-rrao).
 - **Sources:** cloned into `/anvil/scratch/x-rrao/pads27/` by `scripts/anvil/clone_stageA.sh`. Every commit matches section 4; the GASNet-EX 2025.8.0 tarball is in `downloads/`.
@@ -100,9 +105,9 @@ command.
   - `charades-r5` is the same.
 
   `build_stageA.sh` writes these flags from the template on every run and checks them.
-- **SUs used by this work:** about 4 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores), plus at most 384 for 22626665 (22625646 was cancelled before it started).
+- **SUs used by this work:** about 58 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores; 22626665: 12 min 37 s × 256 cores = 53.8). `mybalance` on 2026-12-09: asc050025 has 43,965.9 left.
 - **Gate scripts:** `scripts/anvil/env.sh` (Charades: LCI ibv, 64 KB packets, modules), `run_deva.sh` (GASNet ibv, `srun --mpi=pmi2`, `GASNET_IBV_SPAWNER=pmi`) and `gate_stageA.sh`, copied with `scripts/stampede3/ctl_sweep.sh` and `tests/test.py` into `pads27/scripts/` (Anvil has no clone of main; the gate logs each file's md5).
-- **Next:** read `pads27/logs/gate_22626665.out`; write the results section; on a pass, stage B (calibration) design.
+- **Next:** stage B design (section 9) as a new results section: per-node layouts 2 × 63, 4 × 31, 8 × 15 for Charades and Devastator; the window grids; aggregation on and off on dragonfly (off was 1.41× faster at the gate's W); ROSS under `mpiexec`.
 
 ### Frontier
 

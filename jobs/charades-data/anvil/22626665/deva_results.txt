@@ -1,0 +1,3 @@
+engine=deva label=pf bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=81.0 committed=30934444 executed=31769349 rolled_back=834905 run_s=0.468957 M_ev_s=65.96
+engine=deva label=ph_w1000 bench=phold-gauss nodes=2 procs=4 workers=63 window=1000 status=ok rc=0 wall=83.9 committed=991333099 executed=1021754281 rolled_back=30421182 run_s=10.841616 M_ev_s=91.44
+engine=deva label=df_w20000 bench=dragonfly nodes=2 procs=4 workers=63 window=20000 status=ok rc=0 wall=116.3 committed=2201339892 executed=3256996347 rolled_back=1055656455 run_s=43.192339 M_ev_s=50.97
