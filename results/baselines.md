@@ -223,6 +223,7 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 
 > **Status: design.** User decision 2026-12-10, after §307: option (ii), rerun Devastator's columns for the five workloads where smaller processes helped it (σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000, dragonfly) at 1–64 nodes, with Charades in the same allocation ("queue the jobs").
 > - **Job script:** `jobs/charades-data/dls309/dls309.slurm` (md5 10c08421), four jobs: a 2-node smoke job on `skx-dev` (at most 45 min), then 16, 32 and 64 nodes on `skx` (at most 2 h 45 min, 2 h 30 min, 2 h 45 min), each queued with `--dependency=afterok` on the smoke job. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
+> - **Submitted 2026-12-10 at 11:27 CST:** smoke 3814182 (`skx-dev`, 2 nodes); 16 nodes 3814183, 32 nodes 3814184, 64 nodes 3814185 (`skx`, each `--dependency=afterok:3814182`, with the smoke job's id as the second argument).
 > - **Stub test on the Mac** (`dls/` in the session scratchpad): the whole script ran against a fake `srun` and fake placeholder binaries, with the real `run_phold.sh`, `ctl_sweep.sh`, `env.sh` and bucket config. The fake rejects:
 >   - a process count or `-c` that does not match the binary's name;
 >   - a dragonfly shape other than F5's for the node count, or fewer routers than ranks;
