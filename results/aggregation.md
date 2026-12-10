@@ -2637,3 +2637,8 @@ None of this touches the WPs path the SSSP client uses. GRAPH, GRAPH with compac
 **Stop rules:** a failed run stops the job (exit 1); a run past its cap is a stall and its arm is skipped after that; a count that differs within a workload and node count stops the job.
 
 **Job:** one 16-node skx job (no node choice, no `--export`, output on $SCRATCH): preflight and the 4-node series on nodes 1–4 (the batch host idle, §261), then the 16-node series. About 1 hour, about 16 SUs.
+
+**Submitted 2026-12-10 12:42:** job 3814438 (skx, 16 nodes, 1:15), script `/scratch/09863/rrao/wamta27/bin/e4.slurm`, output `/scratch/09863/rrao/wamta27/e4/j3814438/`. Before it:
+- **Smoke on a 1-node idev:** every arm ran and each workload committed one count (dragonfly 39,149,330; σ 2,000 22,619,684; uniform 22,619,776). The first idev's node (c454-021) carried another user's processes (11+ `python` at ~90% CPU, load ~72), which made every Charades run there ~45× slower than DLS's identical run; on a clean node (c454-001) the dragonfly arm ran at 43.43 M ev/s against DLS's 43.48. The job checks every node for other users' busy processes first and stops (exit 0) if it finds one.
+- **The script itself** ran clean in the idev (`TEST=1`: 1 node, 16 short runs, one count per workload).
+- **htram in these binaries:** dragonfly (`charades-r5`) 42d347f, PHOLD (`charades-r6`) 978e065. For WPs, WW and eager, master (dc2c886) behaves the same: the later commits change only PP's local buffers and counter layout, the quiescence count, how the keyed insert finds its destination index, and printing.
