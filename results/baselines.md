@@ -6,6 +6,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 |---|---|---|---|
 | 241 | 2026-11-06 | current | RW results: ROSS's window gains PHOLD only 1.00–1.04× at 4 nodes, because ROSS without it already commits 9… |
 | 305 | 2026-12-09 | design | Devastator's process layout on Stampede3: 2 × 23 against 4 × 11, 6 × 7 and 8 × 5 per node at 2 nodes |
+| 307 | 2026-12-10 | current | DL results (stub) |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -140,6 +141,10 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 - **VLSI is not in this job.** Its layout was checked once (1 × 46, §209), and its partition depends on the rank count. It goes in the scaling check if the PHOLD and application results call for one.
 
 **If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened in the results section.
+
+### §307 · DL results (stub)
+
+> **Status: stub.** Number taken; results follow.
 
 ## Checks on the Mac
 
