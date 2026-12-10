@@ -7,7 +7,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 241 | 2026-11-06 | current | RW results: ROSS's window gains PHOLD only 1.00–1.04× at 4 nodes, because ROSS without it already commits 9… |
 | 305 | 2026-12-09 | design | Devastator's process layout on Stampede3: 2 × 23 against 4 × 11, 6 × 7 and 8 × 5 per node at 2 nodes |
 | 307 | 2026-12-10 | current | DL results: on Stampede3, Devastator runs 1.12–1.56× faster in smaller processes on the five workloads that… |
-| 309 | 2026-12-10 | design | DLS: Devastator's layouts at 1–64 nodes, Charades in the same allocation (stub) |
+| 309 | 2026-12-10 | design | DLS: Devastator's layouts at 1–64 nodes on Stampede3, with Charades' controller in the same allocation |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -219,9 +219,155 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 - **The other five workloads** keep 2 × 23, which is Devastator's best there.
 - **After that:** 32 and 64 nodes. It needs Devastator builds `p{6N}w7` for N = 1–64 (one build job).
 
-### §309 · DLS: Devastator's layouts at 1–64 nodes, Charades in the same allocation (stub)
+### §309 · DLS: Devastator's layouts at 1–64 nodes on Stampede3, with Charades' controller in the same allocation (design, 2026-12-10; written before any runs)
 
-> **Status: stub.** Number taken; the design follows before any job is submitted.
+> **Status: design.** User decision 2026-12-10, after §307: option (ii), rerun Devastator's columns for the five workloads where smaller processes helped it (σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000, dragonfly) at 1–64 nodes, with Charades in the same allocation ("queue the jobs").
+> - **Job script:** `jobs/charades-data/dls309/dls309.slurm` (md5 10c08421), four jobs: a 2-node smoke job on `skx-dev` (at most 45 min), then 16, 32 and 64 nodes on `skx` (at most 2 h 45 min, 2 h 30 min, 2 h 45 min), each queued with `--dependency=afterok` on the smoke job. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
+> - **Stub test on the Mac** (`dls/` in the session scratchpad): the whole script ran against a fake `srun` and fake placeholder binaries, with the real `run_phold.sh`, `ctl_sweep.sh`, `env.sh` and bucket config. The fake rejects:
+>   - a process count or `-c` that does not match the binary's name;
+>   - a dragonfly shape other than F5's for the node count, or fewer routers than ranks;
+>   - a Charades LP count other than 128 per PE;
+>   - an htram setting other than the RESULTS.md settings table's;
+>   - an unpatched Charades binary, or any binary read from `$WORK`;
+>   - Charades runs without `--chdir=/tmp`;
+>   - `-w`, `-x` or `--export`;
+>   - a step that runs past the allocation.
+>
+>   Every mode passed, with no rejections:
+>   - smoke; 16 nodes (705 timing runs); 64 nodes (235);
+>   - node 0 idle while the four series run;
+>   - reversed order in even reps;
+>   - one count per cell, with Charades equal to Devastator at 2 × 23.
+>
+>   The failure paths also behaved as designed:
+>   - a failed run stops the job;
+>   - a stall skips that arm in later reps;
+>   - a slow probe stops before any timing run (exit 0);
+>   - a slow smoke job cancels only the jobs queued after it;
+>   - a missing or altered staging folder stops a timing job.
+
+**What the jobs run.**
+- **Workloads:**
+  - F1's σ 2,000, σ 4,000, uniform and lookahead 10 σ 2,000;
+  - F5's dragonfly.
+
+  Sizes, launches and `--rng=clcg4` are F1's and F5's: 128 LPs per Charades PE or Devastator worker, and dragonfly's shape per node count, (13, 4) at 1 node to (46, 22) at 64.
+- **Devastator layouts** per node (processes × workers; each process has one more core, for its master thread):
+  - 2 × 23 (F1's and F5's binaries) and 6 × 7, on all five workloads;
+  - also 4 × 11 and 8 × 5 on uniform and dragonfly, where the best layout may move with node count (§307 and my expectation: thinner bundles as processes multiply).
+- **Devastator windows:**
+  - lookahead 100: W 500 / 1,000 / 2,000;
+  - lookahead 10: W 100 / 200 / 400;
+  - dragonfly: W 10,000 / 20,000 / 40,000 at 2 × 23, and W 20,000 / 40,000 / 80,000 in the smaller layouts, whose best at 2 nodes was the old grid's edge (§307).
+- **Charades:** its controller (`mb:0`) with the paper's launch and the paper's htram setting in each cell (RESULTS.md's settings table):
+
+  | workload | 1 node | 2 | 4 | 8 | 16 | 32 | 64 |
+  |---|---|---|---|---|---|---|---|
+  | σ 2,000, σ 4,000 | PP 512 | PP 512 | PP 512 | PP 512 | PP 512 | PP 512 | PP 512 |
+  | uniform | WPs 512 | PP 512 | PP 512 | PP 512 | local 1 | WPs 512 | local 1 |
+  | lookahead 10, σ 2,000 | WPs 512 | WPs 512 | WPs 512 | PP 512 | PP 512 | WPs 512 | WPs 512 |
+  | dragonfly | WPs 512 | WPs 512 | WPs 512 | WPs 512 | WPs 512 | WPs 512 | WPs 512 |
+
+  - Binaries: `phold` from `charades-r6` (9f7480a, md5 13153dc1), which has local 1, as UL used. It is `charades-r5` plus the PP options, with the old defaults (`jobs/README.md`) and the config-parser fix.
+  - `dragonfly` from `charades-r5` (85a2aad, md5 f95a9832), F5's and A64's binary. `charades-r6` has no dragonfly build.
+- **Reps:** 3 at 1–16 nodes and 5 at 32 and 64, as F1. In a rep:
+  - Charades runs before Devastator in odd reps and after it in even reps.
+  - Workloads, layouts and windows run in reverse order in even reps.
+
+**Runs per rep and node count:** 47 (Charades 5; Devastator 42: 6 each on σ 2,000, σ 4,000 and lookahead 10, 12 each on uniform and dragonfly).
+
+**Jobs.**
+- **Smoke** (2 nodes, `skx-dev`):
+  1. Checks:
+     - the Charades binaries, `ctl_sweep.sh`, `env.sh`, the bucket config and `run_phold.sh` have the md5s read from the login node today (the three scripts and the config equal git 9f7480a);
+     - both Charades trees are at their commits;
+     - no Devastator source file is newer than the 2 × 23 binaries (§305's rule).
+  2. Builds the 36 new Devastator binaries (phold-gauss and dragonfly, 18 layouts: 6 × 7, 4 × 11 and 8 × 5 at 1, 4, 8, 16, 32 and 64 nodes; 2 nodes came from DL) with `build_stampede3.sh`, as DL.
+  3. Stages on `$SCRATCH`:
+     - all 56 Devastator binaries the timing jobs use, and `run_phold.sh`;
+     - Charades: both binaries and the bucket config, plus `ctl_sweep.sh` and `env.sh`;
+     - the `$WORK` runtime libraries, patched to point at each other with `patchelf`. DT_RPATH beats `LD_LIBRARY_PATH`, so copying alone would still read `$WORK`.
+  4. Writes an md5 list.
+  5. Preflight at 2 and then 1 node: a short run of every arm, printing each layout's CPU lists. Every run must finish. Dragonfly must commit one count across Devastator's layouts.
+  6. Full-length σ 2,000 at 2 nodes in both engines: both must commit F1's 361,891,283, at 0.90 of F1's 2-node medians or more (Devastator 50.1, Charades 77.4 M ev/s).
+  7. Charades' per-PE files must be in each node's `/tmp` and none under `$SCRATCH`.
+
+  On a failure it exits 1, and the three timing jobs never start. On a slow run it cancels them and exits 0.
+- **16, 32, 64 nodes** read only the smoke job's staged copies (md5 list checked), never `$WORK`:
+  1. preflight on the whole allocation;
+  2. the probe;
+  3. the timing reps.
+
+  The 16-node job then runs the 8-, 4-, 2- and 1-node series side by side on nodes 1–15, with node 0 idle (§261), each after its own preflight. Then it runs 16 nodes.
+- **Placement:** runs are placed with `srun --relative`, so no job or step names a node.
+- **Charades runs with `srun --chdir=/tmp`,** so its one statistics file per PE goes to node-local `/tmp`, as the Frontier jobs now do (§308); the files are removed at the end. These are Charades' first Stampede3 runs from `$SCRATCH` with staged libraries, so the smoke job's 2-node check and the probes double as a check that staging costs nothing.
+
+**Probe** (σ 2,000 on the whole allocation, both engines, full length). The job stops before the timing runs if either engine falls below 0.90 of the reference median (exit 0), and fails (exit 1) on any other count:
+
+| nodes | count (F1, P64) | Devastator 2 × 23, W 1,000: reference / stop below (M ev/s) | Charades controller, PP 512: reference / stop below (M ev/s) |
+|---|---|---|---|
+| 16 | 2,895,361,550 | 364.3 / 327.9 | 594.7 / 535.2 |
+| 32 | 5,790,760,168 | 699.5 / 629.6 | 1,163.5 / 1,047.2 |
+| 64 | 11,581,451,841 | 1,354.2 / 1,218.8 | 2,307.4 / 2,076.7 |
+
+**Failures and time:**
+- A run that fails stops the job.
+- A run that hits its cap (Devastator 200 s on PHOLD and 300 s on dragonfly; Charades 150 s and 300 s) is recorded as a stall, and that arm is skipped in later reps.
+- A rep starts only with time left: 90 min for the side-by-side series, 25 min at 16 and 32 nodes, 30 min at 64.
+
+**Cost** (skx: 1 SU per node-hour; TG-ASC050039N has 1,622 SUs):
+
+| job | expected | at the limit |
+|---|---|---|
+| smoke | 1 SU (20–30 min) | 1.5 SUs |
+| 16 nodes | 29 SUs (1.8 h) | 44 SUs |
+| 32 nodes | 54 SUs (1.7 h) | 80 SUs |
+| 64 nodes | 128 SUs (2.0 h) | 176 SUs |
+| all | about 210 SUs | 302 SUs |
+
+The estimates come from F1's, P64's and A64's rates and counts. Dragonfly takes about half of each timing job.
+
+**Predictions** (written before any run):
+1. **Smoke:**
+   - the 36 binaries build;
+   - the staged Charades binaries read nothing from `$WORK`;
+   - both preflights pass;
+   - at 2 nodes both engines commit 361,891,283, at 0.95–1.05 of F1's medians;
+   - the per-PE files are only in `/tmp`.
+2. **Probes:** pass at 16 nodes. Likely pass at 32 and 64, but 6 of 7 jobs at 32–64 nodes ran slow on 2026-11-10 to 11-13 (§272–§283), so a stop is possible.
+3. **Controls:**
+   - Devastator at 2 × 23 is within 0.93–1.07 of F1's, R8's, P64's, F5's and A64's medians, cell by cell.
+   - Charades' controller is within 0.93–1.07 of F1's, UL's, L64b's, F5's and A64's (staging and `--chdir` cost nothing).
+4. **Gaussian PHOLD** (σ 2,000, σ 4,000, lookahead 10 σ 2,000): each process sends to the same few neighbours at any node count (§255), so 6 × 7 ÷ 2 × 23 stays within ±0.10 of §307's 2-node factors (1.20, 1.49, 1.23) at 2–64 nodes. At 1 node it is 1.00–1.30.
+5. **Uniform:** events go to every process, so each master's per-destination bundles thin as processes multiply. Devastator's best ÷ 2 × 23 falls with node count, from 1.56 at 2 nodes to 1.10–1.35 at 64. Its best layout moves from 8 × 5 toward 4 × 11 at 16 nodes and more.
+6. **Dragonfly:** best ÷ 2 × 23 is 1.00–1.15 at every node count, and the best W is inside the new grid.
+7. **Charades ÷ Devastator** (Devastator's best layout and W in the same allocation; higher is better for Charades):
+   - σ 2,000 and σ 4,000: 1.25–1.45 at every node count from 2;
+   - lookahead 10 σ 2,000: 1.10–1.30;
+   - uniform: rising with node count, from about 1.3 at 2 nodes to 2.0–3.0 at 64;
+   - dragonfly: 0.9–1.1 at 1–2 nodes, rising to 1.9–2.8 at 64.
+
+   Charades leads in every cell from 4 nodes up.
+8. **Time:**
+   - smoke at most 30 min;
+   - 16 nodes about 1.8 h, 32 about 1.7 h, 64 about 2.0 h;
+   - about 210 SUs in all.
+
+**Decision rules** (after the results):
+- **Devastator's columns** for these five workloads become its best (layout, W) per node count from these jobs.
+- **Which allocation the paper's Charades numbers come from** is Ritvik's decision:
+  - (a) these jobs, so Charades ÷ Devastator is within one allocation and Charades ÷ ROSS spans two;
+  - (b) F1's and F5's, the other way round.
+
+  Prediction 3 says how much the two differ.
+- **The other five workloads** (σ 100, σ 500, σ 1,000, lookahead 10 σ 500, traffic) keep Devastator at 2 × 23, its best at 2 nodes (§307).
+  - For the Gaussian ones this rests on prediction 4: the remote share per process does not grow with node count.
+  - If prediction 4 fails, they need the same check.
+- **A best at a grid's end** (layout or W) at any node count is reported. The grid is widened only if Ritvik decides.
+- **A probe stop** is reported. I resubmit only after Ritvik agrees.
+- **Not covered:** VLSI. Its Devastator layout was never checked beyond 1 × 46 (§209), and §305 said it would join a scaling check if one was called for. It is not in these jobs because the plan approved on 2026-12-10 did not include it. A 2-node VLSI layout check like DL's would come first.
+
+**If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened here.
 
 ## Checks on the Mac
 

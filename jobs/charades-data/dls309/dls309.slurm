@@ -1,0 +1,434 @@
+#!/bin/bash -l
+#SBATCH -J dls309
+#SBATCH -A TG-ASC050039N
+#SBATCH -o /scratch/09863/rrao/charades-jobs/dls309_%j.out
+# Job DLS (charades results/baselines.md section 309; user decision
+# 2026-12-10 after section 307: rerun Devastator's columns in its best
+# process layouts at 1-64 nodes, with Charades in the same allocation).
+# Workloads: F1's sigma 2,000, sigma 4,000, uniform and lookahead 10 sigma
+# 2,000, and F5's dragonfly, at F1's and F5's sizes (128 LPs per Charades PE
+# or Devastator worker; dragonfly's shape per node count, as F5 and A64).
+#   Devastator (CLCG4), processes x workers per node: 2 x 23 (F1's and F5's
+#     binaries) and 6 x 7; uniform and dragonfly also 4 x 11 and 8 x 5.
+#     Windows: 500 / 1,000 / 2,000 (lookahead 10: 100 / 200 / 400);
+#     dragonfly 10,000 / 20,000 / 40,000 at 2 x 23 and 20,000 / 40,000 /
+#     80,000 in the smaller layouts (section 307: 40,000 was the edge).
+#   Charades: phold from charades-r6 (9f7480a), dragonfly from charades-r5
+#     (85a2aad, F5's and A64's binary); its controller (mb:0) with the
+#     paper's htram setting in each cell (RESULTS.md settings table), the
+#     paper launch (+lci_ndevices 23, pemap, +mempool_remote_free, numactl
+#     --localalloc).
+# Modes (first argument):
+#   smoke  2 nodes (skx-dev): build the 36 new Devastator binaries from the
+#          paper's source; stage on $SCRATCH every binary the timing jobs
+#          use, run_phold.sh, and Charades (binaries, their $WORK libraries
+#          patched to the staged copies, the bucket config, ctl_sweep.sh,
+#          env.sh); preflight at 2 and 1 nodes (a short run of every arm);
+#          full-length sigma 2,000 in both engines at 2 nodes against F1's
+#          count and rates; Charades' per-PE files must land in /tmp.
+#          On any failure or a slow run it cancels the jobs queued after it
+#          and exits (1 on a failure, 0 on a slow run).
+#   16 <smoke job id>  16 nodes: preflight and probe at 16 nodes; the 8-, 4-,
+#          2- and 1-node series side by side on nodes 1-15 (node 0 idle,
+#          section 261), each with its own preflight, 3 reps; then 16 nodes,
+#          3 reps
+#   32 <smoke job id>  32 nodes: preflight, probe, 5 reps
+#   64 <smoke job id>  64 nodes: preflight, probe, 5 reps
+# Timing jobs read only the smoke job's staged copies on $SCRATCH (no $WORK).
+# Runs are placed with srun --relative (no node names anywhere). Charades runs
+# with srun --chdir=/tmp, so its per-PE statistics files go to node-local /tmp
+# (removed at the end), not to $SCRATCH.
+# Probe (timing jobs): sigma 2,000 on the whole allocation, Devastator 2 x 23
+# W 1,000 and Charades' controller (PP 512); both must commit F1's or P64's
+# count (else exit 1) and run at 0.90 of F1's or P64's median or more (else
+# the job stops before the timing runs, exit 0).
+# In a rep, workloads, layouts and windows run in reverse order in even reps,
+# and Charades runs before Devastator in odd reps and after it in even ones.
+# A run that fails stops the job; a run that hits its time cap is recorded as
+# a stall and that arm is skipped in later reps; a rep starts only if enough
+# time is left.
+# Submit (no node choice, no --export; the timing jobs wait for the smoke):
+#   S=$(sbatch --parsable -p skx-dev -N 2 -n 96 -t 00:45:00 dls309.slurm smoke)
+#   sbatch -p skx -N 16 -n 768  -t 02:45:00 --dependency=afterok:$S dls309.slurm 16 $S
+#   sbatch -p skx -N 32 -n 1536 -t 02:30:00 --dependency=afterok:$S dls309.slurm 32 $S
+#   sbatch -p skx -N 64 -n 3072 -t 02:45:00 --dependency=afterok:$S dls309.slurm 64 $S
+set -u
+MODE=${1:-}
+case $MODE in
+  smoke) NEED=2; SMOKE=${SLURM_JOB_ID:-none} ;;
+  16|32|64) NEED=$MODE; SMOKE=${2:-} ;;
+  *) echo "usage: dls309.slurm smoke | 16|32|64 <smoke job id>"; exit 1 ;;
+esac
+[[ $SMOKE =~ ^[0-9]+$ ]] || { echo "dls309.slurm: need the smoke job's id (got '$SMOKE')"; exit 1; }
+W=/work2/09863/rrao/stampede3
+SCR=/scratch/09863/rrao
+BASE=$SCR/charades-runs/dls309
+ST=$BASE/stage_j$SMOKE          # staged by the smoke job; timing jobs only read it
+SB=$ST/bin/ofi-psm2             # run_phold.sh reads the conduit from this folder's name
+CT=$ST/charades                 # ctl_sweep.sh runs $WORK/$TREE: WORK=$ST TREE=charades
+OUT=$BASE/${MODE}_j${SLURM_JOB_ID:-none}
+T0=$(date +%s)
+log() { echo "[$(date +%T)] $*"; }
+[ -n "${SLURM_JOB_ID:-}" ] || { echo "dls309.slurm runs only as a batch job"; exit 1; }
+case "$(hostname -s)" in login*) echo "not on a login node"; exit 1 ;; esac
+module use /opt/apps/modulefiles >/dev/null 2>&1
+module load gcc/13.2.0 cmake >/dev/null 2>&1
+NL=($(scontrol show hostnames $SLURM_JOB_NODELIST))
+NN=${#NL[@]}
+mkdir -p $OUT || exit 1
+log "job $SLURM_JOB_ID mode $MODE (staging of job $SMOKE); $NN nodes: ${NL[*]}; out $OUT"
+[ $NN = $NEED ] || { log "mode $MODE needs $NEED nodes, got $NN"; exit 1; }
+# the job's time limit, from Slurm ([d-]h:m:s, m:s or m); the planned limit if unreadable
+limit_s() {
+  local l d=0 h=0 m=0 s=0 a b c
+  l=$(squeue -h -j $SLURM_JOB_ID -o %l 2>/dev/null | head -1)
+  [[ $l == *-* ]] && { d=${l%%-*}; l=${l#*-}; }
+  IFS=: read -r a b c <<< "$l"
+  if [ -n "${c:-}" ]; then h=$a m=$b s=$c; elif [ -n "${b:-}" ]; then m=$a s=$b; else m=${a:-0}; fi
+  [[ "$d$h$m$s" =~ ^[0-9]+$ ]] || { echo 0; return; }
+  echo $(( ((10#$d * 24 + 10#$h) * 60 + 10#$m) * 60 + 10#$s )); }
+LIMIT=$(limit_s)
+if [ $LIMIT -lt 1200 ]; then
+  case $MODE in smoke) LIMIT=2700 ;; 32) LIMIT=9000 ;; *) LIMIT=9900 ;; esac
+  log "time limit unreadable from squeue; using the planned $((LIMIT / 60)) min"
+fi
+left_min() { echo $(( (LIMIT - ($(date +%s) - T0)) / 60 )); }
+log "time limit $((LIMIT / 60)) min"
+
+# ---- what runs where
+NS_ALL="1 2 4 8 16 32 64"
+LAYS_ALL="2:23 4:11 6:7 8:5"         # processes:workers per node
+BENCHES="phold-gauss dragonfly"
+WLS="g2000 g4000 uni l10g2000 df"
+lays() { case $1 in uni|df) echo "2:23 4:11 6:7 8:5" ;; *) echo "2:23 6:7" ;; esac; }
+grid() { # workload layout -> Devastator windows
+  case $1 in
+    l10g2000) echo "100 200 400" ;;
+    df) if [ $2 = 2:23 ]; then echo "10000 20000 40000"; else echo "20000 40000 80000"; fi ;;
+    *) echo "500 1000 2000" ;;
+  esac; }
+agg() { # workload nodes -> Charades' htram setting (RESULTS.md, settings table)
+  case $1 in
+    g2000|g4000) echo pp:512 ;;
+    df) echo wps:512 ;;
+    uni) case $2 in 1|32) echo wps:512 ;; 16|64) echo pp:512:l1:p1 ;; *) echo pp:512 ;; esac ;;
+    l10g2000) case $2 in 8|16) echo pp:512 ;; *) echo wps:512 ;; esac ;;
+  esac; }
+spec() { # PHOLD workload -> SIG REM LA MEAN END (Devastator) and CW (Charades)
+  SIG=0; REM=0; LA=100; MEAN=1000; END=2048000
+  case $1 in
+    g2000) SIG=2000; CW=gauss:100:1000:2000 ;;
+    g4000) SIG=4000; CW=gauss:100:1000:4000 ;;
+    uni)   REM=1.0;  CW=steady:100:1000:1.0 ;;
+    l10g2000) SIG=2000; LA=10; MEAN=200; END=512000; CW=gauss:10:200:2000 ;;
+  esac; }
+shape() { case $1 in 1) echo "13 4" ;; 2) echo "15 6" ;; 4) echo "16 10" ;; 8) echo "22 12" ;; 16) echo "28 14" ;; 32) echo "36 18" ;; 64) echo "46 22" ;; esac; }
+DF_GEN=300000 DF_END=310000000
+L="+lci_ndevices 23 +pemap 2-46:2,3-47:2 +mempool_remote_free"
+field() { tr ' ' '\n' <<< "$1" | sed -n "s/^$2=//p" | head -1; }   # line key
+rev() { local a=($1) o=() i; for ((i=${#a[@]}-1; i>=0; i--)); do o+=(${a[i]}); done; echo "${o[*]}"; }
+ord() { if [ $(($2 % 2)) = 1 ]; then echo "$1"; else rev "$1"; fi; }
+cancel_deps() { # the jobs queued with --dependency=afterok on this one
+  local ids
+  ids=$(squeue -h -u $USER -o "%i %E" 2>/dev/null | awk -v j=$SLURM_JOB_ID 'index($2, "afterok:" j) {print $1}' | paste -sd' ' -)
+  [ -n "$ids" ] && scancel $ids && log "cancelled the jobs queued after this one: $ids"; }
+
+# ---- run helpers; each returns 0 (ok), 2 (stall: hit its cap) or 1 (failed)
+cs() { # tag nodes rel agg workload end bucket cap: Charades' controller, one run
+  [ -e $OUT/STOP ] && return 1
+  local d=$OUT/n$2/charades row st cw
+  mkdir -p $d
+  ( export WORK=$ST TREE=charades NODES=$2 PPN=2 PEPP=23 CPT=24 LPS_PER_PE=128 LPC=16 START=15 \
+      AGG=$4 WORKLOADS="$5" ARMS=mb:0 END=$6 BUCKETS=$7 CAP=$8 EXTRA_ARGS="$L" \
+      SRUN_ARGS="--relative=$3 --chdir=/tmp" RUNS=$d/$1
+    bash $CT/scripts/stampede3/ctl_sweep.sh 1 $d/$1.csv 2>> $d/$1.err | grep -E " (ok|fail|stall) " | sed "s/^/n$2 $1 /" )
+  row=$(awk -F, 'NR == 2' $d/$1.csv 2>/dev/null)
+  st=$(echo "$row" | awk -F, '{print $11}'); cw=$(echo "$row" | awk -F, '{print $26}')
+  case $st in
+    ok) [[ $cw =~ ^[1-9][0-9]*$ ]] || { log "n$2 $1: no count waves (a config read on defaults?)"; return 1; }; return 0 ;;
+    stall) return 2 ;;
+    *) return 1 ;;
+  esac; }
+crate() { awk -F, 'NR == 2 {printf "%.2f", $17 / 1e6}' $OUT/n$1/charades/$2.csv 2>/dev/null; }   # nodes tag
+ccount() { awk -F, 'NR == 2 {print $14}' $OUT/n$1/charades/$2.csv 2>/dev/null; }
+dph() { # tag workload ppn workers window end nodes rel [affinity]: Devastator PHOLD
+  [ -e $OUT/STOP ] && return 1
+  local extra=() N=$7 l st
+  spec $2
+  [ "$REM" != 0 ] && extra=(--remote=$REM)
+  ( export WINDOW=$5 RUNS=$OUT/n$N/deva LPS_PER_RANK=128 START=15 LOOKAHEAD=$LA MEAN=$MEAN SIGMA=$SIG END=$6 CAP=200 \
+      AFFINITY=${9:-0} LABEL=$1 SRUN_EXTRA="--relative=$8"
+    bash $ST/run_phold.sh $SB/phold-gauss-p$(($3 * N))w$4 $N --rng=clcg4 ${extra[@]+"${extra[@]}"} | awk 'NR == 1' | cut -c1-110 | sed "s/^/n$N /" )
+  l=$(grep "label=$1 " $OUT/n$N/deva/results.txt 2>/dev/null | tail -1); st=$(field "$l" status)
+  case $st in ok) return 0 ;; stall) return 2 ;; *) return 1 ;; esac; }
+dlast() { grep "label=$2 " $OUT/n$1/deva/results.txt 2>/dev/null | tail -1; }   # nodes tag
+margs() { set -- $(shape $1)
+  echo "--routers-per-group=$1 --global-channels=$2 --terminals-per-router=4 --traffic=1 --routing=0 --arrive-rate=500 --gen-time=$DF_GEN"; }
+dap() { # tag ppn workers window end nodes rel: Devastator dragonfly
+  [ -e $OUT/STOP ] && return 1
+  local N=$6 d=$OUT/n$6/apps st
+  mkdir -p $d
+  ( f=$d/$1.out
+    export GASNET_BACKTRACE=1 GASNET_OFI_SPAWNER=pmi FI_PROVIDER=psm2 deva_static_look_dt=$4; unset FI_PROVIDER_PATH
+    t0=$(date +%s.%N)
+    timeout -s TERM 300 srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_$1 --relative=$7 -N $N -n $(($2 * N)) \
+      --ntasks-per-node=$2 -c $(($3 + 1)) --cpu-bind=cores -m block:block \
+      stdbuf -oL $SB/dragonfly-p$(($2 * N))w$3 $(margs $N) --end-time=$5 --rng=clcg4 > $f 2>&1
+    rc=$?; wall=$(printf %.1f "$(echo "$(date +%s.%N) - $t0" | bc)")
+    line=$(grep -m1 '^DRAGONFLY_RESULT' $f)
+    v() { tr ' ' '\n' <<< "$line" | sed -n "s/^$1=//p"; }
+    st=ok; [ -z "$line" ] && st=fail; [ $rc = 124 ] && st=stall; [ $st = ok ] && [ $rc != 0 ] && st=fail
+    echo "label=$1 app=dragonfly nodes=$N layout=${2}x$3 window=$4 status=$st rc=$rc wall=$wall committed=$(v committed) executed=$(v executed) rolled_back=$(v rolled_back) run_s=$(v wall_s) M_ev_s=$(awk -v r="$(v committed_per_s)" 'BEGIN{if (r != "") printf "%.2f", r / 1e6}')" \
+      >> $d/results.txt
+    tail -1 $d/results.txt | cut -c1-150 | sed "s/^/n$N /" )
+  st=$(field "$(grep "label=$1 " $d/results.txt | tail -1)" status)
+  case $st in ok) return 0 ;; stall) return 2 ;; *) return 1 ;; esac; }
+
+# ---- one cell of a rep; a stall marks the arm to skip in later reps; a failure stops the job
+stop() { touch $OUT/STOP; log "STOP: $*"; return 1; }
+skipped() { [ -e $OUT/n$1/skip_$2 ]; }   # nodes key
+handle() { # rc nodes key what
+  case $1 in
+    0) return 0 ;;
+    2) touch $OUT/n$2/skip_$3; log "n$2 $4: stalled; skipped in later reps"; return 0 ;;
+    *) stop "n$2 $4 failed" ;;
+  esac; }
+c_cell() { # workload nodes rel rep
+  local wl=$1 N=$2 rel=$3 rep=$4 a t
+  a=$(agg $wl $N); t=${wl}_${a//:/}_r$rep
+  skipped $N c_$wl && return 0
+  if [ $wl = df ]; then
+    set -- $(shape $N)
+    cs $t $N $rel $a dragonfly:$1:$2:4:1:500:$DF_GEN $DF_END 1000 300
+  else
+    spec $wl; cs $t $N $rel $a $CW $END 8 150
+  fi
+  handle $? $N c_$wl "Charades $t"; }
+d_cell() { # workload procs workers window nodes rel rep
+  local wl=$1 p=$2 k=$3 w=$4 N=$5 rel=$6 rep=$7 key t
+  key=d_${wl}_${p}x${k}_w$w; t=${wl}_${p}x${k}_w${w}_r$rep
+  skipped $N $key && return 0
+  if [ $wl = df ]; then dap $t $p $k $w $DF_END $N $rel
+  else spec $wl; dph $t $wl $p $k $w $END $N $rel; fi
+  handle $? $N $key "Devastator $t"; }
+
+# ---- preflight: a short run of every arm at one node count
+preflight() { # nodes rel [affinity]
+  local N=$1 rel=$2 aff=${3:-0} wl lw p k a pend ws c1 c2
+  for wl in g2000 g4000 uni l10g2000; do
+    spec $wl; pend=128000; [ $LA = 10 ] && pend=32000
+    for lw in $(lays $wl); do
+      p=${lw%%:*} k=${lw##*:}; ws=($(grid $wl $lw))
+      dph pf_${wl}_${p}x$k $wl $p $k ${ws[1]} $pend $N $rel $aff || { log "PREFLIGHT FAILED: Devastator $wl at $N nodes, $p x $k"; return 1; }
+    done
+    a=$(agg $wl $N)
+    cs pf_${wl}_${a//:/} $N $rel $a $CW $pend 8 120 || { log "PREFLIGHT FAILED: Charades $wl at $N nodes ($a)"; return 1; }
+  done
+  c1=$(field "$(dlast $N pf_g2000_2x23)" committed); c2=$(ccount $N pf_g2000_pp512)
+  log "n$N preflight sigma 2,000 committed: Devastator 2 x 23 $c1, Charades $c2 (the same LPs; equal expected)"
+  for lw in $(lays df); do
+    p=${lw%%:*} k=${lw##*:}
+    dap pf_df_${p}x$k $p $k 20000 31000000 $N $rel || { log "PREFLIGHT FAILED: Devastator dragonfly at $N nodes, $p x $k"; return 1; }
+  done
+  [ $(grep "label=pf_df_" $OUT/n$N/apps/results.txt | grep -oE " committed=[0-9]+" | sort -u | wc -l) = 1 ] \
+    || { log "PREFLIGHT FAILED: Devastator's dragonfly counts differ across layouts at $N nodes"; return 1; }
+  set -- $(shape $N)
+  cs pf_df_wps512 $N $rel wps:512 dragonfly:$1:$2:4:1:500:$DF_GEN 31000000 1000 120 \
+    || { log "PREFLIGHT FAILED: Charades dragonfly at $N nodes"; return 1; }
+  log "n$N preflight dragonfly committed: Devastator $(grep "label=pf_df_2x23 " $OUT/n$N/apps/results.txt | grep -oE " committed=[0-9]+" | tail -1), Charades $(ccount $N pf_df_wps512)"
+  log "n$N PREFLIGHT PASS"; }
+
+# ---- probe: sigma 2,000 at full length in both engines; 0 pass, 3 slow, 1 failed
+probe() { # nodes
+  local N=$1 cnt dmin cmin dr dc cr cc
+  case $N in
+    2)  cnt=361891283;   dmin=45.1;   cmin=69.7 ;;    # F1 2-node medians 50.1 / 77.4
+    16) cnt=2895361550;  dmin=327.9;  cmin=535.2 ;;   # F1 16-node 364.3 / 594.7
+    32) cnt=5790760168;  dmin=629.6;  cmin=1047.2 ;;  # F1 32-node 699.5 / 1,163.5
+    64) cnt=11581451841; dmin=1218.8; cmin=2076.7 ;;  # P64 1,354.2 / 2,307.4
+  esac
+  dph probe_d g2000 2 23 1000 2048000 $N 0 || { log "PROBE: Devastator run failed"; return 1; }
+  cs probe_c $N 0 pp:512 gauss:100:1000:2000 2048000 8 150 || { log "PROBE: Charades run failed"; return 1; }
+  dr=$(awk -v r="$(field "$(dlast $N probe_d)" committed_per_s)" 'BEGIN {printf "%.2f", r / 1e6}')
+  dc=$(field "$(dlast $N probe_d)" committed); cr=$(crate $N probe_c); cc=$(ccount $N probe_c)
+  log "PROBE n$N: Devastator $dr M ev/s (stop below $dmin), committed $dc; Charades $cr M ev/s (stop below $cmin), committed $cc; F1's count $cnt"
+  [ "$dc" = $cnt ] && [ "$cc" = $cnt ] || { log "PROBE: a count differs from F1's"; return 1; }
+  awk -v d=$dr -v dm=$dmin -v c=$cr -v cm=$cmin 'BEGIN {exit !(d >= dm && c >= cm)}' || return 3
+  return 0; }
+
+# ---- a series at one node count
+stream() { # nodes rel reps minutes-a-rep-needs preflight(1/0)
+  local N=$1 rel=$2 reps=$3 need=$4 rep wl lw p k w
+  if [ $5 = 1 ]; then preflight $N $rel || { stop "n$N preflight"; return 1; }; fi
+  for rep in $(seq $reps); do
+    [ -e $OUT/STOP ] && return 1
+    [ $(left_min) -ge $need ] || { log "n$N REP $rep SKIPPED: $(left_min) min left"; break; }
+    for wl in $(ord "$WLS" $rep); do
+      if [ $((rep % 2)) = 1 ]; then c_cell $wl $N $rel $rep || return 1; fi
+      for lw in $(ord "$(lays $wl)" $rep); do
+        p=${lw%%:*} k=${lw##*:}
+        for w in $(ord "$(grid $wl $lw)" $rep); do d_cell $wl $p $k $w $N $rel $rep || return 1; done
+      done
+      if [ $((rep % 2)) = 0 ]; then c_cell $wl $N $rel $rep || return 1; fi
+    done
+    log "n$N REP $rep DONE"
+  done; }
+
+# ---- Charades' per-PE files: count and remove them in every node's /tmp
+clean_tmp() {
+  srun --mpi=none -N $NN --ntasks-per-node=1 -c 1 -J clean_tmp bash -c \
+    'n=$(ls /tmp/ | grep -c "^gvt_"); rm -f /tmp/gvt_*; echo "$(hostname -s):$n"' 2>&1 | sort | paste -sd' ' - > $OUT/clean_tmp.txt
+  log "per-PE files removed from /tmp (node:count): $(cut -c1-300 $OUT/clean_tmp.txt)"; }
+
+# ---- summary: counts and medians (M committed ev/s, higher is better)
+summary() {
+  { for f in $OUT/n*/deva/results.txt; do
+      [ -e $f ] || continue
+      grep -v -E "label=(pf_|probe)" $f | awk '{for (i = 1; i <= NF; i++) {split($i, a, "="); v[a[1]] = a[2]}
+        n = split(v["label"], t, "_"); print v["nodes"], "D", t[1], t[2], t[3], v["status"], v["committed"], v["committed_per_s"] / 1e6}'
+    done
+    for f in $OUT/n*/apps/results.txt; do
+      [ -e $f ] || continue
+      grep -v "label=pf_" $f | awk '{for (i = 1; i <= NF; i++) {split($i, a, "="); v[a[1]] = a[2]}
+        split(v["label"], t, "_"); print v["nodes"], "D", t[1], t[2], t[3], v["status"], v["committed"], v["M_ev_s"]}'
+    done
+    for f in $OUT/n*/charades/*_r[0-9]*.csv; do
+      [ -e $f ] || continue
+      b=$(basename $f .csv); awk -F, -v b=$b 'NR == 2 {split(b, t, "_"); print $2, "C", t[1], t[2], "ctl", $11, $14, $17 / 1e6}' $f
+    done; } > $OUT/runs.txt
+  log "runs: $(wc -l < $OUT/runs.txt); not ok: $(awk '$6 != "ok"' $OUT/runs.txt | wc -l)"
+  log "committed counts per node count, workload and layout (one value each):"
+  awk '$6 == "ok" {k = $1 " " $3 " " ($2 == "C" ? "charades" : $4); if (!((k, $7) in s)) {s[k, $7] = 1; c[k] = c[k] " " $7}}
+    END {for (k in c) print "  n" k ":" c[k]}' $OUT/runs.txt | sort -V
+  log "median per node count, engine, workload, layout and window (reps in order):"
+  sort -k1,1n -k2,2 -k3,3 -k4,4 -k5,5 -k8,8g $OUT/runs.txt | awk '$6 == "ok" {k = sprintf("n%-3s %s %-9s %-7s %-7s", $1, $2, $3, $4, $5); r[k] = r[k] " " $8; n[k]++}
+    END {for (k in r) {m = split(substr(r[k], 2), a, " "); printf "  %s median %8.2f  (%d reps)\n", k, a[int((m + 1) / 2)], m}}' | sort -V; }
+
+finish() { # exit code
+  clean_tmp
+  summary
+  sacct -j $SLURM_JOB_ID -X -o JobID,NodeList%60,Elapsed 2>/dev/null
+  log "DLS309 $MODE DONE (exit $1)"
+  exit $1; }
+
+# ======================================================================
+if [ $MODE = smoke ]; then
+  fail() { log "SMOKE FAILED: $*"; cancel_deps; exit 1; }
+  D=$W/devastator; DB=$D/bin/ofi-psm2; SRC=$D/devastator
+  CR6=$W/charades-r6; CR5=$W/charades-r5
+  PB=$CR6/models/phold/simple/phold; DFB=$CR5/models/dragonfly/dragonfly
+  # ---- 0a. the files checked on 2026-12-10 (md5 from the login node; scripts equal git 9f7480a)
+  chk() { [ "$(md5sum < $2 | cut -c1-32)" = $1 ] || fail "$2 is not the file checked on 2026-12-10"; }
+  chk 13153dc197a4c931897280126b1d51f1 $PB
+  chk f95a983246c48fd26217eb82ce61de20 $DFB
+  chk 081699450b3549a48c6c8f11c0a32691 $CR6/scripts/stampede3/ctl_sweep.sh
+  chk 7378d15ced98826cf2f6d1ab65d8649e $CR6/scripts/stampede3/env.sh
+  chk 3db2454cd543bca17ed9ea1e2af1e407 $CR6/tests/test_configs/bucket
+  chk 39d95a2474a47df8ea767e1fb24e5d56 $D/run_phold.sh
+  [ "$(git -C $CR6 rev-parse --short=7 HEAD)" = 9f7480a ] || fail "charades-r6 is not at 9f7480a"
+  [ "$(git -C $CR5 rev-parse --short=7 HEAD)" = 85a2aad ] || fail "charades-r5 is not at 85a2aad"
+  for s in ctl-reach-buckets "the base before and after" "PER-PE WITH A SHARED SPARE LIST"; do
+    strings $PB | grep -q "$s" && strings $DFB | grep -q "$s" || fail "a Charades binary lacks '$s'"
+  done
+  strings $PB | grep -q agg-pp-local || fail "$PB lacks --agg-pp-local"
+  for b in $PB $DFB; do ldd $b | grep -q charm-pads-perf/ || fail "$b does not link charm-pads-perf"; done
+  log "charades-r6 $(git -C $CR6 log --oneline -1 | cut -c1-60); charades-r5 $(git -C $CR5 log --oneline -1 | cut -c1-60)"
+  # ---- 0b. Devastator: build the missing layouts from the paper's source
+  dbin() { echo $DB/$1-p$(($2 * $4))w$3; }   # bench ppn workers nodes
+  for b in $BENCHES; do
+    [ -x $DB/$b-p4w23 ] || fail "missing $DB/$b-p4w23"
+    newer=$(find $SRC -newer $DB/$b-p4w23 -type f -not -path '*/.brutal/*' -not -path '*/.git/*' 2>/dev/null | grep -v -E "/bench/[^/]+\.cxx$" | head -5)
+    [ -z "$newer" ] && [ ! $SRC/bench/$b.cxx -nt $DB/$b-p4w23 ] || fail "source changed after $DB/$b-p4w23 was built: $newer"
+  done
+  log "devastator source $(git -C $SRC log --oneline -1 2>/dev/null | cut -c1-60); no file newer than the 2 x 23 binaries; build_stampede3.sh $(md5sum < $D/build_stampede3.sh | cut -c1-8)"
+  build=""
+  for N in $NS_ALL; do for lw in $LAYS_ALL; do
+    p=${lw%%:*} k=${lw##*:}; have=0
+    for b in $BENCHES; do [ -x $(dbin $b $p $k $N) ] && have=$((have + 1)); done
+    case $have in
+      0) [ $lw = 2:23 ] && fail "missing F1's or F5's 2 x 23 binaries at $N nodes"; build="$build $((p * N)):$k" ;;
+      1) fail "only one of $BENCHES exists for p$((p * N))w$k" ;;
+    esac
+  done; done
+  build=${build# }
+  if [ -n "$build" ]; then
+    log "building $(echo $build | wc -w) layouts x 2 benches: $build"
+    LAYOUTS="$build" BENCHES="$BENCHES" STOCK=0 PAR=0 bash $D/build_stampede3.sh ofi-psm2 > $OUT/build.log 2>&1
+    tail -3 $OUT/build.log
+  else log "every layout already built"; fi
+  # ---- 0c. stage Devastator
+  mkdir -p $SB $CT/lib $CT/models/phold/simple $CT/models/dragonfly $CT/tests/test_configs $CT/scripts/stampede3 || fail "mkdir"
+  for N in $NS_ALL; do for lw in $LAYS_ALL; do for b in $BENCHES; do
+    f=$(dbin $b ${lw%%:*} ${lw##*:} $N)
+    [ -x $f ] || fail "BUILD: missing $f"
+    cp $f $SB/ || fail "cp $f"
+    g=$SB/$(basename $f)
+    ldd $g | grep -q "not found" && { ldd $g; fail "$g: library not found"; }
+    ldd $g | grep -q /work2 && fail "$g reads a library from /work2"
+    for l in libfabric libpsm2 libpmi2; do ldd $g | grep -q $l || fail "$g lacks $l"; done
+  done; done; done
+  cp $D/run_phold.sh $ST/run_phold.sh || fail "cp run_phold.sh"
+  log "staged $(ls $SB | wc -l) Devastator binaries in $SB"
+  # ---- 0d. stage Charades: binaries, their $WORK libraries (DT_RPATH beats
+  # LD_LIBRARY_PATH, so the copies are patched to point at each other)
+  cp $PB $CT/models/phold/simple/phold && cp $DFB $CT/models/dragonfly/dragonfly || fail "cp Charades binaries"
+  cp $CR6/tests/test_configs/bucket $CT/tests/test_configs/ || fail "cp bucket"
+  cp $CR6/scripts/stampede3/ctl_sweep.sh $CR6/scripts/stampede3/env.sh $CT/scripts/stampede3/ || fail "cp scripts"
+  for b in $PB $DFB; do ldd $b | awk '$3 ~ /^\/work2\// {print $3}'; done | sort -u > $OUT/charades_libs.txt
+  [ -s $OUT/charades_libs.txt ] || fail "no \$WORK libraries found for the Charades binaries"
+  [ $(sed 's#.*/##' $OUT/charades_libs.txt | sort -u | wc -l) = $(wc -l < $OUT/charades_libs.txt) ] \
+    || fail "two \$WORK libraries share a name: $(cat $OUT/charades_libs.txt)"
+  while read -r l; do cp $l $CT/lib/ || fail "cp $l"; done < $OUT/charades_libs.txt
+  for b in $CT/models/phold/simple/phold $CT/models/dragonfly/dragonfly; do patchelf --set-rpath $CT/lib $b || fail "patchelf $b"; done
+  for l in $CT/lib/*; do patchelf --set-rpath '$ORIGIN' $l || fail "patchelf $l"; done
+  for b in $CT/models/phold/simple/phold $CT/models/dragonfly/dragonfly; do
+    if ldd $b | grep -E "not found|/work2"; then fail "$b: libraries missing or still read from \$WORK"; fi
+  done
+  log "staged Charades with $(ls $CT/lib | wc -l) libraries: $(ls $CT/lib | paste -sd' ' -)"
+  ( cd $ST && find . -type f | sort | while read -r f; do md5sum $f; done ) > $OUT/md5.txt && cp $OUT/md5.txt $ST/md5.txt || fail "md5 list"
+  log "STAGED: $(wc -l < $ST/md5.txt) files in $ST"
+  # ---- 1. preflight at 2 and 1 nodes; per-PE files must land in /tmp, not $SCRATCH
+  preflight 2 0 1 || fail "preflight at 2 nodes"
+  grep -h "^# affinity" $OUT/n2/deva/pf_uni_*.out   # each layout's CPU lists
+  preflight 1 0 || fail "preflight at 1 node"
+  n=$(find $OUT -name 'gvt_*' | wc -l)
+  [ $n = 0 ] || fail "$n per-PE files were written under $OUT"
+  # ---- 2. full-length sigma 2,000 at 2 nodes against F1
+  probe 2; rc=$?
+  [ $rc = 1 ] && fail "the 2-node check"
+  clean_tmp
+  [ "$(tr ' ' '\n' < $OUT/clean_tmp.txt | awk -F: '{s += $2} END {print s + 0}')" -gt 0 ] || fail "no per-PE files in /tmp: --chdir=/tmp did not reach Charades"
+  if [ $rc = 3 ]; then log "SMOKE: a 2-node run below 0.90 of F1; stopping the timing jobs"; cancel_deps; exit 0; fi
+  echo "smoke job $SLURM_JOB_ID passed $(date '+%F %T')" > $ST/SMOKE_PASS
+  log "SMOKE PASS"
+  exit 0
+fi
+
+# ======================================================================
+# timing jobs: 16, 32, 64
+[ -e $ST/SMOKE_PASS ] || { log "no $ST/SMOKE_PASS: the smoke job $SMOKE did not pass"; exit 1; }
+( cd $ST && md5sum -c --quiet md5.txt ) || { log "staged files differ from the smoke job's list"; exit 1; }
+log "staging of job $SMOKE: $(cat $ST/SMOKE_PASS); $(wc -l < $ST/md5.txt) files unchanged"
+preflight $NN 0 || { stop "preflight at $NN nodes"; finish 1; }
+probe $NN; rc=$?
+case $rc in
+  0) log "PROBE PASS" ;;
+  3) log "PROBE: below 0.90 of F1 or P64; stopping before the timing runs"; finish 0 ;;
+  *) stop "probe"; finish 1 ;;
+esac
+if [ $MODE = 16 ]; then
+  # node 0 idle while the four series run side by side (section 261)
+  stream 8 1 3 90 1 > $OUT/stream_n8.log 2>&1 &
+  stream 4 9 3 90 1 > $OUT/stream_n4.log 2>&1 &
+  stream 2 13 3 90 1 > $OUT/stream_n2.log 2>&1 &
+  stream 1 15 3 90 1 > $OUT/stream_n1.log 2>&1 &
+  wait
+  grep -h -E "PREFLIGHT|REP|STOP|stall" $OUT/stream_n[1248].log
+  log "1/2/4/8 DONE"
+  [ -e $OUT/STOP ] || stream 16 0 3 25 0 > $OUT/stream_n16.log 2>&1
+  grep -h -E "REP|STOP|stall" $OUT/stream_n16.log
+else
+  stream $NN 0 5 $([ $MODE = 64 ] && echo 30 || echo 25) 0 > $OUT/stream_n$NN.log 2>&1
+  grep -h -E "REP|STOP|stall" $OUT/stream_n$NN.log
+fi
+if [ -e $OUT/STOP ]; then finish 1; else finish 0; fi
