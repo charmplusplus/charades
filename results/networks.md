@@ -22,6 +22,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 303 | 2026-12-09 | design | Stage B part 1 on Anvil: each engine's process layout at 2 nodes |
 | 304 | 2026-12-09 | current | Stage B part 1 on Anvil, results: Devastator's best layout is 16 × 7 (2.5–5.6× its 2 × 63 rate) and Charade… |
 | 306 | 2026-12-09 | design | Stage B part 2 on Anvil: each engine's window grid at 2 nodes, Devastator also at 32 × 3, and ROSS under `m… |
+| 308 | 2026-12-09 | current | Stage C on Frontier, Cp1: σ 2,000 and uniform at 1–64 nodes, full length, 5 reps. Charades ÷ Devastator gro… |
+| 311 | 2026-12-10 | in progress | Stage B part 2 on Anvil, results |
 
 ## Current
 
