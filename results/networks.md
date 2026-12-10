@@ -1177,7 +1177,7 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
   - Whether they caused the stall is not known, but they are heavy metadata traffic on a shared file system.
   - From Cp2 on, `stageC.sh` runs Charades with `srun --chdir=/tmp`, so the files go to each node's own /tmp. Its inputs are all absolute paths. A last step removes them from every node.
   - Smoke test: job 6143684 (frontier[02181-02182], 19 s, 0.01 node-hours, `scripts/frontier/smoke_chdir.sh`). 2-node and 1-node runs committed the right counts at normal rates (103.33 and 57.47 M ev/s). No file reached Lustre, the 168 per-PE files were in the nodes' /tmp, and the cleanup emptied them.
-  - Ritvik approved both the change and deleting the files already written on 2026-12-10.
+  - Ritvik approved both the change and deleting the files already written on 2026-12-10. `find ... -name 'gvt_[0-9]*.out' -delete` removed all 890,680 from `Cpre16_6130840`, `Cpre_6131213` and `Cp1_6132314` in 6 min (11:45–11:51); the 20,703 other files (CSVs, logs, outputs) remain.
 
 **Rates** (M ev/s, the median over reps of each engine's best arm; higher is better). Charades runs its controller: on PPs 512 at 1 node, on padded local 1 from 2 nodes on uniform.
 
