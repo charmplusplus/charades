@@ -1144,6 +1144,90 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
 
 **If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened in the results section.
 
-### §308 · Stage C on Frontier, Cp1: σ 2,000 and uniform at 1–64 nodes (stub; 2026-12-09; batch job 6132314, 64 nodes)
+### §308 · Stage C on Frontier, Cp1: σ 2,000 and uniform at 1–64 nodes, full length, 5 reps. Charades ÷ Devastator grows on uniform (1.26 → 2.41) but stays flat on σ 2,000 (1.15–1.22); Charades ÷ ROSS is 14.8–17.4 on σ 2,000 and falls on uniform to 2.94 at 64 nodes; a Lustre stall cost about 18.5 node-hours, and Charades' per-PE files move off Lustre (2026-12-09; batch job 6132314, 64 nodes, frontier[00193,00196,00312,00315,00448,00453,00579,00589,00694,00696,00841-00842,00967-00968,01091,01094,01268,01393,01475,01657,01776,01907,02036,02159,02295,02415,02540,02671,02795,02919,03053,03309,03439,03569,03702,04033,04201,04328,04453,04557,04713,06398,06766,06969,07119,07237,07340,07532,07580,07713,07832,07959,08078,08216,08336,08466,08588,08718,08842,08971,09106,09231,09362,10135])
 
-> **Status: being written.**
+> **Status: current.** §297's Cp1, the first timing job. It verified the timing script; Cp2, Cd and Cd64 are queued. Early signs only until the final tables, which put Stampede3's values beside these.
+> - **Data:** `jobs/charades-data/frontier/6132314/`: the log, `results.txt`, `probes.txt` and `summary.txt` (`stageC_summary.py`). 1 h 43 min 29 s, 110.38 node-hours.
+> - **What ran:** `scripts/frontier/stageC.sh p1` at ed8fcf4, with §301's changes. Streams of 32, 16, 8, 4, 2 and 1 nodes side by side on nodes 1–63, then 64 nodes alone. σ 2,000 and uniform, every arm, 5 reps (ROSS 3), full end time.
+
+**Probes:**
+- 104.61 M ev/s on nodes 1–2 (stop below 96.4).
+- 2,937.85 M ev/s on all 64 nodes, 0.997 of Cpre's reference (stop below 2,652.7).
+
+**Correctness:**
+- 859 runs: Charades 560, Devastator 245, ROSS 54. 858 reported ok. The one stall was the Lustre stall below, not the run.
+- Every run reported the right process count.
+- Each workload and node count committed one count across all three engines, every arm and every rep. Each count is 4.000–4.001× Cpre's quarter-length count:
+
+| workload | 1 node | 2 nodes | 4 nodes | 8 nodes | 16 nodes | 32 nodes | 64 nodes |
+|---|---|---|---|---|---|---|---|
+| σ 2,000 | 220,284,136 | 440,561,386 | 881,171,148 | 1,762,414,146 | 3,524,810,923 | 7,049,646,890 | 14,099,202,974 |
+| uniform | 220,283,273 | 440,561,239 | 881,170,719 | 1,762,412,263 | 3,524,814,925 | 7,049,651,817 | 14,099,204,238 |
+
+- The 2-node counts equal stage A's gate (σ 2,000) and §295's (uniform). The 64-node σ 2,000 count equals the 64-node probe's.
+
+**The Lustre stall:**
+- From about 16:40 to 16:58, every stream stopped right after a run ended, before writing its result row to Lustre. All resumed within the same minute (16:57:53 and 16:58:43).
+- The runs they had just finished show normal walls (5–20 s) in their own records, and Slurm shows their steps ending on time. So the stall was in file I/O on the batch node, not in the runs or the network.
+- The 1-node Devastator run at uniform, W 500, rep 5 is recorded as a stall (rc 139, 928 s). Slurm shows its step completed in 6 s with exit 0. Its output after the banner never reached Lustre, and the cap's cancel ended its `srun`.
+  - Its cell's median is over the other 4 reps (46.1–46.2 M ev/s).
+- Cost: each stream lost 11–21 min in one rep. Phase 1 took 55 min 17 s, against about 38 without the stall (34 projected): about 17.4 min of all 64 nodes, 18.5 node-hours.
+- **What changed:** each Charades run wrote one ~100-byte statistics file per PE (`gvt_<pe>.out`) into its run directory: 572,656 files in this job, 890,680 across the three stage C jobs.
+  - Nothing reads them (the CSV takes every statistic from the run's log).
+  - Whether they caused the stall is not known, but they are heavy metadata traffic on a shared file system.
+  - From Cp2 on, `stageC.sh` runs Charades with `srun --chdir=/tmp`, so the files go to each node's own /tmp. Its inputs are all absolute paths. A last step removes them from every node.
+  - Smoke test: job 6143684 (frontier[02181-02182], 19 s, 0.01 node-hours, `scripts/frontier/smoke_chdir.sh`). 2-node and 1-node runs committed the right counts at normal rates (103.33 and 57.47 M ev/s). No file reached Lustre, the 168 per-PE files were in the nodes' /tmp, and the cleanup emptied them.
+  - Ritvik approved both the change and deleting the files already written on 2026-12-10.
+
+**Rates** (M ev/s, the median over reps of each engine's best arm; higher is better). Charades runs its controller: on PPs 512 at 1 node, on padded local 1 from 2 nodes on uniform.
+
+| | 1 node | 2 | 4 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|---|---|
+| σ 2,000, Charades | 59.5 | 111.9 | 222.1 | 440.0 | 858.8 | 1,662.7 | 3,112.8 |
+| σ 2,000, Devastator | 51.8 | 95.0 | 188.4 | 367.1 | 706.6 | 1,371.0 | 2,684.3 |
+| σ 2,000, ROSS | 25.0 | 7.6 | 14.6 | 27.1 | 51.4 | 95.3 | 180.3 |
+| σ 2,000, Charades ÷ Devastator | 1.15 | 1.18 | 1.18 | 1.20 | 1.22 | 1.21 | 1.16 |
+| σ 2,000, Charades ÷ ROSS | 2.38 | 14.8 | 15.2 | 16.2 | 16.7 | 17.4 | 17.3 |
+| σ 2,000, controller ÷ best fixed W | 0.97 | 0.96 | 0.98 | 0.96 | 0.98 | 1.04 | 0.99 |
+| uniform, Charades | 62.5 | 116.9 | 216.4 | 395.5 | 688.8 | 1,145.1 | 1,749.1 |
+| uniform, Devastator | 52.9 | 92.9 | 167.4 | 273.9 | 383.3 | 521.1 | 724.7 |
+| uniform, ROSS | 25.2 | 12.9 | 32.7 | 72.1 | 146.0 | 297.4 | 594.6 |
+| uniform, Charades ÷ Devastator | 1.18 | 1.26 | 1.29 | 1.44 | 1.80 | 2.20 | 2.41 |
+| uniform, Charades ÷ ROSS | 2.48 | 9.03 | 6.63 | 5.48 | 4.72 | 3.85 | 2.94 |
+| uniform, controller ÷ best fixed W | 0.97 | 0.95 | 0.97 | 0.96 | 0.98 | 1.00 | 0.98 |
+
+**Per-node rate, 1 to 64 nodes:** σ 2,000: Charades 0.82, Devastator 0.81, ROSS 0.11. Uniform: 0.44, 0.21, 0.37.
+
+**Reps agree.** Across all arms the median spread, (max − min) ÷ median, is 0.9%. For each engine's headline arm it is 0.1–3.4%, with two exceptions at 16 nodes on uniform where one rep ran slow and the median holds:
+- Devastator W 2,000: rep 3 at 244.7 M ev/s against 383.2–384.8 in the others;
+- ROSS: rep 3 at 136.1 against 146.0–146.2.
+
+**Other observations:**
+- **htram ÷ direct sends** (both at W 300):
+  - σ 2,000: 3.01–4.40;
+  - uniform on padded local 1: 2.22–4.86, falling with node count;
+  - uniform on plain PPs 512: 0.55 and 0.43 at 32 and 64 nodes.
+- **On uniform, the controller on plain aggregation is bimodal from 32 nodes.** On PPs 512 at 64 nodes, reps ran at 427.6 and 451.6 M ev/s (mean window about 350) or at 167.1–197.3 (mean window 2,738–3,190). WPs 512 swings the same way from 16 nodes. The padded local 1 controller, the headline, never did.
+- **Best fixed windows:**
+  - Charades: W 300 at 1–4 nodes, then W 400, until W 600 (the grid's top) takes over at 64 nodes on σ 2,000 and from 32 on uniform. Reported, not widened (§297).
+  - Devastator: W 1,000 at 1 node (and on uniform at 2 and 64 nodes), W 2,000 otherwise.
+- **ROSS at full length** keeps 0.15 of its one-node per-node rate at 2 nodes on σ 2,000, against 0.08 in Cpre's quarter-length runs: its slow early phase weighs less.
+
+**Against §297's predictions** (Cp1's cells only; the final tables decide):
+- 1 holds.
+- 2: holds on uniform (1.26 → 2.41, against a required rise of 0.15). Wrong on σ 2,000 (1.18 → 1.16).
+- 3 holds: at 64 nodes both are below Stampede3's (1.16 against 1.70; 2.41 against 3.00).
+- 4 holds: Charades leads Devastator in every cell, 1 node included.
+- 5 holds except one cell, the controller at 1.04 of the best fixed W on σ 2,000 at 32 nodes (ahead).
+- 6 holds on σ 2,000. On uniform it holds for padded local 1 and fails for plain PPs 512 from 32 nodes.
+- 7 holds (0.82 within 0.70–0.95; 0.44 within 0.35–0.65).
+- 8 holds, at its lower bound (0.15).
+- 9 holds on σ 2,000 (14.8–17.4) and at 1 node (2.38, 2.48). Wrong on uniform from 4 nodes (6.63 → 2.94): ROSS's per-node rate on uniform recovers with node count (0.26 at 2 nodes, 0.37 at 64).
+- 10: half. Stock ROSS conservative is ROSS's best 1-node arm on both workloads, but 1.32× ROSS-early's best (optimistic), not 5–15%.
+
+**Time:**
+- Phase 1: 55 min 17 s, including the stall.
+- Phase 2: 47 min 46 s. 64-node reps took 617–626 s with ROSS and 496–508 s without, against 51 min projected.
+- ROSS's full-length runs at 64 nodes: σ 2,000 optimistic 78 s (2.3× Cpre's quarter-length run, as §301 assumed), uniform 24 s. Well within their 600 s caps.
+
+**Queued:** Cp2 (6143727), Cd (6143728) and Cd64 (6143729, after Cd with `--dependency=afterok`), all with the `--chdir=/tmp` change.
