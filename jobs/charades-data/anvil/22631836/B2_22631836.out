@@ -1,0 +1,54 @@
+[21:55:14] job 22631836; nodes a[716,875]; cores here 128; out /anvil/scratch/x-rrao/pads27/B2_22631836
+[21:55:14] charades-r6 9f7480a Merge branch 'pp-pad': PP local 
+[21:55:14] modules: xalt/2.10.45 modtree/cpu gmp/6.2.1 mpfr/4.0.2 mpc/1.1.0 gcc/11.2.0 zlib/1.2.11 libfabric/1.12.0 openmpi/4.0.6 python/3.9.5 hwloc/1.11.13 numactl/2.0.14 
+[21:55:14] scripts: env.sh 108c9321; run_deva.sh 20039196; ctl_sweep.sh e808c58a; build_stageA.sh 7a568913; stageB2.sh 769b78a1; 
+[21:55:14] building Devastator layouts: 64:3
+OK   ibv phold-gauss p32w7 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p32w7
+OK   ibv dragonfly p32w7 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/dragonfly-p32w7
+# build_stampede3.sh 2026-12-09 21:55:15 on a716: conduits ibv; layouts 64:3
+OK   ibv phold-gauss p64w3 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p64w3
+OK   ibv dragonfly p64w3 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/dragonfly-p64w3
+[21:57:06] BUILD_STAGEA DONE
+[21:57:06] Devastator binaries present: 16:7 32:3
+pf_g_c r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok      24.45s
+engine=charades tag=pf_g_c_w400 status=ok procs=16 lps=30720 committed=29461881 M_ev_s=49.20 exec_s=0.60 wall_s=24.45 mean_w=400
+pf_g_cx r1_n2_gauss_100_1000_2000_off_b8_m8_w400                     ok      16.87s
+engine=charades tag=pf_g_cx_w400 status=ok procs=16 lps=30720 committed=29461881 M_ev_s=31.59 exec_s=0.93 wall_s=16.87 mean_w=400
+engine=deva tag=pf_g_d16 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=1.9 committed=27497435 executed=27715270 rolled_back=217835 run_s=0.134303 M_ev_s=204.74
+engine=deva tag=pf_g_d32 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=2.3 committed=23570573 executed=23735718 rolled_back=165145 run_s=0.126131 M_ev_s=186.87
+engine=ross tag=pf_g_r status=ok rc=0 committed=29461881 M_ev_s=19.22 efficiency=93.24 run_s=1.5330
+pf_u_c r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w400               ok      15.03s
+engine=charades tag=pf_u_c_w400 status=ok procs=16 lps=30720 committed=29461465 M_ev_s=45.96 exec_s=0.64 wall_s=15.03 mean_w=400
+pf_u_cx r1_n2_steady_100_1000_1.0_off_b8_m8_w400                     ok      25.64s
+engine=charades tag=pf_u_cx_w400 status=ok procs=16 lps=30720 committed=29461465 M_ev_s=27.54 exec_s=1.07 wall_s=25.64 mean_w=400
+engine=deva tag=pf_u_d16 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=1.9 committed=27498707 executed=27999181 rolled_back=500474 run_s=0.136737 M_ev_s=201.11
+engine=deva tag=pf_u_d32 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=2.3 committed=23571342 executed=24202362 rolled_back=631020 run_s=0.138162 M_ev_s=170.61
+engine=ross tag=pf_u_r status=ok rc=0 committed=29461465 M_ev_s=5.95 efficiency=92.90 run_s=4.9535
+pf_d_c r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w10000   ok      20.07s
+engine=charades tag=pf_d_c_w10000 status=ok procs=16 lps=30720 committed=225189680 M_ev_s=85.77 exec_s=2.63 wall_s=20.07 mean_w=10000
+pf_d_cx r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w10000      ok      24.09s
+engine=charades tag=pf_d_cx_w10000 status=ok procs=16 lps=30720 committed=225189680 M_ev_s=80.08 exec_s=2.81 wall_s=24.09 mean_w=10000
+engine=deva tag=pf_d_d16 bench=dragonfly nodes=2 procs=32 workers=7 window=20000 status=ok rc=0 wall=5.1 committed=225189680 executed=258228143 rolled_back=33038463 run_s=1.272057 M_ev_s=177.03
+engine=deva tag=pf_d_d32 bench=dragonfly nodes=2 procs=64 workers=3 window=20000 status=ok rc=0 wall=7.5 committed=225189680 executed=252639637 rolled_back=27449957 run_s=1.287637 M_ev_s=174.89
+engine=ross tag=pf_d_r status=ok rc=0 committed=225189680 M_ev_s=24.22 efficiency=62.59 run_s=9.2994
+[22:00:08] preflight pf_d_c_w10000: status=ok committed=225189680 (expect 225189680) procs=16
+[22:00:08] preflight pf_d_cx_w10000: status=ok committed=225189680 (expect 225189680) procs=16
+[22:00:08] preflight pf_d_d16: status=ok committed=225189680 (expect 225189680) procs=32
+[22:00:08] preflight pf_d_d32: status=ok committed=225189680 (expect 225189680) procs=64
+[22:00:08] preflight pf_d_r: status=ok committed=225189680 (expect 225189680) procs=
+[22:00:08] preflight pf_g_c_w400: status=ok committed=29461881 (expect 29461881) procs=16
+[22:00:08] preflight pf_g_cx_w400: status=ok committed=29461881 (expect 29461881) procs=16
+[22:00:08] preflight pf_g_d16: status=ok committed=27497435 (expect 27497435) procs=32
+[22:00:08] preflight pf_g_d32: status=ok committed=23570573 procs=64
+[22:00:08] preflight pf_g_r: status=ok committed=29461881 (expect 29461881) procs=
+[22:00:08] preflight pf_u_c_w400: status=ok committed=29461465 (expect 29461465) procs=16
+[22:00:08] preflight pf_u_cx_w400: status=ok committed=29461465 (expect 29461465) procs=16
+[22:00:08] preflight pf_u_d16: status=ok committed=27498707 (expect 27498707) procs=32
+[22:00:08] preflight pf_u_d32: status=ok committed=23571342 procs=64
+[22:00:08] preflight pf_u_r: status=ok committed=29461465 (expect 29461465) procs=
+MV2_CPU_BINDING_POLICY    : Bunch
+[22:00:08] PREFLIGHT PASS
+probe r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok      46.90s
+engine=charades tag=probe_w400 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=60.91 exec_s=15.50 wall_s=46.90 mean_w=400
+[22:00:56] PROBE 60.91 M ev/s, committed 944120483 (stop below 180.8 or on a count other than 944120483)
+[22:00:56] PROBE below 180.8: slow allocation, stopping

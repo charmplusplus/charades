@@ -1,0 +1,582 @@
+[16:05:20] job 3811180; nodes c455-042 c455-043; out /scratch/09863/rrao/charades-runs/dl305/j3811180
+[16:08:23] devastator source 2c32fda fix issue with gasnet reconfiguring and recompiling ; no file newer than the 2 x 23 binaries; build_stampede3.sh b77e73a5 2026-11-01 13:29:38
+[16:08:23] new layouts already built
+[16:08:24] staged 12 binaries in /scratch/09863/rrao/charades-runs/dl305/j3811180/bin/ofi-psm2 and run_phold.sh in /scratch/09863/rrao/charades-runs/dl305/j3811180
+pf_g2000_2x23: ok, rc 0, 1.26s incl. launch; committed events/s = 5.576831e+07
+label=pf_df_2x23 app=dragonfly layout=2x23 window=20000 status=ok rc=0 wall=1.9 committed=78105958 executed=88455055 rolled_back=10349097 run_s=1.183050 M_ev_s=66.02
+label=pf_tr_2x23 app=traffic layout=2x23 window=2000 status=ok rc=0 wall=1.7 committed=113097663 executed=114111938 rolled_back=1014275 run_s=0.959814 M_ev_s=117.83
+# affinity c455-042 task 0:  0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46
+# affinity c455-042 task 1:  1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47
+# affinity c455-043 task 2:  0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46
+# affinity c455-043 task 3:  1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47
+pf_g2000_4x11: ok, rc 0, 1.25s incl. launch; committed events/s = 6.390816e+07
+label=pf_df_4x11 app=dragonfly layout=4x11 window=20000 status=ok rc=0 wall=1.9 committed=78105958 executed=88286824 rolled_back=10180866 run_s=1.096373 M_ev_s=71.24
+label=pf_tr_4x11 app=traffic layout=4x11 window=2000 status=ok rc=0 wall=1.7 committed=108179784 executed=109277717 rolled_back=1097933 run_s=0.938464 M_ev_s=115.27
+# affinity c455-042 task 0:  0,2,4,6,8,10,12,14,16,18,20,22
+# affinity c455-042 task 1:  24,26,28,30,32,34,36,38,40,42,44,46
+# affinity c455-042 task 2:  1,3,5,7,9,11,13,15,17,19,21,23
+# affinity c455-042 task 3:  25,27,29,31,33,35,37,39,41,43,45,47
+# affinity c455-043 task 4:  0,2,4,6,8,10,12,14,16,18,20,22
+# affinity c455-043 task 5:  24,26,28,30,32,34,36,38,40,42,44,46
+# affinity c455-043 task 6:  1,3,5,7,9,11,13,15,17,19,21,23
+# affinity c455-043 task 7:  25,27,29,31,33,35,37,39,41,43,45,47
+pf_g2000_6x7: ok, rc 0, 1.25s incl. launch; committed events/s = 6.383443e+07
+label=pf_df_6x7 app=dragonfly layout=6x7 window=20000 status=ok rc=0 wall=1.9 committed=78105958 executed=86844026 rolled_back=8738068 run_s=1.090995 M_ev_s=71.59
+label=pf_tr_6x7 app=traffic layout=6x7 window=2000 status=ok rc=0 wall=1.7 committed=103259233 executed=104429332 rolled_back=1170099 run_s=0.955583 M_ev_s=108.06
+# affinity c455-042 task 0:  0,2,4,6,8,10,12,14
+# affinity c455-042 task 1:  16,18,20,22,24,26,28,30
+# affinity c455-042 task 2:  32,34,36,38,40,42,44,46
+# affinity c455-042 task 3:  1,3,5,7,9,11,13,15
+# affinity c455-042 task 4:  17,19,21,23,25,27,29,31
+# affinity c455-042 task 5:  33,35,37,39,41,43,45,47
+# affinity c455-043 task 6:  0,2,4,6,8,10,12,14
+# affinity c455-043 task 7:  16,18,20,22,24,26,28,30
+# affinity c455-043 task 8:  32,34,36,38,40,42,44,46
+# affinity c455-043 task 9:  1,3,5,7,9,11,13,15
+# affinity c455-043 task 10:  17,19,21,23,25,27,29,31
+# affinity c455-043 task 11:  33,35,37,39,41,43,45,47
+pf_g2000_8x5: ok, rc 0, 1.25s incl. launch; committed events/s = 6.316478e+07
+label=pf_df_8x5 app=dragonfly layout=8x5 window=20000 status=ok rc=0 wall=1.9 committed=78105958 executed=85761150 rolled_back=7655192 run_s=1.078626 M_ev_s=72.41
+label=pf_tr_8x5 app=traffic layout=8x5 window=2000 status=ok rc=0 wall=1.8 committed=98349700 executed=99364797 rolled_back=1015097 run_s=0.949422 M_ev_s=103.59
+# affinity c455-042 task 0:  0,2,4,6,8,10
+# affinity c455-042 task 1:  12,14,16,18,20,22
+# affinity c455-042 task 2:  24,26,28,30,32,34
+# affinity c455-042 task 3:  36,38,40,42,44,46
+# affinity c455-042 task 4:  1,3,5,7,9,11
+# affinity c455-042 task 5:  13,15,17,19,21,23
+# affinity c455-042 task 6:  25,27,29,31,33,35
+# affinity c455-042 task 7:  37,39,41,43,45,47
+# affinity c455-043 task 8:  0,2,4,6,8,10
+# affinity c455-043 task 9:  12,14,16,18,20,22
+# affinity c455-043 task 10:  24,26,28,30,32,34
+# affinity c455-043 task 11:  36,38,40,42,44,46
+# affinity c455-043 task 12:  1,3,5,7,9,11
+# affinity c455-043 task 13:  13,15,17,19,21,23
+# affinity c455-043 task 14:  25,27,29,31,33,35
+# affinity c455-043 task 15:  37,39,41,43,45,47
+[16:08:47] PREFLIGHT PASS
+probe: ok, rc 0, 7.97s incl. launch; committed events/s = 5.107688e+07
+[16:08:55] PROBE 51.08 M ev/s, committed 361891283 (stop below 45.1 or on a count other than 361891283)
+g100_2x23_w500_r1: ok, rc 0, 5.13s incl. launch; committed events/s = 8.426496e+07
+g100_2x23_w1000_r1: ok, rc 0, 5.16s incl. launch; committed events/s = 8.463914e+07
+g100_2x23_w2000_r1: ok, rc 0, 5.39s incl. launch; committed events/s = 7.803567e+07
+g100_4x11_w500_r1: ok, rc 0, 5.16s incl. launch; committed events/s = 7.924201e+07
+g100_4x11_w1000_r1: ok, rc 0, 5.36s incl. launch; committed events/s = 7.751037e+07
+g100_4x11_w2000_r1: ok, rc 0, 5.16s incl. launch; committed events/s = 7.947680e+07
+g100_6x7_w500_r1: ok, rc 0, 5.33s incl. launch; committed events/s = 7.500737e+07
+g100_6x7_w1000_r1: ok, rc 0, 5.31s incl. launch; committed events/s = 7.630514e+07
+g100_6x7_w2000_r1: ok, rc 0, 5.37s incl. launch; committed events/s = 7.331611e+07
+g100_8x5_w500_r1: ok, rc 0, 5.30s incl. launch; committed events/s = 7.229681e+07
+g100_8x5_w1000_r1: ok, rc 0, 5.55s incl. launch; committed events/s = 6.915046e+07
+g100_8x5_w2000_r1: ok, rc 0, 5.35s incl. launch; committed events/s = 7.214762e+07
+g500_2x23_w500_r1: ok, rc 0, 5.82s incl. launch; committed events/s = 7.140257e+07
+g500_2x23_w1000_r1: ok, rc 0, 5.81s incl. launch; committed events/s = 7.137151e+07
+g500_2x23_w2000_r1: ok, rc 0, 6.47s incl. launch; committed events/s = 6.376472e+07
+g500_4x11_w500_r1: ok, rc 0, 6.22s incl. launch; committed events/s = 6.413569e+07
+g500_4x11_w1000_r1: ok, rc 0, 6.01s incl. launch; committed events/s = 6.704803e+07
+g500_4x11_w2000_r1: ok, rc 0, 6.42s incl. launch; committed events/s = 6.152999e+07
+g500_6x7_w500_r1: ok, rc 0, 6.21s incl. launch; committed events/s = 6.273596e+07
+g500_6x7_w1000_r1: ok, rc 0, 5.82s incl. launch; committed events/s = 6.665355e+07
+g500_6x7_w2000_r1: ok, rc 0, 6.43s incl. launch; committed events/s = 6.033467e+07
+g500_8x5_w500_r1: ok, rc 0, 6.18s incl. launch; committed events/s = 6.036665e+07
+g500_8x5_w1000_r1: ok, rc 0, 5.78s incl. launch; committed events/s = 6.394995e+07
+g500_8x5_w2000_r1: ok, rc 0, 6.26s incl. launch; committed events/s = 5.797541e+07
+g1000_2x23_w500_r1: ok, rc 0, 6.85s incl. launch; committed events/s = 6.036655e+07
+g1000_2x23_w1000_r1: ok, rc 0, 6.43s incl. launch; committed events/s = 6.457357e+07
+g1000_2x23_w2000_r1: ok, rc 0, 7.33s incl. launch; committed events/s = 5.618631e+07
+g1000_4x11_w500_r1: ok, rc 0, 6.66s incl. launch; committed events/s = 5.952878e+07
+g1000_4x11_w1000_r1: ok, rc 0, 6.22s incl. launch; committed events/s = 6.474039e+07
+g1000_4x11_w2000_r1: ok, rc 0, 6.66s incl. launch; committed events/s = 6.009490e+07
+g1000_6x7_w500_r1: ok, rc 0, 6.82s incl. launch; committed events/s = 5.537751e+07
+g1000_6x7_w1000_r1: ok, rc 0, 6.24s incl. launch; committed events/s = 6.113383e+07
+g1000_6x7_w2000_r1: ok, rc 0, 6.66s incl. launch; committed events/s = 5.776505e+07
+g1000_8x5_w500_r1: ok, rc 0, 6.42s incl. launch; committed events/s = 5.838527e+07
+g1000_8x5_w1000_r1: ok, rc 0, 6.00s incl. launch; committed events/s = 6.291148e+07
+g1000_8x5_w2000_r1: ok, rc 0, 6.44s incl. launch; committed events/s = 5.725611e+07
+g2000_2x23_w500_r1: ok, rc 0, 8.39s incl. launch; committed events/s = 4.817562e+07
+g2000_2x23_w1000_r1: ok, rc 0, 7.98s incl. launch; committed events/s = 5.116552e+07
+g2000_2x23_w2000_r1: ok, rc 0, 9.53s incl. launch; committed events/s = 4.161483e+07
+g2000_4x11_w500_r1: ok, rc 0, 7.31s incl. launch; committed events/s = 5.319744e+07
+g2000_4x11_w1000_r1: ok, rc 0, 6.89s incl. launch; committed events/s = 5.667451e+07
+g2000_4x11_w2000_r1: ok, rc 0, 6.90s incl. launch; committed events/s = 5.791117e+07
+g2000_6x7_w500_r1: ok, rc 0, 6.85s incl. launch; committed events/s = 5.470439e+07
+g2000_6x7_w1000_r1: ok, rc 0, 6.25s incl. launch; committed events/s = 6.136473e+07
+g2000_6x7_w2000_r1: ok, rc 0, 6.87s incl. launch; committed events/s = 5.592869e+07
+g2000_8x5_w500_r1: ok, rc 0, 6.65s incl. launch; committed events/s = 5.414730e+07
+g2000_8x5_w1000_r1: ok, rc 0, 6.01s incl. launch; committed events/s = 6.056640e+07
+g2000_8x5_w2000_r1: ok, rc 0, 6.46s incl. launch; committed events/s = 5.662554e+07
+g4000_2x23_w500_r1: ok, rc 0, 9.92s incl. launch; committed events/s = 4.009991e+07
+g4000_2x23_w1000_r1: ok, rc 0, 10.56s incl. launch; committed events/s = 3.743077e+07
+g4000_2x23_w2000_r1: ok, rc 0, 21.11s incl. launch; committed events/s = 1.787250e+07
+g4000_4x11_w500_r1: ok, rc 0, 7.74s incl. launch; committed events/s = 5.016703e+07
+g4000_4x11_w1000_r1: ok, rc 0, 6.87s incl. launch; committed events/s = 5.789494e+07
+g4000_4x11_w2000_r1: ok, rc 0, 7.33s incl. launch; committed events/s = 5.324367e+07
+g4000_6x7_w500_r1: ok, rc 0, 7.52s incl. launch; committed events/s = 4.959784e+07
+g4000_6x7_w1000_r1: ok, rc 0, 6.44s incl. launch; committed events/s = 5.872965e+07
+g4000_6x7_w2000_r1: ok, rc 0, 6.65s incl. launch; committed events/s = 5.709439e+07
+g4000_8x5_w500_r1: ok, rc 0, 6.86s incl. launch; committed events/s = 5.289179e+07
+g4000_8x5_w1000_r1: ok, rc 0, 6.23s incl. launch; committed events/s = 5.893266e+07
+g4000_8x5_w2000_r1: ok, rc 0, 6.67s incl. launch; committed events/s = 5.500980e+07
+uni_2x23_w500_r1: ok, rc 0, 9.92s incl. launch; committed events/s = 3.974919e+07
+uni_2x23_w1000_r1: ok, rc 0, 11.05s incl. launch; committed events/s = 3.565389e+07
+uni_2x23_w2000_r1: ok, rc 0, 24.84s incl. launch; committed events/s = 1.503462e+07
+uni_4x11_w500_r1: ok, rc 0, 7.47s incl. launch; committed events/s = 5.234786e+07
+uni_4x11_w1000_r1: ok, rc 0, 6.86s incl. launch; committed events/s = 5.831857e+07
+uni_4x11_w2000_r1: ok, rc 0, 7.54s incl. launch; committed events/s = 5.187422e+07
+uni_6x7_w500_r1: ok, rc 0, 7.08s incl. launch; committed events/s = 5.430055e+07
+uni_6x7_w1000_r1: ok, rc 0, 6.43s incl. launch; committed events/s = 6.142852e+07
+uni_6x7_w2000_r1: ok, rc 0, 6.72s incl. launch; committed events/s = 5.630971e+07
+uni_8x5_w500_r1: ok, rc 0, 6.66s incl. launch; committed events/s = 5.480152e+07
+uni_8x5_w1000_r1: ok, rc 0, 6.03s incl. launch; committed events/s = 6.123574e+07
+uni_8x5_w2000_r1: ok, rc 0, 6.28s incl. launch; committed events/s = 5.773897e+07
+l10g500_2x23_w100_r1: ok, rc 0, 7.31s incl. launch; committed events/s = 7.061527e+07
+l10g500_2x23_w200_r1: ok, rc 0, 7.11s incl. launch; committed events/s = 7.298564e+07
+l10g500_2x23_w400_r1: ok, rc 0, 7.97s incl. launch; committed events/s = 6.376332e+07
+l10g500_4x11_w100_r1: ok, rc 0, 7.52s incl. launch; committed events/s = 6.405426e+07
+l10g500_4x11_w200_r1: ok, rc 0, 7.07s incl. launch; committed events/s = 6.886454e+07
+l10g500_4x11_w400_r1: ok, rc 0, 8.39s incl. launch; committed events/s = 5.763523e+07
+l10g500_6x7_w100_r1: ok, rc 0, 7.66s incl. launch; committed events/s = 6.157324e+07
+l10g500_6x7_w200_r1: ok, rc 0, 7.10s incl. launch; committed events/s = 6.639172e+07
+l10g500_6x7_w400_r1: ok, rc 0, 7.74s incl. launch; committed events/s = 6.033763e+07
+l10g500_8x5_w100_r1: ok, rc 0, 7.51s incl. launch; committed events/s = 6.076584e+07
+l10g500_8x5_w200_r1: ok, rc 0, 7.07s incl. launch; committed events/s = 6.470824e+07
+l10g500_8x5_w400_r1: ok, rc 0, 7.32s incl. launch; committed events/s = 6.101290e+07
+l10g2000_2x23_w100_r1: ok, rc 0, 10.56s incl. launch; committed events/s = 4.666530e+07
+l10g2000_2x23_w200_r1: ok, rc 0, 10.15s incl. launch; committed events/s = 4.818839e+07
+l10g2000_2x23_w400_r1: ok, rc 0, 13.93s incl. launch; committed events/s = 3.435333e+07
+l10g2000_4x11_w100_r1: ok, rc 0, 9.03s incl. launch; committed events/s = 5.238350e+07
+l10g2000_4x11_w200_r1: ok, rc 0, 8.17s incl. launch; committed events/s = 5.846048e+07
+l10g2000_4x11_w400_r1: ok, rc 0, 8.86s incl. launch; committed events/s = 5.440430e+07
+l10g2000_6x7_w100_r1: ok, rc 0, 8.78s incl. launch; committed events/s = 5.301307e+07
+l10g2000_6x7_w200_r1: ok, rc 0, 8.18s incl. launch; committed events/s = 5.917408e+07
+l10g2000_6x7_w400_r1: ok, rc 0, 8.20s incl. launch; committed events/s = 5.662583e+07
+l10g2000_8x5_w100_r1: ok, rc 0, 8.37s incl. launch; committed events/s = 5.249110e+07
+l10g2000_8x5_w200_r1: ok, rc 0, 7.69s incl. launch; committed events/s = 5.890210e+07
+l10g2000_8x5_w400_r1: ok, rc 0, 7.98s incl. launch; committed events/s = 5.560251e+07
+label=df_2x23_w10000_r1 app=dragonfly layout=2x23 window=10000 status=ok rc=0 wall=13.1 committed=763505232 executed=793216905 rolled_back=29711673 run_s=12.383739 M_ev_s=61.65
+label=df_2x23_w20000_r1 app=dragonfly layout=2x23 window=20000 status=ok rc=0 wall=12.8 committed=763505232 executed=868584662 rolled_back=105079430 run_s=12.033066 M_ev_s=63.45
+label=df_2x23_w40000_r1 app=dragonfly layout=2x23 window=40000 status=ok rc=0 wall=14.6 committed=763505232 executed=1166592304 rolled_back=403087072 run_s=13.810007 M_ev_s=55.29
+label=df_4x11_w10000_r1 app=dragonfly layout=4x11 window=10000 status=ok rc=0 wall=12.7 committed=763505232 executed=789915989 rolled_back=26410757 run_s=11.965739 M_ev_s=63.81
+label=df_4x11_w20000_r1 app=dragonfly layout=4x11 window=20000 status=ok rc=0 wall=11.9 committed=763505232 executed=871439711 rolled_back=107934479 run_s=11.190020 M_ev_s=68.23
+label=df_4x11_w40000_r1 app=dragonfly layout=4x11 window=40000 status=ok rc=0 wall=12.5 committed=763505232 executed=1067089777 rolled_back=303584545 run_s=11.774099 M_ev_s=64.85
+label=df_6x7_w10000_r1 app=dragonfly layout=6x7 window=10000 status=ok rc=0 wall=13.0 committed=763505232 executed=788947262 rolled_back=25442030 run_s=12.176467 M_ev_s=62.70
+label=df_6x7_w20000_r1 app=dragonfly layout=6x7 window=20000 status=ok rc=0 wall=11.9 committed=763505232 executed=856688102 rolled_back=93182870 run_s=11.093748 M_ev_s=68.82
+label=df_6x7_w40000_r1 app=dragonfly layout=6x7 window=40000 status=ok rc=0 wall=11.9 committed=763505232 executed=994721003 rolled_back=231215771 run_s=11.079221 M_ev_s=68.91
+label=df_8x5_w10000_r1 app=dragonfly layout=8x5 window=10000 status=ok rc=0 wall=13.0 committed=763505232 executed=787772260 rolled_back=24267028 run_s=12.069237 M_ev_s=63.26
+label=df_8x5_w20000_r1 app=dragonfly layout=8x5 window=20000 status=ok rc=0 wall=11.8 committed=763505232 executed=844755821 rolled_back=81250589 run_s=10.947613 M_ev_s=69.74
+label=df_8x5_w40000_r1 app=dragonfly layout=8x5 window=40000 status=ok rc=0 wall=11.6 committed=763505232 executed=956989182 rolled_back=193483950 run_s=10.790661 M_ev_s=70.76
+label=tr_2x23_w1000_r1 app=traffic layout=2x23 window=1000 status=ok rc=0 wall=10.5 committed=1131048282 executed=1133148864 rolled_back=2100582 run_s=9.794121 M_ev_s=115.48
+label=tr_2x23_w2000_r1 app=traffic layout=2x23 window=2000 status=ok rc=0 wall=10.5 committed=1131048282 executed=1139169227 rolled_back=8120945 run_s=9.768297 M_ev_s=115.79
+label=tr_2x23_w4000_r1 app=traffic layout=2x23 window=4000 status=ok rc=0 wall=11.1 committed=1131048282 executed=1152105597 rolled_back=21057315 run_s=10.398616 M_ev_s=108.77
+label=tr_4x11_w1000_r1 app=traffic layout=4x11 window=1000 status=ok rc=0 wall=10.5 committed=1081866576 executed=1084129112 rolled_back=2262536 run_s=9.801929 M_ev_s=110.37
+label=tr_4x11_w2000_r1 app=traffic layout=4x11 window=2000 status=ok rc=0 wall=10.4 committed=1081866576 executed=1091427654 rolled_back=9561078 run_s=9.674202 M_ev_s=111.83
+label=tr_4x11_w4000_r1 app=traffic layout=4x11 window=4000 status=ok rc=0 wall=10.8 committed=1081866576 executed=1103059390 rolled_back=21192814 run_s=10.091078 M_ev_s=107.21
+label=tr_6x7_w1000_r1 app=traffic layout=6x7 window=1000 status=ok rc=0 wall=10.7 committed=1032676641 executed=1035063271 rolled_back=2386630 run_s=9.863897 M_ev_s=104.69
+label=tr_6x7_w2000_r1 app=traffic layout=6x7 window=2000 status=ok rc=0 wall=10.6 committed=1032676641 executed=1042115629 rolled_back=9438988 run_s=9.815981 M_ev_s=105.20
+label=tr_6x7_w4000_r1 app=traffic layout=6x7 window=4000 status=ok rc=0 wall=11.0 committed=1032676641 executed=1054222844 rolled_back=21546203 run_s=10.242016 M_ev_s=100.83
+label=tr_8x5_w1000_r1 app=traffic layout=8x5 window=1000 status=ok rc=0 wall=14.1 committed=983521442 executed=985856800 rolled_back=2335358 run_s=9.986655 M_ev_s=98.48
+label=tr_8x5_w2000_r1 app=traffic layout=8x5 window=2000 status=ok rc=0 wall=10.6 committed=983521442 executed=992350143 rolled_back=8828701 run_s=9.779987 M_ev_s=100.56
+label=tr_8x5_w4000_r1 app=traffic layout=8x5 window=4000 status=ok rc=0 wall=11.0 committed=983521442 executed=1003156089 rolled_back=19634647 run_s=10.193137 M_ev_s=96.49
+[16:25:37] REP 1 DONE
+label=tr_8x5_w4000_r2 app=traffic layout=8x5 window=4000 status=ok rc=0 wall=11.0 committed=983521442 executed=1003619074 rolled_back=20097632 run_s=10.192020 M_ev_s=96.50
+label=tr_8x5_w2000_r2 app=traffic layout=8x5 window=2000 status=ok rc=0 wall=10.6 committed=983521442 executed=992657989 rolled_back=9136547 run_s=9.807309 M_ev_s=100.28
+label=tr_8x5_w1000_r2 app=traffic layout=8x5 window=1000 status=ok rc=0 wall=10.9 committed=983521442 executed=985624430 rolled_back=2102988 run_s=10.031884 M_ev_s=98.04
+label=tr_6x7_w4000_r2 app=traffic layout=6x7 window=4000 status=ok rc=0 wall=11.2 committed=1032676641 executed=1053934704 rolled_back=21258063 run_s=10.431146 M_ev_s=99.00
+label=tr_6x7_w2000_r2 app=traffic layout=6x7 window=2000 status=ok rc=0 wall=10.7 committed=1032676641 executed=1041399947 rolled_back=8723306 run_s=9.872165 M_ev_s=104.60
+label=tr_6x7_w1000_r2 app=traffic layout=6x7 window=1000 status=ok rc=0 wall=10.7 committed=1032676641 executed=1035047172 rolled_back=2370531 run_s=9.884061 M_ev_s=104.48
+label=tr_4x11_w4000_r2 app=traffic layout=4x11 window=4000 status=ok rc=0 wall=10.9 committed=1081866576 executed=1102835255 rolled_back=20968679 run_s=10.172686 M_ev_s=106.35
+label=tr_4x11_w2000_r2 app=traffic layout=4x11 window=2000 status=ok rc=0 wall=10.5 committed=1081866576 executed=1089149787 rolled_back=7283211 run_s=9.745126 M_ev_s=111.02
+label=tr_4x11_w1000_r2 app=traffic layout=4x11 window=1000 status=ok rc=0 wall=10.4 committed=1081866576 executed=1084088660 rolled_back=2222084 run_s=9.683552 M_ev_s=111.72
+label=tr_2x23_w4000_r2 app=traffic layout=2x23 window=4000 status=ok rc=0 wall=11.1 committed=1131048282 executed=1151740800 rolled_back=20692518 run_s=10.359544 M_ev_s=109.18
+label=tr_2x23_w2000_r2 app=traffic layout=2x23 window=2000 status=ok rc=0 wall=10.5 committed=1131048282 executed=1139160543 rolled_back=8112261 run_s=9.750174 M_ev_s=116.00
+label=tr_2x23_w1000_r2 app=traffic layout=2x23 window=1000 status=ok rc=0 wall=10.4 committed=1131048282 executed=1133248844 rolled_back=2200562 run_s=9.713178 M_ev_s=116.44
+label=df_8x5_w40000_r2 app=dragonfly layout=8x5 window=40000 status=ok rc=0 wall=11.6 committed=763505232 executed=957439712 rolled_back=193934480 run_s=10.793382 M_ev_s=70.74
+label=df_8x5_w20000_r2 app=dragonfly layout=8x5 window=20000 status=ok rc=0 wall=11.9 committed=763505232 executed=845080347 rolled_back=81575115 run_s=11.026788 M_ev_s=69.24
+label=df_8x5_w10000_r2 app=dragonfly layout=8x5 window=10000 status=ok rc=0 wall=12.9 committed=763505232 executed=787499841 rolled_back=23994609 run_s=12.092047 M_ev_s=63.14
+label=df_6x7_w40000_r2 app=dragonfly layout=6x7 window=40000 status=ok rc=0 wall=11.9 committed=763505232 executed=994619093 rolled_back=231113861 run_s=11.045100 M_ev_s=69.13
+label=df_6x7_w20000_r2 app=dragonfly layout=6x7 window=20000 status=ok rc=0 wall=11.9 committed=763505232 executed=856428457 rolled_back=92923225 run_s=11.105282 M_ev_s=68.75
+label=df_6x7_w10000_r2 app=dragonfly layout=6x7 window=10000 status=ok rc=0 wall=12.9 committed=763505232 executed=789541983 rolled_back=26036751 run_s=12.144708 M_ev_s=62.87
+label=df_4x11_w40000_r2 app=dragonfly layout=4x11 window=40000 status=ok rc=0 wall=12.4 committed=763505232 executed=1068699857 rolled_back=305194625 run_s=11.695247 M_ev_s=65.28
+label=df_4x11_w20000_r2 app=dragonfly layout=4x11 window=20000 status=ok rc=0 wall=12.0 committed=763505232 executed=869149751 rolled_back=105644519 run_s=11.226343 M_ev_s=68.01
+label=df_4x11_w10000_r2 app=dragonfly layout=4x11 window=10000 status=ok rc=0 wall=12.7 committed=763505232 executed=790110685 rolled_back=26605453 run_s=11.978982 M_ev_s=63.74
+label=df_2x23_w40000_r2 app=dragonfly layout=2x23 window=40000 status=ok rc=0 wall=14.7 committed=763505232 executed=1163917107 rolled_back=400411875 run_s=13.975200 M_ev_s=54.63
+label=df_2x23_w20000_r2 app=dragonfly layout=2x23 window=20000 status=ok rc=0 wall=12.9 committed=763505232 executed=870882392 rolled_back=107377160 run_s=12.136026 M_ev_s=62.91
+label=df_2x23_w10000_r2 app=dragonfly layout=2x23 window=10000 status=ok rc=0 wall=13.2 committed=763505232 executed=792886048 rolled_back=29380816 run_s=12.451625 M_ev_s=61.32
+l10g2000_8x5_w400_r2: ok, rc 0, 8.20s incl. launch; committed events/s = 5.423872e+07
+l10g2000_8x5_w200_r2: ok, rc 0, 7.69s incl. launch; committed events/s = 5.901327e+07
+l10g2000_8x5_w100_r2: ok, rc 0, 8.37s incl. launch; committed events/s = 5.257211e+07
+l10g2000_6x7_w400_r2: ok, rc 0, 8.37s incl. launch; committed events/s = 5.573745e+07
+l10g2000_6x7_w200_r2: ok, rc 0, 7.76s incl. launch; committed events/s = 5.945087e+07
+l10g2000_6x7_w100_r2: ok, rc 0, 8.77s incl. launch; committed events/s = 5.321899e+07
+l10g2000_4x11_w400_r2: ok, rc 0, 9.28s incl. launch; committed events/s = 5.200581e+07
+l10g2000_4x11_w200_r2: ok, rc 0, 8.18s incl. launch; committed events/s = 5.946016e+07
+l10g2000_4x11_w100_r2: ok, rc 0, 9.02s incl. launch; committed events/s = 5.293063e+07
+l10g2000_2x23_w400_r2: ok, rc 0, 13.87s incl. launch; committed events/s = 3.492144e+07
+l10g2000_2x23_w200_r2: ok, rc 0, 10.15s incl. launch; committed events/s = 4.827805e+07
+l10g2000_2x23_w100_r2: ok, rc 0, 10.35s incl. launch; committed events/s = 4.706752e+07
+l10g500_8x5_w400_r2: ok, rc 0, 7.50s incl. launch; committed events/s = 5.972393e+07
+l10g500_8x5_w200_r2: ok, rc 0, 7.08s incl. launch; committed events/s = 6.471582e+07
+l10g500_8x5_w100_r2: ok, rc 0, 7.26s incl. launch; committed events/s = 6.113854e+07
+l10g500_6x7_w400_r2: ok, rc 0, 7.75s incl. launch; committed events/s = 6.125674e+07
+l10g500_6x7_w200_r2: ok, rc 0, 7.06s incl. launch; committed events/s = 6.613402e+07
+l10g500_6x7_w100_r2: ok, rc 0, 7.53s incl. launch; committed events/s = 6.163950e+07
+l10g500_4x11_w400_r2: ok, rc 0, 7.99s incl. launch; committed events/s = 6.118693e+07
+l10g500_4x11_w200_r2: ok, rc 0, 7.07s incl. launch; committed events/s = 6.969959e+07
+l10g500_4x11_w100_r2: ok, rc 0, 7.51s incl. launch; committed events/s = 6.509443e+07
+l10g500_2x23_w400_r2: ok, rc 0, 7.97s incl. launch; committed events/s = 6.289083e+07
+l10g500_2x23_w200_r2: ok, rc 0, 7.11s incl. launch; committed events/s = 7.310495e+07
+l10g500_2x23_w100_r2: ok, rc 0, 7.32s incl. launch; committed events/s = 7.009393e+07
+uni_8x5_w2000_r2: ok, rc 0, 6.25s incl. launch; committed events/s = 5.830167e+07
+uni_8x5_w1000_r2: ok, rc 0, 6.02s incl. launch; committed events/s = 6.163205e+07
+uni_8x5_w500_r2: ok, rc 0, 6.64s incl. launch; committed events/s = 5.517474e+07
+uni_6x7_w2000_r2: ok, rc 0, 6.68s incl. launch; committed events/s = 5.678931e+07
+uni_6x7_w1000_r2: ok, rc 0, 6.22s incl. launch; committed events/s = 6.142722e+07
+uni_6x7_w500_r2: ok, rc 0, 7.09s incl. launch; committed events/s = 5.304614e+07
+uni_4x11_w2000_r2: ok, rc 0, 7.55s incl. launch; committed events/s = 5.124230e+07
+uni_4x11_w1000_r2: ok, rc 0, 6.68s incl. launch; committed events/s = 5.859723e+07
+uni_4x11_w500_r2: ok, rc 0, 7.30s incl. launch; committed events/s = 5.283944e+07
+uni_2x23_w2000_r2: ok, rc 0, 25.23s incl. launch; committed events/s = 1.481547e+07
+uni_2x23_w1000_r2: ok, rc 0, 11.01s incl. launch; committed events/s = 3.559370e+07
+uni_2x23_w500_r2: ok, rc 0, 10.15s incl. launch; committed events/s = 3.915734e+07
+g4000_8x5_w2000_r2: ok, rc 0, 6.67s incl. launch; committed events/s = 5.538608e+07
+g4000_8x5_w1000_r2: ok, rc 0, 6.21s incl. launch; committed events/s = 5.864958e+07
+g4000_8x5_w500_r2: ok, rc 0, 6.85s incl. launch; committed events/s = 5.288692e+07
+g4000_6x7_w2000_r2: ok, rc 0, 6.87s incl. launch; committed events/s = 5.670782e+07
+g4000_6x7_w1000_r2: ok, rc 0, 6.41s incl. launch; committed events/s = 5.964593e+07
+g4000_6x7_w500_r2: ok, rc 0, 7.10s incl. launch; committed events/s = 5.282269e+07
+g4000_4x11_w2000_r2: ok, rc 0, 6.95s incl. launch; committed events/s = 5.579393e+07
+g4000_4x11_w1000_r2: ok, rc 0, 6.91s incl. launch; committed events/s = 5.641051e+07
+g4000_4x11_w500_r2: ok, rc 0, 7.51s incl. launch; committed events/s = 5.161064e+07
+g4000_2x23_w2000_r2: ok, rc 0, 22.39s incl. launch; committed events/s = 1.683236e+07
+g4000_2x23_w1000_r2: ok, rc 0, 10.12s incl. launch; committed events/s = 3.877658e+07
+g4000_2x23_w500_r2: ok, rc 0, 9.67s incl. launch; committed events/s = 4.044383e+07
+g2000_8x5_w2000_r2: ok, rc 0, 6.43s incl. launch; committed events/s = 5.697255e+07
+g2000_8x5_w1000_r2: ok, rc 0, 6.01s incl. launch; committed events/s = 6.087290e+07
+g2000_8x5_w500_r2: ok, rc 0, 6.63s incl. launch; committed events/s = 5.449651e+07
+g2000_6x7_w2000_r2: ok, rc 0, 6.46s incl. launch; committed events/s = 5.912279e+07
+g2000_6x7_w1000_r2: ok, rc 0, 6.21s incl. launch; committed events/s = 6.180822e+07
+g2000_6x7_w500_r2: ok, rc 0, 6.86s incl. launch; committed events/s = 5.503278e+07
+g2000_4x11_w2000_r2: ok, rc 0, 6.70s incl. launch; committed events/s = 5.852351e+07
+g2000_4x11_w1000_r2: ok, rc 0, 6.66s incl. launch; committed events/s = 6.022695e+07
+g2000_4x11_w500_r2: ok, rc 0, 7.10s incl. launch; committed events/s = 5.469927e+07
+g2000_2x23_w2000_r2: ok, rc 0, 9.52s incl. launch; committed events/s = 4.165849e+07
+g2000_2x23_w1000_r2: ok, rc 0, 7.97s incl. launch; committed events/s = 5.124000e+07
+g2000_2x23_w500_r2: ok, rc 0, 8.18s incl. launch; committed events/s = 4.900209e+07
+g1000_8x5_w2000_r2: ok, rc 0, 6.22s incl. launch; committed events/s = 5.975089e+07
+g1000_8x5_w1000_r2: ok, rc 0, 5.79s incl. launch; committed events/s = 6.354253e+07
+g1000_8x5_w500_r2: ok, rc 0, 6.38s incl. launch; committed events/s = 5.824123e+07
+g1000_6x7_w2000_r2: ok, rc 0, 6.24s incl. launch; committed events/s = 6.058987e+07
+g1000_6x7_w1000_r2: ok, rc 0, 6.02s incl. launch; committed events/s = 6.308959e+07
+g1000_6x7_w500_r2: ok, rc 0, 6.62s incl. launch; committed events/s = 5.823903e+07
+g1000_4x11_w2000_r2: ok, rc 0, 7.10s incl. launch; committed events/s = 5.516295e+07
+g1000_4x11_w1000_r2: ok, rc 0, 6.22s incl. launch; committed events/s = 6.450467e+07
+g1000_4x11_w500_r2: ok, rc 0, 6.66s incl. launch; committed events/s = 5.924007e+07
+g1000_2x23_w2000_r2: ok, rc 0, 7.14s incl. launch; committed events/s = 5.691271e+07
+g1000_2x23_w1000_r2: ok, rc 0, 6.45s incl. launch; committed events/s = 6.448821e+07
+g1000_2x23_w500_r2: ok, rc 0, 6.84s incl. launch; committed events/s = 5.982629e+07
+g500_8x5_w2000_r2: ok, rc 0, 6.24s incl. launch; committed events/s = 6.015492e+07
+g500_8x5_w1000_r2: ok, rc 0, 5.76s incl. launch; committed events/s = 6.571085e+07
+g500_8x5_w500_r2: ok, rc 0, 5.95s incl. launch; committed events/s = 6.249264e+07
+g500_6x7_w2000_r2: ok, rc 0, 6.45s incl. launch; committed events/s = 5.899566e+07
+g500_6x7_w1000_r2: ok, rc 0, 5.81s incl. launch; committed events/s = 6.635467e+07
+g500_6x7_w500_r2: ok, rc 0, 6.20s incl. launch; committed events/s = 6.279794e+07
+g500_4x11_w2000_r2: ok, rc 0, 6.49s incl. launch; committed events/s = 6.084295e+07
+g500_4x11_w1000_r2: ok, rc 0, 5.80s incl. launch; committed events/s = 6.977010e+07
+g500_4x11_w500_r2: ok, rc 0, 6.03s incl. launch; committed events/s = 6.670616e+07
+g500_2x23_w2000_r2: ok, rc 0, 6.26s incl. launch; committed events/s = 6.552202e+07
+g500_2x23_w1000_r2: ok, rc 0, 5.58s incl. launch; committed events/s = 7.458409e+07
+g500_2x23_w500_r2: ok, rc 0, 5.79s incl. launch; committed events/s = 7.169308e+07
+g100_8x5_w2000_r2: ok, rc 0, 5.33s incl. launch; committed events/s = 7.145101e+07
+g100_8x5_w1000_r2: ok, rc 0, 5.32s incl. launch; committed events/s = 7.269168e+07
+g100_8x5_w500_r2: ok, rc 0, 5.27s incl. launch; committed events/s = 7.218155e+07
+g100_6x7_w2000_r2: ok, rc 0, 5.36s incl. launch; committed events/s = 7.452447e+07
+g100_6x7_w1000_r2: ok, rc 0, 5.33s incl. launch; committed events/s = 7.597347e+07
+g100_6x7_w500_r2: ok, rc 0, 5.35s incl. launch; committed events/s = 7.544701e+07
+g100_4x11_w2000_r2: ok, rc 0, 5.16s incl. launch; committed events/s = 7.878549e+07
+g100_4x11_w1000_r2: ok, rc 0, 5.12s incl. launch; committed events/s = 8.099421e+07
+g100_4x11_w500_r2: ok, rc 0, 5.16s incl. launch; committed events/s = 7.917633e+07
+g100_2x23_w2000_r2: ok, rc 0, 5.36s incl. launch; committed events/s = 7.940348e+07
+g100_2x23_w1000_r2: ok, rc 0, 5.14s incl. launch; committed events/s = 8.399738e+07
+g100_2x23_w500_r2: ok, rc 0, 5.14s incl. launch; committed events/s = 8.358979e+07
+[16:42:11] REP 2 DONE
+g100_2x23_w500_r3: ok, rc 0, 5.14s incl. launch; committed events/s = 8.339808e+07
+g100_2x23_w1000_r3: ok, rc 0, 5.39s incl. launch; committed events/s = 8.067702e+07
+g100_2x23_w2000_r3: ok, rc 0, 5.17s incl. launch; committed events/s = 8.195593e+07
+g100_4x11_w500_r3: ok, rc 0, 5.16s incl. launch; committed events/s = 7.966933e+07
+g100_4x11_w1000_r3: ok, rc 0, 5.14s incl. launch; committed events/s = 8.072363e+07
+g100_4x11_w2000_r3: ok, rc 0, 5.34s incl. launch; committed events/s = 7.902069e+07
+g100_6x7_w500_r3: ok, rc 0, 5.34s incl. launch; committed events/s = 7.488070e+07
+g100_6x7_w1000_r3: ok, rc 0, 5.34s incl. launch; committed events/s = 7.576132e+07
+g100_6x7_w2000_r3: ok, rc 0, 5.36s incl. launch; committed events/s = 7.388731e+07
+g100_8x5_w500_r3: ok, rc 0, 5.34s incl. launch; committed events/s = 7.189617e+07
+g100_8x5_w1000_r3: ok, rc 0, 5.33s incl. launch; committed events/s = 7.248755e+07
+g100_8x5_w2000_r3: ok, rc 0, 5.35s incl. launch; committed events/s = 7.146117e+07
+g500_2x23_w500_r3: ok, rc 0, 6.01s incl. launch; committed events/s = 6.877535e+07
+g500_2x23_w1000_r3: ok, rc 0, 5.60s incl. launch; committed events/s = 7.398296e+07
+g500_2x23_w2000_r3: ok, rc 0, 6.46s incl. launch; committed events/s = 6.296939e+07
+g500_4x11_w500_r3: ok, rc 0, 5.98s incl. launch; committed events/s = 6.644343e+07
+g500_4x11_w1000_r3: ok, rc 0, 5.79s incl. launch; committed events/s = 7.002999e+07
+g500_4x11_w2000_r3: ok, rc 0, 6.28s incl. launch; committed events/s = 6.280361e+07
+g500_6x7_w500_r3: ok, rc 0, 6.22s incl. launch; committed events/s = 6.277709e+07
+g500_6x7_w1000_r3: ok, rc 0, 6.01s incl. launch; committed events/s = 6.469359e+07
+g500_6x7_w2000_r3: ok, rc 0, 6.25s incl. launch; committed events/s = 6.127699e+07
+g500_8x5_w500_r3: ok, rc 0, 5.99s incl. launch; committed events/s = 6.248652e+07
+g500_8x5_w1000_r3: ok, rc 0, 5.80s incl. launch; committed events/s = 6.325485e+07
+g500_8x5_w2000_r3: ok, rc 0, 6.00s incl. launch; committed events/s = 6.257620e+07
+g1000_2x23_w500_r3: ok, rc 0, 6.85s incl. launch; committed events/s = 6.028255e+07
+g1000_2x23_w1000_r3: ok, rc 0, 6.46s incl. launch; committed events/s = 6.445629e+07
+g1000_2x23_w2000_r3: ok, rc 0, 6.92s incl. launch; committed events/s = 5.892473e+07
+g1000_4x11_w500_r3: ok, rc 0, 6.64s incl. launch; committed events/s = 5.932145e+07
+g1000_4x11_w1000_r3: ok, rc 0, 6.44s incl. launch; committed events/s = 6.253482e+07
+g1000_4x11_w2000_r3: ok, rc 0, 6.67s incl. launch; committed events/s = 5.994373e+07
+g1000_6x7_w500_r3: ok, rc 0, 6.65s incl. launch; committed events/s = 5.714261e+07
+g1000_6x7_w1000_r3: ok, rc 0, 6.24s incl. launch; committed events/s = 6.185460e+07
+g1000_6x7_w2000_r3: ok, rc 0, 6.23s incl. launch; committed events/s = 6.092598e+07
+g1000_8x5_w500_r3: ok, rc 0, 6.40s incl. launch; committed events/s = 5.827239e+07
+g1000_8x5_w1000_r3: ok, rc 0, 5.98s incl. launch; committed events/s = 6.324206e+07
+g1000_8x5_w2000_r3: ok, rc 0, 6.05s incl. launch; committed events/s = 6.044684e+07
+g2000_2x23_w500_r3: ok, rc 0, 8.20s incl. launch; committed events/s = 4.885595e+07
+g2000_2x23_w1000_r3: ok, rc 0, 7.96s incl. launch; committed events/s = 5.061811e+07
+g2000_2x23_w2000_r3: ok, rc 0, 9.30s incl. launch; committed events/s = 4.252345e+07
+g2000_4x11_w500_r3: ok, rc 0, 7.29s incl. launch; committed events/s = 5.414416e+07
+g2000_4x11_w1000_r3: ok, rc 0, 6.46s incl. launch; committed events/s = 6.087491e+07
+g2000_4x11_w2000_r3: ok, rc 0, 6.89s incl. launch; committed events/s = 5.788539e+07
+g2000_6x7_w500_r3: ok, rc 0, 6.87s incl. launch; committed events/s = 5.494340e+07
+g2000_6x7_w1000_r3: ok, rc 0, 6.24s incl. launch; committed events/s = 6.135627e+07
+g2000_6x7_w2000_r3: ok, rc 0, 6.44s incl. launch; committed events/s = 5.870393e+07
+g2000_8x5_w500_r3: ok, rc 0, 6.64s incl. launch; committed events/s = 5.447851e+07
+g2000_8x5_w1000_r3: ok, rc 0, 6.21s incl. launch; committed events/s = 6.014597e+07
+g2000_8x5_w2000_r3: ok, rc 0, 6.46s incl. launch; committed events/s = 5.760055e+07
+g4000_2x23_w500_r3: ok, rc 0, 9.87s incl. launch; committed events/s = 4.013003e+07
+g4000_2x23_w1000_r3: ok, rc 0, 10.15s incl. launch; committed events/s = 3.896100e+07
+g4000_2x23_w2000_r3: ok, rc 0, 21.49s incl. launch; committed events/s = 1.740746e+07
+g4000_4x11_w500_r3: ok, rc 0, 7.53s incl. launch; committed events/s = 5.092971e+07
+g4000_4x11_w1000_r3: ok, rc 0, 6.88s incl. launch; committed events/s = 5.848522e+07
+g4000_4x11_w2000_r3: ok, rc 0, 7.11s incl. launch; committed events/s = 5.523428e+07
+g4000_6x7_w500_r3: ok, rc 0, 7.27s incl. launch; committed events/s = 5.180910e+07
+g4000_6x7_w1000_r3: ok, rc 0, 6.46s incl. launch; committed events/s = 5.962558e+07
+g4000_6x7_w2000_r3: ok, rc 0, 6.68s incl. launch; committed events/s = 5.741704e+07
+g4000_8x5_w500_r3: ok, rc 0, 6.85s incl. launch; committed events/s = 5.300792e+07
+g4000_8x5_w1000_r3: ok, rc 0, 6.21s incl. launch; committed events/s = 5.936223e+07
+g4000_8x5_w2000_r3: ok, rc 0, 6.65s incl. launch; committed events/s = 5.516443e+07
+uni_2x23_w500_r3: ok, rc 0, 9.91s incl. launch; committed events/s = 3.955581e+07
+uni_2x23_w1000_r3: ok, rc 0, 10.81s incl. launch; committed events/s = 3.619451e+07
+uni_2x23_w2000_r3: ok, rc 0, 25.03s incl. launch; committed events/s = 1.502639e+07
+uni_4x11_w500_r3: ok, rc 0, 7.49s incl. launch; committed events/s = 5.254854e+07
+uni_4x11_w1000_r3: ok, rc 0, 6.89s incl. launch; committed events/s = 5.808103e+07
+uni_4x11_w2000_r3: ok, rc 0, 7.78s incl. launch; committed events/s = 5.029476e+07
+uni_6x7_w500_r3: ok, rc 0, 6.88s incl. launch; committed events/s = 5.447663e+07
+uni_6x7_w1000_r3: ok, rc 0, 6.23s incl. launch; committed events/s = 6.149966e+07
+uni_6x7_w2000_r3: ok, rc 0, 6.89s incl. launch; committed events/s = 5.526309e+07
+uni_8x5_w500_r3: ok, rc 0, 6.63s incl. launch; committed events/s = 5.505267e+07
+uni_8x5_w1000_r3: ok, rc 0, 6.02s incl. launch; committed events/s = 6.174730e+07
+uni_8x5_w2000_r3: ok, rc 0, 6.45s incl. launch; committed events/s = 5.694951e+07
+l10g500_2x23_w100_r3: ok, rc 0, 7.30s incl. launch; committed events/s = 7.064840e+07
+l10g500_2x23_w200_r3: ok, rc 0, 6.88s incl. launch; committed events/s = 7.380571e+07
+l10g500_2x23_w400_r3: ok, rc 0, 8.19s incl. launch; committed events/s = 6.221210e+07
+l10g500_4x11_w100_r3: ok, rc 0, 7.49s incl. launch; committed events/s = 6.546883e+07
+l10g500_4x11_w200_r3: ok, rc 0, 7.08s incl. launch; committed events/s = 6.970555e+07
+l10g500_4x11_w400_r3: ok, rc 0, 7.97s incl. launch; committed events/s = 6.132409e+07
+l10g500_6x7_w100_r3: ok, rc 0, 7.49s incl. launch; committed events/s = 6.174385e+07
+l10g500_6x7_w200_r3: ok, rc 0, 7.08s incl. launch; committed events/s = 6.617867e+07
+l10g500_6x7_w400_r3: ok, rc 0, 7.76s incl. launch; committed events/s = 6.047643e+07
+l10g500_8x5_w100_r3: ok, rc 0, 7.48s incl. launch; committed events/s = 6.128156e+07
+l10g500_8x5_w200_r3: ok, rc 0, 7.07s incl. launch; committed events/s = 6.480464e+07
+l10g500_8x5_w400_r3: ok, rc 0, 7.28s incl. launch; committed events/s = 6.139007e+07
+l10g2000_2x23_w100_r3: ok, rc 0, 10.57s incl. launch; committed events/s = 4.685994e+07
+l10g2000_2x23_w200_r3: ok, rc 0, 10.14s incl. launch; committed events/s = 4.805483e+07
+l10g2000_2x23_w400_r3: ok, rc 0, 14.08s incl. launch; committed events/s = 3.388610e+07
+l10g2000_4x11_w100_r3: ok, rc 0, 9.02s incl. launch; committed events/s = 5.268234e+07
+l10g2000_4x11_w200_r3: ok, rc 0, 8.15s incl. launch; committed events/s = 5.871134e+07
+l10g2000_4x11_w400_r3: ok, rc 0, 8.62s incl. launch; committed events/s = 5.561274e+07
+l10g2000_6x7_w100_r3: ok, rc 0, 8.80s incl. launch; committed events/s = 5.222322e+07
+l10g2000_6x7_w200_r3: ok, rc 0, 7.78s incl. launch; committed events/s = 5.971653e+07
+l10g2000_6x7_w400_r3: ok, rc 0, 8.21s incl. launch; committed events/s = 5.732241e+07
+l10g2000_8x5_w100_r3: ok, rc 0, 8.34s incl. launch; committed events/s = 5.280136e+07
+l10g2000_8x5_w200_r3: ok, rc 0, 7.49s incl. launch; committed events/s = 5.974123e+07
+l10g2000_8x5_w400_r3: ok, rc 0, 8.20s incl. launch; committed events/s = 5.427759e+07
+label=df_2x23_w10000_r3 app=dragonfly layout=2x23 window=10000 status=ok rc=0 wall=13.1 committed=763505232 executed=792979744 rolled_back=29474512 run_s=12.344418 M_ev_s=61.85
+label=df_2x23_w20000_r3 app=dragonfly layout=2x23 window=20000 status=ok rc=0 wall=12.9 committed=763505232 executed=869052245 rolled_back=105547013 run_s=12.133027 M_ev_s=62.93
+label=df_2x23_w40000_r3 app=dragonfly layout=2x23 window=40000 status=ok rc=0 wall=14.6 committed=763505232 executed=1169393645 rolled_back=405888413 run_s=13.845980 M_ev_s=55.14
+label=df_4x11_w10000_r3 app=dragonfly layout=4x11 window=10000 status=ok rc=0 wall=12.7 committed=763505232 executed=790500637 rolled_back=26995405 run_s=11.913522 M_ev_s=64.09
+label=df_4x11_w20000_r3 app=dragonfly layout=4x11 window=20000 status=ok rc=0 wall=12.1 committed=763505232 executed=868243258 rolled_back=104738026 run_s=11.362106 M_ev_s=67.20
+label=df_4x11_w40000_r3 app=dragonfly layout=4x11 window=40000 status=ok rc=0 wall=12.4 committed=763505232 executed=1066373049 rolled_back=302867817 run_s=11.638146 M_ev_s=65.60
+label=df_6x7_w10000_r3 app=dragonfly layout=6x7 window=10000 status=ok rc=0 wall=13.0 committed=763505232 executed=789370850 rolled_back=25865618 run_s=12.246890 M_ev_s=62.34
+label=df_6x7_w20000_r3 app=dragonfly layout=6x7 window=20000 status=ok rc=0 wall=11.9 committed=763505232 executed=856086302 rolled_back=92581070 run_s=11.096820 M_ev_s=68.80
+label=df_6x7_w40000_r3 app=dragonfly layout=6x7 window=40000 status=ok rc=0 wall=11.9 committed=763505232 executed=995759143 rolled_back=232253911 run_s=11.083982 M_ev_s=68.88
+label=df_8x5_w10000_r3 app=dragonfly layout=8x5 window=10000 status=ok rc=0 wall=13.0 committed=763505232 executed=787803402 rolled_back=24298170 run_s=12.091836 M_ev_s=63.14
+label=df_8x5_w20000_r3 app=dragonfly layout=8x5 window=20000 status=ok rc=0 wall=11.8 committed=763505232 executed=844661757 rolled_back=81156525 run_s=10.963857 M_ev_s=69.64
+label=df_8x5_w40000_r3 app=dragonfly layout=8x5 window=40000 status=ok rc=0 wall=11.5 committed=763505232 executed=952632173 rolled_back=189126941 run_s=10.659933 M_ev_s=71.62
+label=tr_2x23_w1000_r3 app=traffic layout=2x23 window=1000 status=ok rc=0 wall=10.4 committed=1131048282 executed=1133159507 rolled_back=2111225 run_s=9.742129 M_ev_s=116.10
+label=tr_2x23_w2000_r3 app=traffic layout=2x23 window=2000 status=ok rc=0 wall=10.4 committed=1131048282 executed=1139372382 rolled_back=8324100 run_s=9.712238 M_ev_s=116.46
+label=tr_2x23_w4000_r3 app=traffic layout=2x23 window=4000 status=ok rc=0 wall=11.0 committed=1131048282 executed=1151722186 rolled_back=20673904 run_s=10.311680 M_ev_s=109.69
+label=tr_4x11_w1000_r3 app=traffic layout=4x11 window=1000 status=ok rc=0 wall=10.3 committed=1081866576 executed=1084183197 rolled_back=2316621 run_s=9.601978 M_ev_s=112.67
+label=tr_4x11_w2000_r3 app=traffic layout=4x11 window=2000 status=ok rc=0 wall=10.4 committed=1081866576 executed=1091631410 rolled_back=9764834 run_s=9.656388 M_ev_s=112.04
+label=tr_4x11_w4000_r3 app=traffic layout=4x11 window=4000 status=ok rc=0 wall=10.8 committed=1081866576 executed=1102282542 rolled_back=20415966 run_s=10.052254 M_ev_s=107.62
+label=tr_6x7_w1000_r3 app=traffic layout=6x7 window=1000 status=ok rc=0 wall=10.6 committed=1032676641 executed=1035187484 rolled_back=2510843 run_s=9.819543 M_ev_s=105.17
+label=tr_6x7_w2000_r3 app=traffic layout=6x7 window=2000 status=ok rc=0 wall=10.7 committed=1032676641 executed=1042257730 rolled_back=9581089 run_s=9.893892 M_ev_s=104.38
+label=tr_6x7_w4000_r3 app=traffic layout=6x7 window=4000 status=ok rc=0 wall=11.0 committed=1032676641 executed=1053995642 rolled_back=21319001 run_s=10.209513 M_ev_s=101.15
+label=tr_8x5_w1000_r3 app=traffic layout=8x5 window=1000 status=ok rc=0 wall=10.6 committed=983521442 executed=985850728 rolled_back=2329286 run_s=9.810032 M_ev_s=100.26
+label=tr_8x5_w2000_r3 app=traffic layout=8x5 window=2000 status=ok rc=0 wall=10.7 committed=983521442 executed=992274794 rolled_back=8753352 run_s=9.834913 M_ev_s=100.00
+label=tr_8x5_w4000_r3 app=traffic layout=8x5 window=4000 status=ok rc=0 wall=11.0 committed=983521442 executed=1003052178 rolled_back=19530736 run_s=10.141068 M_ev_s=96.98
+[16:58:44] REP 3 DONE
+[16:58:44] counts (each workload and layout must hold one value; 2 x 23 equals F1's or F5's):
+  g100 2 x 23:       9  committed=361890620 
+  g100 4 x 11:       9  committed=346158802 
+  g100 6 x 7:       9  committed=330422258 
+  g100 8 x 5:       9  committed=314685650 
+  g500 2 x 23:       9  committed=361889760 
+  g500 4 x 11:       9  committed=346158510 
+  g500 6 x 7:       9  committed=330421682 
+  g500 8 x 5:       9  committed=314685217 
+  g1000 2 x 23:       9  committed=361892642 
+  g1000 4 x 11:       9  committed=346161701 
+  g1000 6 x 7:       9  committed=330424558 
+  g1000 8 x 5:       9  committed=314688084 
+  g2000 2 x 23:       9  committed=361891283 
+  g2000 4 x 11:       9  committed=346159023 
+  g2000 6 x 7:       9  committed=330421459 
+  g2000 8 x 5:       9  committed=314686004 
+  g4000 2 x 23:       9  committed=361889243 
+  g4000 4 x 11:       9  committed=346158891 
+  g4000 6 x 7:       9  committed=330421532 
+  g4000 8 x 5:       9  committed=314684615 
+  uni 2 x 23:       9  committed=361891305 
+  uni 4 x 11:       9  committed=346158238 
+  uni 6 x 7:       9  committed=330421586 
+  uni 8 x 5:       9  committed=314685664 
+  l10g500 2 x 23:       9  committed=453283257 
+  l10g500 4 x 11:       9  committed=433578016 
+  l10g500 6 x 7:       9  committed=413866132 
+  l10g500 8 x 5:       9  committed=394153480 
+  l10g2000 2 x 23:       9  committed=453282851 
+  l10g2000 4 x 11:       9  committed=433577194 
+  l10g2000 6 x 7:       9  committed=413866382 
+  l10g2000 8 x 5:       9  committed=394153043 
+  df:      36  committed=763505232 
+  tr:       9  committed=1032676641       9  committed=1081866576       9  committed=1131048282       9  committed=983521442 
+[16:58:44] median M ev/s per workload, layout and window (higher is better):
+  df 2x23 w10000             61.32 61.65 61.85  median 61.65
+  df 2x23 w20000             62.91 62.93 63.45  median 62.93
+  df 2x23 w40000             54.63 55.14 55.29  median 55.14
+  df 4x11 w10000             63.74 63.81 64.09  median 63.81
+  df 4x11 w20000             67.20 68.01 68.23  median 68.01
+  df 4x11 w40000             64.85 65.28 65.60  median 65.28
+  df 6x7 w10000              62.34 62.70 62.87  median 62.70
+  df 6x7 w20000              68.75 68.80 68.82  median 68.80
+  df 6x7 w40000              68.88 68.91 69.13  median 68.91
+  df 8x5 w10000              63.14 63.14 63.26  median 63.14
+  df 8x5 w20000              69.24 69.64 69.74  median 69.64
+  df 8x5 w40000              70.74 70.76 71.62  median 70.76
+  g1000 2x23 w1000           64.4563 64.4882 64.5736  median 64.49
+  g1000 2x23 w2000           56.1863 56.9127 58.9247  median 56.91
+  g1000 2x23 w500            59.8263 60.2826 60.3665  median 60.28
+  g1000 4x11 w1000           62.5348 64.5047 64.7404  median 64.50
+  g1000 4x11 w2000           55.163 59.9437 60.0949  median 59.94
+  g1000 4x11 w500            59.2401 59.3214 59.5288  median 59.32
+  g1000 6x7 w1000            61.1338 61.8546 63.0896  median 61.85
+  g1000 6x7 w2000            57.7651 60.5899 60.926  median 60.59
+  g1000 6x7 w500             55.3775 57.1426 58.239  median 57.14
+  g1000 8x5 w1000            62.9115 63.2421 63.5425  median 63.24
+  g1000 8x5 w2000            57.2561 59.7509 60.4468  median 59.75
+  g1000 8x5 w500             58.2412 58.2724 58.3853  median 58.27
+  g100 2x23 w1000            80.677 83.9974 84.6391  median 84.00
+  g100 2x23 w2000            78.0357 79.4035 81.9559  median 79.40
+  g100 2x23 w500             83.3981 83.5898 84.265  median 83.59
+  g100 4x11 w1000            77.5104 80.7236 80.9942  median 80.72
+  g100 4x11 w2000            78.7855 79.0207 79.4768  median 79.02
+  g100 4x11 w500             79.1763 79.242 79.6693  median 79.24
+  g100 6x7 w1000             75.7613 75.9735 76.3051  median 75.97
+  g100 6x7 w2000             73.3161 73.8873 74.5245  median 73.89
+  g100 6x7 w500              74.8807 75.0074 75.447  median 75.01
+  g100 8x5 w1000             69.1505 72.4875 72.6917  median 72.49
+  g100 8x5 w2000             71.451 71.4612 72.1476  median 71.46
+  g100 8x5 w500              71.8962 72.1816 72.2968  median 72.18
+  g2000 2x23 w1000           50.6181 51.1655 51.24  median 51.17
+  g2000 2x23 w2000           41.6148 41.6585 42.5234  median 41.66
+  g2000 2x23 w500            48.1756 48.8559 49.0021  median 48.86
+  g2000 4x11 w1000           56.6745 60.227 60.8749  median 60.23
+  g2000 4x11 w2000           57.8854 57.9112 58.5235  median 57.91
+  g2000 4x11 w500            53.1974 54.1442 54.6993  median 54.14
+  g2000 6x7 w1000            61.3563 61.3647 61.8082  median 61.36
+  g2000 6x7 w2000            55.9287 58.7039 59.1228  median 58.70
+  g2000 6x7 w500             54.7044 54.9434 55.0328  median 54.94
+  g2000 8x5 w1000            60.146 60.5664 60.8729  median 60.57
+  g2000 8x5 w2000            56.6255 56.9725 57.6005  median 56.97
+  g2000 8x5 w500             54.1473 54.4785 54.4965  median 54.48
+  g4000 2x23 w1000           37.4308 38.7766 38.961  median 38.78
+  g4000 2x23 w2000           16.8324 17.4075 17.8725  median 17.41
+  g4000 2x23 w500            40.0999 40.13 40.4438  median 40.13
+  g4000 4x11 w1000           56.4105 57.8949 58.4852  median 57.89
+  g4000 4x11 w2000           53.2437 55.2343 55.7939  median 55.23
+  g4000 4x11 w500            50.167 50.9297 51.6106  median 50.93
+  g4000 6x7 w1000            58.7296 59.6256 59.6459  median 59.63
+  g4000 6x7 w2000            56.7078 57.0944 57.417  median 57.09
+  g4000 6x7 w500             49.5978 51.8091 52.8227  median 51.81
+  g4000 8x5 w1000            58.6496 58.9327 59.3622  median 58.93
+  g4000 8x5 w2000            55.0098 55.1644 55.3861  median 55.16
+  g4000 8x5 w500             52.8869 52.8918 53.0079  median 52.89
+  g500 2x23 w1000            71.3715 73.983 74.5841  median 73.98
+  g500 2x23 w2000            62.9694 63.7647 65.522  median 63.76
+  g500 2x23 w500             68.7754 71.4026 71.6931  median 71.40
+  g500 4x11 w1000            67.048 69.7701 70.03  median 69.77
+  g500 4x11 w2000            60.843 61.53 62.8036  median 61.53
+  g500 4x11 w500             64.1357 66.4434 66.7062  median 66.44
+  g500 6x7 w1000             64.6936 66.3547 66.6535  median 66.35
+  g500 6x7 w2000             58.9957 60.3347 61.277  median 60.33
+  g500 6x7 w500              62.736 62.7771 62.7979  median 62.78
+  g500 8x5 w1000             63.2548 63.95 65.7108  median 63.95
+  g500 8x5 w2000             57.9754 60.1549 62.5762  median 60.15
+  g500 8x5 w500              60.3666 62.4865 62.4926  median 62.49
+  l10g2000 2x23 w100         46.6653 46.8599 47.0675  median 46.86
+  l10g2000 2x23 w200         48.0548 48.1884 48.2781  median 48.19
+  l10g2000 2x23 w400         33.8861 34.3533 34.9214  median 34.35
+  l10g2000 4x11 w100         52.3835 52.6823 52.9306  median 52.68
+  l10g2000 4x11 w200         58.4605 58.7113 59.4602  median 58.71
+  l10g2000 4x11 w400         52.0058 54.4043 55.6127  median 54.40
+  l10g2000 6x7 w100          52.2232 53.0131 53.219  median 53.01
+  l10g2000 6x7 w200          59.1741 59.4509 59.7165  median 59.45
+  l10g2000 6x7 w400          55.7375 56.6258 57.3224  median 56.63
+  l10g2000 8x5 w100          52.4911 52.5721 52.8014  median 52.57
+  l10g2000 8x5 w200          58.9021 59.0133 59.7412  median 59.01
+  l10g2000 8x5 w400          54.2387 54.2776 55.6025  median 54.28
+  l10g500 2x23 w100          70.0939 70.6153 70.6484  median 70.62
+  l10g500 2x23 w200          72.9856 73.105 73.8057  median 73.11
+  l10g500 2x23 w400          62.2121 62.8908 63.7633  median 62.89
+  l10g500 4x11 w100          64.0543 65.0944 65.4688  median 65.09
+  l10g500 4x11 w200          68.8645 69.6996 69.7056  median 69.70
+  l10g500 4x11 w400          57.6352 61.1869 61.3241  median 61.19
+  l10g500 6x7 w100           61.5732 61.6395 61.7439  median 61.64
+  l10g500 6x7 w200           66.134 66.1787 66.3917  median 66.18
+  l10g500 6x7 w400           60.3376 60.4764 61.2567  median 60.48
+  l10g500 8x5 w100           60.7658 61.1385 61.2816  median 61.14
+  l10g500 8x5 w200           64.7082 64.7158 64.8046  median 64.72
+  l10g500 8x5 w400           59.7239 61.0129 61.3901  median 61.01
+  tr 2x23 w1000              115.48 116.10 116.44  median 116.10
+  tr 2x23 w2000              115.79 116.00 116.46  median 116.00
+  tr 2x23 w4000              108.77 109.18 109.69  median 109.18
+  tr 4x11 w1000              110.37 111.72 112.67  median 111.72
+  tr 4x11 w2000              111.02 111.83 112.04  median 111.83
+  tr 4x11 w4000              106.35 107.21 107.62  median 107.21
+  tr 6x7 w1000               104.48 104.69 105.17  median 104.69
+  tr 6x7 w2000               104.38 104.60 105.20  median 104.60
+  tr 6x7 w4000               99.00 100.83 101.15  median 100.83
+  tr 8x5 w1000               98.04 98.48 100.26  median 98.48
+  tr 8x5 w2000               100.00 100.28 100.56  median 100.28
+  tr 8x5 w4000               96.49 96.50 96.98  median 96.50
+  uni 2x23 w1000             35.5937 35.6539 36.1945  median 35.65
+  uni 2x23 w2000             14.8155 15.0264 15.0346  median 15.03
+  uni 2x23 w500              39.1573 39.5558 39.7492  median 39.56
+  uni 4x11 w1000             58.081 58.3186 58.5972  median 58.32
+  uni 4x11 w2000             50.2948 51.2423 51.8742  median 51.24
+  uni 4x11 w500              52.3479 52.5485 52.8394  median 52.55
+  uni 6x7 w1000              61.4272 61.4285 61.4997  median 61.43
+  uni 6x7 w2000              55.2631 56.3097 56.7893  median 56.31
+  uni 6x7 w500               53.0461 54.3006 54.4766  median 54.30
+  uni 8x5 w1000              61.2357 61.632 61.7473  median 61.63
+  uni 8x5 w2000              56.9495 57.739 58.3017  median 57.74
+  uni 8x5 w500               54.8015 55.0527 55.1747  median 55.05
+JobID                              NodeList    Elapsed 
+------------ ------------------------------ ---------- 
+3811180                      c455-[042-043]   00:53:27 
+[16:58:45] DL305 DONE

@@ -6,7 +6,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 |---|---|---|---|
 | 241 | 2026-11-06 | current | RW results: ROSS's window gains PHOLD only 1.00–1.04× at 4 nodes, because ROSS without it already commits 9… |
 | 305 | 2026-12-09 | design | Devastator's process layout on Stampede3: 2 × 23 against 4 × 11, 6 × 7 and 8 × 5 per node at 2 nodes |
-| 307 | 2026-12-10 | current | DL results (stub) |
+| 307 | 2026-12-10 | current | DL results: on Stampede3, Devastator runs 1.12–1.56× faster in smaller processes on the five workloads that… |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -142,9 +142,81 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 
 **If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened in the results section.
 
-### §307 · DL results (stub)
+### §307 · DL results: on Stampede3, Devastator runs 1.12–1.56× faster in smaller processes on the five workloads that send the most events to other processes, and its rate per worker on the other five does not change; F1's and F5's 2 × 23 numbers reproduce within 3% (2026-12-10; skx-dev batch job 3811180, 2 nodes)
 
-> **Status: stub.** Number taken; results follow.
+> **Status: current.** Design and predictions in §305. **Decision pending (Ritvik):** what to rerun.
+> - **Job:** 3811180, c455-[042-043], 2026-12-09 16:05–16:58 CST, 53 min 27 s, 2 nodes on `skx-dev`. The two failed attempts are recorded in §305.
+> - **Steps:**
+>   - The new binaries came from job 3811135's build.
+>   - Preflight passed. Each layout's CPU lists show its processes split evenly over the two sockets (4 × 11: 2 per socket, 12 cores each).
+>   - Probe: 51.08 M ev/s with F1's count (stop below 45.1).
+>   - All 360 timing runs finished, 3 reps, in 17 min per rep.
+> - **Data:** `jobs/charades-data/dl305/j3811180/`: the job log, `deva_results.txt` (PHOLD), `apps_results.txt`. The summary is `jobs/charades-data/dl305/dl_summary.py`, with its output in `j3811180/dl_summary.txt`.
+> - **Counts:** one per workload and layout, with no exceptions. At 2 × 23, all ten workloads commit F1's or F5's 2-node counts.
+
+**Devastator's best layout ÷ 2 × 23,** each at its best W (M ev/s at 2 nodes, median of 3 reps; spread between reps at most 1.07 at each layout's best W; higher means smaller processes help Devastator):
+
+| workload | events sent to another process at 32 nodes (§255) | 2 × 23 (W) | 4 × 11 | 6 × 7 | 8 × 5 | best ÷ 2 × 23 | 2 × 23 ÷ F1 or F5 (control) |
+|---|---|---|---|---|---|---|---|
+| σ 100 | 2.7% | 84.00 (1,000) | 0.961 | 0.904 | 0.863 | **1.000** (2 × 23) | 0.991 |
+| σ 500 | 13.5% | 73.98 (1,000) | 0.943 | 0.897 | 0.864 | **1.000** (2 × 23) | 0.988 |
+| σ 1,000 | 27% | 64.49 (1,000) | 1.000 | 0.959 | 0.981 | **1.000** (2 × 23, 4 × 11 level) | 0.974 |
+| σ 2,000 | 50% | 51.17 (1,000) | 1.177 | 1.199 | 1.184 | **1.199** (6 × 7) | 1.021 |
+| σ 4,000 | 72% | 40.13 (500) | 1.443 | 1.486 | 1.469 | **1.486** (6 × 7) | 0.984 |
+| uniform | 98% | 39.56 (500) | 1.474 | 1.553 | 1.558 | **1.558** (8 × 5) | 1.012 |
+| lookahead 10, σ 500 | | 73.10 (200) | 0.953 | 0.905 | 0.885 | **1.000** (2 × 23) | 0.993 |
+| lookahead 10, σ 2,000 | | 48.19 (200) | 1.218 | 1.234 | 1.225 | **1.234** (6 × 7) | 1.004 |
+| dragonfly | | 62.93 (20,000) | 1.081 | 1.095 | 1.124 | **1.124** (8 × 5, W 40,000: the grid's edge) | 1.005 |
+| traffic | | 116.10 (1,000) | 0.963 | 0.902 | 0.864 | **1.000** (2 × 23) | 1.015 |
+
+- **Best W:** in the smaller layouts it is 1,000 on the lookahead-100 PHOLD workloads and 200 at lookahead 10. That is one grid step above 2 × 23's on σ 4,000 and uniform (W 500). On dragonfly the best is W 40,000 at 6 × 7 and 8 × 5, the grid's edge, so a wider window may gain more.
+- **Per worker** (M ev/s per worker at each layout's best W, 2 × 23 → 8 × 5):
+  - unchanged where few events leave the process: σ 100 0.913 → 0.906, σ 500 0.804 → 0.799, lookahead 10 σ 500 0.795 → 0.809, traffic 1.262 → 1.254;
+  - rising where most do: σ 2,000 0.556 → 0.757, σ 4,000 0.436 → 0.737, uniform 0.430 → 0.770, lookahead 10 σ 2,000 0.524 → 0.738, dragonfly 0.684 → 0.885.
+
+  So a 23-worker process limits Devastator only on events sent to other processes. Smaller processes cost workers (46 → 40 per node), which is why they lose on the other workloads.
+
+  Each Devastator process sends and receives through its own master thread, so 8 × 5 has four times the threads doing that work that 2 × 23 has. That would explain the pattern, but it is not measured.
+- **Rollbacks:** committed ÷ executed also rises in smaller processes on σ 2,000 (0.955 → 0.995) and lookahead 10 σ 2,000 (0.924 → 0.987). On dragonfly it falls (0.879 → 0.798) at the wider best W.
+
+**What it does to Charades ÷ Devastator at 2 nodes** (F1's and F5's 2-node ratios ÷ the factor above; higher is better for Charades; a 2-node estimate across jobs, not a measurement):
+
+| workload | F1 / F5 (Devastator 2 × 23) | with Devastator at its best layout |
+|---|---|---|
+| σ 100 / σ 500 / σ 1,000 | 1.23 / 1.19 / 1.30 | unchanged |
+| σ 2,000 | 1.55 | 1.29 |
+| σ 4,000 | 1.90 | 1.28 |
+| uniform | 2.03 | 1.30 |
+| lookahead 10, σ 500 / σ 2,000 | 1.09 / 1.41 | 1.09 / 1.14 |
+| dragonfly | 1.18 | 1.05 |
+| traffic | 1.25 | unchanged |
+
+- Charades stays ahead in every cell at 2 nodes.
+- **But the lead no longer grows with the share of remote events.** It is 1.19–1.30 on all six lookahead-100 PHOLD workloads.
+- Whether the factor holds at 16–64 nodes is not measured. There, Devastator's per-node rate on uniform falls to 0.26 of its 1-node rate (F1, 2 × 23). If the master threads are the limit, the factor could be larger at scale.
+
+**Predictions** (§305):
+1. Build and counts: **right.** The binaries build and link correctly, there is one count per workload and layout, and 2 × 23 matches F1 and F5 in all ten workloads.
+2. Control: **right.** 2 × 23 ÷ F1 or F5 is 0.974–1.021.
+3. Smaller processes help much less than on Anvil: **partly wrong.**
+   - Right on the five workloads with few remote events (1.000 each, predicted 0.90–1.10), and on σ 2,000, lookahead 10 σ 2,000 and dragonfly (1.20, 1.23, 1.12, predicted 1.00–1.25).
+   - Wrong on σ 4,000 (1.49) and uniform (1.56).
+   - The reason I gave (the L3 cache) was wrong: rates per worker do not change where events stay in the process.
+4. Best W at the best layout is F1's or one grid step away: **right.** But dragonfly's is the grid's edge.
+5. Charades ÷ Devastator stays above 1.0 on every PHOLD workload at 2 nodes, and dragonfly lands at 0.95–1.18: **right** (1.09–1.30; dragonfly 1.05).
+6. Time 70–100 min with the build: **wrong**, on the low side. The build was in job 3811135 (2 min), and this job took 53 min.
+
+**What follows (§305's rule):** best ÷ 2 × 23 exceeds 1.05 on σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000 and dragonfly. Ritvik decides between:
+- (i) a scaling check at 8 and 16 nodes;
+- (ii) rerunning Devastator's columns for those five workloads at 1–64 nodes in its best layout.
+
+**My recommendation:** (ii), started as one 16-node job at 1–16 nodes that also serves as (i).
+- **Why:** at 2 nodes the factor is already 1.12–1.56, so the paper cannot keep Devastator at 2 × 23 on those workloads, whatever larger node counts show.
+- **Charades runs in the same allocation** (its controller), because every cross-engine ratio in the paper comes from one allocation (§286).
+- **Layout:** 6 × 7, the best or within 0.4% of it on the four PHOLD workloads. Among layouts within 2%, the one with more workers wins, as in §303.
+- **Dragonfly:** 6 × 7 and 8 × 5, with W up to 80,000.
+- **The other five workloads** keep 2 × 23, which is Devastator's best there.
+- **After that:** 32 and 64 nodes. It needs Devastator builds `p{6N}w7` for N = 1–64 (one build job).
 
 ## Checks on the Mac
 

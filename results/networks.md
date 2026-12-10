@@ -1088,6 +1088,12 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
 
 > **Status: design.** MACHINES.md section 9, stage B, second part, at the layouts Ritvik chose after part 1 (§304, option (a)).
 > - **Job script:** `scripts/anvil/stageB2.sh` (md5 769b78a1), one 2-node job on `wide`, at most 1 h 45 min. Its dry run passed on Anvil; **submitted as 22631836** on 2026-12-09 at 16:47 EST (`sbatch --test-only` projected a 17:06 start).
+> - **22631836 stopped at its probe** (2026-12-09 21:55–22:00 EST, a[716,875], 5 min 47 s; exit 0).
+>   - The build of `p64w3` and the preflight passed, with every count right; ROSS committed Charades' counts.
+>   - But Charades ran 3–3.4× below part 1 in every run. The probe ran at 60.91 M ev/s against part 1's 200.86, with the same count and the same GVT updates (23,636 against 26,671). Each GVT update took 656 µs against 177, PEs were blocked at the window's edge about 10× as often, and startup plus shutdown took 31 s against 4.
+>   - Devastator ran at part 1's rates on the same nodes (preflight 0.92–0.94 of part 1's).
+>   - Slurm's node records match part 1's (same features, kernel and memory). Part 1's nodes were neighbours (a251, a271); these were far apart, and the run was late in the evening. The cause is not measured.
+>   - **Resubmitted unchanged as 22640919** on 2026-12-10 at 09:25 EST (projected start 13:30).
 > - **Checked on the Mac:** the preflight checks and the timing loop's 73 runs per rep, with every run stubbed (`bash -n` and a stub harness); `check_job_script.sh` passes.
 
 **Layouts:**
