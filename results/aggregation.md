@@ -56,6 +56,7 @@ Message cost, htram's modes and buffers, the deadline flush policy, choosing htr
 | 283 | 2026-11-13 | current (64 nodes filled from L64b by the user, 284; 32 nodes not retried for now) | UL at 32 and 64 nodes, second attempt: both probes stopped their jobs again, at the same slow rates; switch… |
 | 284 | 2026-11-13 | current; 1→64 scaling wording corrected in 286 | Uniform's table cells at 16 and 64 nodes take padded local 1, the 64-node cell from job L64b |
 | 285 | 2026-11-16 | current | htram's PDES changes merged into master after the SSSP parity check: identical digests, and pdes ÷ master c… |
+| 310 | 2026-12-10 | design | WAMTA E4: flushing by timestamp key against eager flushing on dragonfly, and per-PE buffers (WW), 4 and 16 nodes |
 | 3 | 2026-10-20 | historical | Per-message cost and scaling |
 | 4 | 2026-10-20 | superseded | Aggregation through htram |
 | 5 | 2026-10-20 | historical | Deadline flush policy |
@@ -2610,3 +2611,29 @@ None of this touches the WPs path the SSSP client uses. GRAPH, GRAPH with compac
 - Stampede3, 4 nodes: every `agg_*` config at 4×4, 144/144 (traffic excluded, open issue 8).
 - Deadline configs with the final default at 4×4 and 1×8, 2 repeats: 264/264.
 - The payload slot is now 24 B, so Imbalanced PHOLD and traffic go through htram.
+
+### §310 · WAMTA E4: flushing by timestamp key against eager flushing on dragonfly, and per-PE buffers (WW) on the production build (design, 2026-12-10; written before any runs)
+
+> **Status: design.** For the WAMTA 2027 paper on htram (`~/wamta2027/PLAN.md`, experiment E4), not the PADS paper. User decisions 2026-12-10: run on Stampede3; include WW. Dragonfly is not in F2 (§223, §257, §265), so this comparison is new.
+> - **Binaries:** read from job DLS's staging (§309), `/scratch/09863/rrao/charades-runs/dls309/stage_j3814182`: dragonfly from `charades-r5` (85a2aad, F5's binary), PHOLD from `charades-r6` (9f7480a), both on `charm-pads-perf`, with the staged `ctl_sweep.sh` and `env.sh`. No new build. The job records the htram commit each binary was built with.
+> - **Launch:** as DLS's Charades runs: 2 × 23 PEs per node, `+lci_ndevices 23 +pemap 2-46:2,3-47:2 +mempool_remote_free`, the controller (`mb:0`), 128 LPs per PE, 16 LPs per chare, per-PE files in node-local /tmp.
+
+**Arms** at 4 and 16 nodes, 3 reps, order reversed in even reps:
+
+| workload | size (as F5 and F1) | arms (deadline policy unless named) |
+|---|---|---|
+| dragonfly | F5's shape per node count (4 nodes: 16 routers per group, 10 global channels; 16 nodes: 28, 14), generation 300,000, end 310,000,000, bucket 1,000 | WPs 512 (the table's setting); WPs 512 **eager** (`AGG_POLICY=0`); WW 512 |
+| σ 2,000 | end 2,048,000, bucket 8 | PP 512 (the table's); WW 512 |
+| uniform | end 2,048,000, bucket 8 | the table's (PP 512 at 4 nodes, padded local 1 at 16); WPs 512; WW 512 |
+
+- **Measured per arm:** M committed events/s (median of 3, higher is better), events per htram message, htram messages, efficiency, the controller's mean W.
+- **Gate:** a short preflight of every arm at 4 nodes before the series; within a workload and node count every arm must commit the same count.
+
+**Predictions:**
+- E4-1 (flushing by key). Dragonfly: deadline packs at least 1.2× the events per message of eager at both node counts, and deadline ÷ eager throughput lies in 0.95–1.15 (on traffic, the other application, the two were level: §223).
+- E4-2 (WW). WW is at most 0.90 of the table's setting on all three workloads at 16 nodes, and on σ 2,000 and uniform at 4 nodes; WW's events per message are at most 1/5 of the table setting's.
+- E4-3. Uniform: at 4 nodes PP 512 is at least WPs 512 (§281); at 16 nodes padded local 1 is at least 1.10 × WPs 512 (§278: 1.17).
+
+**Stop rules:** a failed run stops the job (exit 1); a run past its cap is a stall and its arm is skipped after that; a count that differs within a workload and node count stops the job.
+
+**Job:** one 16-node skx job (no node choice, no `--export`, output on $SCRATCH): preflight and the 4-node series on nodes 1–4 (the batch host idle, §261), then the 16-node series. About 1 hour, about 16 SUs.
