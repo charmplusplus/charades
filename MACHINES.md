@@ -114,7 +114,7 @@ command.
   - Devastator 16 × 7: σ 2,000 W 1,000 / 2,000 / 4,000, uniform W 2,000 / 4,000 / 8,000, dragonfly W 20,000 / 40,000 / 80,000.
   - ROSS: PHOLD optimistic W 2,000 and conservative; dragonfly W 2,500 and 5,000. W 2,500 is the grid's edge: §311 proposes W 1,250 as a third arm inside stage C instead of a separate widening job.
   - Anvil's 2-node runs are noisy (31 of 73 cells spread above 1.10, mostly Devastator's): stage C should run 5 reps.
-- **Next:** stage C's design (a new §, with predictions), then a pre-test and the 1–16-node series on `wholenode` (submit early; Anvil is down Jan 8–15).
+- **Stage C (§312, approved 2026-12-10):** `scripts/anvil/stageC.sh pre|a|b` (16 nodes; streams of 8/4/2/1 side by side, then 16; ROSS placed with `mpiexec -hosts`). Submitted: build 22643110 (`debug`; Devastator `p16w7`, `p64w7`, `p128w7`, `p256w7`) and Cpre 22643111 (`wide`, after the build). **Next:** read `pads27/logs/C_22643111.out`; write `scripts/anvil/stageC_caps.txt` (ROSS caps) from its times; then Ca and Cb (Ritvik: after Cpre is read). Anvil is down Jan 8–15.
 - **Devastator's startup:** `run_deva.sh` sets `GASNET_PHYSMEM_MAX='167 GB'`. Without it, GASNet's ibv conduit spends 72 s per run probing pinnable memory (§302).
 
 ### Frontier
