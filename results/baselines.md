@@ -235,7 +235,7 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 >   - Full length at 2 nodes: both engines committed F1's 361,891,283. Devastator ran at 52.77 M ev/s (1.05 of F1's median) and Charades at 79.85 (1.03).
 >   - Each node's `/tmp` held 46 per-PE files (now removed), and none were under `$SCRATCH`.
 >   - Prediction 1 right so far.
-> - **Timing jobs eligible;** `squeue --start` at 11:45 projected 2026-12-11 18:20 (16 and 64 nodes) and 19:25 (32 nodes). skx: 1,101 nodes allocated, 8 completing.
+> - **Timing jobs eligible;** `squeue --start` at about 11:37 projected 2026-12-11 18:20 (16 and 64 nodes) and 19:25 (32 nodes). skx: 1,101 nodes allocated, 8 completing.
 > - **Stub test on the Mac** (`dls/` in the session scratchpad): the whole script ran against a fake `srun` and fake placeholder binaries, with the real `run_phold.sh`, `ctl_sweep.sh`, `env.sh` and bucket config. The fake rejects:
 >   - a process count or `-c` that does not match the binary's name;
 >   - a dragonfly shape other than F5's for the node count, or fewer routers than ranks;
