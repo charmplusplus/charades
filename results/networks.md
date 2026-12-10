@@ -1332,3 +1332,7 @@ At 2 nodes on the other machines: Frontier 1.22 / 1.32 / 0.96 (§293); Stampede3
 **Open for stage C's design:**
 - **ROSS's dragonfly best is at its grid's edge** (W 2,500, the smallest window), and §306's rule calls for a follow-up job that widens the grid before stage C. A separate 2-node job for one ROSS cell costs a queue wait; adding W 1,250 as a third ROSS dragonfly arm inside stage C gives the same answer at every node count. I propose the second.
 - **Noise.** Stage C should run 5 reps (as Frontier's Cp1) rather than 3, keep the probe and control runs, and flag cells above 1.10. On uniform, Devastator's best (W 4,000) is within noise of W 1,000 (0.966), and W 8,000 runs at 0.46 of it; the rule's grid (2,000 / 4,000 / 8,000) leaves W 1,000 out. A short pre-test at 1–16 nodes, as Frontier's Cpre16 (§300), would settle the grids where the best moves with node count.
+
+### §312 · Stage C on Anvil: the series at 1–16 nodes (design, 2026-12-10; written before any runs)
+
+> **Status: design, being written.**
