@@ -224,6 +224,18 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 > **Status: design.** User decision 2026-12-10, after §307: option (ii), rerun Devastator's columns for the five workloads where smaller processes helped it (σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000, dragonfly) at 1–64 nodes, with Charades in the same allocation ("queue the jobs").
 > - **Job script:** `jobs/charades-data/dls309/dls309.slurm` (md5 10c08421), four jobs: a 2-node smoke job on `skx-dev` (at most 45 min), then 16, 32 and 64 nodes on `skx` (at most 2 h 45 min, 2 h 30 min, 2 h 45 min), each queued with `--dependency=afterok` on the smoke job. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
 > - **Submitted 2026-12-10 at 11:27 CST:** smoke 3814182 (`skx-dev`, 2 nodes); 16 nodes 3814183, 32 nodes 3814184, 64 nodes 3814185 (`skx`, each `--dependency=afterok:3814182`, with the smoke job's id as the second argument).
+> - **Smoke job 3814182 PASSED** (c454-[022-023], 2026-12-10 11:27–11:36 CST, 9 min 6 s; log `/scratch/09863/rrao/charades-jobs/dls309_3814182.out`):
+>   - The checks passed: md5s, both Charades trees at their commits, Devastator source 2c32fda with no file newer than the 2 × 23 binaries.
+>   - All 36 binaries built in 5 min, and all 56 were staged with the right libraries (none from `/work2`).
+>   - Charades staged with 4 libraries (`libreconverse.so`, `liblci.so`, `liblci-ucx.so`, `liblct.so`), none read from `$WORK` after patching.
+>   - Preflight passed at 2 nodes and 1 node:
+>     - each layout's CPU lists put every process in one socket;
+>     - σ 2,000 commits one count in Devastator at 2 × 23 and in Charades (22,606,586 at 2 nodes);
+>     - dragonfly commits one count across the four Devastator layouts and Charades (78,105,958 at 2 nodes).
+>   - Full length at 2 nodes: both engines committed F1's 361,891,283. Devastator ran at 52.77 M ev/s (1.05 of F1's median) and Charades at 79.85 (1.03).
+>   - Each node's `/tmp` held 46 per-PE files (now removed), and none were under `$SCRATCH`.
+>   - Prediction 1 right so far.
+> - **Timing jobs eligible;** `squeue --start` at 11:45 projected 2026-12-11 18:20 (16 and 64 nodes) and 19:25 (32 nodes). skx: 1,101 nodes allocated, 8 completing.
 > - **Stub test on the Mac** (`dls/` in the session scratchpad): the whole script ran against a fake `srun` and fake placeholder binaries, with the real `run_phold.sh`, `ctl_sweep.sh`, `env.sh` and bucket config. The fake rejects:
 >   - a process count or `-c` that does not match the binary's name;
 >   - a dragonfly shape other than F5's for the node count, or fewer routers than ranks;
