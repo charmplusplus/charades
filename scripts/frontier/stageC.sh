@@ -29,7 +29,9 @@
 # controller on wps:512, uniform, 64 nodes projected 122 s), Devastator gains
 # W 5,000 on dragonfly (its best was W 10,000, the grid's edge, at 32 and 64
 # nodes; W 5,000 ran clean at 2 nodes in job 6121965), and ROSS's caps come
-# from stageC_caps.txt.
+# from stageC_caps.txt. After p1 (section 308): Charades runs with --chdir=/tmp,
+# so its per-PE statistics files (gvt_<pe>.out, unused) go to node-local /tmp
+# rather than Lustre (582,369 files in p1); its inputs are all absolute paths.
 # Dry run (login node): bash scripts/frontier/stageC.sh <job> [nodes]: checks
 # the builds and prints every run the job would make, without running any.
 # Settings (section 297): 8 x 7 per node, default NIC, LCI pool 16,384
@@ -108,7 +110,7 @@ cs() { # tag nodes rel workload agg charades-workload arm end buckets
   mkdir -p $d
   ( export ENV_SH=$F/env.sh SRUN_MPI= WORK=$P TREE=charades-r6 NODES=$N PPN=8 PEPP=7 CPT=7 LPS_PER_PE=128 LPC=16 \
       START=15 AGG=$agg WORKLOADS=$cw ARMS=$arm END=$end BUCKETS=$bk CAP=$CDCAP RUNS=$d/$tag \
-      SRUN_ARGS="--relative=$rel --ntasks-per-node=8 --cpu-bind=none -m block:block $net" EXTRA_ARGS="$L8"
+      SRUN_ARGS="--relative=$rel --ntasks-per-node=8 --cpu-bind=none -m block:block --chdir=/tmp $net" EXTRA_ARGS="$L8"
     bash $S 1 $d/$tag.csv > $d/$tag.sweep.log 2>&1 )
   local lf=$(ls $d/$tag/ctl_sweep/logs/*.out 2>/dev/null | head -1)
   local starts=$(grep -c "Starting Reconverse with" $lf 2>/dev/null) right=$(grep -c "Starting Reconverse with $((8 * N)) process" $lf 2>/dev/null)
@@ -289,6 +291,9 @@ if [ $DRY = 1 ]; then
   for f in $OUT/plan_n*.txt; do n=${f##*_n}; n=${n%.txt}; printf '  n=%-3s %4d runs (charades %d, deva %d, ross %d)\n' $n $(grep -c '^plan' $f) $(grep -c ' charades ' $f) $(grep -c ' deva ' $f) $(grep -c ' ross ' $f); done
   log "dry run: plans in $OUT/plan_n*.txt"; exit 0
 fi
+
+# ---- remove Charades' per-PE files from every node's /tmp (section 308)
+[ $DRY = 0 ] && { timeout 120 srun -N $NA --ntasks-per-node=1 --network=job_vni bash -c 'rm -f /tmp/gvt_*.out' >/dev/null 2>&1 || log "cleanup of /tmp failed (rc $?)"; }
 
 # ---- summary
 cat $OUT/results_n*.txt > $OUT/results.txt 2>/dev/null

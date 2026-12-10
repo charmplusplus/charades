@@ -1143,3 +1143,7 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
 - **Charades' direct sends** run in stage C at its best fixed W. On dragonfly, if direct sends beat htram by more than 2% at the best W, Charades' dragonfly setting becomes direct sends.
 
 **If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened in the results section.
+
+### §308 · Stage C on Frontier, Cp1: σ 2,000 and uniform at 1–64 nodes (stub; 2026-12-09; batch job 6132314, 64 nodes)
+
+> **Status: being written.**
