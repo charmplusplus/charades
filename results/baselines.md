@@ -7,6 +7,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 241 | 2026-11-06 | current | RW results: ROSS's window gains PHOLD only 1.00–1.04× at 4 nodes, because ROSS without it already commits 9… |
 | 305 | 2026-12-09 | design | Devastator's process layout on Stampede3: 2 × 23 against 4 × 11, 6 × 7 and 8 × 5 per node at 2 nodes |
 | 307 | 2026-12-10 | current | DL results: on Stampede3, Devastator runs 1.12–1.56× faster in smaller processes on the five workloads that… |
+| 309 | 2026-12-10 | design | DLS: Devastator's layouts at 1–64 nodes, Charades in the same allocation (stub) |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -217,6 +218,10 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 - **Dragonfly:** 6 × 7 and 8 × 5, with W up to 80,000.
 - **The other five workloads** keep 2 × 23, which is Devastator's best there.
 - **After that:** 32 and 64 nodes. It needs Devastator builds `p{6N}w7` for N = 1–64 (one build job).
+
+### §309 · DLS: Devastator's layouts at 1–64 nodes, Charades in the same allocation (stub)
+
+> **Status: stub.** Number taken; the design follows before any job is submitted.
 
 ## Checks on the Mac
 
