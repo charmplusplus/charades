@@ -105,11 +105,16 @@ command.
   - `charades-r5` is the same.
 
   `build_stageA.sh` writes these flags from the template on every run and checks them.
-- **SUs used by this work:** about 192 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores; 22626665: 12 min 37 s × 256 cores = 53.8; 22629172: 31 min 25 s × 256 cores = 134.0). `mybalance` on 2026-12-09 (before 22629172): asc050025 had 43,965.9 left.
+- **SUs used by this work:** about 523 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores; 22626665: 12 min 37 s × 256 cores = 53.8; 22629172: 31 min 25 s × 256 cores = 134.0; 22631836: 5 min 47 s × 256 = 24.7; 22640919: 71 min 35 s × 256 = 305.4). `mybalance` on 2026-12-09 (before 22629172): asc050025 had 43,965.9 left.
 - **Gate scripts:** `scripts/anvil/env.sh` (Charades: LCI ibv, 64 KB packets, modules), `run_deva.sh` (GASNet ibv, `srun --mpi=pmi2`, `GASNET_IBV_SPAWNER=pmi`) and `gate_stageA.sh`, copied with `scripts/stampede3/ctl_sweep.sh` and `tests/test.py` into `pads27/scripts/` (Anvil has no clone of main; the gate logs each file's md5).
 - **Stage B part 1 done** (job 22629172, results §304): one count per layout in both engines. Best layouts: Devastator 16 × 7 (`p32w7`; the grid's edge), Charades 8 × 15. Each at its own best, Charades ÷ Devastator at 2 nodes is 0.99 / 1.02 / 0.81 (σ 2,000 / uniform / dragonfly) at uncalibrated windows.
 - **Layouts (Ritvik, 2026-12-09):** each engine at its own best: Charades 8 × 15 (`+pemap 1-15,17-31,…,113-127 +lci_ndevices 15`), Devastator 16 × 7 (`p32w7`), 128 LPs per PE. Part 2 also tries Devastator 32 × 3 (`p64w3`); if it wins, it replaces 16 × 7.
-- **Next:** part 2 (results §306, `scripts/anvil/stageB2.sh`), submitted as 22631836, which stopped at its probe: Charades ran 3.3× slow on a[716,875] while Devastator ran at full rate (§306). **Resubmitted unchanged as 22640919** on 2026-12-10; read `pads27/logs/B2_22640919.out` when it ends. Then stage C's design. SUs: about 217 (22631836: 5 min 47 s × 256 = 24.7).
+- **Stage B part 2 done** (job 22640919, results §311; the first attempt, 22631836, stopped at its probe when Charades ran 3.3× slow on a[716,875], cause not measured). Devastator stays at 16 × 7 (`p32w7`; 32 × 3 scores 0.943). Stage C's grids by §306's rules:
+  - Charades: σ 2,000 W 300 / 400 / 600, uniform W 200 / 300 / 400, dragonfly W 10,000 / 20,000 / 40,000 (htram), each with the controller; direct sends at W 400 / 300 / 20,000.
+  - Devastator 16 × 7: σ 2,000 W 1,000 / 2,000 / 4,000, uniform W 2,000 / 4,000 / 8,000, dragonfly W 20,000 / 40,000 / 80,000.
+  - ROSS: PHOLD optimistic W 2,000 and conservative; dragonfly W 2,500 and 5,000. W 2,500 is the grid's edge: §311 proposes W 1,250 as a third arm inside stage C instead of a separate widening job.
+  - Anvil's 2-node runs are noisy (31 of 73 cells spread above 1.10, mostly Devastator's): stage C should run 5 reps.
+- **Next:** stage C's design (a new §, with predictions), then a pre-test and the 1–16-node series on `wholenode` (submit early; Anvil is down Jan 8–15).
 - **Devastator's startup:** `run_deva.sh` sets `GASNET_PHYSMEM_MAX='167 GB'`. Without it, GASNet's ibv conduit spends 72 s per run probing pinnable memory (§302).
 
 ### Frontier

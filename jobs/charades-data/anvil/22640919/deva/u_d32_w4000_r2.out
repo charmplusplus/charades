@@ -1,0 +1,25 @@
+# 2026-12-10 14:25:24 job 22640919 on a944; phold-gauss: 64 procs x 3 workers on 2 nodes, -c 4; window 4000; GASNET_PHYSMEM_MAX=167 GB
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_u_d32_w4000_r2 -N 2 -n 64 --ntasks-per-node=32 -c 4 --cpu-bind=cores -m block:block /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p64w3 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=0 --remote=1.0 --end-time=2048000 --rng=clcg4
+========================================
+Devastator Gaussian PHOLD (Charades-compatible)
+   World..................gasnet, 64 process(es) x 3 worker(s) = 192 ranks
+   Total LPs..............24576 (128 per rank)
+   Start events...........15
+   Lookahead..............100
+   Mean (total)...........1000
+   Remote.................1
+   End time...............2048000
+   RNG....................clcg4 (Charades/ROSS streams)
+   Window.................static deva_static_look_dt=4000
+========================================
+Committed events.........755287840
+Executed events..........849997740
+Rolled-back events.......94709900
+Efficiency...............0.888576 (committed / executed)
+Remote sends.............750987836 (99.48% of committed events' sends; other rank)
+Dropped at end time......368640
+Wall time................4.738080 s (max over ranks, drain only)
+Committed events/s.......1.594080e+08
+Deterministic............0 (engine's subtime-tie flag)
+Window (look_dt).........last 4000, mean 4000, geo-mean 4000, min 4000, max 4000, updates 1674
+PHOLD_GAUSS_RESULT world=gasnet procs=64 workers=3 ranks=192 num_lps=24576 start_events=15 lookahead=100 mean=1000 sigma=0 remote=1 end_time=2048000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=100 alt_mean=1000 alt_remote=1 window=4000 committed=755287840 executed=849997740 rolled_back=94709900 efficiency=0.888576 remote_sends=750987836 remote_pct=99.479 dropped=368640 wall_s=4.738080 committed_per_s=1.594080e+08 window_last=4000 window_mean=4000 window_geomean=4000 window_min=4000 window_max=4000 window_updates=1674 deterministic=0

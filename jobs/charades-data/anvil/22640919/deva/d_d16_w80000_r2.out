@@ -1,0 +1,26 @@
+# 2026-12-10 14:34:36 job 22640919 on a944; dragonfly: 32 procs x 7 workers on 2 nodes, -c 8; window 80000; GASNET_PHYSMEM_MAX=167 GB
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_d_d16_w80000_r2 -N 2 -n 32 --ntasks-per-node=16 -c 8 --cpu-bind=cores -m block:block /anvil/scratch/x-rrao/pads27/deva/bin/ibv/dragonfly-p32w7 --routers-per-group=22 --global-channels=8 --terminals-per-router=4 --traffic=1 --routing=0 --arrive-rate=500 --gen-time=300000 --end-time=310000000 --rng=clcg4
+========================================
+Devastator dragonfly (Charades-compatible)
+   World..................gasnet, 32 process(es) x 7 worker(s) = 224 ranks
+   Groups / routers.......177 / 3894 (22 per group), 8 global channels per router
+   Terminals..............15576 (4 per router); 17-18 routers per rank
+   Routing / traffic......0 / 1; arrive rate 500 ns (generation window)
+   End time...............310000000 ps
+   Window.................static deva_static_look_dt=80000
+========================================
+Committed events.........2201339892
+Executed events..........4328692726
+Rolled-back events.......2127352834
+Wall time................14.774784 s
+Deterministic............1 (engine's subtime-tie flag)
+   MPI messages sent......9245076
+   Packets injected.......9245076
+   Packets finished.......9245076
+   Total latency..........1748463197683 ps
+   Total hops.............36038030
+   Average latency........189.123724 ns
+   Maximum latency........865.973000 ns
+   Chunks dropped.........0
+   Chunks that waited.....0
+DRAGONFLY_RESULT world=gasnet ranks=224 routers=3894 terminals=15576 traffic=1 routing=0 gen_time=300000 end_time=310000000 committed=2201339892 executed=4328692726 rolled_back=2127352834 wall_s=14.774784 committed_per_s=1.489930e+08 deterministic=1

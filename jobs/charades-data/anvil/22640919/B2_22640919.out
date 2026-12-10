@@ -1,0 +1,445 @@
+[13:51:58] job 22640919; nodes a[944,953]; cores here 128; out /anvil/scratch/x-rrao/pads27/B2_22640919
+[13:51:58] charades-r6 9f7480a Merge branch 'pp-pad': PP local 
+[13:51:58] modules: xalt/2.10.45 modtree/cpu gmp/6.2.1 mpfr/4.0.2 mpc/1.1.0 gcc/11.2.0 zlib/1.2.11 libfabric/1.12.0 openmpi/4.0.6 python/3.9.5 hwloc/1.11.13 numactl/2.0.14 
+[13:51:58] scripts: env.sh 108c9321; run_deva.sh 20039196; ctl_sweep.sh e808c58a; build_stageA.sh 7a568913; stageB2.sh 769b78a1; 
+[13:51:59] Devastator binaries present: 16:7 32:3
+pf_g_c r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       5.70s
+engine=charades tag=pf_g_c_w400 status=ok procs=16 lps=30720 committed=29461881 M_ev_s=161.29 exec_s=0.18 wall_s=5.70 mean_w=400
+pf_g_cx r1_n2_gauss_100_1000_2000_off_b8_m8_w400                     ok       7.10s
+engine=charades tag=pf_g_cx_w400 status=ok procs=16 lps=30720 committed=29461881 M_ev_s=53.47 exec_s=0.55 wall_s=7.10 mean_w=400
+engine=deva tag=pf_g_d16 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=2.7 committed=27497435 executed=27722954 rolled_back=225519 run_s=0.129682 M_ev_s=212.04
+engine=deva tag=pf_g_d32 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=4.6 committed=23570573 executed=23724259 rolled_back=153686 run_s=0.125557 M_ev_s=187.73
+engine=ross tag=pf_g_r status=ok rc=0 committed=29461881 M_ev_s=20.85 efficiency=93.65 run_s=1.4130
+pf_u_c r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w400               ok       7.11s
+engine=charades tag=pf_u_c_w400 status=ok procs=16 lps=30720 committed=29461465 M_ev_s=129.84 exec_s=0.23 wall_s=7.11 mean_w=400
+pf_u_cx r1_n2_steady_100_1000_1.0_off_b8_m8_w400                     ok       7.00s
+engine=charades tag=pf_u_cx_w400 status=ok procs=16 lps=30720 committed=29461465 M_ev_s=37.73 exec_s=0.78 wall_s=7.00 mean_w=400
+engine=deva tag=pf_u_d16 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=2.5 committed=27498707 executed=27978337 rolled_back=479630 run_s=0.136719 M_ev_s=201.13
+engine=deva tag=pf_u_d32 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=2.3 committed=23571342 executed=24139204 rolled_back=567862 run_s=0.146839 M_ev_s=160.53
+engine=ross tag=pf_u_r status=ok rc=0 committed=29461465 M_ev_s=6.12 efficiency=95.50 run_s=4.8106
+pf_d_c r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w10000   ok       9.05s
+engine=charades tag=pf_d_c_w10000 status=ok procs=16 lps=30720 committed=225189680 M_ev_s=97.20 exec_s=2.32 wall_s=9.05 mean_w=10000
+pf_d_cx r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w10000      ok       5.09s
+engine=charades tag=pf_d_cx_w10000 status=ok procs=16 lps=30720 committed=225189680 M_ev_s=130.89 exec_s=1.72 wall_s=5.09 mean_w=10000
+engine=deva tag=pf_d_d16 bench=dragonfly nodes=2 procs=32 workers=7 window=20000 status=ok rc=0 wall=2.8 committed=225189680 executed=257797133 rolled_back=32607453 run_s=1.071723 M_ev_s=210.12
+engine=deva tag=pf_d_d32 bench=dragonfly nodes=2 procs=64 workers=3 window=20000 status=ok rc=0 wall=3.8 committed=225189680 executed=251578129 rolled_back=26388449 run_s=1.675459 M_ev_s=134.40
+engine=ross tag=pf_d_r status=ok rc=0 committed=225189680 M_ev_s=26.57 efficiency=62.69 run_s=8.4740
+[13:53:33] preflight pf_d_c_w10000: status=ok committed=225189680 (expect 225189680) procs=16
+[13:53:33] preflight pf_d_cx_w10000: status=ok committed=225189680 (expect 225189680) procs=16
+[13:53:33] preflight pf_d_d16: status=ok committed=225189680 (expect 225189680) procs=32
+[13:53:33] preflight pf_d_d32: status=ok committed=225189680 (expect 225189680) procs=64
+[13:53:33] preflight pf_d_r: status=ok committed=225189680 (expect 225189680) procs=
+[13:53:33] preflight pf_g_c_w400: status=ok committed=29461881 (expect 29461881) procs=16
+[13:53:33] preflight pf_g_cx_w400: status=ok committed=29461881 (expect 29461881) procs=16
+[13:53:33] preflight pf_g_d16: status=ok committed=27497435 (expect 27497435) procs=32
+[13:53:33] preflight pf_g_d32: status=ok committed=23570573 procs=64
+[13:53:33] preflight pf_g_r: status=ok committed=29461881 (expect 29461881) procs=
+[13:53:33] preflight pf_u_c_w400: status=ok committed=29461465 (expect 29461465) procs=16
+[13:53:33] preflight pf_u_cx_w400: status=ok committed=29461465 (expect 29461465) procs=16
+[13:53:33] preflight pf_u_d16: status=ok committed=27498707 (expect 27498707) procs=32
+[13:53:33] preflight pf_u_d32: status=ok committed=23571342 procs=64
+[13:53:33] preflight pf_u_r: status=ok committed=29461465 (expect 29461465) procs=
+MV2_CPU_BINDING_POLICY    : Bunch
+[13:53:33] PREFLIGHT PASS
+probe r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       8.25s
+engine=charades tag=probe_w400 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=200.96 exec_s=4.70 wall_s=8.25 mean_w=400
+[13:53:42] PROBE 200.96 M ev/s, committed 944120483 (stop below 180.8 or on a count other than 944120483)
+g_c_r1 r1_n2_gauss_100_1000_2000_pp512_b8_m8_mb0                    ok      15.89s
+g_c_r1 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w200                   ok       9.69s
+g_c_r1 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w300                   ok       8.59s
+g_c_r1 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok      13.09s
+g_c_r1 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w600                   ok       9.51s
+g_c_r1 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w800                   ok      10.16s
+g_c_r1 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w1200                  ok      16.14s
+engine=charades tag=g_c_mb0_r1 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=84.74 exec_s=11.14 wall_s=15.89 mean_w=886.0
+engine=charades tag=g_c_w200_r1 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=164.79 exec_s=5.73 wall_s=9.69 mean_w=200
+engine=charades tag=g_c_w300_r1 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=198.99 exec_s=4.74 wall_s=8.59 mean_w=300
+engine=charades tag=g_c_w400_r1 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=104.60 exec_s=9.03 wall_s=13.09 mean_w=400
+engine=charades tag=g_c_w600_r1 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=157.47 exec_s=6.00 wall_s=9.51 mean_w=600
+engine=charades tag=g_c_w800_r1 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=139.06 exec_s=6.79 wall_s=10.16 mean_w=800
+engine=charades tag=g_c_w1200_r1 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=89.11 exec_s=10.60 wall_s=16.14 mean_w=1200
+g_cx_r1 r1_n2_gauss_100_1000_2000_off_b8_m8_w400                     ok      24.26s
+engine=charades tag=g_cx_w400_r1 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=55.02 exec_s=17.16 wall_s=24.26 mean_w=400
+engine=deva tag=g_d16_w250_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=250 status=ok rc=0 wall=10.1 committed=881171148 executed=881177846 rolled_back=6698 run_s=6.384399 M_ev_s=138.02
+engine=deva tag=g_d16_w500_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=500 status=ok rc=0 wall=7.6 committed=881171148 executed=881554662 rolled_back=383514 run_s=5.060664 M_ev_s=174.12
+engine=deva tag=g_d16_w1000_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=7.5 committed=881171148 executed=885655987 rolled_back=4484839 run_s=4.701251 M_ev_s=187.43
+engine=deva tag=g_d16_w2000_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=2000 status=ok rc=0 wall=12.4 committed=881171148 executed=909221506 rolled_back=28050358 run_s=10.661944 M_ev_s=82.65
+engine=deva tag=g_d16_w4000_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=4000 status=ok rc=0 wall=7.4 committed=881171148 executed=1006034752 rolled_back=124863604 run_s=5.668200 M_ev_s=155.46
+engine=deva tag=g_d16_w8000_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=8000 status=ok rc=0 wall=13.7 committed=881171148 executed=1610876714 rolled_back=729705566 run_s=11.984975 M_ev_s=73.52
+engine=deva tag=g_d32_w250_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=250 status=ok rc=0 wall=8.8 committed=755291080 executed=755294345 rolled_back=3265 run_s=6.624228 M_ev_s=114.02
+engine=deva tag=g_d32_w500_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=500 status=ok rc=0 wall=7.5 committed=755291080 executed=755439657 rolled_back=148577 run_s=5.438407 M_ev_s=138.88
+engine=deva tag=g_d32_w1000_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=6.9 committed=755291080 executed=757535492 rolled_back=2244412 run_s=4.667181 M_ev_s=161.83
+engine=deva tag=g_d32_w2000_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=2000 status=ok rc=0 wall=6.0 committed=755291080 executed=772189678 rolled_back=16898598 run_s=3.818595 M_ev_s=197.79
+engine=deva tag=g_d32_w4000_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=4000 status=ok rc=0 wall=6.3 committed=755291080 executed=818040120 rolled_back=62749040 run_s=4.107641 M_ev_s=183.87
+engine=deva tag=g_d32_w8000_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=8000 status=ok rc=0 wall=11.2 committed=755291080 executed=1333709626 rolled_back=578418546 run_s=8.967016 M_ev_s=84.23
+engine=ross tag=g_r_opt_r1 status=ok rc=0 committed=944120483 M_ev_s=37.24 efficiency=98.80 run_s=25.3499
+engine=ross tag=g_r_optw500_r1 status=ok rc=0 committed=944120483 M_ev_s=39.47 efficiency=99.84 run_s=23.9200
+engine=ross tag=g_r_optw2000_r1 status=ok rc=0 committed=944120483 M_ev_s=38.49 efficiency=98.83 run_s=24.5283
+engine=ross tag=g_r_cons_r1 status=ok rc=0 committed=944120483 M_ev_s=36.59 efficiency=100.00 run_s=25.8000
+u_c_r1 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0                ok      12.11s
+u_c_r1 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w200               ok       9.99s
+u_c_r1 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w300               ok       9.80s
+u_c_r1 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w400               ok       9.37s
+u_c_r1 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w600               ok      11.12s
+u_c_r1 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w800               ok      11.91s
+u_c_r1 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w1200              ok      15.41s
+engine=charades tag=u_c_mb0_r1 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=178.03 exec_s=5.30 wall_s=12.11 mean_w=357.1
+engine=charades tag=u_c_w200_r1 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=157.50 exec_s=5.99 wall_s=9.99 mean_w=200
+engine=charades tag=u_c_w300_r1 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=160.59 exec_s=5.88 wall_s=9.80 mean_w=300
+engine=charades tag=u_c_w400_r1 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=163.08 exec_s=5.79 wall_s=9.37 mean_w=400
+engine=charades tag=u_c_w600_r1 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=125.86 exec_s=7.50 wall_s=11.12 mean_w=600
+engine=charades tag=u_c_w800_r1 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=111.72 exec_s=8.45 wall_s=11.91 mean_w=800
+engine=charades tag=u_c_w1200_r1 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=79.58 exec_s=11.86 wall_s=15.41 mean_w=1200
+u_cx_r1 r1_n2_steady_100_1000_1.0_off_b8_m8_w400                     ok      28.85s
+engine=charades tag=u_cx_w400_r1 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=37.44 exec_s=25.22 wall_s=28.85 mean_w=400
+engine=deva tag=u_d16_w250_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=250 status=ok rc=0 wall=8.7 committed=881170719 executed=881191542 rolled_back=20823 run_s=6.995918 M_ev_s=125.95
+engine=deva tag=u_d16_w500_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=500 status=ok rc=0 wall=8.3 committed=881170719 executed=882935590 rolled_back=1764871 run_s=6.567131 M_ev_s=134.18
+engine=deva tag=u_d16_w1000_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=6.9 committed=881170719 executed=891550824 rolled_back=10380105 run_s=5.172033 M_ev_s=170.37
+engine=deva tag=u_d16_w2000_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=2000 status=ok rc=0 wall=7.4 committed=881170719 executed=930112497 rolled_back=48941778 run_s=5.651244 M_ev_s=155.93
+engine=deva tag=u_d16_w4000_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=4000 status=ok rc=0 wall=7.2 committed=881170719 executed=1035479661 rolled_back=154308942 run_s=5.647556 M_ev_s=156.03
+engine=deva tag=u_d16_w8000_r1 bench=phold-gauss nodes=2 procs=32 workers=7 window=8000 status=ok rc=0 wall=12.2 committed=881170719 executed=1752175673 rolled_back=871004954 run_s=10.294433 M_ev_s=85.60
+engine=deva tag=u_d32_w250_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=250 status=ok rc=0 wall=10.1 committed=755287840 executed=755347473 rolled_back=59633 run_s=6.770992 M_ev_s=111.55
+engine=deva tag=u_d32_w500_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=500 status=ok rc=0 wall=7.7 committed=755287840 executed=760300118 rolled_back=5012278 run_s=5.532750 M_ev_s=136.51
+engine=deva tag=u_d32_w1000_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=9.7 committed=755287840 executed=767380487 rolled_back=12092647 run_s=6.316423 M_ev_s=119.58
+engine=deva tag=u_d32_w2000_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=2000 status=ok rc=0 wall=7.5 committed=755287840 executed=790317650 rolled_back=35029810 run_s=4.687817 M_ev_s=161.12
+engine=deva tag=u_d32_w4000_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=4000 status=ok rc=0 wall=10.1 committed=755287840 executed=879184313 rolled_back=123896473 run_s=5.758024 M_ev_s=131.17
+engine=deva tag=u_d32_w8000_r1 bench=phold-gauss nodes=2 procs=64 workers=3 window=8000 status=ok rc=0 wall=9.7 committed=755287840 executed=1196921360 rolled_back=441633520 run_s=7.474179 M_ev_s=101.05
+engine=ross tag=u_r_opt_r1 status=ok rc=0 committed=944118423 M_ev_s=28.90 efficiency=99.09 run_s=32.6666
+engine=ross tag=u_r_optw500_r1 status=ok rc=0 committed=944118423 M_ev_s=30.94 efficiency=99.95 run_s=30.5140
+engine=ross tag=u_r_optw2000_r1 status=ok rc=0 committed=944118423 M_ev_s=31.03 efficiency=99.14 run_s=30.4273
+engine=ross tag=u_r_cons_r1 status=ok rc=0 committed=944118423 M_ev_s=30.04 efficiency=100.00 run_s=31.4250
+d_c_r1 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_mb0      ok      19.93s
+d_c_r1 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w2500    ok      42.16s
+d_c_r1 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w5000    ok      24.98s
+d_c_r1 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w10000   ok      22.08s
+d_c_r1 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w20000   ok      18.52s
+d_c_r1 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w40000   ok      31.16s
+engine=charades tag=d_c_mb0_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=149.23 exec_s=14.75 wall_s=19.93 mean_w=14848.9
+engine=charades tag=d_c_w2500_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=57.06 exec_s=38.58 wall_s=42.16 mean_w=2500
+engine=charades tag=d_c_w5000_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=103.44 exec_s=21.28 wall_s=24.98 mean_w=5000
+engine=charades tag=d_c_w10000_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=126.96 exec_s=17.34 wall_s=22.08 mean_w=10000
+engine=charades tag=d_c_w20000_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=145.28 exec_s=15.15 wall_s=18.52 mean_w=20000
+engine=charades tag=d_c_w40000_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=80.33 exec_s=27.40 wall_s=31.16 mean_w=40000
+d_cx_r1 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w2500       ok      40.27s
+d_cx_r1 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w5000       ok      27.33s
+d_cx_r1 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w10000      ok      19.70s
+d_cx_r1 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w20000      ok      18.99s
+d_cx_r1 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w40000      ok      42.30s
+engine=charades tag=d_cx_w2500_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=60.16 exec_s=36.59 wall_s=40.27 mean_w=2500
+engine=charades tag=d_cx_w5000_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=103.30 exec_s=21.31 wall_s=27.33 mean_w=5000
+engine=charades tag=d_cx_w10000_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=140.19 exec_s=15.70 wall_s=19.70 mean_w=10000
+engine=charades tag=d_cx_w20000_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=140.00 exec_s=15.72 wall_s=18.99 mean_w=20000
+engine=charades tag=d_cx_w40000_r1 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=66.73 exec_s=32.99 wall_s=42.30 mean_w=40000
+engine=deva tag=d_d16_w5000_r1 bench=dragonfly nodes=2 procs=32 workers=7 window=5000 status=ok rc=0 wall=18.0 committed=2201339892 executed=2229933186 rolled_back=28593294 run_s=16.195625 M_ev_s=135.92
+engine=deva tag=d_d16_w10000_r1 bench=dragonfly nodes=2 procs=32 workers=7 window=10000 status=ok rc=0 wall=15.0 committed=2201339892 executed=2314248427 rolled_back=112908535 run_s=13.285149 M_ev_s=165.70
+engine=deva tag=d_d16_w20000_r1 bench=dragonfly nodes=2 procs=32 workers=7 window=20000 status=ok rc=0 wall=13.7 committed=2201339892 executed=2513668101 rolled_back=312328209 run_s=11.976988 M_ev_s=183.80
+engine=deva tag=d_d16_w40000_r1 bench=dragonfly nodes=2 procs=32 workers=7 window=40000 status=ok rc=0 wall=15.3 committed=2201339892 executed=3088672059 rolled_back=887332167 run_s=13.398372 M_ev_s=164.30
+engine=deva tag=d_d16_w80000_r1 bench=dragonfly nodes=2 procs=32 workers=7 window=80000 status=ok rc=0 wall=19.1 committed=2201339892 executed=4398497722 rolled_back=2197157830 run_s=15.702348 M_ev_s=140.19
+engine=deva tag=d_d32_w5000_r1 bench=dragonfly nodes=2 procs=64 workers=3 window=5000 status=ok rc=0 wall=17.6 committed=2201339892 executed=2216284473 rolled_back=14944581 run_s=14.387350 M_ev_s=153.01
+engine=deva tag=d_d32_w10000_r1 bench=dragonfly nodes=2 procs=64 workers=3 window=10000 status=ok rc=0 wall=15.1 committed=2201339892 executed=2271205070 rolled_back=69865178 run_s=12.856382 M_ev_s=171.23
+engine=deva tag=d_d32_w20000_r1 bench=dragonfly nodes=2 procs=64 workers=3 window=20000 status=ok rc=0 wall=15.1 committed=2201339892 executed=2461234605 rolled_back=259894713 run_s=11.879468 M_ev_s=185.31
+engine=deva tag=d_d32_w40000_r1 bench=dragonfly nodes=2 procs=64 workers=3 window=40000 status=ok rc=0 wall=14.9 committed=2201339892 executed=3082544305 rolled_back=881204413 run_s=12.873807 M_ev_s=170.99
+engine=deva tag=d_d32_w80000_r1 bench=dragonfly nodes=2 procs=64 workers=3 window=80000 status=ok rc=0 wall=17.3 committed=2201339892 executed=4067280197 rolled_back=1865940305 run_s=13.919782 M_ev_s=158.14
+engine=ross tag=d_r_opt_r1 status=ok rc=0 committed=2201339892 M_ev_s=37.12 efficiency=63.64 run_s=59.3068
+engine=ross tag=d_r_optw2500_r1 status=ok rc=0 committed=2201339892 M_ev_s=53.92 efficiency=99.69 run_s=40.8271
+engine=ross tag=d_r_optw5000_r1 status=ok rc=0 committed=2201339892 M_ev_s=51.16 efficiency=94.22 run_s=43.0247
+engine=ross tag=d_r_optw7500_r1 status=ok rc=0 committed=2201339892 M_ev_s=38.68 efficiency=69.51 run_s=56.9175
+[14:16:46] REP 1 DONE
+engine=ross tag=g_r_cons_r2 status=ok rc=0 committed=944120483 M_ev_s=36.19 efficiency=100.00 run_s=26.0855
+engine=ross tag=g_r_optw2000_r2 status=ok rc=0 committed=944120483 M_ev_s=39.39 efficiency=98.85 run_s=23.9705
+engine=ross tag=g_r_optw500_r2 status=ok rc=0 committed=944120483 M_ev_s=39.16 efficiency=99.84 run_s=24.1089
+engine=ross tag=g_r_opt_r2 status=ok rc=0 committed=944120483 M_ev_s=28.75 efficiency=97.61 run_s=32.8416
+engine=deva tag=g_d32_w8000_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=8000 status=ok rc=0 wall=22.7 committed=755291080 executed=2413616392 rolled_back=1658325312 run_s=18.510625 M_ev_s=40.80
+engine=deva tag=g_d32_w4000_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=4000 status=ok rc=0 wall=7.3 committed=755291080 executed=817950257 rolled_back=62659177 run_s=3.987632 M_ev_s=189.41
+engine=deva tag=g_d32_w2000_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=2000 status=ok rc=0 wall=7.7 committed=755291080 executed=770358290 rolled_back=15067210 run_s=3.918055 M_ev_s=192.77
+engine=deva tag=g_d32_w1000_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=7.5 committed=755291080 executed=757448672 rolled_back=2157592 run_s=4.289789 M_ev_s=176.07
+engine=deva tag=g_d32_w500_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=500 status=ok rc=0 wall=7.7 committed=755291080 executed=755445739 rolled_back=154659 run_s=5.512826 M_ev_s=137.01
+engine=deva tag=g_d32_w250_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=250 status=ok rc=0 wall=10.1 committed=755291080 executed=755294244 rolled_back=3164 run_s=5.903573 M_ev_s=127.94
+engine=deva tag=g_d16_w8000_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=8000 status=ok rc=0 wall=28.7 committed=881171148 executed=2394890333 rolled_back=1513719185 run_s=27.068575 M_ev_s=32.55
+engine=deva tag=g_d16_w4000_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=4000 status=ok rc=0 wall=6.3 committed=881171148 executed=971146073 rolled_back=89974925 run_s=4.692427 M_ev_s=187.79
+engine=deva tag=g_d16_w2000_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=2000 status=ok rc=0 wall=6.3 committed=881171148 executed=908151401 rolled_back=26980253 run_s=4.610912 M_ev_s=191.11
+engine=deva tag=g_d16_w1000_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=7.0 committed=881171148 executed=885741040 rolled_back=4569892 run_s=5.223724 M_ev_s=168.69
+engine=deva tag=g_d16_w500_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=500 status=ok rc=0 wall=6.9 committed=881171148 executed=881538458 rolled_back=367310 run_s=5.251102 M_ev_s=167.81
+engine=deva tag=g_d16_w250_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=250 status=ok rc=0 wall=7.8 committed=881171148 executed=881176627 rolled_back=5479 run_s=6.106352 M_ev_s=144.30
+g_c_r2 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w1200                  ok      15.41s
+g_c_r2 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w800                   ok      10.89s
+g_c_r2 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w600                   ok       9.38s
+g_c_r2 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       8.28s
+g_c_r2 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w300                   ok       9.24s
+g_c_r2 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w200                   ok       9.90s
+g_c_r2 r1_n2_gauss_100_1000_2000_pp512_b8_m8_mb0                    ok       9.90s
+engine=charades tag=g_c_w1200_r2 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=88.61 exec_s=10.65 wall_s=15.41 mean_w=1200
+engine=charades tag=g_c_w800_r2 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=136.27 exec_s=6.93 wall_s=10.89 mean_w=800
+engine=charades tag=g_c_w600_r2 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=163.09 exec_s=5.79 wall_s=9.38 mean_w=600
+engine=charades tag=g_c_w400_r2 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=204.70 exec_s=4.61 wall_s=8.28 mean_w=400
+engine=charades tag=g_c_w300_r2 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=207.54 exec_s=4.55 wall_s=9.24 mean_w=300
+engine=charades tag=g_c_w200_r2 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=168.98 exec_s=5.59 wall_s=9.90 mean_w=200
+engine=charades tag=g_c_mb0_r2 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=183.06 exec_s=5.16 wall_s=9.90 mean_w=408.7
+g_cx_r2 r1_n2_gauss_100_1000_2000_off_b8_m8_w400                     ok      24.57s
+engine=charades tag=g_cx_w400_r2 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=54.70 exec_s=17.26 wall_s=24.57 mean_w=400
+engine=ross tag=u_r_cons_r2 status=ok rc=0 committed=944118423 M_ev_s=29.26 efficiency=100.00 run_s=32.2699
+engine=ross tag=u_r_optw2000_r2 status=ok rc=0 committed=944118423 M_ev_s=22.91 efficiency=99.03 run_s=41.2052
+engine=ross tag=u_r_optw500_r2 status=ok rc=0 committed=944118423 M_ev_s=30.84 efficiency=99.94 run_s=30.6098
+engine=ross tag=u_r_opt_r2 status=ok rc=0 committed=944118423 M_ev_s=30.90 efficiency=99.14 run_s=30.5498
+engine=deva tag=u_d32_w8000_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=8000 status=ok rc=0 wall=12.8 committed=755287840 executed=1392366538 rolled_back=637078698 run_s=9.590214 M_ev_s=78.76
+engine=deva tag=u_d32_w4000_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=4000 status=ok rc=0 wall=7.6 committed=755287840 executed=849997740 rolled_back=94709900 run_s=4.738080 M_ev_s=159.41
+engine=deva tag=u_d32_w2000_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=2000 status=ok rc=0 wall=7.4 committed=755287840 executed=792320672 rolled_back=37032832 run_s=4.844525 M_ev_s=155.91
+engine=deva tag=u_d32_w1000_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=7.7 committed=755287840 executed=767572110 rolled_back=12284270 run_s=4.817802 M_ev_s=156.77
+engine=deva tag=u_d32_w500_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=500 status=ok rc=0 wall=9.8 committed=755287840 executed=760265920 rolled_back=4978080 run_s=6.132852 M_ev_s=123.15
+engine=deva tag=u_d32_w250_r2 bench=phold-gauss nodes=2 procs=64 workers=3 window=250 status=ok rc=0 wall=15.4 committed=755287840 executed=755346027 rolled_back=58187 run_s=13.187200 M_ev_s=57.27
+engine=deva tag=u_d16_w8000_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=8000 status=ok rc=0 wall=60.6 committed=881170719 executed=4520592227 rolled_back=3639421508 run_s=58.697205 M_ev_s=15.01
+engine=deva tag=u_d16_w4000_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=4000 status=ok rc=0 wall=6.6 committed=881170719 executed=1014884569 rolled_back=133713850 run_s=4.777698 M_ev_s=184.43
+engine=deva tag=u_d16_w2000_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=2000 status=ok rc=0 wall=7.8 committed=881170719 executed=925200072 rolled_back=44029353 run_s=5.983519 M_ev_s=147.27
+engine=deva tag=u_d16_w1000_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=6.5 committed=881170719 executed=891095278 rolled_back=9924559 run_s=4.872864 M_ev_s=180.83
+engine=deva tag=u_d16_w500_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=500 status=ok rc=0 wall=7.8 committed=881170719 executed=882857493 rolled_back=1686774 run_s=5.992754 M_ev_s=147.04
+engine=deva tag=u_d16_w250_r2 bench=phold-gauss nodes=2 procs=32 workers=7 window=250 status=ok rc=0 wall=8.4 committed=881170719 executed=881190867 rolled_back=20148 run_s=6.722698 M_ev_s=131.07
+u_c_r2 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w1200              ok      16.30s
+u_c_r2 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w800               ok      12.41s
+u_c_r2 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w600               ok      12.31s
+u_c_r2 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w400               ok      10.02s
+u_c_r2 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w300               ok       9.68s
+u_c_r2 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w200               ok       9.99s
+u_c_r2 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0                ok       9.90s
+engine=charades tag=u_c_w1200_r2 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=77.48 exec_s=12.19 wall_s=16.30 mean_w=1200
+engine=charades tag=u_c_w800_r2 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=110.13 exec_s=8.57 wall_s=12.41 mean_w=800
+engine=charades tag=u_c_w600_r2 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=126.97 exec_s=7.44 wall_s=12.31 mean_w=600
+engine=charades tag=u_c_w400_r2 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=162.91 exec_s=5.80 wall_s=10.02 mean_w=400
+engine=charades tag=u_c_w300_r2 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=188.99 exec_s=5.00 wall_s=9.68 mean_w=300
+engine=charades tag=u_c_w200_r2 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=159.45 exec_s=5.92 wall_s=9.99 mean_w=200
+engine=charades tag=u_c_mb0_r2 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=181.82 exec_s=5.19 wall_s=9.90 mean_w=351.4
+u_cx_r2 r1_n2_steady_100_1000_1.0_off_b8_m8_w400                     ok      32.22s
+engine=charades tag=u_cx_w400_r2 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=35.86 exec_s=26.33 wall_s=32.22 mean_w=400
+engine=ross tag=d_r_optw7500_r2 status=ok rc=0 committed=2201339892 M_ev_s=38.77 efficiency=69.58 run_s=56.7786
+engine=ross tag=d_r_optw5000_r2 status=ok rc=0 committed=2201339892 M_ev_s=50.91 efficiency=94.23 run_s=43.2433
+engine=ross tag=d_r_optw2500_r2 status=ok rc=0 committed=2201339892 M_ev_s=53.76 efficiency=99.69 run_s=40.9513
+engine=ross tag=d_r_opt_r2 status=ok rc=0 committed=2201339892 M_ev_s=36.90 efficiency=63.64 run_s=59.6598
+engine=deva tag=d_d32_w80000_r2 bench=dragonfly nodes=2 procs=64 workers=3 window=80000 status=ok rc=0 wall=15.5 committed=2201339892 executed=4031392491 rolled_back=1830052599 run_s=13.159999 M_ev_s=167.28
+engine=deva tag=d_d32_w40000_r2 bench=dragonfly nodes=2 procs=64 workers=3 window=40000 status=ok rc=0 wall=13.9 committed=2201339892 executed=3082564815 rolled_back=881224923 run_s=11.745711 M_ev_s=187.42
+engine=deva tag=d_d32_w20000_r2 bench=dragonfly nodes=2 procs=64 workers=3 window=20000 status=ok rc=0 wall=14.4 committed=2201339892 executed=2463645408 rolled_back=262305516 run_s=12.180907 M_ev_s=180.72
+engine=deva tag=d_d32_w10000_r2 bench=dragonfly nodes=2 procs=64 workers=3 window=10000 status=ok rc=0 wall=15.0 committed=2201339892 executed=2271402118 rolled_back=70062226 run_s=12.788097 M_ev_s=172.14
+engine=deva tag=d_d32_w5000_r2 bench=dragonfly nodes=2 procs=64 workers=3 window=5000 status=ok rc=0 wall=16.4 committed=2201339892 executed=2216475710 rolled_back=15135818 run_s=14.153403 M_ev_s=155.53
+engine=deva tag=d_d16_w80000_r2 bench=dragonfly nodes=2 procs=32 workers=7 window=80000 status=ok rc=0 wall=16.6 committed=2201339892 executed=4328692726 rolled_back=2127352834 run_s=14.774784 M_ev_s=148.99
+engine=deva tag=d_d16_w40000_r2 bench=dragonfly nodes=2 procs=32 workers=7 window=40000 status=ok rc=0 wall=13.5 committed=2201339892 executed=3088574329 rolled_back=887234437 run_s=11.763696 M_ev_s=187.13
+engine=deva tag=d_d16_w20000_r2 bench=dragonfly nodes=2 procs=32 workers=7 window=20000 status=ok rc=0 wall=15.8 committed=2201339892 executed=2514830131 rolled_back=313490239 run_s=12.047615 M_ev_s=182.72
+engine=deva tag=d_d16_w10000_r2 bench=dragonfly nodes=2 procs=32 workers=7 window=10000 status=ok rc=0 wall=15.0 committed=2201339892 executed=2313531124 rolled_back=112191232 run_s=13.331158 M_ev_s=165.13
+engine=deva tag=d_d16_w5000_r2 bench=dragonfly nodes=2 procs=32 workers=7 window=5000 status=ok rc=0 wall=19.8 committed=2201339892 executed=2229789107 rolled_back=28449215 run_s=16.206938 M_ev_s=135.83
+d_c_r2 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w40000   ok      38.69s
+d_c_r2 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w20000   ok      18.28s
+d_c_r2 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w10000   ok      19.24s
+d_c_r2 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w5000    ok      25.42s
+d_c_r2 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w2500    ok      44.96s
+d_c_r2 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_mb0      ok      17.65s
+engine=charades tag=d_c_w40000_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=69.41 exec_s=31.72 wall_s=38.69 mean_w=40000
+engine=charades tag=d_c_w20000_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=149.51 exec_s=14.72 wall_s=18.28 mean_w=20000
+engine=charades tag=d_c_w10000_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=140.37 exec_s=15.68 wall_s=19.24 mean_w=10000
+engine=charades tag=d_c_w5000_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=101.23 exec_s=21.75 wall_s=25.42 mean_w=5000
+engine=charades tag=d_c_w2500_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=56.04 exec_s=39.28 wall_s=44.96 mean_w=2500
+engine=charades tag=d_c_mb0_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=159.80 exec_s=13.78 wall_s=17.65 mean_w=14489.8
+d_cx_r2 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w40000      ok      34.33s
+d_cx_r2 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w20000      ok      20.07s
+d_cx_r2 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w10000      ok      20.14s
+d_cx_r2 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w5000       ok      24.21s
+d_cx_r2 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w2500       ok      39.59s
+engine=charades tag=d_cx_w40000_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=81.10 exec_s=27.14 wall_s=34.33 mean_w=40000
+engine=charades tag=d_cx_w20000_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=138.60 exec_s=15.88 wall_s=20.07 mean_w=20000
+engine=charades tag=d_cx_w10000_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=132.55 exec_s=16.61 wall_s=20.14 mean_w=10000
+engine=charades tag=d_cx_w5000_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=106.46 exec_s=20.68 wall_s=24.21 mean_w=5000
+engine=charades tag=d_cx_w2500_r2 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=61.70 exec_s=35.68 wall_s=39.59 mean_w=2500
+[14:41:03] REP 2 DONE
+g_c_r3 r1_n2_gauss_100_1000_2000_pp512_b8_m8_mb0                    ok       8.38s
+g_c_r3 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w200                   ok       9.33s
+g_c_r3 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w300                   ok       8.39s
+g_c_r3 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400                   ok       8.60s
+g_c_r3 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w600                   ok      16.14s
+g_c_r3 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w800                   ok      12.19s
+g_c_r3 r1_n2_gauss_100_1000_2000_pp512_b8_m8_w1200                  ok      14.83s
+engine=charades tag=g_c_mb0_r3 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=196.83 exec_s=4.80 wall_s=8.38 mean_w=379.0
+engine=charades tag=g_c_w200_r3 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=169.10 exec_s=5.58 wall_s=9.33 mean_w=200
+engine=charades tag=g_c_w300_r3 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=198.35 exec_s=4.76 wall_s=8.39 mean_w=300
+engine=charades tag=g_c_w400_r3 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=204.14 exec_s=4.62 wall_s=8.60 mean_w=400
+engine=charades tag=g_c_w600_r3 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=81.14 exec_s=11.64 wall_s=16.14 mean_w=600
+engine=charades tag=g_c_w800_r3 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=140.08 exec_s=6.74 wall_s=12.19 mean_w=800
+engine=charades tag=g_c_w1200_r3 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=88.70 exec_s=10.64 wall_s=14.83 mean_w=1200
+g_cx_r3 r1_n2_gauss_100_1000_2000_off_b8_m8_w400                     ok      22.30s
+engine=charades tag=g_cx_w400_r3 status=ok procs=16 lps=30720 committed=944120483 M_ev_s=58.48 exec_s=16.14 wall_s=22.30 mean_w=400
+engine=deva tag=g_d16_w250_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=250 status=ok rc=0 wall=12.1 committed=881171148 executed=881176649 rolled_back=5501 run_s=6.267969 M_ev_s=140.58
+engine=deva tag=g_d16_w500_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=500 status=ok rc=0 wall=7.3 committed=881171148 executed=881553601 rolled_back=382453 run_s=4.788393 M_ev_s=184.02
+engine=deva tag=g_d16_w1000_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=7.5 committed=881171148 executed=885411494 rolled_back=4240346 run_s=4.305075 M_ev_s=204.68
+engine=deva tag=g_d16_w2000_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=2000 status=ok rc=0 wall=5.9 committed=881171148 executed=901328086 rolled_back=20156938 run_s=4.059086 M_ev_s=217.09
+engine=deva tag=g_d16_w4000_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=4000 status=ok rc=0 wall=7.0 committed=881171148 executed=998222136 rolled_back=117050988 run_s=5.273348 M_ev_s=167.10
+engine=deva tag=g_d16_w8000_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=8000 status=ok rc=0 wall=13.1 committed=881171148 executed=1748438790 rolled_back=867267642 run_s=11.375565 M_ev_s=77.46
+engine=deva tag=g_d32_w250_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=250 status=ok rc=0 wall=7.5 committed=755291080 executed=755294019 rolled_back=2939 run_s=5.184819 M_ev_s=145.67
+engine=deva tag=g_d32_w500_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=500 status=ok rc=0 wall=6.8 committed=755291080 executed=755433141 rolled_back=142061 run_s=4.577708 M_ev_s=164.99
+engine=deva tag=g_d32_w1000_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=7.1 committed=755291080 executed=758119966 rolled_back=2828886 run_s=4.875373 M_ev_s=154.92
+engine=deva tag=g_d32_w2000_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=2000 status=ok rc=0 wall=6.2 committed=755291080 executed=770454697 rolled_back=15163617 run_s=4.156743 M_ev_s=181.70
+engine=deva tag=g_d32_w4000_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=4000 status=ok rc=0 wall=7.2 committed=755291080 executed=841741531 rolled_back=86450451 run_s=4.986802 M_ev_s=151.46
+engine=deva tag=g_d32_w8000_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=8000 status=ok rc=0 wall=9.4 committed=755291080 executed=1162394666 rolled_back=407103586 run_s=7.312966 M_ev_s=103.28
+engine=ross tag=g_r_opt_r3 status=ok rc=0 committed=944120483 M_ev_s=39.23 efficiency=98.83 run_s=24.0647
+engine=ross tag=g_r_optw500_r3 status=ok rc=0 committed=944120483 M_ev_s=39.11 efficiency=99.84 run_s=24.1371
+engine=ross tag=g_r_optw2000_r3 status=ok rc=0 committed=944120483 M_ev_s=39.81 efficiency=98.83 run_s=23.7147
+engine=ross tag=g_r_cons_r3 status=ok rc=0 committed=944120483 M_ev_s=36.62 efficiency=100.00 run_s=25.7848
+u_c_r3 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0                ok       9.00s
+u_c_r3 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w200               ok       9.66s
+u_c_r3 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w300               ok       8.70s
+u_c_r3 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w400               ok       9.59s
+u_c_r3 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w600               ok      11.01s
+u_c_r3 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w800               ok      12.32s
+u_c_r3 r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_w1200              ok      15.51s
+engine=charades tag=u_c_mb0_r3 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=177.36 exec_s=5.32 wall_s=9.00 mean_w=348.2
+engine=charades tag=u_c_w200_r3 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=156.70 exec_s=6.03 wall_s=9.66 mean_w=200
+engine=charades tag=u_c_w300_r3 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=182.58 exec_s=5.17 wall_s=8.70 mean_w=300
+engine=charades tag=u_c_w400_r3 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=163.23 exec_s=5.78 wall_s=9.59 mean_w=400
+engine=charades tag=u_c_w600_r3 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=127.58 exec_s=7.40 wall_s=11.01 mean_w=600
+engine=charades tag=u_c_w800_r3 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=109.06 exec_s=8.66 wall_s=12.32 mean_w=800
+engine=charades tag=u_c_w1200_r3 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=79.23 exec_s=11.92 wall_s=15.51 mean_w=1200
+u_cx_r3 r1_n2_steady_100_1000_1.0_off_b8_m8_w400                     ok      28.13s
+engine=charades tag=u_cx_w400_r3 status=ok procs=16 lps=30720 committed=944118423 M_ev_s=38.58 exec_s=24.47 wall_s=28.13 mean_w=400
+engine=deva tag=u_d16_w250_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=250 status=ok rc=0 wall=7.7 committed=881170719 executed=881194150 rolled_back=23431 run_s=5.964976 M_ev_s=147.72
+engine=deva tag=u_d16_w500_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=500 status=ok rc=0 wall=6.9 committed=881170719 executed=882922975 rolled_back=1752256 run_s=5.307585 M_ev_s=166.02
+engine=deva tag=u_d16_w1000_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=1000 status=ok rc=0 wall=7.4 committed=881170719 executed=891587793 rolled_back=10417074 run_s=4.948436 M_ev_s=178.07
+engine=deva tag=u_d16_w2000_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=2000 status=ok rc=0 wall=7.5 committed=881170719 executed=919317204 rolled_back=38146485 run_s=4.128279 M_ev_s=213.45
+engine=deva tag=u_d16_w4000_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=4000 status=ok rc=0 wall=7.4 committed=881170719 executed=1001307836 rolled_back=120137117 run_s=4.514819 M_ev_s=195.17
+engine=deva tag=u_d16_w8000_r3 bench=phold-gauss nodes=2 procs=32 workers=7 window=8000 status=ok rc=0 wall=10.0 committed=881170719 executed=1538567566 rolled_back=657396847 run_s=8.229831 M_ev_s=107.07
+engine=deva tag=u_d32_w250_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=250 status=ok rc=0 wall=10.6 committed=755287840 executed=755349141 rolled_back=61301 run_s=8.237830 M_ev_s=91.69
+engine=deva tag=u_d32_w500_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=500 status=ok rc=0 wall=12.0 committed=755287840 executed=760056819 rolled_back=4768979 run_s=6.622129 M_ev_s=114.06
+engine=deva tag=u_d32_w1000_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=1000 status=ok rc=0 wall=7.5 committed=755287840 executed=767172189 rolled_back=11884349 run_s=4.499858 M_ev_s=167.85
+engine=deva tag=u_d32_w2000_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=2000 status=ok rc=0 wall=7.5 committed=755287840 executed=789880743 rolled_back=34592903 run_s=4.797322 M_ev_s=157.44
+engine=deva tag=u_d32_w4000_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=4000 status=ok rc=0 wall=7.3 committed=755287840 executed=834577824 rolled_back=79289984 run_s=4.280572 M_ev_s=176.45
+engine=deva tag=u_d32_w8000_r3 bench=phold-gauss nodes=2 procs=64 workers=3 window=8000 status=ok rc=0 wall=12.5 committed=755287840 executed=1360414754 rolled_back=605126914 run_s=9.192464 M_ev_s=82.16
+engine=ross tag=u_r_opt_r3 status=ok rc=0 committed=944118423 M_ev_s=28.95 efficiency=99.07 run_s=32.6173
+engine=ross tag=u_r_optw500_r3 status=ok rc=0 committed=944118423 M_ev_s=30.91 efficiency=99.94 run_s=30.5455
+engine=ross tag=u_r_optw2000_r3 status=ok rc=0 committed=944118423 M_ev_s=31.12 efficiency=99.15 run_s=30.3372
+engine=ross tag=u_r_cons_r3 status=ok rc=0 committed=944118423 M_ev_s=29.97 efficiency=100.00 run_s=31.5063
+d_c_r3 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_mb0      ok      21.98s
+d_c_r3 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w2500    ok      42.61s
+d_c_r3 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w5000    ok      24.40s
+d_c_r3 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w10000   ok      18.49s
+d_c_r3 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w20000   ok      18.62s
+d_c_r3 r1_n2_dragonfly_22_8_4_1_500_300000_wps512_b1000_m8_w40000   ok      30.61s
+engine=charades tag=d_c_mb0_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=150.17 exec_s=14.66 wall_s=21.98 mean_w=14556.7
+engine=charades tag=d_c_w2500_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=56.72 exec_s=38.81 wall_s=42.61 mean_w=2500
+engine=charades tag=d_c_w5000_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=107.50 exec_s=20.48 wall_s=24.40 mean_w=5000
+engine=charades tag=d_c_w10000_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=146.87 exec_s=14.99 wall_s=18.49 mean_w=10000
+engine=charades tag=d_c_w20000_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=148.43 exec_s=14.83 wall_s=18.62 mean_w=20000
+engine=charades tag=d_c_w40000_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=82.11 exec_s=26.81 wall_s=30.61 mean_w=40000
+d_cx_r3 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w2500       ok      40.85s
+d_cx_r3 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w5000       ok      24.98s
+d_cx_r3 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w10000      ok      20.21s
+d_cx_r3 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w20000      ok      20.59s
+d_cx_r3 r1_n2_dragonfly_22_8_4_1_500_300000_off_b1000_m8_w40000      ok      31.39s
+engine=charades tag=d_cx_w2500_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=60.27 exec_s=36.53 wall_s=40.85 mean_w=2500
+engine=charades tag=d_cx_w5000_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=107.48 exec_s=20.48 wall_s=24.98 mean_w=5000
+engine=charades tag=d_cx_w10000_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=134.22 exec_s=16.40 wall_s=20.21 mean_w=10000
+engine=charades tag=d_cx_w20000_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=136.75 exec_s=16.10 wall_s=20.59 mean_w=20000
+engine=charades tag=d_cx_w40000_r3 status=ok procs=16 lps=30720 committed=2201339892 M_ev_s=79.45 exec_s=27.71 wall_s=31.39 mean_w=40000
+engine=deva tag=d_d16_w5000_r3 bench=dragonfly nodes=2 procs=32 workers=7 window=5000 status=ok rc=0 wall=18.3 committed=2201339892 executed=2229821622 rolled_back=28481730 run_s=16.537184 M_ev_s=133.11
+engine=deva tag=d_d16_w10000_r3 bench=dragonfly nodes=2 procs=32 workers=7 window=10000 status=ok rc=0 wall=15.6 committed=2201339892 executed=2314230270 rolled_back=112890378 run_s=13.764482 M_ev_s=159.93
+engine=deva tag=d_d16_w20000_r3 bench=dragonfly nodes=2 procs=32 workers=7 window=20000 status=ok rc=0 wall=13.6 committed=2201339892 executed=2511789161 rolled_back=310449269 run_s=11.994649 M_ev_s=183.53
+engine=deva tag=d_d16_w40000_r3 bench=dragonfly nodes=2 procs=32 workers=7 window=40000 status=ok rc=0 wall=12.2 committed=2201339892 executed=3089554314 rolled_back=888214422 run_s=10.521199 M_ev_s=209.23
+engine=deva tag=d_d16_w80000_r3 bench=dragonfly nodes=2 procs=32 workers=7 window=80000 status=ok rc=0 wall=15.3 committed=2201339892 executed=4341955053 rolled_back=2140615161 run_s=13.497569 M_ev_s=163.09
+engine=deva tag=d_d32_w5000_r3 bench=dragonfly nodes=2 procs=64 workers=3 window=5000 status=ok rc=0 wall=19.5 committed=2201339892 executed=2216348809 rolled_back=15008917 run_s=14.219804 M_ev_s=154.81
+engine=deva tag=d_d32_w10000_r3 bench=dragonfly nodes=2 procs=64 workers=3 window=10000 status=ok rc=0 wall=15.1 committed=2201339892 executed=2271487831 rolled_back=70147939 run_s=12.809417 M_ev_s=171.85
+engine=deva tag=d_d32_w20000_r3 bench=dragonfly nodes=2 procs=64 workers=3 window=20000 status=ok rc=0 wall=15.1 committed=2201339892 executed=2458484688 rolled_back=257144796 run_s=12.533646 M_ev_s=175.63
+engine=deva tag=d_d32_w40000_r3 bench=dragonfly nodes=2 procs=64 workers=3 window=40000 status=ok rc=0 wall=15.2 committed=2201339892 executed=3095690716 rolled_back=894350824 run_s=12.127409 M_ev_s=181.52
+engine=deva tag=d_d32_w80000_r3 bench=dragonfly nodes=2 procs=64 workers=3 window=80000 status=ok rc=0 wall=19.8 committed=2201339892 executed=4080257074 rolled_back=1878917182 run_s=15.271119 M_ev_s=144.15
+engine=ross tag=d_r_opt_r3 status=ok rc=0 committed=2201339892 M_ev_s=36.44 efficiency=63.64 run_s=60.4072
+engine=ross tag=d_r_optw2500_r3 status=ok rc=0 committed=2201339892 M_ev_s=52.33 efficiency=99.69 run_s=42.0686
+engine=ross tag=d_r_optw5000_r3 status=ok rc=0 committed=2201339892 M_ev_s=50.37 efficiency=94.27 run_s=43.7001
+engine=ross tag=d_r_optw7500_r3 status=ok rc=0 committed=2201339892 M_ev_s=38.05 efficiency=69.55 run_s=57.8493
+[15:03:31] REP 3 DONE
+[15:03:31] counts (one value per workload and engine; PHOLD: Charades and ROSS equal):
+  g c:      21 committed=944120483 
+  g cx:       3 committed=944120483 
+  g d16:      18 committed=881171148 
+  g d32:      18 committed=755291080 
+  g r:      12 committed=944120483 
+  u c:      21 committed=944118423 
+  u cx:       3 committed=944118423 
+  u d16:      18 committed=881170719 
+  u d32:      18 committed=755287840 
+  u r:      12 committed=944118423 
+  d c:      18 committed=2201339892 
+  d cx:      15 committed=2201339892 
+  d d16:      15 committed=2201339892 
+  d d32:      15 committed=2201339892 
+  d r:      12 committed=2201339892 
+[15:03:31] median M ev/s per workload and arm (higher is better):
+  d_c_mb0                149.23 150.17 159.80  median 150.17
+  d_c_w10000             126.96 140.37 146.87  median 140.37
+  d_c_w20000             145.28 148.43 149.51  median 148.43
+  d_c_w2500              56.04 56.72 57.06  median 56.72
+  d_c_w40000             69.41 80.33 82.11  median 80.33
+  d_c_w5000              101.23 103.44 107.50  median 103.44
+  d_cx_w10000            132.55 134.22 140.19  median 134.22
+  d_cx_w20000            136.75 138.60 140.00  median 138.60
+  d_cx_w2500             60.16 60.27 61.70  median 60.27
+  d_cx_w40000            66.73 79.45 81.10  median 79.45
+  d_cx_w5000             103.30 106.46 107.48  median 106.46
+  d_d16_w10000           159.93 165.13 165.70  median 165.13
+  d_d16_w20000           182.72 183.53 183.80  median 183.53
+  d_d16_w40000           164.30 187.13 209.23  median 187.13
+  d_d16_w5000            133.11 135.83 135.92  median 135.83
+  d_d16_w80000           140.19 148.99 163.09  median 148.99
+  d_d32_w10000           171.23 171.85 172.14  median 171.85
+  d_d32_w20000           175.63 180.72 185.31  median 180.72
+  d_d32_w40000           170.99 181.52 187.42  median 181.52
+  d_d32_w5000            153.01 154.81 155.53  median 154.81
+  d_d32_w80000           144.15 158.14 167.28  median 158.14
+  d_r_opt                36.44 36.90 37.12  median 36.90
+  d_r_optw2500           52.33 53.76 53.92  median 53.76
+  d_r_optw5000           50.37 50.91 51.16  median 50.91
+  d_r_optw7500           38.05 38.68 38.77  median 38.68
+  g_c_mb0                84.74 183.06 196.83  median 183.06
+  g_c_w1200              88.61 88.70 89.11  median 88.70
+  g_c_w200               164.79 168.98 169.10  median 168.98
+  g_c_w300               198.35 198.99 207.54  median 198.99
+  g_c_w400               104.60 204.14 204.70  median 204.14
+  g_c_w600               81.14 157.47 163.09  median 157.47
+  g_c_w800               136.27 139.06 140.08  median 139.06
+  g_cx_w400              54.70 55.02 58.48  median 55.02
+  g_d16_w1000            168.69 187.43 204.68  median 187.43
+  g_d16_w2000            82.65 191.11 217.09  median 191.11
+  g_d16_w250             138.02 140.58 144.30  median 140.58
+  g_d16_w4000            155.46 167.10 187.79  median 167.10
+  g_d16_w500             167.81 174.12 184.02  median 174.12
+  g_d16_w8000            32.55 73.52 77.46  median 73.52
+  g_d32_w1000            154.92 161.83 176.07  median 161.83
+  g_d32_w2000            181.70 192.77 197.79  median 192.77
+  g_d32_w250             114.02 127.94 145.67  median 127.94
+  g_d32_w4000            151.46 183.87 189.41  median 183.87
+  g_d32_w500             137.01 138.88 164.99  median 138.88
+  g_d32_w8000            40.80 84.23 103.28  median 84.23
+  g_r_cons               36.19 36.59 36.62  median 36.59
+  g_r_opt                28.75 37.24 39.23  median 37.24
+  g_r_optw2000           38.49 39.39 39.81  median 39.39
+  g_r_optw500            39.11 39.16 39.47  median 39.16
+  u_c_mb0                177.36 178.03 181.82  median 178.03
+  u_c_w1200              77.48 79.23 79.58  median 79.23
+  u_c_w200               156.70 157.50 159.45  median 157.50
+  u_c_w300               160.59 182.58 188.99  median 182.58
+  u_c_w400               162.91 163.08 163.23  median 163.08
+  u_c_w600               125.86 126.97 127.58  median 126.97
+  u_c_w800               109.06 110.13 111.72  median 110.13
+  u_cx_w400              35.86 37.44 38.58  median 37.44
+  u_d16_w1000            170.37 178.07 180.83  median 178.07
+  u_d16_w2000            147.27 155.93 213.45  median 155.93
+  u_d16_w250             125.95 131.07 147.72  median 131.07
+  u_d16_w4000            156.03 184.43 195.17  median 184.43
+  u_d16_w500             134.18 147.04 166.02  median 147.04
+  u_d16_w8000            15.01 85.60 107.07  median 85.60
+  u_d32_w1000            119.58 156.77 167.85  median 156.77
+  u_d32_w2000            155.91 157.44 161.12  median 157.44
+  u_d32_w250             57.27 91.69 111.55  median 91.69
+  u_d32_w4000            131.17 159.41 176.45  median 159.41
+  u_d32_w500             114.06 123.15 136.51  median 123.15
+  u_d32_w8000            78.76 82.16 101.05  median 82.16
+  u_r_cons               29.26 29.97 30.04  median 29.97
+  u_r_opt                28.90 28.95 30.90  median 28.95
+  u_r_optw2000           22.91 31.03 31.12  median 31.03
+  u_r_optw500            30.84 30.91 30.94  median 30.91
+[15:03:31] Devastator time outside the simulation (wall - run_s, s):
+  n=102 min 1.6 median 2.2 max 5.8
+JobID                                        NodeList    Elapsed 
+------------ ---------------------------------------- ---------- 
+22640919                                   a[944,953]   01:11:35 
+[15:03:31] B2 DONE

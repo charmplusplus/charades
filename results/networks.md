@@ -21,9 +21,9 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 302 | 2026-12-09 | current | Anvil stage A, results: the gate passed: one committed count per workload in all three engines and one-proc… |
 | 303 | 2026-12-09 | design | Stage B part 1 on Anvil: each engine's process layout at 2 nodes |
 | 304 | 2026-12-09 | current | Stage B part 1 on Anvil, results: Devastator's best layout is 16 × 7 (2.5–5.6× its 2 × 63 rate) and Charade… |
-| 306 | 2026-12-09 | design | Stage B part 2 on Anvil: each engine's window grid at 2 nodes, Devastator also at 32 × 3, and ROSS under `m… |
+| 306 | 2026-12-09 | design; results in 311 | Stage B part 2 on Anvil: each engine's window grid at 2 nodes, Devastator also at 32 × 3, and ROSS under `m… |
 | 308 | 2026-12-09 | current | Stage C on Frontier, Cp1: σ 2,000 and uniform at 1–64 nodes, full length, 5 reps. Charades ÷ Devastator gro… |
-| 311 | 2026-12-10 | in progress | Stage B part 2 on Anvil, results |
+| 311 | 2026-12-10 | current | Stage B part 2 on Anvil, results: Devastator stays at 16 × 7 (32 × 3 scores 0.943), no engine's best fixed… |
 
 ## Current
 
@@ -1095,7 +1095,7 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
 >   - But Charades ran 3–3.4× below part 1 in every run. The probe ran at 60.91 M ev/s against part 1's 200.86, with the same count and the same GVT updates (23,636 against 26,671). Each GVT update took 656 µs against 177, PEs were blocked at the window's edge about 10× as often, and startup plus shutdown took 31 s against 4.
 >   - Devastator ran at part 1's rates on the same nodes (preflight 0.92–0.94 of part 1's).
 >   - Slurm's node records match part 1's (same features, kernel and memory). Part 1's nodes were neighbours (a251, a271); these were far apart, and the run was late in the evening. The cause is not measured.
->   - **Resubmitted unchanged as 22640919** on 2026-12-10 at 09:25 EST (projected start 13:30).
+>   - **Resubmitted unchanged as 22640919** on 2026-12-10 at 09:25 EST (projected start 13:30). It ran to the end: **results in §311.**
 > - **Checked on the Mac:** the preflight checks and the timing loop's 73 runs per rep, with every run stubbed (`bash -n` and a stub harness); `check_job_script.sh` passes.
 
 **Layouts:**
@@ -1234,6 +1234,101 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
 
 **Queued:** Cp2 (6143727), Cd (6143728) and Cd64 (6143729, after Cd with `--dependency=afterok`), all with the `--chdir=/tmp` change.
 
-### §311 · Stage B part 2 on Anvil, results (2026-12-10; wide batch job 22640919, 2 nodes, a[944,953])
+### §311 · Stage B part 2 on Anvil, results: Devastator stays at 16 × 7 (32 × 3 scores 0.943), no engine's best fixed W is at its grid's edge except ROSS's dragonfly window; at 2 nodes Charades ÷ Devastator is 1.06 (σ 2,000), 0.99 (uniform) and 0.79 (dragonfly), and Charades ÷ ROSS 5.2 / 5.9 / 2.8; 31 of 73 cells spread above 1.10 (2026-12-10; wide batch job 22640919, 2 nodes, a[944,953])
 
-> **Status: in progress.** Results of §306's design; being written.
+> **Status: current.** Design and predictions in §306. **Next:** stage C's design (§306's rules applied below; two points open).
+> - **Job:** 22640919 on `wide`, a[944,953], 2026-12-10 13:51:56–15:03:31 EST, 1 h 11 min 35 s, 256 cores: **305.4 SUs**. It was §306's first attempt (22631836) resubmitted unchanged.
+> - **Steps:** Devastator's `p32w7` and `p64w3` were already built (22631836). Preflight passed: 15 runs, every count as expected, the launched process counts right. The probe ran at 200.96 M ev/s (stop below 180.8), 1.000 of part 1's 200.86, with the expected count. All 219 timing runs finished (73 per rep); none stalled, so no arm was dropped.
+> - **The first attempt's slowdown did not recur:** there Charades ran 3.3× slow on a[716,875] (§306). Here the cells repeated from part 1 run at 0.95–1.02 of part 1 in Charades and 0.91–1.09 in Devastator (below). The cause of the first attempt's slowdown is still not measured.
+> - **Data:** `jobs/charades-data/anvil/22640919/`: the job log `B2_22640919.out`, `results.txt`, Charades' per-run CSVs (`charades/*.csv`), Devastator's outputs (`deva/`), ROSS's outputs (`ross/*.out`). Summary script `b2_summary.py`, output in `b2_summary.txt`. Charades' per-PE files and ROSS's per-LP statistics stay on Anvil in `/anvil/scratch/x-rrao/pads27/B2_22640919/` (purged after 30 days without access).
+
+**Counts.** One value per workload and arm in every run:
+
+| arm | PHOLD LPs | σ 2,000 committed | uniform committed | dragonfly committed |
+|---|---|---|---|---|
+| Charades 8 × 15 (htram and direct sends) | 30,720 | 944,120,483 | 944,118,423 | 2,201,339,892 |
+| ROSS, 120 ranks per node | 30,720 | 944,120,483 | 944,118,423 | 2,201,339,892 |
+| Devastator 16 × 7 | 28,672 | 881,171,148 (part 1's) | 881,170,719 (part 1's) | 2,201,339,892 |
+| Devastator 32 × 3 (new) | 24,576 | 755,291,080 | 755,287,840 | 2,201,339,892 |
+
+**Rates** (M committed events/s at 2 nodes, median of 3 reps; in parentheses max ÷ min of the reps; higher is better; bold: the arm's best fixed W).
+
+Charades, 8 × 15, PHOLD (htram: σ 2,000 PP 512, uniform padded local 1):
+
+| workload | W 200 | W 300 | W 400 | W 600 | W 800 | W 1,200 | controller | direct sends, W 400 |
+|---|---|---|---|---|---|---|---|---|
+| σ 2,000 | 168.98 (1.03) | 198.99 (1.05) | **204.14** (1.96) | 157.47 (2.01) | 139.06 (1.03) | 88.70 (1.01) | 183.06 (2.32) | 55.02 (1.07) |
+| uniform | 157.50 (1.02) | **182.58** (1.18) | 163.08 (1.00) | 126.97 (1.01) | 110.13 (1.02) | 79.23 (1.03) | 178.03 (1.03) | 37.44 (1.08) |
+
+Devastator, PHOLD:
+
+| workload | layout | W 250 | W 500 | W 1,000 | W 2,000 | W 4,000 | W 8,000 |
+|---|---|---|---|---|---|---|---|
+| σ 2,000 | 16 × 7 | 140.58 (1.05) | 174.12 (1.10) | 187.43 (1.21) | **191.11** (2.63) | 167.10 (1.21) | 73.52 (2.38) |
+| | 32 × 3 | 127.94 (1.28) | 138.88 (1.20) | 161.83 (1.14) | **192.77** (1.09) | 183.87 (1.25) | 84.23 (2.53) |
+| uniform | 16 × 7 | 131.07 (1.17) | 147.04 (1.24) | 178.07 (1.06) | 155.93 (1.45) | **184.43** (1.25) | 85.60 (7.13) |
+| | 32 × 3 | 91.69 (1.95) | 123.15 (1.20) | 156.77 (1.40) | 157.44 (1.03) | **159.41** (1.35) | 82.16 (1.28) |
+
+Dragonfly (Charades WPs 512 for htram):
+
+| arm | W 2,500 | W 5,000 | W 10,000 | W 20,000 | W 40,000 | W 80,000 | controller |
+|---|---|---|---|---|---|---|---|
+| Charades, htram | 56.72 (1.02) | 103.44 (1.06) | 140.37 (1.16) | **148.43** (1.03) | 80.33 (1.18) | – | 150.17 (1.07) |
+| Charades, direct sends | 60.27 (1.03) | 106.46 (1.04) | 134.22 (1.06) | **138.60** (1.02) | 79.45 (1.22) | – | – |
+| Devastator 16 × 7 | – | 135.83 (1.02) | 165.13 (1.04) | 183.53 (1.01) | **187.13** (1.27) | 148.99 (1.16) | – |
+| Devastator 32 × 3 | – | 154.81 (1.02) | 171.85 (1.01) | 180.72 (1.06) | **181.52** (1.10) | 158.14 (1.16) | – |
+
+ROSS (stock `pads27`, `--read-buffer=1`, under `mpiexec`; PHOLD batch 16, dragonfly batch 2, GVT interval 64):
+
+| workload | optimistic, no window | optimistic, window 1 | optimistic, window 2 | other |
+|---|---|---|---|---|
+| σ 2,000 | 37.24 (1.36) | W 500: 39.16 (1.01) | W 2,000: **39.39** (1.03) | conservative: 36.59 (1.01) |
+| uniform | 28.95 (1.07) | W 500: 30.91 (1.00) | W 2,000: **31.03** (1.36) | conservative: 29.97 (1.03) |
+| dragonfly | 36.90 (1.02) | W 2,500: **53.76** (1.03) | W 5,000: 50.91 (1.02) | W 7,500: 38.68 (1.02) |
+
+**Across engines** (each engine at its best layout and best fixed W; higher is better for Charades):
+
+| workload | Charades, M ev/s | Devastator, M ev/s | Charades ÷ Devastator | Charades' controller ÷ Devastator | ROSS, M ev/s | Charades ÷ ROSS |
+|---|---|---|---|---|---|---|
+| σ 2,000 | 204.14 (W 400) | 192.77 (32 × 3, W 2,000); 16 × 7: 191.11 | 1.06 (16 × 7: 1.07) | 0.95 | 39.39 (W 2,000) | 5.18 |
+| uniform | 182.58 (W 300) | 184.43 (16 × 7, W 4,000) | 0.99 | 0.97 | 31.03 (W 2,000) | 5.88 |
+| dragonfly | 148.43 (htram, W 20,000) | 187.13 (16 × 7, W 40,000) | 0.79 | 0.80 | 53.76 (W 2,500) | 2.76 |
+
+At 2 nodes on the other machines: Frontier 1.22 / 1.32 / 0.96 (§293); Stampede3 1.55 / 2.03 / 1.18 with Devastator at 2 × 23 (F1, F5), and an estimated 1.29 / 1.30 / 1.05 with Devastator at its best layout (§307).
+
+**Findings:**
+- **Noise.** 31 of the 73 cells spread above 1.10: 22 of Devastator's 34, 6 of Charades' 18 htram cells, 1 of its 7 direct-send cells, 2 of ROSS's 12.
+  - Eleven runs fell below 0.80 of their cell's median. They hit all three engines and cluster in run order: runs 1–12 (the first minutes after the probe), 41, 77–108 (the first half of rep 2) and 151 (early in rep 3), of 219.
+  - Devastator's cells are noisier throughout, as in part 1 (16 × 7: 1.11–1.23, §304), and most at its largest windows (uniform 16 × 7 W 8,000: 15.01 to 107.07).
+  - A median of 3 survives one slow run per cell. It does not resolve differences of a few percent: on σ 2,000 and uniform, Charades and Devastator are level within this job's noise.
+- **Charades' controller** settles near the best fixed W when the machine runs evenly: σ 2,000 mean W 409 and 379 in reps 2 and 3 (best fixed W 400), uniform 348–357 (best 300), dragonfly 14,490–14,849 (best 20,000). In rep 1's slow stretch it widened σ 2,000's window to a mean of 886 and ran at 84.74; the fixed W 400 run three runs later also ran at half rate (104.60).
+- **Devastator 32 × 3 ÷ 16 × 7** (each at its best W): 1.009 on σ 2,000, 0.864 on uniform, 0.970 on dragonfly. Per worker, 32 × 3 is faster by 1.18× / 1.01× / 1.13×, but it has 96 workers per node against 112, and on uniform the per-worker gain stops.
+- **Aggregation** (htram ÷ direct sends at W 400): 3.71 on σ 2,000 and 4.36 on uniform (Frontier at 2 nodes: 3.81 and 4.25, §293). On dragonfly 0.94–1.07 across W, 1.07 at the best W.
+- **ROSS's dragonfly window binds downward on Anvil:** W 2,500 is its best (53.76), W 5,000 0.947 of it, W 7,500 and no window 0.72 and 0.69. On Frontier it was the other way: the best was at the top of the grid and the window stopped binding above 7,500 (§299).
+- **Devastator's time outside the simulation:** 1.6–5.8 s per run (median 2.2 s; 102 runs).
+
+**Predictions** (§306):
+1. Counts: **right.** Devastator 32 × 3 adds 755,291,080 and 755,287,840 (24,576 LPs).
+2. Charades' best fixed W: **right.** 400 on σ 2,000, 300 on uniform, 20,000 on dragonfly.
+3. Controller at 0.93–1.03 of the best fixed W: **right** on uniform (0.975) and dragonfly (1.012), **wrong, narrowly,** on σ 2,000 (0.897; reps 2 and 3 at 0.894 and 0.964 of the same rep's W 400).
+4. Devastator's best W at 16 × 7: **right** on σ 2,000 (2,000) and dragonfly (40,000), **wrong** on uniform (4,000, predicted 1,000–2,000; W 1,000 is at 0.966 of it).
+5. 32 × 3 ÷ 16 × 7 at 0.90–1.20, with 16 × 7 kept on at least two workloads: **right** on the layout, **wrong** on uniform's ratio (0.864).
+6. Charades ÷ Devastator: **right.** 1.06, 0.99 and 0.79, inside 0.90–1.15, 0.95–1.20 and 0.70–0.95.
+7. Aggregation at 2–4 on PHOLD and 0.9–1.1 on dragonfly: **right** on σ 2,000 (3.71) and dragonfly (0.94–1.07), **wrong** on uniform (4.36, above the range).
+8. ROSS: **right** that optimistic is best on PHOLD and conservative slower (0.929 and 0.966 of the best). **Wrong** on the window's effect on PHOLD (5.8% and 7.2%, predicted at most 5%) and on dragonfly (best at W 2,500, and the settings span 1.46×, predicted 5,000, 7,500 or none within 10%). Charades ÷ ROSS **right:** 5.18 and 5.88 on PHOLD (predicted 3–6), 2.76 on dragonfly (predicted 2–4).
+9. Cost: **right.** 71.6 min and 305 SUs (predicted 60–90 min and 260–390).
+
+**§306's rules applied for stage C:**
+- **Devastator's layout: 16 × 7** (`p32w7`). Geometric mean 0.997 against 32 × 3's 0.943; on σ 2,000, 32 × 3 is ahead by 0.9%, inside the 2% that goes to 16 × 7. No Charades count run at 24,576 LPs is needed.
+- **Window grids** (best fixed W and its two neighbours; Charades keeps its controller). No Charades or Devastator best is at a grid's edge, so no widening job:
+
+  | engine | σ 2,000 | uniform | dragonfly |
+  |---|---|---|---|
+  | Charades | W 300, 400, 600 + controller | W 200, 300, 400 + controller | W 10,000, 20,000, 40,000 + controller |
+  | Devastator 16 × 7 | W 1,000, 2,000, 4,000 | W 2,000, 4,000, 8,000 | W 20,000, 40,000, 80,000 |
+  | ROSS | optimistic W 2,000 and conservative (0.929 of it) | optimistic W 2,000 and conservative (0.966) | W 2,500 and W 5,000 |
+- **Charades' direct sends** run at the best fixed W (σ 2,000 W 400, uniform W 300, dragonfly W 20,000). Dragonfly stays on htram (htram ÷ direct sends 1.07 at W 20,000).
+
+**Open for stage C's design:**
+- **ROSS's dragonfly best is at its grid's edge** (W 2,500, the smallest window), and §306's rule calls for a follow-up job that widens the grid before stage C. A separate 2-node job for one ROSS cell costs a queue wait; adding W 1,250 as a third ROSS dragonfly arm inside stage C gives the same answer at every node count. I propose the second.
+- **Noise.** Stage C should run 5 reps (as Frontier's Cp1) rather than 3, keep the probe and control runs, and flag cells above 1.10. On uniform, Devastator's best (W 4,000) is within noise of W 1,000 (0.966), and W 8,000 runs at 0.46 of it; the rule's grid (2,000 / 4,000 / 8,000) leaves W 1,000 out. A short pre-test at 1–16 nodes, as Frontier's Cpre16 (§300), would settle the grids where the best moves with node count.

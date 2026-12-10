@@ -1,0 +1,98 @@
+runs read: 219
+
+counts (committed events; one value per workload and arm expected)
+  σ 2,000    Charades htram   [944120483]
+  σ 2,000    Charades direct  [944120483]
+  σ 2,000    Devastator 16x7  [881171148]
+  σ 2,000    Devastator 32x3  [755291080]
+  σ 2,000    ROSS             [944120483]
+  uniform    Charades htram   [944118423]
+  uniform    Charades direct  [944118423]
+  uniform    Devastator 16x7  [881170719]
+  uniform    Devastator 32x3  [755287840]
+  uniform    ROSS             [944118423]
+  dragonfly  Charades htram   [2201339892]
+  dragonfly  Charades direct  [2201339892]
+  dragonfly  Devastator 16x7  [2201339892]
+  dragonfly  Devastator 32x3  [2201339892]
+  dragonfly  ROSS             [2201339892]
+
+median M ev/s (max/min of 3 reps; * marks spread above 1.10); higher is better
+  σ 2,000    Charades htram   mb0=183.1(2.32*)  w200=169.0(1.03)  w300=199.0(1.05)  w400=204.1(1.96*)  w600=157.5(2.01*)  w800=139.1(1.03)  w1200=88.7(1.01)
+  σ 2,000    Charades direct  w400=55.0(1.07)
+  σ 2,000    Devastator 16x7  w250=140.6(1.05)  w500=174.1(1.10)  w1000=187.4(1.21*)  w2000=191.1(2.63*)  w4000=167.1(1.21*)  w8000=73.5(2.38*)
+  σ 2,000    Devastator 32x3  w250=127.9(1.28*)  w500=138.9(1.20*)  w1000=161.8(1.14*)  w2000=192.8(1.09)  w4000=183.9(1.25*)  w8000=84.2(2.53*)
+  σ 2,000    ROSS             cons=36.6(1.01)  opt=37.2(1.36*)  optw2000=39.4(1.03)  optw500=39.2(1.01)
+  uniform    Charades htram   mb0=178.0(1.03)  w200=157.5(1.02)  w300=182.6(1.18*)  w400=163.1(1.00)  w600=127.0(1.01)  w800=110.1(1.02)  w1200=79.2(1.03)
+  uniform    Charades direct  w400=37.4(1.08)
+  uniform    Devastator 16x7  w250=131.1(1.17*)  w500=147.0(1.24*)  w1000=178.1(1.06)  w2000=155.9(1.45*)  w4000=184.4(1.25*)  w8000=85.6(7.13*)
+  uniform    Devastator 32x3  w250=91.7(1.95*)  w500=123.2(1.20*)  w1000=156.8(1.40*)  w2000=157.4(1.03)  w4000=159.4(1.35*)  w8000=82.2(1.28*)
+  uniform    ROSS             cons=30.0(1.03)  opt=28.9(1.07)  optw2000=31.0(1.36*)  optw500=30.9(1.00)
+  dragonfly  Charades htram   mb0=150.2(1.07)  w2500=56.7(1.02)  w5000=103.4(1.06)  w10000=140.4(1.16*)  w20000=148.4(1.03)  w40000=80.3(1.18*)
+  dragonfly  Charades direct  w2500=60.3(1.03)  w5000=106.5(1.04)  w10000=134.2(1.06)  w20000=138.6(1.02)  w40000=79.5(1.22*)
+  dragonfly  Devastator 16x7  w5000=135.8(1.02)  w10000=165.1(1.04)  w20000=183.5(1.01)  w40000=187.1(1.27*)  w80000=149.0(1.16*)
+  dragonfly  Devastator 32x3  w5000=154.8(1.02)  w10000=171.8(1.01)  w20000=180.7(1.06)  w40000=181.5(1.10)  w80000=158.1(1.16*)
+  dragonfly  ROSS             opt=36.9(1.02)  optw2500=53.8(1.03)  optw5000=50.9(1.02)  optw7500=38.7(1.02)
+
+runs below 0.80 of their cell's median (run number in order of 1..N)
+  run   1  σ 2,000    Charades htram   mb0       84.74 vs median  183.06 (0.46)
+  run   4  σ 2,000    Charades htram   w400     104.60 vs median  204.14 (0.51)
+  run  12  σ 2,000    Devastator 16x7  w2000     82.65 vs median  191.11 (0.43)
+  run  41  uniform    Devastator 32x3  w1000    119.58 vs median  156.77 (0.76)
+  run  77  σ 2,000    ROSS             opt       28.75 vs median   37.24 (0.77)
+  run  78  σ 2,000    Devastator 32x3  w8000     40.80 vs median   84.23 (0.48)
+  run  84  σ 2,000    Devastator 16x7  w8000     32.55 vs median   73.52 (0.44)
+  run  99  uniform    ROSS             optw2000   22.91 vs median   31.03 (0.74)
+  run 107  uniform    Devastator 32x3  w250      57.27 vs median   91.69 (0.62)
+  run 108  uniform    Devastator 16x7  w8000     15.01 vs median   85.60 (0.18)
+  run 151  σ 2,000    Charades htram   w600      81.14 vs median  157.47 (0.52)
+  cells with spread above 1.10: 31 of 73
+
+best fixed W per engine layout (edge = best at the grid's end)
+  σ 2,000    Charades htram   best w400     204.14   neighbours: w300 0.975, w600 0.771
+  σ 2,000    Devastator 16x7  best w2000    191.11   neighbours: w1000 0.981, w4000 0.874
+  σ 2,000    Devastator 32x3  best w2000    192.77   neighbours: w1000 0.839, w4000 0.954
+  uniform    Charades htram   best w300     182.58   neighbours: w200 0.863, w400 0.893
+  uniform    Devastator 16x7  best w4000    184.43   neighbours: w2000 0.845, w8000 0.464
+  uniform    Devastator 32x3  best w4000    159.41   neighbours: w2000 0.988, w8000 0.515
+  dragonfly  Charades htram   best w20000   148.43   neighbours: w10000 0.946, w40000 0.541
+  dragonfly  Charades direct  best w20000   138.60   neighbours: w10000 0.968, w40000 0.573
+  dragonfly  Devastator 16x7  best w40000   187.13   neighbours: w20000 0.981, w80000 0.796
+  dragonfly  Devastator 32x3  best w40000   181.52   neighbours: w20000 0.996, w80000 0.871
+
+Charades controller / its best fixed W (htram)
+  σ 2,000     183.06 /  204.14 (w400) = 0.897
+  uniform     178.03 /  182.58 (w300) = 0.975
+  dragonfly   150.17 /  148.43 (w20000) = 1.012
+
+Devastator 32 x 3 / 16 x 7, each at its best fixed W; section 303's rule
+  σ 2,000     192.77 /  191.11 = 1.009
+  uniform     159.41 /  184.43 = 0.864
+  dragonfly   181.52 /  187.13 = 0.970
+  Devastator 16x7  scores 0.991 1.000 1.000  gm 0.997
+  Devastator 32x3  scores 1.000 0.864 0.970  gm 0.943
+  per worker (M ev/s per worker), best W: σ 2,000 0.853 vs 1.004; uniform 0.823 vs 0.830; dragonfly 0.835 vs 0.945
+
+Charades / Devastator, each at its best layout and best fixed W (higher is better for Charades)
+  σ 2,000     204.14 (htram w400) /  192.77 (Devastator 32x3 w2000) = 1.059;  controller / Devastator best 0.950
+  uniform     182.58 (htram w300) /  184.43 (Devastator 16x7 w4000) = 0.990;  controller / Devastator best 0.965
+  dragonfly   148.43 (htram w20000) /  187.13 (Devastator 16x7 w40000) = 0.793;  controller / Devastator best 0.802
+
+ROSS (median M ev/s); Charades best fixed / ROSS best
+  σ 2,000    cons 36.59  opt 37.24  optw2000 39.39  optw500 39.16; best optw2000; optimistic max/min 1.058; cons / best 0.929; Charades / ROSS 5.18
+  uniform    cons 29.97  opt 28.95  optw2000 31.03  optw500 30.91; best optw2000; optimistic max/min 1.072; cons / best 0.966; Charades / ROSS 5.88
+  dragonfly  opt 36.90  optw2500 53.76  optw5000 50.91  optw7500 38.68; best optw2500; optimistic max/min 1.457; Charades / ROSS 2.76
+
+htram / direct sends
+  σ 2,000    W 400: 3.710
+  uniform    W 400: 4.356
+  dragonfly  w2500 0.941  w5000 0.972  w10000 1.046  w20000 1.071  w40000 1.011
+
+part 1 (job 22629172) cells repeated here: this job / part 1
+  σ 2,000    Charades htram   w400     204.14 /  200.86 = 1.016
+  uniform    Charades htram   w400     163.08 /  167.06 = 0.976
+  dragonfly  Charades htram   w10000   140.37 /  142.25 = 0.987
+  dragonfly  Charades direct  w10000   134.22 /  141.90 = 0.946
+  σ 2,000    Devastator 16x7  w1000    187.43 /  206.62 = 0.907
+  uniform    Devastator 16x7  w1000    178.07 /  163.57 = 1.089
+  dragonfly  Devastator 16x7  w20000   183.53 /  177.38 = 1.035
