@@ -17,6 +17,8 @@
 #   LABEL=...    run label (default from the binary, nodes and time)
 #   RUNS=...     output directory (one .out per run, results.txt), required
 #   AFFINITY=1   first print each task's CPU list (one extra short srun)
+#   SRUN_EXTRA   extra srun options, e.g. --relative=<i> to place the step on
+#                the allocation's nodes i.. (stage C's side-by-side streams)
 # Prints one line (also appended to $RUNS/results.txt):
 #   engine=deva label= bench= nodes= procs= workers= window= status= rc= wall=
 #   committed= executed= rolled_back= run_s= M_ev_s=
@@ -50,7 +52,7 @@ export GASNET_BACKTRACE=1 GASNET_IBV_SPAWNER=pmi
 export GASNET_PHYSMEM_MAX="${GASNET_PHYSMEM_MAX:-167 GB}"
 [ -n "${WINDOW:-}" ] && export deva_static_look_dt=$WINDOW || unset deva_static_look_dt
 SRUN=(srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_$LABEL -N $N -n $P --ntasks-per-node=$ppn
-      -c $C --cpu-bind=cores -m block:block)
+      -c $C --cpu-bind=cores -m block:block ${SRUN_EXTRA:-})
 {
   echo "# $(date '+%F %T') job $SLURM_JOB_ID on $(hostname -s); $bench: $P procs x $W workers on $N nodes, -c $C; window ${deva_static_look_dt:-adaptive}; GASNET_PHYSMEM_MAX=$GASNET_PHYSMEM_MAX"
   if [ "${AFFINITY:-0}" = 1 ]; then

@@ -1336,8 +1336,10 @@ At 2 nodes on the other machines: Frontier 1.22 / 1.32 / 0.96 (§293); Stampede3
 
 ### §312 · Stage C on Anvil: the series at 1–16 nodes (design, 2026-12-10; written before any runs)
 
-> **Status: design, waiting for Ritvik's approval.** MACHINES.md section 9, stage C, at the settings of §304 and §311.
-> - **Scripts, to be written after approval:** `scripts/anvil/stageC.sh <job>`, from `scripts/frontier/stageC.sh` with `stageB2.sh`'s launch wrappers; `scripts/anvil/run_deva.sh` gains Frontier's `SRUN_EXTRA` (for `--relative`). The Devastator binaries are built by `build_stageA.sh deva`.
+> **Status: design, approved by Ritvik on 2026-12-10** ("write the scripts and submit build and Cpre"); Ca and Cb wait until Cpre has been read. MACHINES.md section 9, stage C, at the settings of §304 and §311.
+> - **Scripts:** `scripts/anvil/stageC.sh pre|a|b`, from `scripts/frontier/stageC.sh` with `stageB2.sh`'s launch wrappers; `scripts/anvil/run_deva.sh` gained Frontier's `SRUN_EXTRA` (for `--relative`). The Devastator binaries are built by `build_stageA.sh deva` with `DEVA_LAYOUTS="16:7 64:7 128:7 256:7"`.
+> - **Checked on the Mac:** the dry run's plan for every node count, and full runs of `pre`, `a` and `b` against stubs of `srun`, `mpiexec`, `ctl_sweep.sh` and Slurm's commands: placement (`--relative`, `-hosts`), one count per workload, node count and engine class, the probes, the ROSS check, and the stops for a wrong binding, a wrong count, a slow probe, a stall and the time guard. `check_job_script.sh` passes.
+> - **Corrected before any run (2026-12-10):** the time estimates. ROSS's own "Total Time" overstates its wall time: §311's rep 1 lasted 23.1 min, of which Charades' and Devastator's runs took 14.9, so its 12 ROSS runs took about 8.2 min, about 41 s each rather than 60–105 s.
 > - **Settings from stage B:** Charades 8 × 15 per node (`+pemap 1-15,17-31,…,113-127 +lci_ndevices 15 +mempool_remote_free`), Devastator 16 × 7, ROSS 120 ranks per node under mvapich2's `mpiexec` on Charades' 120 cores; window grids from §311.
 
 **What it answers** (MACHINES.md section 1): whether Charades' leads over Devastator and ROSS, and their growth with node count, hold on HDR InfiniBand. At 2 nodes Charades ÷ Devastator is 1.06 / 0.99 / 0.79 on σ 2,000 / uniform / dragonfly (§311); on Frontier it grew with node count on uniform (1.26 at 2 nodes, 1.80 at 16) and stayed flat on σ 2,000 (1.18–1.22) (§308). The comparison is Stampede3's F1 and F5 tables and Frontier's stage C, which do not change.
@@ -1366,14 +1368,14 @@ At 16 nodes 36 × 22 ties at 1.009; 39 × 20 is nearer the balanced h/a of 0.5. 
 
 | job | workloads | runs | estimate |
 |---|---|---|---|
-| build | Devastator `phold-gauss` and `dragonfly` at `p16w7`, `p64w7`, `p128w7` and `p256w7` (`p32w7` exists) | — | 1 node on `shared` (32 cores), about 10 min, under 10 SUs |
-| Cpre | all five workloads, quarter-length runs: per workload the controller and one fixed W for Charades, one W for Devastator, one setting for ROSS; phase 2 only if phase 1 passed | 1 rep | 20–35 min, 700–1,200 SUs |
-| Ca | σ 2,000, uniform, dragonfly | 5 reps (ROSS 3) | 2.6–3.6 h, 5,300–7,400 SUs |
-| Cb | σ 100, lookahead 10 σ 2,000 | 5 reps (ROSS 3) | 1.3–1.8 h, 2,700–3,700 SUs |
+| build | Devastator `phold-gauss` and `dragonfly` at `p16w7`, `p64w7`, `p128w7` and `p256w7` (`p32w7` exists) | — | 1 node, 32 cores, on whichever of `debug`, `shared` and `highmem` starts first; about 10 min, under 10 SUs |
+| Cpre | all five workloads, quarter-length runs: per workload Charades' controller, one fixed W and direct sends (none on lookahead 10), one Devastator W, one ROSS setting; a full-length ROSS check at 2 nodes; the 16-node probe after phase 1; phase 2 only if phase 1 and that probe passed | 1 rep | 15–35 min, 500–1,200 SUs |
+| Ca | σ 2,000, uniform, dragonfly | 5 reps (ROSS 3) | 2.1–2.9 h, 4,300–5,900 SUs |
+| Cb | σ 100, lookahead 10 σ 2,000 | 5 reps (ROSS 3) | 1.1–1.5 h, 2,300–3,100 SUs |
 
-- **Total:** about 8,700–12,300 SUs, with 523 used so far: 9,200–12,800 of the 20,000 Anvil may use (plan: about 14,300, plus a reserve for one rerun).
+- **Total:** about 7,100–10,200 SUs, with 523 used so far: 7,600–10,700 of the 20,000 Anvil may use (plan: about 14,300, plus a reserve for one rerun). (Before the correction above: 8,700–12,300.)
 - **Order:** build, then Cpre; Ca and Cb after Cpre has been read, together. Anvil is down 2027-01-08 to 01-15, so all of stage C should finish by about Dec 22.
-- **ROSS takes most of the time:** more than half of a rep at 2 nodes (its runs take 60–105 s, of which about 35–60 s is setup). It runs in reps 1–3 only, as on Frontier.
+- **ROSS takes about 40 % of a rep** at 2 nodes (about 41 s per run). It runs in reps 1–3 only, as on Frontier.
 
 **Reps:** 5 for Charades and Devastator at every node count; ROSS 3. §311 had 31 of 73 cells spread above 1.10 at 3 reps, mostly Devastator's, with slow stretches that hit every engine; a median of 5 survives two slow runs. Engines and arms are interleaved per workload, in reverse order in even reps.
 
@@ -1400,15 +1402,18 @@ At 16 nodes 36 × 22 ties at 1.009; 39 × 20 is nearer the balanced h/a of 0.5. 
 
 **Probes:** every job starts with Charades σ 2,000, htram W 400:
 - on nodes 1–2: stop below 180.8 M ev/s (0.90 of §304's 200.86; §311's probe ran at 200.96);
-- on all 16 nodes: Cpre records the reference, and Ca and Cb stop below 0.90 of it.
+- on all 16 nodes: Cpre records the reference after phase 1 (Charades' first runs beyond 2 nodes here come in the smaller streams first), and Ca and Cb probe before phase 1 and stop below 0.90 of it.
 - A slow probe stops the job with exit 0. Resubmit once; a second slow probe goes to Ritvik.
 
 **Cpre passes if:**
 - every run finishes;
 - each workload and node count has one count in Charades and ROSS (PHOLD), one in Devastator (PHOLD, 112 workers per node), and one across all three engines (dragonfly);
 - `Starting Reconverse with <N> process` appears once per Charades run with N = 8 × nodes, Devastator reports 16 × nodes processes and ROSS 120 × nodes ranks;
-- ROSS's ranks are bound one per core on Charades' 120 cores in every stream, and its 2-node rate is within 0.85–1.15 of §311's at a quarter of the end time scaled;
+- ROSS's ranks on its first node are bound one per core on Charades' 120 cores, in every stream (checked on each stream's first ROSS run);
+- a full-length ROSS run at 2 nodes (σ 2,000, optimistic W 2,000), side by side with the other streams, commits 944,120,483 and runs at 0.85–1.15 of §311's 39.39 M ev/s (33.5–45.3);
 - the 16-node probe is recorded.
+
+A failed run, a wrong count or a wrong binding stops the job with exit 1; a slow probe stops it with exit 0.
 It also times every engine at every node count, which sets ROSS's caps and checks the estimates. If Ca's projected length exceeds 4 h, dragonfly moves to a job of its own, and the change is recorded here.
 
 **Running rules** (as Frontier's): a time guard starts no new rep unless 1.3 × the longest rep so far plus 5 min remains; a wrong count or a failed run (not a stall) stops the job; no diagnostics in any run.
@@ -1424,7 +1429,7 @@ It also times every engine at every node count, which sets ROSS's caps and check
 6. **Per-node rate from 1 to 16 nodes,** Charades: 0.70–0.95 on σ 100, σ 2,000 and lookahead 10 σ 2,000; 0.40–0.75 on uniform; 0.45–0.85 on dragonfly. Devastator's is lower than Charades' on uniform and dragonfly. Frontier at 16 nodes: Charades 0.90 and 0.69, Devastator 0.85 and 0.45 on σ 2,000 and uniform.
 7. **Charades ÷ ROSS:** 3–8 on PHOLD and 2–5 on dragonfly at every count from 2 nodes (§311 at 2 nodes: 5.18, 5.88, 2.76); 1.5–5 at 1 node. ROSS's best dragonfly window is W 1,250 or 2,500 at every count.
 8. **Noise:** 25–45 % of the cells spread above 1.10 (5 reps), most of them Devastator's; dropping any one rep moves a cell's median by at most 3 %.
-9. **Cost:** Cpre 700–1,200 SUs; Ca 5,300–7,400; Cb 2,700–3,700.
+9. **Cost:** Cpre 500–1,200 SUs; Ca 4,300–5,900; Cb 2,300–3,100 (corrected before any run, as above; first written as 700–1,200, 5,300–7,400 and 2,700–3,700).
 
 **Decision rules:**
 - **Cpre fails:** diagnose and report to Ritvik before any timing job.
