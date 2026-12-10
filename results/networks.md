@@ -1231,3 +1231,7 @@ At Charades' chosen 8 × 15 against Devastator's 16 × 7: 0.97, 1.02 and 0.80. A
 - ROSS's full-length runs at 64 nodes: σ 2,000 optimistic 78 s (2.3× Cpre's quarter-length run, as §301 assumed), uniform 24 s. Well within their 600 s caps.
 
 **Queued:** Cp2 (6143727), Cd (6143728) and Cd64 (6143729, after Cd with `--dependency=afterok`), all with the `--chdir=/tmp` change.
+
+### §311 · Stage B part 2 on Anvil, results (2026-12-10; wide batch job 22640919, 2 nodes, a[944,953])
+
+> **Status: in progress.** Results of §306's design; being written.
