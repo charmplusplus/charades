@@ -27,6 +27,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 312 | 2026-12-10 | design | Stage C on Anvil: the series at 1–16 nodes |
 | 314 | 2026-12-10 | current | Stage C on Frontier, Cp2, Cd and Cd64, and stage C's final tables: Charades ÷ Devastator is 1.32–1.39 on σ… |
 | 315 | 2026-12-11 | design | Stage C on Frontier at 128 and 256 nodes: each engine's headline arms, one node count per job |
+| 316 | 2026-12-11 | current | Stage C on Anvil, pre-test (Cpre): correctness passes, but `srun --relative` did not keep the side-by-side stre… |
 
 ## Current
 
@@ -1339,7 +1340,7 @@ At 2 nodes on the other machines: Frontier 1.22 / 1.32 / 0.96 (§293); Stampede3
 ### §312 · Stage C on Anvil: the series at 1–16 nodes (design, 2026-12-10; written before any runs)
 
 > **Status: design, approved by Ritvik on 2026-12-10** ("write the scripts and submit build and Cpre"), **amended 2026-12-11** (placement, below); Ca and Cb wait until Cpre1 has been read. MACHINES.md section 9, stage C, at the settings of §304 and §311. Cpre's results: §316.
-> - **Amended 2026-12-11, approved by Ritvik ("1a"):** Cpre (§316) showed that on Anvil `srun --relative=<i>` does not keep a step on the allocation's nodes i, i+1, …: the 2-node probe and 16 of the 8-node stream's 24 steps (both `--relative=1`) landed partly on the other streams' nodes. Each stream's Charades and Devastator steps now name its nodes, taken from the job's own node list, with `srun --nodelist` (as ROSS's `mpiexec -hosts` already did). This is an exception to the rule against `-w`/`--nodelist`, for Anvil only and only inside our own allocation; the job never requests nodes. `check_job_script.sh --step-nodelist` allows it on srun step lines and nowhere else. `stageC.sh` also checks every step's nodes with `sacct` after the first probe (a wrong placement stops the job) and at the end (a wrong placement fails the job), and gains a job `pre1`: Cpre's phase 1 and ROSS check again, without the 16-node probe (Cpre's reference, measured alone on all 16 nodes, stands) or phase 2 (also alone, stands). Checked on the Mac with the stubs (now recording each step's nodes for a stub `sacct`): pre, pre1, a and b pass the check (124, 99, 833 and 613 steps); a misplaced probe stops the job after a 30-s retry; a misplaced 4-node step fails it at the end.
+> - **Amended 2026-12-11, approved by Ritvik ("1a"):** Cpre (§316) showed that on Anvil `srun --relative=<i>` does not keep a step on the allocation's nodes i, i+1, …: the 2-node probe and 16 of the 8-node stream's 24 steps (both `--relative=1`) landed partly on the other streams' nodes. Each stream's Charades and Devastator steps now name its nodes, taken from the job's own node list, with `srun --nodelist` (as ROSS's `mpiexec -hosts` already did). This is an exception to the rule against `-w`/`--nodelist`, for Anvil only and only inside our own allocation; the job never requests nodes. `check_job_script.sh --step-nodelist` allows it on srun step lines and nowhere else. `stageC.sh` also checks every step's nodes with `sacct` after the first probe (a wrong placement stops the job) and at the end (a wrong placement fails the job), and gains a job `pre1`: Cpre's phase 1 and ROSS check again, without the 16-node probe (Cpre's reference, measured alone on all 16 nodes, stands) or phase 2 (also alone, stands). Checked on the Mac with the stubs (now recording each step's nodes for a stub `sacct`): pre, pre1, a and b pass the check (124, 99, 833 and 613 steps); a misplaced probe stops the job after a 30-s retry; a misplaced 4-node step fails it at the end. Cpre1 submitted 2026-12-11 13:43 EST as **22655261** (`wide`, 25 min; `stageC.sh` 4dc9a11b, `run_deva.sh` 9f558245 on Anvil).
 > - **Scripts:** `scripts/anvil/stageC.sh pre|a|b`, from `scripts/frontier/stageC.sh` with `stageB2.sh`'s launch wrappers; `scripts/anvil/run_deva.sh` gained Frontier's `SRUN_EXTRA` (for `--relative`). The Devastator binaries are built by `build_stageA.sh deva` with `DEVA_LAYOUTS="16:7 64:7 128:7 256:7"`.
 > - **Checked on the Mac:** the dry run's plan for every node count, and full runs of `pre`, `a` and `b` against stubs of `srun`, `mpiexec`, `ctl_sweep.sh` and Slurm's commands: placement (`--relative`, `-hosts`), one count per workload, node count and engine class, the probes, the ROSS check, and the stops for a wrong binding, a wrong count, a slow probe, a stall and the time guard. `check_job_script.sh` passes.
 > - **Submitted 2026-12-10 at about 15:40 EST:** build **22643110** (`debug`, 1 node, 32 cores, `DEVA_LAYOUTS="16:7 64:7 128:7 256:7"`; `--test-only` projected 16:46) and Cpre **22643111** (`wide`, 16 nodes, 50 min, `--dependency=afterok:22643110`; projected 19:49; `wholenode` projected Dec 14). The dry run on Anvil planned 122 runs and the 16-node probe; its only warnings were the 8 Devastator binaries the build makes. Anvil's copies: `stageC.sh` c2691966, `run_deva.sh` ee9b1439, `env.sh` 108c9321, `ctl_sweep.sh` e808c58a, `build_stageA.sh` 7a568913.
@@ -1756,6 +1757,40 @@ htram ÷ direct sends at the same W, from 1 to 64 nodes:
 - **If x256pre projects x256 above 3 h or 650 node-hours, or Charades' 256-node start above 200 s per run,** it goes to Ritvik before x256 is submitted.
 - **A 128- or 256-node cell whose best arm is at the edge of these two-arm lists** is reported as such, not widened.
 
-### §316 · Stage C on Anvil, pre-test (Cpre): correctness passes; the side-by-side streams were misplaced by srun --relative (2026-12-10; batch job 22643111, 16 nodes)
+### §316 · Stage C on Anvil, pre-test (Cpre): correctness passes, but `srun --relative` did not keep the side-by-side streams on their own nodes; 12 steps shared a node with another while running, so their times and the ROSS check are void (2026-12-10; batch job 22643111, 16 nodes, a[365,387,396,672,695,712,722,740,749,753,758,762-763,776,779,784])
 
-> **Status: being written** (stub, 2026-12-11).
+> **Status: current.** §312's Cpre. Its correctness checks pass. Its placement failed, so §312 was amended (2026-12-11, approved by Ritvik): steps name their stream's nodes with `srun --nodelist`, and `sacct` checks every step. Phase 1 and the ROSS check run again as Cpre1 (22655261) before Ca and Cb.
+> - **Data:** `jobs/charades-data/anvil/22643111/`: the log `C_22643111.out`, `results.txt` (and per stream), `probes.txt`, the count files, the stream logs, Charades' CSVs, Devastator's and ROSS's outputs, `steps_sacct.txt` (every step's nodes and times) and `placement.py` with its output `placement.txt`. Raw output: `/anvil/scratch/x-rrao/pads27/Cpre_22643111/`.
+> - **What ran:** `scripts/anvil/stageC.sh pre` at c2691966 (commit c7fbe49), after build 22643110 (2 min 52 s on a006: Devastator `p16w7`, `p64w7`, `p128w7`, `p256w7`; `p32w7` existed). Cpre ran 2026-12-10 23:42:32–23:59:46 EST (17 min 14 s): the probe, phase 1 (streams of 8, 4, 2 and 1 nodes side by side, 23:42:50–23:51:24), the 16-node probe, then phase 2 (16 nodes alone, 23:51:41–23:59:45). Quarter-length runs, one rep: per workload Charades' controller, one fixed W and direct sends, one Devastator W and one ROSS arm; plus a full-length ROSS run at 2 nodes.
+> - **SUs:** 588.2 (17 min 14 s × 2,048 cores), inside §312's 500–1,200; build 1.5.
+
+**Correctness passes.**
+- **Probes:** 208.20 M ev/s on nodes 1–2 (stop below 180.8), committing 944,120,483. 1,014.70 M ev/s on all 16 nodes, recorded as the reference (`stageC_refs/probe_n16.txt`): Ca and Cb stop below 913.2.
+- **Runs:** all 121 finished (Charades 70, Devastator 25, ROSS 26). None stalled or failed.
+- **Process counts:** every Charades run printed `Starting Reconverse with <8 × nodes> processes` once, including 128 processes at 16 nodes; every Devastator run `gasnet, <16 × nodes> process(es) x 7 worker`; every ROSS run `Found world size to be <120 × nodes>`.
+- **Counts:** each of the 48 count files (workload, node count and engine class, plus the probes and the full-length ROSS run) holds one value.
+- **ROSS's placement and binding:** every ROSS run was on its stream's nodes (`mpiexec -hosts`), and each stream's first ROSS run printed exactly Charades' 120 cores.
+
+**The side-by-side streams were misplaced.** On Anvil, `srun --relative=<i> -N <n>` did not put a step on the allocation's nodes i to i + n − 1. It only removed the first i nodes from the choice, and Slurm picked n among the rest.
+- **Which steps moved:** those placed at node 1 (`--relative=1`). The 2-node probe ran on a[740,749] (nodes 7–8), not a[387,396], although no other step was running. 16 of the 8-node stream's 24 steps ran on node sets that overlapped the 4-, 2- and 1-node streams' nodes, for example a[672,695,740,749,753,758,762-763]. The 4-, 2- and 1-node streams (`--relative` = 9, 13, 15) and the 16-node steps were all where intended. On Stampede3, DLS 3814183 had every step where intended under the same flag.
+- **Which runs were disturbed:** 12 steps (6 pairs) shared a node with another step while both ran (`placement.py`; ROSS's step records give the job's start as their start, so the script takes the end of the stream's previous step instead). In every pair an 8-node Charades or Devastator run sat on a node of a ROSS run from another stream:
+
+| 8-node run (M ev/s) | ROSS run on a shared node (M ev/s) | overlap (s) |
+|---|---|---|
+| Devastator σ 100 W 1,000 (18.75) | 1 node, σ 100 optimistic (2.44) | up to 50 |
+| Charades σ 100 direct sends W 300 (479.92) | 1 node, σ 2,000 W 2,000 (25.35) | 2 |
+| Charades σ 2,000 controller (330.53) | 2 nodes, uniform W 2,000 (19.57) | 10 |
+| Charades σ 2,000 W 400 (60.26) | 4 nodes, uniform W 2,000 (11.98) | 35 |
+| Charades uniform controller, padded local 1 (238.42) | 2 nodes, dragonfly W 2,500 (41.26) | 4 |
+| Charades uniform W 300, padded local 1 (10.96) | 2 nodes, the full-length ROSS check (8.51) | 109 |
+
+- **The ROSS check is void:** it ran at 8.51 M ev/s against §311's 39.39 (pass at 33.5–45.3) while an 8-node Charades run occupied its two nodes for 109 s. It says nothing about ROSS's own placement, which was right.
+- **The other 109 steps** ran alone on their nodes. Their times serve for planning (caps), not as results.
+- **Phase 2 and the 16-node probe stand:** nothing else ran on the allocation then.
+
+**Quarter-length rates are not comparable across engines.** At 16 nodes Charades' σ 2,000 W 400 (htram) ran 413.6 M ev/s at quarter length and 1,014.7 at full length (the probe), so short runs understate Charades more than Devastator. No ratios are drawn from this job. Longest rep per stream (s): 8 nodes 514, 4 nodes 302, 2 nodes 334 (with the ROSS check), 1 node 263, 16 nodes 484.
+
+**What changed** (§312, amended 2026-12-11, approved by Ritvik):
+- Each stream's Charades and Devastator steps name its nodes, taken from the job's own node list, with `srun --nodelist`, as ROSS's `mpiexec -hosts` already did. This is an exception to section 2 of MACHINES.md for Anvil, inside our own allocation; `check_job_script.sh --step-nodelist` allows it on srun step lines only.
+- `stageC.sh` checks every step's nodes with `sacct` after the first probe (a misplaced step stops the job, after one 30-s retry) and at the end (it fails the job).
+- **Cpre1** (job `pre1`) runs phase 1 and the full-length ROSS check again, without the 16-node probe or phase 2, whose results stand. Submitted 2026-12-11 as **22655261** (`wide`, 25 min, about 300–350 SUs). Then `stageC_caps.txt` (ROSS's caps) from Cpre's phase 2 and Cpre1, and Ca and Cb after Ritvik has read it.

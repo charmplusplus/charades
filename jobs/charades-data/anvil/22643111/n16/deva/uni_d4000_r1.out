@@ -1,0 +1,25 @@
+# 2026-12-10 23:54:50 job 22643111 on a365; phold-gauss: 256 procs x 7 workers on 16 nodes, -c 8; window 4000; GASNET_PHYSMEM_MAX=167 GB
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_uni_d4000_r1 -N 16 -n 256 --ntasks-per-node=16 -c 8 --cpu-bind=cores -m block:block --relative=0 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p256w7 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=0 --remote=1.0 --end-time=512000 --rng=clcg4
+========================================
+Devastator Gaussian PHOLD (Charades-compatible)
+   World..................gasnet, 256 process(es) x 7 worker(s) = 1792 ranks
+   Total LPs..............229376 (128 per rank)
+   Start events...........15
+   Lookahead..............100
+   Mean (total)...........1000
+   Remote.................1
+   End time...............512000
+   RNG....................clcg4 (Charades/ROSS streams)
+   Window.................static deva_static_look_dt=4000
+========================================
+Committed events.........1762152517
+Executed events..........4123201808
+Rolled-back events.......2361049291
+Efficiency...............0.427375 (committed / executed)
+Remote sends.............1757731538 (99.94% of committed events' sends; other rank)
+Dropped at end time......3440640
+Wall time................5.025605 s (max over ranks, drain only)
+Committed events/s.......3.506349e+08
+Deterministic............0 (engine's subtime-tie flag)
+Window (look_dt).........last 4000, mean 4000, geo-mean 4000, min 4000, max 4000, updates 393
+PHOLD_GAUSS_RESULT world=gasnet procs=256 workers=7 ranks=1792 num_lps=229376 start_events=15 lookahead=100 mean=1000 sigma=0 remote=1 end_time=512000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=100 alt_mean=1000 alt_remote=1 window=4000 committed=1762152517 executed=4123201808 rolled_back=2361049291 efficiency=0.427375 remote_sends=1757731538 remote_pct=99.944 dropped=3440640 wall_s=5.025605 committed_per_s=3.506349e+08 window_last=4000 window_mean=4000 window_geomean=4000 window_min=4000 window_max=4000 window_updates=393 deterministic=0

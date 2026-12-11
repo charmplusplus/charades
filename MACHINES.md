@@ -50,7 +50,8 @@ Why this matters: on Stampede3, Charades runs on a PSM2 backend we wrote for LCI
 
 - **Never choose or exclude nodes.**
   - No `-x`/`--exclude` or `-w`/`--nodelist` in `#SBATCH` lines, `sbatch`, `srun`, `salloc` or `idev` (TACC forbids it without staff approval; we apply the same rule everywhere).
-  - Inside a job, a step picks among the job's own nodes by position: `srun --relative=<i> -N <n>`.
+  - Inside a job, a step picks among the job's own nodes by position: `srun --relative=<i> -N <n>`. Check with `sacct -j <id> -n -P -o JobID,JobName,NNodes,NodeList` that it did: on Anvil it did not (§316).
+  - **Anvil exception (Ritvik, 2026-12-11):** inside our own allocation, srun steps may name nodes from the job's own node list with `--nodelist` (stage C's side-by-side streams), because `--relative=<i>` there only drops the nodes before i and lets Slurm pick among the rest. Never in `#SBATCH`, `sbatch`, `salloc` or `idev`, never `-w`/`-x`; check with `check_job_script.sh --step-nodelist` (refused with `--tacc`).
   - Run `scripts/check_job_script.sh <script> --cmd "<the sbatch command>"` before every submission; it refuses all of these.
 - **On TACC machines,** also never use `sbatch --export` (`--tacc` checks it).
 - **Before any timing job:**
@@ -105,7 +106,7 @@ command.
   - `charades-r5` is the same.
 
   `build_stageA.sh` writes these flags from the template on every run and checks them.
-- **SUs used by this work:** about 523 of 20,000 (22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores; 22626665: 12 min 37 s × 256 cores = 53.8; 22629172: 31 min 25 s × 256 cores = 134.0; 22631836: 5 min 47 s × 256 = 24.7; 22640919: 71 min 35 s × 256 = 305.4). `mybalance` on 2026-12-09 (before 22629172): asc050025 had 43,965.9 left.
+- **SUs used by this work:** about 1,113 of 20,000 (22643110: 2 min 52 s × 32 cores = 1.5; 22643111: 17 min 14 s × 2,048 cores = 588.2; 22609967: 94 s × 32 cores; 22616018: 5 min × 32 cores; 22626665: 12 min 37 s × 256 cores = 53.8; 22629172: 31 min 25 s × 256 cores = 134.0; 22631836: 5 min 47 s × 256 = 24.7; 22640919: 71 min 35 s × 256 = 305.4). `mybalance` on 2026-12-09 (before 22629172): asc050025 had 43,965.9 left.
 - **Gate scripts:** `scripts/anvil/env.sh` (Charades: LCI ibv, 64 KB packets, modules), `run_deva.sh` (GASNet ibv, `srun --mpi=pmi2`, `GASNET_IBV_SPAWNER=pmi`) and `gate_stageA.sh`, copied with `scripts/stampede3/ctl_sweep.sh` and `tests/test.py` into `pads27/scripts/` (Anvil has no clone of main; the gate logs each file's md5).
 - **Stage B part 1 done** (job 22629172, results §304): one count per layout in both engines. Best layouts: Devastator 16 × 7 (`p32w7`; the grid's edge), Charades 8 × 15. Each at its own best, Charades ÷ Devastator at 2 nodes is 0.99 / 1.02 / 0.81 (σ 2,000 / uniform / dragonfly) at uncalibrated windows.
 - **Layouts (Ritvik, 2026-12-09):** each engine at its own best: Charades 8 × 15 (`+pemap 1-15,17-31,…,113-127 +lci_ndevices 15`), Devastator 16 × 7 (`p32w7`), 128 LPs per PE. Part 2 also tries Devastator 32 × 3 (`p64w3`); if it wins, it replaces 16 × 7.
@@ -114,7 +115,7 @@ command.
   - Devastator 16 × 7: σ 2,000 W 1,000 / 2,000 / 4,000, uniform W 2,000 / 4,000 / 8,000, dragonfly W 20,000 / 40,000 / 80,000.
   - ROSS: PHOLD optimistic W 2,000 and conservative; dragonfly W 2,500 and 5,000. W 2,500 is the grid's edge: §311 proposes W 1,250 as a third arm inside stage C instead of a separate widening job.
   - Anvil's 2-node runs are noisy (31 of 73 cells spread above 1.10, mostly Devastator's): stage C should run 5 reps.
-- **Stage C (§312, approved 2026-12-10):** `scripts/anvil/stageC.sh pre|a|b` (16 nodes; streams of 8/4/2/1 side by side, then 16; ROSS placed with `mpiexec -hosts`). Submitted: build 22643110 (`debug`; Devastator `p16w7`, `p64w7`, `p128w7`, `p256w7`) and Cpre 22643111 (`wide`, after the build). **Next:** read `pads27/logs/C_22643111.out`; write `scripts/anvil/stageC_caps.txt` (ROSS caps) from its times; then Ca and Cb (Ritvik: after Cpre is read). Anvil is down Jan 8–15.
+- **Stage C (§312, approved 2026-12-10, amended 2026-12-11):** `scripts/anvil/stageC.sh pre|pre1|a|b` (16 nodes; streams of 8/4/2/1 side by side, then 16). Build 22643110 passed (Devastator `p16w7`, `p64w7`, `p128w7`, `p256w7`). Cpre 22643111 (§316): all 121 runs ok, one count per cell, ROSS bindings right, 16-node probe reference 1,014.70 M ev/s; but `srun --relative=1` put the 2-node probe and 16 of the 8-node stream's 24 steps partly on other streams' nodes, and 12 steps shared a node with another step while running (those times and the ROSS check are void). Steps now name their stream's nodes (`srun --nodelist` from the job's node list; Anvil exception in section 2), and `sacct` checks every step's nodes after the first probe and at the end. **Cpre1 22655261** (`wide`, 25 min: Cpre's phase 1 and ROSS check again) submitted 2026-12-11 13:43 EST; `squeue --start` projects 2026-12-12 04:30. **Next:** read `pads27/logs/C_22655261.out` (placement lines, ROSS check against 33.5–45.3 M ev/s); write `scripts/anvil/stageC_caps.txt` from Cpre's phase 2 and Cpre1's times; then Ca and Cb (Ritvik: after Cpre has been read). Anvil is down Jan 8–15.
 - **Devastator's startup:** `run_deva.sh` sets `GASNET_PHYSMEM_MAX='167 GB'`. Without it, GASNet's ibv conduit spends 72 s per run probing pinnable memory (§302).
 
 ### Frontier
@@ -154,6 +155,7 @@ command.
   - Open, for Ritvik: how the Frontier table goes into the paper (PAPER.md item 8).
   - 128 and 256 nodes (§315): build and x2 (smoke test), then x128pre, then x128 with x256pre, then x256, each after the one before has been read. Build 6159759 (p1024w7 and p2048w7, 56 s) and x2 6159856 (25 runs ok, counts equal Cpre's, KVS check ok) passed on 2026-12-11; x128pre 6159985 queued. `stageC.sh x...` modes; `PMI_MAX_KVS_ENTRIES` = 2 × P² for Charades above 64 nodes; 512 nodes is out of reach with the paper's LCI.
   - ROSS's caps for the timing jobs are in `scripts/frontier/stageC_caps.txt` (§301); its dragonfly run took 617 s at 64 nodes in Cd64.
+  - **Placement check, requested by the Anvil session (2026-12-11):** on Anvil, `srun --relative=<i>` did not keep side-by-side streams on their own nodes (§316). Stage C here used it for its streams (Cpre16 6130840, Cpre 6131213, Cp1 6132314, Cp2 6143727, Cd 6143728, Cd64 6143729). For each, `sacct -j <id> -n -P -o JobID,JobName,NNodes,NodeList,Start,End` should show every step of a stream's size on that stream's nodes; `jobs/charades-data/anvil/22643111/placement.py` does this check for Anvil's layout (stream offsets and the hydra start-time correction would change). §301's agreement with Cpre16 (arm medians 0.977–1.050) argues against collisions but does not rule them out.
   - The dragonfly shapes for stage C are proposed in section 7.4.
 
 ## 4. Code to build
@@ -415,7 +417,7 @@ Record the result in section 3, and in a short section in `results/networks.md`.
   Output: the chosen layout and grid per engine, and the probe's reference rate.
 - **Stage C (the F1 pattern):**
   - one allocation of 16 nodes (Frontier: up to 64);
-  - the 8-, 4-, 2- and 1-node streams side by side with `srun --relative`, node 0 left idle, then the full size alone;
+  - the 8-, 4-, 2- and 1-node streams side by side with `srun --relative` (Anvil: `--nodelist` from the job's node list, section 2), node 0 left idle, then the full size alone; check each step's nodes with `sacct`;
   - 3 reps, 5 at the largest size;
   - engines and arms interleaved, order flipped each rep;
   - the probe run first.

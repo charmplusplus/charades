@@ -1,0 +1,25 @@
+# 2026-12-10 23:44:15 job 22643111 on a365; phold-gauss: 16 procs x 7 workers on 1 nodes, -c 8; window 2000; GASNET_PHYSMEM_MAX=167 GB
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_g2000_d2000_r1 -N 1 -n 16 --ntasks-per-node=16 -c 8 --cpu-bind=cores -m block:block --relative=15 /anvil/scratch/x-rrao/pads27/deva/bin/ibv/phold-gauss-p16w7 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=2000 --end-time=512000 --rng=clcg4
+========================================
+Devastator Gaussian PHOLD (Charades-compatible)
+   World..................gasnet, 16 process(es) x 7 worker(s) = 112 ranks
+   Total LPs..............14336 (128 per rank)
+   Start events...........15
+   Lookahead..............100
+   Mean (total)...........1000
+   Sigma..................2000 LP ids (Gaussian destinations)
+   End time...............512000
+   RNG....................clcg4 (Charades/ROSS streams)
+   Window.................static deva_static_look_dt=2000
+========================================
+Committed events.........110135271
+Executed events..........112829512
+Rolled-back events.......2694241
+Efficiency...............0.976121 (committed / executed)
+Remote sends.............107115490 (97.45% of committed events' sends; other rank)
+Dropped at end time......215040
+Wall time................0.960412 s (max over ranks, drain only)
+Committed events/s.......1.146750e+08
+Deterministic............0 (engine's subtime-tie flag)
+Window (look_dt).........last 2000, mean 2000, geo-mean 2000, min 2000, max 2000, updates 829
+PHOLD_GAUSS_RESULT world=gasnet procs=16 workers=7 ranks=112 num_lps=14336 start_events=15 lookahead=100 mean=1000 sigma=2000 remote=0.1 end_time=512000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=100 alt_mean=1000 alt_remote=0.1 window=2000 committed=110135271 executed=112829512 rolled_back=2694241 efficiency=0.976121 remote_sends=107115490 remote_pct=97.448 dropped=215040 wall_s=0.960412 committed_per_s=1.146750e+08 window_last=2000 window_mean=2000 window_geomean=2000 window_min=2000 window_max=2000 window_updates=829 deterministic=0

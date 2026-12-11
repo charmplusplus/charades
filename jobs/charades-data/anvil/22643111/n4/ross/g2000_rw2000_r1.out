@@ -1,0 +1,307 @@
+/anvil/scratch/x-rrao/pads27/ROSS/build/models/phold-gauss/phold-gauss --synch=3 --batch=16 --gvt-interval=64 --max-opt-lookahead=2000 --read-buffer=1 --start-events=15 --extramem=800000 --num-lps=61440 --lookahead=100 --mean=1000 --end=512000 --sigma=2000 --remote=0 
+
+Thu Dec 10 23:43:57 2026
+
+ROSS Version: 8.1.1-54-g348e12f
+
+tw_net_start: Found world size to be 480 
+========================================
+Gaussian PHOLD (Charades-compatible)....
+   Total LPs..............61440 (128 per rank)
+   Start events...........15
+   Lookahead..............100.000000
+   Mean (total)...........1000.000000
+   Sigma..................2000.000000 (Gaussian destinations)
+   Integer timestamps.....1
+========================================
+
+
+ROSS Core Configuration: 
+	Total PEs                                                  480
+	Total KPs                                          [Nodes (480) x KPs (16)] 7680
+	Total LPs                                                61440
+	Simulation End Time                                  512000.00
+	LP-to-PE Mapping                                        linear
+
+
+ROSS Event Memory Allocation:
+	Model events                                            802789
+	Network events                                               1
+	Total events                                              2789
+
+*** START PARALLEL OPTIMISTIC SIMULATION WITH SUSPEND LP FEATURE ***
+
+GVT #12: simulation 1% complete, max event queue size 2640 (GVT = 5563.0000) at Thu Dec 10 23:43:58 2026.
+AVL tree size: 3635
+GVT #22: simulation 2% complete, max event queue size 2640 (GVT = 10468.0000) at Thu Dec 10 23:43:58 2026.
+AVL tree size: 3553
+GVT #32: simulation 3% complete, max event queue size 2640 (GVT = 15470.0000) at Thu Dec 10 23:43:58 2026.
+AVL tree size: 3585
+GVT #43: simulation 4% complete, max event queue size 2640 (GVT = 21006.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3692
+GVT #52: simulation 5% complete, max event queue size 2640 (GVT = 25615.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 4030
+GVT #63: simulation 6% complete, max event queue size 2702 (GVT = 30998.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3717
+GVT #73: simulation 7% complete, max event queue size 2702 (GVT = 36249.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3869
+GVT #83: simulation 8% complete, max event queue size 2702 (GVT = 41572.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 4039
+GVT #93: simulation 9% complete, max event queue size 2702 (GVT = 46563.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3808
+GVT #103: simulation 10% complete, max event queue size 2702 (GVT = 51652.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3804
+GVT #112: simulation 11% complete, max event queue size 2702 (GVT = 56458.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3968
+GVT #122: simulation 12% complete, max event queue size 2702 (GVT = 61584.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3527
+GVT #132: simulation 13% complete, max event queue size 2702 (GVT = 66852.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3838
+GVT #142: simulation 14% complete, max event queue size 2702 (GVT = 71907.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 4130
+GVT #152: simulation 15% complete, max event queue size 2702 (GVT = 77269.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3744
+GVT #162: simulation 16% complete, max event queue size 2702 (GVT = 82307.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 3880
+GVT #171: simulation 17% complete, max event queue size 2702 (GVT = 87150.0000) at Thu Dec 10 23:43:59 2026.
+AVL tree size: 4113
+GVT #181: simulation 18% complete, max event queue size 2702 (GVT = 92193.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 4258
+GVT #191: simulation 19% complete, max event queue size 2702 (GVT = 97408.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 4126
+GVT #201: simulation 20% complete, max event queue size 2702 (GVT = 102845.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3844
+GVT #211: simulation 21% complete, max event queue size 2702 (GVT = 108104.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 4006
+GVT #220: simulation 22% complete, max event queue size 2702 (GVT = 112779.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3963
+GVT #230: simulation 23% complete, max event queue size 2702 (GVT = 117925.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3900
+GVT #240: simulation 24% complete, max event queue size 2702 (GVT = 123293.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3939
+GVT #250: simulation 25% complete, max event queue size 2702 (GVT = 128543.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 4137
+GVT #259: simulation 26% complete, max event queue size 2702 (GVT = 133202.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3896
+GVT #269: simulation 27% complete, max event queue size 2702 (GVT = 138608.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3819
+GVT #279: simulation 28% complete, max event queue size 2702 (GVT = 143853.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3563
+GVT #288: simulation 29% complete, max event queue size 2702 (GVT = 148595.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3551
+GVT #298: simulation 30% complete, max event queue size 2702 (GVT = 153859.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3709
+GVT #308: simulation 31% complete, max event queue size 2702 (GVT = 159090.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3526
+GVT #318: simulation 32% complete, max event queue size 2702 (GVT = 164406.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3512
+GVT #327: simulation 33% complete, max event queue size 2702 (GVT = 169095.0000) at Thu Dec 10 23:44:00 2026.
+AVL tree size: 3515
+GVT #337: simulation 34% complete, max event queue size 2702 (GVT = 174369.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3567
+GVT #347: simulation 35% complete, max event queue size 2702 (GVT = 179645.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3656
+GVT #356: simulation 36% complete, max event queue size 2702 (GVT = 184334.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3668
+GVT #366: simulation 37% complete, max event queue size 2702 (GVT = 189571.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3790
+GVT #376: simulation 38% complete, max event queue size 2702 (GVT = 194828.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 4153
+GVT #386: simulation 39% complete, max event queue size 2702 (GVT = 200145.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3900
+GVT #395: simulation 40% complete, max event queue size 2702 (GVT = 204813.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3789
+GVT #405: simulation 41% complete, max event queue size 2702 (GVT = 210055.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 4485
+GVT #415: simulation 42% complete, max event queue size 2702 (GVT = 215129.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 4029
+GVT #425: simulation 43% complete, max event queue size 2702 (GVT = 220574.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3856
+GVT #435: simulation 44% complete, max event queue size 2702 (GVT = 225745.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 4324
+GVT #445: simulation 45% complete, max event queue size 2702 (GVT = 231037.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 4382
+GVT #454: simulation 46% complete, max event queue size 2702 (GVT = 235684.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 4013
+GVT #464: simulation 47% complete, max event queue size 2702 (GVT = 241001.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3882
+GVT #474: simulation 48% complete, max event queue size 2702 (GVT = 246301.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3835
+GVT #483: simulation 49% complete, max event queue size 2702 (GVT = 251046.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3920
+GVT #493: simulation 50% complete, max event queue size 2702 (GVT = 256258.0000) at Thu Dec 10 23:44:01 2026.
+AVL tree size: 3648
+GVT #503: simulation 51% complete, max event queue size 2702 (GVT = 261616.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3615
+GVT #512: simulation 52% complete, max event queue size 2702 (GVT = 266339.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3447
+GVT #522: simulation 53% complete, max event queue size 2702 (GVT = 271687.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3442
+GVT #532: simulation 54% complete, max event queue size 2702 (GVT = 276963.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3396
+GVT #542: simulation 55% complete, max event queue size 2702 (GVT = 282237.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3572
+GVT #551: simulation 56% complete, max event queue size 2702 (GVT = 286958.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3453
+GVT #561: simulation 57% complete, max event queue size 2702 (GVT = 292094.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3437
+GVT #570: simulation 58% complete, max event queue size 2702 (GVT = 296969.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3376
+GVT #580: simulation 59% complete, max event queue size 2702 (GVT = 302291.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3481
+GVT #590: simulation 60% complete, max event queue size 2702 (GVT = 307568.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3295
+GVT #599: simulation 61% complete, max event queue size 2702 (GVT = 312342.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3475
+GVT #609: simulation 62% complete, max event queue size 2702 (GVT = 317528.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3299
+GVT #619: simulation 63% complete, max event queue size 2702 (GVT = 322883.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3528
+GVT #629: simulation 64% complete, max event queue size 2702 (GVT = 328089.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3436
+GVT #638: simulation 65% complete, max event queue size 2702 (GVT = 332919.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3295
+GVT #648: simulation 66% complete, max event queue size 2702 (GVT = 338202.0000) at Thu Dec 10 23:44:02 2026.
+AVL tree size: 3577
+GVT #658: simulation 67% complete, max event queue size 2702 (GVT = 343443.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3638
+GVT #668: simulation 68% complete, max event queue size 2702 (GVT = 348682.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3632
+GVT #677: simulation 69% complete, max event queue size 2702 (GVT = 353359.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3609
+GVT #687: simulation 70% complete, max event queue size 2702 (GVT = 358610.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3554
+GVT #697: simulation 71% complete, max event queue size 2702 (GVT = 363880.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3431
+GVT #707: simulation 72% complete, max event queue size 2702 (GVT = 369035.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3605
+GVT #716: simulation 73% complete, max event queue size 2702 (GVT = 373894.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3581
+GVT #726: simulation 74% complete, max event queue size 2702 (GVT = 379249.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3330
+GVT #736: simulation 75% complete, max event queue size 2702 (GVT = 384520.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3568
+GVT #745: simulation 76% complete, max event queue size 2702 (GVT = 389257.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3309
+GVT #755: simulation 77% complete, max event queue size 2702 (GVT = 394481.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3475
+GVT #765: simulation 78% complete, max event queue size 2702 (GVT = 399803.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3287
+GVT #774: simulation 79% complete, max event queue size 2702 (GVT = 404519.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3129
+GVT #784: simulation 80% complete, max event queue size 2702 (GVT = 409837.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3575
+GVT #794: simulation 81% complete, max event queue size 2702 (GVT = 415126.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3236
+GVT #803: simulation 82% complete, max event queue size 2702 (GVT = 419879.0000) at Thu Dec 10 23:44:03 2026.
+AVL tree size: 3513
+GVT #813: simulation 83% complete, max event queue size 2702 (GVT = 425124.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3250
+GVT #823: simulation 84% complete, max event queue size 2702 (GVT = 430387.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3143
+GVT #833: simulation 85% complete, max event queue size 2702 (GVT = 435680.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3134
+GVT #843: simulation 86% complete, max event queue size 2702 (GVT = 440916.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3681
+GVT #852: simulation 87% complete, max event queue size 2702 (GVT = 445627.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3246
+GVT #862: simulation 88% complete, max event queue size 2702 (GVT = 450775.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3297
+GVT #872: simulation 89% complete, max event queue size 2702 (GVT = 456194.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3225
+GVT #881: simulation 90% complete, max event queue size 2702 (GVT = 460986.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3099
+GVT #891: simulation 91% complete, max event queue size 2702 (GVT = 466267.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3050
+GVT #901: simulation 92% complete, max event queue size 2702 (GVT = 471519.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3086
+GVT #910: simulation 93% complete, max event queue size 2702 (GVT = 476264.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3188
+GVT #920: simulation 94% complete, max event queue size 2702 (GVT = 481557.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3231
+GVT #930: simulation 95% complete, max event queue size 2702 (GVT = 486845.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3308
+GVT #939: simulation 96% complete, max event queue size 2702 (GVT = 491581.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3126
+GVT #949: simulation 97% complete, max event queue size 2702 (GVT = 496811.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3303
+GVT #959: simulation 98% complete, max event queue size 2702 (GVT = 502134.0000) at Thu Dec 10 23:44:04 2026.
+AVL tree size: 3248
+GVT #968: simulation 99% complete, max event queue size 2702 (GVT = 506894.0000) at Thu Dec 10 23:44:05 2026.
+AVL tree size: 3130
+GVT #981: simulation 100% complete, max event queue size 2702 (GVT = MAX) at Thu Dec 10 23:44:05 2026.
+AVL tree size: 285
+*** END SIMULATION ***
+
+
+	: Running Time = 6.7657 seconds
+
+TW Library Statistics:
+	Total Events Processed                               480836090
+	Events Aborted (part of RBs)                                 0
+	Events Rolled Back                                     8828067
+	Event Ties Detected in PE Queues                             0
+	Efficiency                                               98.13 %
+	Total Remote (shared mem) Events Processed                   0
+	Percent Remote Events                                     0.00 %
+	Total Remote (network) Events Processed              459062732
+	Percent Remote Events                                    97.26 %
+
+	Total Roll Backs                                       1316618
+	Primary Roll Backs                                     1220150
+	Secondary Roll Backs                                     96468
+	Fossil Collect Attempts                                 471360
+	Total GVT Computations                                     982
+
+	Net Events Processed                                 472008023
+	Event Rate (events/sec)                             69764805.4
+	Total Events Scheduled Past End Time                    948088
+
+TW Memory Statistics:
+	Events Allocated                                        802790
+	Memory Allocated                                        294342
+	Memory Wasted                                              560
+
+TW Network Statistics:
+	Remote sends                                         476217162
+	Remote recvs                                         476217162
+
+TW Data Structure sizes in bytes (sizeof):
+	PE struct                                                 1328
+	KP struct                                                  320
+	LP struct                                                  320
+	LP Model struct                                              8
+	LP RNGs                                                     80
+	Total LP                                                   408
+	Event struct                                               344
+	Event struct with Model                                    352
+
+TW Clock Cycle Statistics (MAX values in secs at 1.0000 GHz):
+	Initialization                                          6.5263
+	Priority Queue (enq/deq)                                1.0373
+	AVL Tree (insert/delete)                                1.1150
+	LZ4 (de)compression                                     0.0000
+	Buddy system                                            0.0000
+	Event Processing                                        5.2682
+	Event Cancel                                            0.0428
+	Event Abort                                             0.0000
+
+	GVT                                                     6.5735
+	Fossil Collect                                          0.7643
+	Primary Rollbacks                                       0.3291
+	Network Read                                            5.2880
+	Other Network                                           4.6199
+	Instrumentation (computation)                           0.0000
+	Instrumentation (write)                                 0.0000
+	Total Time (Note: Using Running Time above for Speedup)     16.5448
+
+TW GVT Statistics: MPI AllReduce
+	GVT Interval                                                64
+	GVT Real Time Interval (cycles)                    0
+	GVT Real Time Interval (sec)                        0.00000000
+	Batch Size                                                  16
+
+	Forced GVT                                                   0
+	Total GVT Computations                                     982
+	Total All Reduce Calls                                    6172
+	Average Reduction / GVT                                   6.29
