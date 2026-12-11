@@ -1,0 +1,318 @@
+engine=charades n=16 tag=df_cctl_wps512_r1 status=ok committed=7460637867 M_ev_s=616.21 exec_s=12.11 wall=14.43 mean_window=15737.7
+engine=deva n=16 tag=df_d5000_r1 status=ok rc=0 wall=28.5 committed=7460637867 executed=7621932446 rolled_back=161294579 run_s=27.035599 M_ev_s=275.96
+engine=ross n=16 tag=df_rdw20000_r1 status=ok rc=0 committed=7460637867 M_ev_s=15.09 efficiency=41.56 run_s=494.4765
+engine=charades n=16 tag=df_cw5000_wps512_r1 status=ok committed=7460637867 M_ev_s=316.49 exec_s=23.57 wall=26.24 mean_window=5000
+engine=deva n=16 tag=df_d10000_r1 status=ok rc=0 wall=25.4 committed=7460637867 executed=8296761202 rolled_back=836123335 run_s=23.998815 M_ev_s=310.88
+engine=charades n=16 tag=df_cw10000_wps512_r1 status=ok committed=7460637867 M_ev_s=518.65 exec_s=14.38 wall=16.60 mean_window=10000
+engine=deva n=16 tag=df_d20000_r1 status=ok rc=0 wall=24.8 committed=7460637867 executed=10826941752 rolled_back=3366303885 run_s=23.441523 M_ev_s=318.27
+engine=charades n=16 tag=df_cw20000_wps512_r1 status=ok committed=7460637867 M_ev_s=612.93 exec_s=12.17 wall=15.36 mean_window=20000
+engine=deva n=16 tag=df_d40000_r1 status=ok rc=0 wall=29.5 committed=7460637867 executed=20302061326 rolled_back=12841423459 run_s=27.982594 M_ev_s=266.62
+engine=charades n=16 tag=df_cw40000_wps512_r1 status=ok committed=7460637867 M_ev_s=340.63 exec_s=21.90 wall=23.99 mean_window=40000
+engine=charades n=16 tag=df_cdir10000_off_r1 status=ok committed=7460637867 M_ev_s=449.37 exec_s=16.60 wall=18.56 mean_window=10000
+engine=charades n=16 tag=df_cdir10000_off_r2 status=ok committed=7460637867 M_ev_s=450.01 exec_s=16.58 wall=19.21 mean_window=10000
+engine=charades n=16 tag=df_cw40000_wps512_r2 status=ok committed=7460637867 M_ev_s=339.98 exec_s=21.94 wall=24.11 mean_window=40000
+engine=deva n=16 tag=df_d40000_r2 status=ok rc=0 wall=28.9 committed=7460637867 executed=19757820569 rolled_back=12297182702 run_s=27.500701 M_ev_s=271.29
+engine=charades n=16 tag=df_cw20000_wps512_r2 status=ok committed=7460637867 M_ev_s=611.90 exec_s=12.19 wall=14.37 mean_window=20000
+engine=deva n=16 tag=df_d20000_r2 status=ok rc=0 wall=24.8 committed=7460637867 executed=10817267671 rolled_back=3356629804 run_s=23.460088 M_ev_s=318.01
+engine=charades n=16 tag=df_cw10000_wps512_r2 status=ok committed=7460637867 M_ev_s=519.57 exec_s=14.36 wall=16.62 mean_window=10000
+engine=deva n=16 tag=df_d10000_r2 status=ok rc=0 wall=27.2 committed=7460637867 executed=8295899722 rolled_back=835261855 run_s=23.999853 M_ev_s=310.86
+engine=charades n=16 tag=df_cw5000_wps512_r2 status=ok committed=7460637867 M_ev_s=316.24 exec_s=23.59 wall=25.85 mean_window=5000
+engine=ross n=16 tag=df_rdw20000_r2 status=ok rc=0 committed=7460637867 M_ev_s=15.09 efficiency=41.52 run_s=494.5674
+engine=deva n=16 tag=df_d5000_r2 status=ok rc=0 wall=28.5 committed=7460637867 executed=7623947228 rolled_back=163309361 run_s=27.072077 M_ev_s=275.58
+engine=charades n=16 tag=df_cctl_wps512_r2 status=ok committed=7460637867 M_ev_s=616.88 exec_s=12.09 wall=15.21 mean_window=15758.1
+engine=charades n=16 tag=df_cctl_wps512_r3 status=ok committed=7460637867 M_ev_s=611.26 exec_s=12.21 wall=14.46 mean_window=15092.7
+engine=deva n=16 tag=df_d5000_r3 status=ok rc=0 wall=28.7 committed=7460637867 executed=7625062409 rolled_back=164424542 run_s=27.054202 M_ev_s=275.77
+engine=ross n=16 tag=df_rdw20000_r3 status=ok rc=0 committed=7460637867 M_ev_s=15.06 efficiency=41.57 run_s=495.2706
+engine=charades n=16 tag=df_cw5000_wps512_r3 status=ok committed=7460637867 M_ev_s=317.10 exec_s=23.53 wall=25.79 mean_window=5000
+engine=deva n=16 tag=df_d10000_r3 status=ok rc=0 wall=25.4 committed=7460637867 executed=8280432929 rolled_back=819795062 run_s=23.991660 M_ev_s=310.97
+engine=charades n=16 tag=df_cw10000_wps512_r3 status=ok committed=7460637867 M_ev_s=519.79 exec_s=14.35 wall=16.57 mean_window=10000
+engine=deva n=16 tag=df_d20000_r3 status=ok rc=0 wall=24.6 committed=7460637867 executed=10790895025 rolled_back=3330257158 run_s=23.399773 M_ev_s=318.83
+engine=charades n=16 tag=df_cw20000_wps512_r3 status=ok committed=7460637867 M_ev_s=612.51 exec_s=12.18 wall=15.02 mean_window=20000
+engine=deva n=16 tag=df_d40000_r3 status=ok rc=0 wall=29.2 committed=7460637867 executed=20191704305 rolled_back=12731066438 run_s=27.924527 M_ev_s=267.17
+engine=charades n=16 tag=df_cw40000_wps512_r3 status=ok committed=7460637867 M_ev_s=338.66 exec_s=22.03 wall=24.37 mean_window=40000
+engine=charades n=16 tag=df_cdir10000_off_r3 status=ok committed=7460637867 M_ev_s=450.85 exec_s=16.55 wall=19.43 mean_window=10000
+engine=charades n=16 tag=df_cdir10000_off_r4 status=ok committed=7460637867 M_ev_s=451.14 exec_s=16.54 wall=18.54 mean_window=10000
+engine=charades n=16 tag=df_cw40000_wps512_r4 status=ok committed=7460637867 M_ev_s=339.04 exec_s=22.00 wall=25.46 mean_window=40000
+engine=deva n=16 tag=df_d40000_r4 status=ok rc=0 wall=29.1 committed=7460637867 executed=20144038207 rolled_back=12683400340 run_s=27.872809 M_ev_s=267.67
+engine=charades n=16 tag=df_cw20000_wps512_r4 status=ok committed=7460637867 M_ev_s=613.71 exec_s=12.16 wall=14.94 mean_window=20000
+engine=deva n=16 tag=df_d20000_r4 status=ok rc=0 wall=24.8 committed=7460637867 executed=10785231618 rolled_back=3324593751 run_s=23.386348 M_ev_s=319.02
+engine=charades n=16 tag=df_cw10000_wps512_r4 status=ok committed=7460637867 M_ev_s=519.88 exec_s=14.35 wall=16.57 mean_window=10000
+engine=deva n=16 tag=df_d10000_r4 status=ok rc=0 wall=27.3 committed=7460637867 executed=8290159683 rolled_back=829521816 run_s=23.985929 M_ev_s=311.04
+engine=charades n=16 tag=df_cw5000_wps512_r4 status=ok committed=7460637867 M_ev_s=316.28 exec_s=23.59 wall=25.16 mean_window=5000
+engine=deva n=16 tag=df_d5000_r4 status=ok rc=0 wall=28.5 committed=7460637867 executed=7621728643 rolled_back=161090776 run_s=27.036002 M_ev_s=275.95
+engine=charades n=16 tag=df_cctl_wps512_r4 status=ok committed=7460637867 M_ev_s=619.50 exec_s=12.04 wall=16.22 mean_window=15353.2
+engine=charades n=16 tag=df_cctl_wps512_r5 status=ok committed=7460637867 M_ev_s=616.93 exec_s=12.09 wall=14.23 mean_window=15228.0
+engine=deva n=16 tag=df_d5000_r5 status=ok rc=0 wall=28.3 committed=7460637867 executed=7627601699 rolled_back=166963832 run_s=27.064057 M_ev_s=275.67
+engine=charades n=16 tag=df_cw5000_wps512_r5 status=ok committed=7460637867 M_ev_s=316.04 exec_s=23.61 wall=26.74 mean_window=5000
+engine=deva n=16 tag=df_d10000_r5 status=ok rc=0 wall=25.4 committed=7460637867 executed=8301049065 rolled_back=840411198 run_s=24.044811 M_ev_s=310.28
+engine=charades n=16 tag=df_cw10000_wps512_r5 status=ok committed=7460637867 M_ev_s=519.48 exec_s=14.36 wall=18.25 mean_window=10000
+engine=deva n=16 tag=df_d20000_r5 status=ok rc=0 wall=24.6 committed=7460637867 executed=10745329752 rolled_back=3284691885 run_s=23.336402 M_ev_s=319.70
+engine=charades n=16 tag=df_cw20000_wps512_r5 status=ok committed=7460637867 M_ev_s=614.08 exec_s=12.15 wall=14.26 mean_window=20000
+engine=deva n=16 tag=df_d40000_r5 status=ok rc=0 wall=29.3 committed=7460637867 executed=20146513975 rolled_back=12685876108 run_s=27.897211 M_ev_s=267.43
+engine=charades n=16 tag=df_cw40000_wps512_r5 status=ok committed=7460637867 M_ev_s=339.06 exec_s=22.00 wall=24.10 mean_window=40000
+engine=charades n=16 tag=df_cdir10000_off_r5 status=ok committed=7460637867 M_ev_s=450.18 exec_s=16.57 wall=18.66 mean_window=10000
+engine=charades n=1 tag=df_cctl_wps512_r1 status=ok committed=486117423 M_ev_s=52.94 exec_s=9.18 wall=10.57 mean_window=14369.4
+engine=deva n=1 tag=df_d5000_r1 status=ok rc=0 wall=11.1 committed=486117423 executed=489392001 rolled_back=3274578 run_s=8.899320 M_ev_s=54.62
+engine=ross n=1 tag=df_rdw20000_r1 status=ok rc=0 committed=486117423 M_ev_s=30.08 efficiency=68.88 run_s=16.1610
+engine=charades n=1 tag=df_cw5000_wps512_r1 status=ok committed=486117423 M_ev_s=40.49 exec_s=12.01 wall=13.32 mean_window=5000
+engine=deva n=1 tag=df_d10000_r1 status=ok rc=0 wall=9.8 committed=486117423 executed=502563862 rolled_back=16446439 run_s=7.821515 M_ev_s=62.15
+engine=charades n=1 tag=df_cw10000_wps512_r1 status=ok committed=486117423 M_ev_s=52.15 exec_s=9.32 wall=15.50 mean_window=10000
+engine=deva n=1 tag=df_d20000_r1 status=ok rc=0 wall=8.4 committed=486117423 executed=568410168 rolled_back=82292745 run_s=7.781914 M_ev_s=62.47
+engine=charades n=1 tag=df_cw20000_wps512_r1 status=ok committed=486117423 M_ev_s=49.33 exec_s=9.85 wall=11.11 mean_window=20000
+engine=deva n=1 tag=df_d40000_r1 status=ok rc=0 wall=10.0 committed=486117423 executed=779188643 rolled_back=293071220 run_s=8.346605 M_ev_s=58.24
+engine=charades n=1 tag=df_cw40000_wps512_r1 status=ok committed=486117423 M_ev_s=32.88 exec_s=14.79 wall=16.16 mean_window=40000
+engine=charades n=1 tag=df_cdir10000_off_r1 status=ok committed=486117423 M_ev_s=42.01 exec_s=11.57 wall=12.78 mean_window=10000
+engine=charades n=1 tag=df_cdir10000_off_r2 status=ok committed=486117423 M_ev_s=41.98 exec_s=11.58 wall=14.54 mean_window=10000
+engine=charades n=1 tag=df_cw40000_wps512_r2 status=ok committed=486117423 M_ev_s=32.58 exec_s=14.92 wall=18.52 mean_window=40000
+engine=deva n=1 tag=df_d40000_r2 status=ok rc=0 wall=9.0 committed=486117423 executed=778603832 rolled_back=292486409 run_s=8.317509 M_ev_s=58.45
+engine=charades n=1 tag=df_cw20000_wps512_r2 status=ok committed=486117423 M_ev_s=49.23 exec_s=9.88 wall=11.21 mean_window=20000
+engine=deva n=1 tag=df_d20000_r2 status=ok rc=0 wall=10.4 committed=486117423 executed=566463516 rolled_back=80346093 run_s=7.829118 M_ev_s=62.09
+engine=charades n=1 tag=df_cw10000_wps512_r2 status=ok committed=486117423 M_ev_s=52.25 exec_s=9.30 wall=10.58 mean_window=10000
+engine=deva n=1 tag=df_d10000_r2 status=ok rc=0 wall=8.6 committed=486117423 executed=502751526 rolled_back=16634103 run_s=7.824962 M_ev_s=62.12
+engine=charades n=1 tag=df_cw5000_wps512_r2 status=ok committed=486117423 M_ev_s=40.30 exec_s=12.06 wall=13.30 mean_window=5000
+engine=ross n=1 tag=df_rdw20000_r2 status=ok rc=0 committed=486117423 M_ev_s=30.25 efficiency=68.86 run_s=16.0722
+engine=deva n=1 tag=df_d5000_r2 status=ok rc=0 wall=9.6 committed=486117423 executed=489427216 rolled_back=3309793 run_s=8.849665 M_ev_s=54.93
+engine=charades n=1 tag=df_cctl_wps512_r2 status=ok committed=486117423 M_ev_s=53.78 exec_s=9.04 wall=10.37 mean_window=13817.2
+engine=charades n=1 tag=df_cctl_wps512_r3 status=ok committed=486117423 M_ev_s=53.77 exec_s=9.04 wall=10.26 mean_window=14107.8
+engine=deva n=1 tag=df_d5000_r3 status=ok rc=0 wall=10.2 committed=486117423 executed=489208302 rolled_back=3090879 run_s=8.901300 M_ev_s=54.61
+engine=ross n=1 tag=df_rdw20000_r3 status=ok rc=0 committed=486117423 M_ev_s=30.13 efficiency=68.88 run_s=16.1351
+engine=charades n=1 tag=df_cw5000_wps512_r3 status=ok committed=486117423 M_ev_s=40.41 exec_s=12.03 wall=13.30 mean_window=5000
+engine=deva n=1 tag=df_d10000_r3 status=ok rc=0 wall=9.8 committed=486117423 executed=502826711 rolled_back=16709288 run_s=7.819292 M_ev_s=62.17
+engine=charades n=1 tag=df_cw10000_wps512_r3 status=ok committed=486117423 M_ev_s=52.00 exec_s=9.35 wall=10.89 mean_window=10000
+engine=deva n=1 tag=df_d20000_r3 status=ok rc=0 wall=8.6 committed=486117423 executed=567346021 rolled_back=81228598 run_s=7.798077 M_ev_s=62.34
+engine=charades n=1 tag=df_cw20000_wps512_r3 status=ok committed=486117423 M_ev_s=49.37 exec_s=9.85 wall=11.11 mean_window=20000
+engine=deva n=1 tag=df_d40000_r3 status=ok rc=0 wall=9.0 committed=486117423 executed=784643717 rolled_back=298526294 run_s=8.365912 M_ev_s=58.11
+engine=charades n=1 tag=df_cw40000_wps512_r3 status=ok committed=486117423 M_ev_s=32.56 exec_s=14.93 wall=16.26 mean_window=40000
+engine=charades n=1 tag=df_cdir10000_off_r3 status=ok committed=486117423 M_ev_s=41.99 exec_s=11.58 wall=12.90 mean_window=10000
+engine=charades n=1 tag=df_cdir10000_off_r4 status=ok committed=486117423 M_ev_s=42.00 exec_s=11.57 wall=12.99 mean_window=10000
+engine=charades n=1 tag=df_cw40000_wps512_r4 status=ok committed=486117423 M_ev_s=32.72 exec_s=14.86 wall=16.97 mean_window=40000
+engine=deva n=1 tag=df_d40000_r4 status=ok rc=0 wall=9.0 committed=486117423 executed=778393762 rolled_back=292276339 run_s=8.357828 M_ev_s=58.16
+engine=charades n=1 tag=df_cw20000_wps512_r4 status=ok committed=486117423 M_ev_s=49.37 exec_s=9.85 wall=11.21 mean_window=20000
+engine=deva n=1 tag=df_d20000_r4 status=ok rc=0 wall=8.6 committed=486117423 executed=566083686 rolled_back=79966263 run_s=7.803022 M_ev_s=62.30
+engine=charades n=1 tag=df_cw10000_wps512_r4 status=ok committed=486117423 M_ev_s=52.33 exec_s=9.29 wall=11.22 mean_window=10000
+engine=deva n=1 tag=df_d10000_r4 status=ok rc=0 wall=8.6 committed=486117423 executed=502771700 rolled_back=16654277 run_s=7.856971 M_ev_s=61.87
+engine=charades n=1 tag=df_cw5000_wps512_r4 status=ok committed=486117423 M_ev_s=40.30 exec_s=12.06 wall=13.43 mean_window=5000
+engine=deva n=1 tag=df_d5000_r4 status=ok rc=0 wall=9.6 committed=486117423 executed=489217566 rolled_back=3100143 run_s=8.916272 M_ev_s=54.52
+engine=charades n=1 tag=df_cctl_wps512_r4 status=ok committed=486117423 M_ev_s=53.71 exec_s=9.05 wall=10.91 mean_window=14300.0
+engine=charades n=1 tag=df_cctl_wps512_r5 status=ok committed=486117423 M_ev_s=53.68 exec_s=9.06 wall=10.27 mean_window=14131.6
+engine=deva n=1 tag=df_d5000_r5 status=ok rc=0 wall=9.8 committed=486117423 executed=489350049 rolled_back=3232626 run_s=8.878327 M_ev_s=54.75
+engine=charades n=1 tag=df_cw5000_wps512_r5 status=ok committed=486117423 M_ev_s=40.28 exec_s=12.07 wall=15.12 mean_window=5000
+engine=deva n=1 tag=df_d10000_r5 status=ok rc=0 wall=10.0 committed=486117423 executed=502643117 rolled_back=16525694 run_s=7.820813 M_ev_s=62.16
+engine=charades n=1 tag=df_cw10000_wps512_r5 status=ok committed=486117423 M_ev_s=52.22 exec_s=9.31 wall=10.62 mean_window=10000
+engine=deva n=1 tag=df_d20000_r5 status=ok rc=0 wall=8.4 committed=486117423 executed=566295019 rolled_back=80177596 run_s=7.788367 M_ev_s=62.42
+engine=charades n=1 tag=df_cw20000_wps512_r5 status=ok committed=486117423 M_ev_s=49.36 exec_s=9.85 wall=11.22 mean_window=20000
+engine=deva n=1 tag=df_d40000_r5 status=ok rc=0 wall=9.6 committed=486117423 executed=777761262 rolled_back=291643839 run_s=8.363980 M_ev_s=58.12
+engine=charades n=1 tag=df_cw40000_wps512_r5 status=ok committed=486117423 M_ev_s=32.57 exec_s=14.93 wall=16.18 mean_window=40000
+engine=charades n=1 tag=df_cdir10000_off_r5 status=ok committed=486117423 M_ev_s=41.97 exec_s=11.58 wall=12.97 mean_window=10000
+engine=charades n=2 tag=df_cctl_wps512_r1 status=ok committed=982861907 M_ev_s=97.56 exec_s=10.07 wall=11.52 mean_window=14570.4
+engine=deva n=2 tag=df_d5000_r1 status=ok rc=0 wall=15.6 committed=982861907 executed=998910527 rolled_back=16048620 run_s=14.012792 M_ev_s=70.14
+engine=ross n=2 tag=df_rdw20000_r1 status=ok rc=0 committed=982861907 M_ev_s=2.20 efficiency=47.62 run_s=447.7209
+engine=charades n=2 tag=df_cw5000_wps512_r1 status=ok committed=982861907 M_ev_s=65.00 exec_s=15.12 wall=17.09 mean_window=5000
+engine=deva n=2 tag=df_d10000_r1 status=ok rc=0 wall=12.9 committed=982861907 executed=1051904823 rolled_back=69042916 run_s=11.639903 M_ev_s=84.44
+engine=charades n=2 tag=df_cw10000_wps512_r1 status=ok committed=982861907 M_ev_s=92.67 exec_s=10.61 wall=14.46 mean_window=10000
+engine=deva n=2 tag=df_d20000_r1 status=ok rc=0 wall=11.5 committed=982861907 executed=1184288901 rolled_back=201426994 run_s=10.256778 M_ev_s=95.83
+engine=charades n=2 tag=df_cw20000_wps512_r1 status=ok committed=982861907 M_ev_s=92.24 exec_s=10.66 wall=13.87 mean_window=20000
+engine=deva n=2 tag=df_d40000_r1 status=ok rc=0 wall=12.7 committed=982861907 executed=1565027014 rolled_back=582165107 run_s=10.559871 M_ev_s=93.08
+engine=charades n=2 tag=df_cw40000_wps512_r1 status=ok committed=982861907 M_ev_s=59.48 exec_s=16.53 wall=18.68 mean_window=40000
+engine=charades n=2 tag=df_cdir10000_off_r1 status=ok committed=982861907 M_ev_s=76.56 exec_s=12.84 wall=16.14 mean_window=10000
+engine=charades n=2 tag=df_cdir10000_off_r2 status=ok committed=982861907 M_ev_s=76.63 exec_s=12.83 wall=14.63 mean_window=10000
+engine=charades n=2 tag=df_cw40000_wps512_r2 status=ok committed=982861907 M_ev_s=59.20 exec_s=16.60 wall=18.46 mean_window=40000
+engine=deva n=2 tag=df_d40000_r2 status=ok rc=0 wall=13.5 committed=982861907 executed=1557598949 rolled_back=574737042 run_s=10.473758 M_ev_s=93.84
+engine=charades n=2 tag=df_cw20000_wps512_r2 status=ok committed=982861907 M_ev_s=92.00 exec_s=10.68 wall=12.47 mean_window=20000
+engine=deva n=2 tag=df_d20000_r2 status=ok rc=0 wall=11.5 committed=982861907 executed=1183490951 rolled_back=200629044 run_s=10.273943 M_ev_s=95.67
+engine=charades n=2 tag=df_cw10000_wps512_r2 status=ok committed=982861907 M_ev_s=92.22 exec_s=10.66 wall=14.34 mean_window=10000
+engine=deva n=2 tag=df_d10000_r2 status=ok rc=0 wall=12.9 committed=982861907 executed=1052417851 rolled_back=69555944 run_s=11.651869 M_ev_s=84.35
+engine=charades n=2 tag=df_cw5000_wps512_r2 status=ok committed=982861907 M_ev_s=65.07 exec_s=15.10 wall=17.31 mean_window=5000
+engine=ross n=2 tag=df_rdw20000_r2 status=ok rc=0 committed=982861907 M_ev_s=2.20 efficiency=47.52 run_s=447.0870
+engine=deva n=2 tag=df_d5000_r2 status=ok rc=0 wall=15.2 committed=982861907 executed=998849337 rolled_back=15987430 run_s=14.000490 M_ev_s=70.20
+engine=charades n=2 tag=df_cctl_wps512_r2 status=ok committed=982861907 M_ev_s=98.47 exec_s=9.98 wall=12.89 mean_window=15135.3
+engine=charades n=2 tag=df_cctl_wps512_r3 status=ok committed=982861907 M_ev_s=98.48 exec_s=9.98 wall=12.11 mean_window=14035.8
+engine=deva n=2 tag=df_d5000_r3 status=ok rc=0 wall=15.2 committed=982861907 executed=999096872 rolled_back=16234965 run_s=14.025487 M_ev_s=70.08
+engine=ross n=2 tag=df_rdw20000_r3 status=ok rc=0 committed=982861907 M_ev_s=2.19 efficiency=47.63 run_s=448.8698
+engine=charades n=2 tag=df_cw5000_wps512_r3 status=ok committed=982861907 M_ev_s=64.97 exec_s=15.13 wall=16.98 mean_window=5000
+engine=deva n=2 tag=df_d10000_r3 status=ok rc=0 wall=12.9 committed=982861907 executed=1050920397 rolled_back=68058490 run_s=11.669442 M_ev_s=84.23
+engine=charades n=2 tag=df_cw10000_wps512_r3 status=ok committed=982861907 M_ev_s=92.76 exec_s=10.60 wall=13.32 mean_window=10000
+engine=deva n=2 tag=df_d20000_r3 status=ok rc=0 wall=11.5 committed=982861907 executed=1181706657 rolled_back=198844750 run_s=10.279061 M_ev_s=95.62
+engine=charades n=2 tag=df_cw20000_wps512_r3 status=ok committed=982861907 M_ev_s=91.80 exec_s=10.71 wall=12.58 mean_window=20000
+engine=deva n=2 tag=df_d40000_r3 status=ok rc=0 wall=11.7 committed=982861907 executed=1566409822 rolled_back=583547915 run_s=10.547106 M_ev_s=93.19
+engine=charades n=2 tag=df_cw40000_wps512_r3 status=ok committed=982861907 M_ev_s=59.26 exec_s=16.58 wall=18.99 mean_window=40000
+engine=charades n=2 tag=df_cdir10000_off_r3 status=ok committed=982861907 M_ev_s=76.60 exec_s=12.83 wall=14.58 mean_window=10000
+engine=charades n=2 tag=df_cdir10000_off_r4 status=ok committed=982861907 M_ev_s=76.41 exec_s=12.86 wall=15.54 mean_window=10000
+engine=charades n=2 tag=df_cw40000_wps512_r4 status=ok committed=982861907 M_ev_s=59.36 exec_s=16.56 wall=18.65 mean_window=40000
+engine=deva n=2 tag=df_d40000_r4 status=ok rc=0 wall=11.9 committed=982861907 executed=1556960126 rolled_back=574098219 run_s=10.479487 M_ev_s=93.79
+engine=charades n=2 tag=df_cw20000_wps512_r4 status=ok committed=982861907 M_ev_s=92.36 exec_s=10.64 wall=15.38 mean_window=20000
+engine=deva n=2 tag=df_d20000_r4 status=ok rc=0 wall=12.1 committed=982861907 executed=1186480312 rolled_back=203618405 run_s=10.307513 M_ev_s=95.35
+engine=charades n=2 tag=df_cw10000_wps512_r4 status=ok committed=982861907 M_ev_s=92.53 exec_s=10.62 wall=12.46 mean_window=10000
+engine=deva n=2 tag=df_d10000_r4 status=ok rc=0 wall=14.5 committed=982861907 executed=1050476817 rolled_back=67614910 run_s=11.638019 M_ev_s=84.45
+engine=charades n=2 tag=df_cw5000_wps512_r4 status=ok committed=982861907 M_ev_s=65.01 exec_s=15.12 wall=16.98 mean_window=5000
+engine=deva n=2 tag=df_d5000_r4 status=ok rc=0 wall=17.6 committed=982861907 executed=998612710 rolled_back=15750803 run_s=14.011638 M_ev_s=70.15
+engine=charades n=2 tag=df_cctl_wps512_r4 status=ok committed=982861907 M_ev_s=98.15 exec_s=10.01 wall=14.13 mean_window=14509.8
+engine=charades n=2 tag=df_cctl_wps512_r5 status=ok committed=982861907 M_ev_s=98.01 exec_s=10.03 wall=11.85 mean_window=14807.2
+engine=deva n=2 tag=df_d5000_r5 status=ok rc=0 wall=17.0 committed=982861907 executed=999187756 rolled_back=16325849 run_s=14.014073 M_ev_s=70.13
+engine=charades n=2 tag=df_cw5000_wps512_r5 status=ok committed=982861907 M_ev_s=65.01 exec_s=15.12 wall=16.50 mean_window=5000
+engine=deva n=2 tag=df_d10000_r5 status=ok rc=0 wall=12.9 committed=982861907 executed=1051278920 rolled_back=68417013 run_s=11.692503 M_ev_s=84.06
+engine=charades n=2 tag=df_cw10000_wps512_r5 status=ok committed=982861907 M_ev_s=92.31 exec_s=10.65 wall=13.87 mean_window=10000
+engine=deva n=2 tag=df_d20000_r5 status=ok rc=0 wall=11.5 committed=982861907 executed=1182520506 rolled_back=199658599 run_s=10.267534 M_ev_s=95.73
+engine=charades n=2 tag=df_cw20000_wps512_r5 status=ok committed=982861907 M_ev_s=92.28 exec_s=10.65 wall=12.48 mean_window=20000
+engine=deva n=2 tag=df_d40000_r5 status=ok rc=0 wall=12.3 committed=982861907 executed=1567021068 rolled_back=584159161 run_s=10.552076 M_ev_s=93.14
+engine=charades n=2 tag=df_cw40000_wps512_r5 status=ok committed=982861907 M_ev_s=59.45 exec_s=16.53 wall=18.45 mean_window=40000
+engine=charades n=2 tag=df_cdir10000_off_r5 status=ok committed=982861907 M_ev_s=76.72 exec_s=12.81 wall=14.68 mean_window=10000
+engine=charades n=32 tag=df_cctl_wps512_r1 status=ok committed=16228295100 M_ev_s=1198.45 exec_s=13.54 wall=15.90 mean_window=16195.5
+engine=deva n=32 tag=df_d5000_r1 status=ok rc=0 wall=32.4 committed=16228295100 executed=16597848509 rolled_back=369553409 run_s=31.093405 M_ev_s=521.92
+engine=ross n=32 tag=df_rdw20000_r1 status=ok rc=0 committed=16228295100 M_ev_s=29.66 efficiency=45.03 run_s=547.1129
+engine=charades n=32 tag=df_cw5000_wps512_r1 status=ok committed=16228295100 M_ev_s=581.65 exec_s=27.90 wall=30.64 mean_window=5000
+engine=deva n=32 tag=df_d10000_r1 status=ok rc=0 wall=29.3 committed=16228295100 executed=18017594817 rolled_back=1789299717 run_s=27.904765 M_ev_s=581.56
+engine=charades n=32 tag=df_cw10000_wps512_r1 status=ok committed=16228295100 M_ev_s=965.19 exec_s=16.81 wall=19.26 mean_window=10000
+engine=deva n=32 tag=df_d20000_r1 status=ok rc=0 wall=29.5 committed=16228295100 executed=23762741933 rolled_back=7534446833 run_s=28.158280 M_ev_s=576.32
+engine=charades n=32 tag=df_cw20000_wps512_r1 status=ok committed=16228295100 M_ev_s=1223.96 exec_s=13.26 wall=15.69 mean_window=20000
+engine=deva n=32 tag=df_d40000_r1 status=ok rc=0 wall=36.1 committed=16228295100 executed=46313893417 rolled_back=30085598317 run_s=34.835838 M_ev_s=465.85
+engine=charades n=32 tag=df_cw40000_wps512_r1 status=ok committed=16228295100 M_ev_s=674.05 exec_s=24.08 wall=26.60 mean_window=40000
+engine=charades n=32 tag=df_cdir10000_off_r1 status=ok committed=16228295100 M_ev_s=914.28 exec_s=17.75 wall=20.12 mean_window=10000
+engine=charades n=32 tag=df_cdir10000_off_r2 status=ok committed=16228295100 M_ev_s=915.09 exec_s=17.73 wall=20.84 mean_window=10000
+engine=charades n=32 tag=df_cw40000_wps512_r2 status=ok committed=16228295100 M_ev_s=676.84 exec_s=23.98 wall=26.32 mean_window=40000
+engine=deva n=32 tag=df_d40000_r2 status=ok rc=0 wall=35.6 committed=16228295100 executed=45003164893 rolled_back=28774869793 run_s=34.218949 M_ev_s=474.25
+engine=charades n=32 tag=df_cw20000_wps512_r2 status=ok committed=16228295100 M_ev_s=1228.29 exec_s=13.21 wall=15.95 mean_window=20000
+engine=deva n=32 tag=df_d20000_r2 status=ok rc=0 wall=29.7 committed=16228295100 executed=23833611417 rolled_back=7605316317 run_s=28.223980 M_ev_s=574.98
+engine=charades n=32 tag=df_cw10000_wps512_r2 status=ok committed=16228295100 M_ev_s=963.85 exec_s=16.84 wall=20.65 mean_window=10000
+engine=deva n=32 tag=df_d10000_r2 status=ok rc=0 wall=29.3 committed=16228295100 executed=18037876006 rolled_back=1809580906 run_s=27.931225 M_ev_s=581.01
+engine=charades n=32 tag=df_cw5000_wps512_r2 status=ok committed=16228295100 M_ev_s=580.04 exec_s=27.98 wall=30.45 mean_window=5000
+engine=ross n=32 tag=df_rdw20000_r2 status=ok rc=0 committed=16228295100 M_ev_s=29.64 efficiency=45.05 run_s=547.4378
+engine=deva n=32 tag=df_d5000_r2 status=ok rc=0 wall=32.4 committed=16228295100 executed=16583182730 rolled_back=354887630 run_s=30.977080 M_ev_s=523.88
+engine=charades n=32 tag=df_cctl_wps512_r2 status=ok committed=16228295100 M_ev_s=1196.82 exec_s=13.56 wall=16.04 mean_window=16517.5
+engine=charades n=32 tag=df_cctl_wps512_r3 status=ok committed=16228295100 M_ev_s=1203.76 exec_s=13.48 wall=16.87 mean_window=17352.0
+engine=deva n=32 tag=df_d5000_r3 status=ok rc=0 wall=31.7 committed=16228295100 executed=16594649343 rolled_back=366354243 run_s=31.006564 M_ev_s=523.38
+engine=ross n=32 tag=df_rdw20000_r3 status=ok rc=0 committed=16228295100 M_ev_s=29.67 efficiency=45.07 run_s=547.0400
+engine=charades n=32 tag=df_cw5000_wps512_r3 status=ok committed=16228295100 M_ev_s=579.92 exec_s=27.98 wall=30.46 mean_window=5000
+engine=deva n=32 tag=df_d10000_r3 status=ok rc=0 wall=29.1 committed=16228295100 executed=17993695763 rolled_back=1765400663 run_s=27.839578 M_ev_s=582.92
+engine=charades n=32 tag=df_cw10000_wps512_r3 status=ok committed=16228295100 M_ev_s=964.71 exec_s=16.82 wall=20.55 mean_window=10000
+engine=deva n=32 tag=df_d20000_r3 status=ok rc=0 wall=29.6 committed=16228295100 executed=23772602652 rolled_back=7544307552 run_s=28.148750 M_ev_s=576.52
+engine=charades n=32 tag=df_cw20000_wps512_r3 status=ok committed=16228295100 M_ev_s=1223.35 exec_s=13.27 wall=19.60 mean_window=20000
+engine=deva n=32 tag=df_d40000_r3 status=ok rc=0 wall=36.9 committed=16228295100 executed=45261593394 rolled_back=29033298294 run_s=34.318651 M_ev_s=472.87
+engine=charades n=32 tag=df_cw40000_wps512_r3 status=ok committed=16228295100 M_ev_s=676.44 exec_s=23.99 wall=26.42 mean_window=40000
+engine=charades n=32 tag=df_cdir10000_off_r3 status=ok committed=16228295100 M_ev_s=914.18 exec_s=17.75 wall=20.01 mean_window=10000
+engine=charades n=32 tag=df_cdir10000_off_r4 status=ok committed=16228295100 M_ev_s=914.33 exec_s=17.75 wall=20.02 mean_window=10000
+engine=charades n=32 tag=df_cw40000_wps512_r4 status=ok committed=16228295100 M_ev_s=679.24 exec_s=23.89 wall=26.29 mean_window=40000
+engine=deva n=32 tag=df_d40000_r4 status=ok rc=0 wall=36.3 committed=16228295100 executed=45920095657 rolled_back=29691800557 run_s=34.721106 M_ev_s=467.39
+engine=charades n=32 tag=df_cw20000_wps512_r4 status=ok committed=16228295100 M_ev_s=1226.79 exec_s=13.23 wall=15.61 mean_window=20000
+engine=deva n=32 tag=df_d20000_r4 status=ok rc=0 wall=29.5 committed=16228295100 executed=23824219939 rolled_back=7595924839 run_s=28.214270 M_ev_s=575.18
+engine=charades n=32 tag=df_cw10000_wps512_r4 status=ok committed=16228295100 M_ev_s=965.97 exec_s=16.80 wall=19.28 mean_window=10000
+engine=deva n=32 tag=df_d10000_r4 status=ok rc=0 wall=29.3 committed=16228295100 executed=18029371384 rolled_back=1801076284 run_s=27.925552 M_ev_s=581.13
+engine=charades n=32 tag=df_cw5000_wps512_r4 status=ok committed=16228295100 M_ev_s=579.24 exec_s=28.02 wall=30.51 mean_window=5000
+engine=deva n=32 tag=df_d5000_r4 status=ok rc=0 wall=33.4 committed=16228295100 executed=16579594663 rolled_back=351299563 run_s=31.006536 M_ev_s=523.38
+engine=charades n=32 tag=df_cctl_wps512_r4 status=ok committed=16228295100 M_ev_s=1195.43 exec_s=13.58 wall=16.05 mean_window=16512.9
+engine=charades n=32 tag=df_cctl_wps512_r5 status=ok committed=16228295100 M_ev_s=1192.29 exec_s=13.61 wall=16.04 mean_window=16205.0
+engine=deva n=32 tag=df_d5000_r5 status=ok rc=0 wall=32.4 committed=16228295100 executed=16585771793 rolled_back=357476693 run_s=30.989924 M_ev_s=523.66
+engine=charades n=32 tag=df_cw5000_wps512_r5 status=ok committed=16228295100 M_ev_s=579.30 exec_s=28.01 wall=30.40 mean_window=5000
+engine=deva n=32 tag=df_d10000_r5 status=ok rc=0 wall=29.5 committed=16228295100 executed=18030010018 rolled_back=1801714918 run_s=27.914900 M_ev_s=581.35
+engine=charades n=32 tag=df_cw10000_wps512_r5 status=ok committed=16228295100 M_ev_s=963.41 exec_s=16.84 wall=19.28 mean_window=10000
+engine=deva n=32 tag=df_d20000_r5 status=ok rc=0 wall=29.7 committed=16228295100 executed=23922294782 rolled_back=7693999682 run_s=28.302564 M_ev_s=573.39
+engine=charades n=32 tag=df_cw20000_wps512_r5 status=ok committed=16228295100 M_ev_s=1224.76 exec_s=13.25 wall=15.65 mean_window=20000
+engine=deva n=32 tag=df_d40000_r5 status=ok rc=0 wall=35.6 committed=16228295100 executed=45202890722 rolled_back=28974595622 run_s=34.278750 M_ev_s=473.42
+engine=charades n=32 tag=df_cw40000_wps512_r5 status=ok committed=16228295100 M_ev_s=681.86 exec_s=23.80 wall=26.23 mean_window=40000
+engine=charades n=32 tag=df_cdir10000_off_r5 status=ok committed=16228295100 M_ev_s=914.51 exec_s=17.75 wall=20.03 mean_window=10000
+engine=charades n=4 tag=df_cctl_wps512_r1 status=ok committed=2004309447 M_ev_s=184.34 exec_s=10.87 wall=12.89 mean_window=14949.5
+engine=deva n=4 tag=df_d5000_r1 status=ok rc=0 wall=20.3 committed=2004309447 executed=2039196428 rolled_back=34886981 run_s=19.477428 M_ev_s=102.90
+engine=ross n=4 tag=df_rdw20000_r1 status=ok rc=0 committed=2004309447 M_ev_s=4.42 efficiency=49.28 run_s=453.2370
+engine=charades n=4 tag=df_cw5000_wps512_r1 status=ok committed=2004309447 M_ev_s=114.51 exec_s=17.50 wall=19.61 mean_window=5000
+engine=deva n=4 tag=df_d10000_r1 status=ok rc=0 wall=17.0 committed=2004309447 executed=2185901823 rolled_back=181592376 run_s=16.282916 M_ev_s=123.09
+engine=charades n=4 tag=df_cw10000_wps512_r1 status=ok committed=2004309447 M_ev_s=169.97 exec_s=11.79 wall=13.75 mean_window=10000
+engine=deva n=4 tag=df_d20000_r1 status=ok rc=0 wall=17.2 committed=2004309447 executed=2598047335 rolled_back=593737888 run_s=14.542177 M_ev_s=137.83
+engine=charades n=4 tag=df_cw20000_wps512_r1 status=ok committed=2004309447 M_ev_s=174.63 exec_s=11.48 wall=15.52 mean_window=20000
+engine=deva n=4 tag=df_d40000_r1 status=ok rc=0 wall=16.0 committed=2004309447 executed=3909928928 rolled_back=1905619481 run_s=15.334082 M_ev_s=130.71
+engine=charades n=4 tag=df_cw40000_wps512_r1 status=ok committed=2004309447 M_ev_s=99.39 exec_s=20.17 wall=22.03 mean_window=40000
+engine=charades n=4 tag=df_cdir10000_off_r1 status=ok committed=2004309447 M_ev_s=141.67 exec_s=14.15 wall=16.14 mean_window=10000
+engine=charades n=4 tag=df_cdir10000_off_r2 status=ok committed=2004309447 M_ev_s=142.42 exec_s=14.07 wall=16.61 mean_window=10000
+engine=charades n=4 tag=df_cw40000_wps512_r2 status=ok committed=2004309447 M_ev_s=99.66 exec_s=20.11 wall=22.01 mean_window=40000
+engine=deva n=4 tag=df_d40000_r2 status=ok rc=0 wall=16.6 committed=2004309447 executed=3860340625 rolled_back=1856031178 run_s=15.225264 M_ev_s=131.64
+engine=charades n=4 tag=df_cw20000_wps512_r2 status=ok committed=2004309447 M_ev_s=173.96 exec_s=11.52 wall=15.37 mean_window=20000
+engine=deva n=4 tag=df_d20000_r2 status=ok rc=0 wall=15.4 committed=2004309447 executed=2600173493 rolled_back=595864046 run_s=14.529036 M_ev_s=137.95
+engine=charades n=4 tag=df_cw10000_wps512_r2 status=ok committed=2004309447 M_ev_s=170.10 exec_s=11.78 wall=14.21 mean_window=10000
+engine=deva n=4 tag=df_d10000_r2 status=ok rc=0 wall=17.2 committed=2004309447 executed=2184632921 rolled_back=180323474 run_s=16.281149 M_ev_s=123.11
+engine=charades n=4 tag=df_cw5000_wps512_r2 status=ok committed=2004309447 M_ev_s=114.08 exec_s=17.57 wall=19.50 mean_window=5000
+engine=ross n=4 tag=df_rdw20000_r2 status=ok rc=0 committed=2004309447 M_ev_s=4.40 efficiency=49.14 run_s=455.2398
+engine=deva n=4 tag=df_d5000_r2 status=ok rc=0 wall=20.3 committed=2004309447 executed=2039785613 rolled_back=35476166 run_s=19.493844 M_ev_s=102.82
+engine=charades n=4 tag=df_cctl_wps512_r2 status=ok committed=2004309447 M_ev_s=183.88 exec_s=10.90 wall=12.88 mean_window=14497.6
+engine=charades n=4 tag=df_cctl_wps512_r3 status=ok committed=2004309447 M_ev_s=184.75 exec_s=10.85 wall=13.92 mean_window=14567.5
+engine=deva n=4 tag=df_d5000_r3 status=ok rc=0 wall=21.3 committed=2004309447 executed=2038820275 rolled_back=34510828 run_s=19.456128 M_ev_s=103.02
+engine=ross n=4 tag=df_rdw20000_r3 status=ok rc=0 committed=2004309447 M_ev_s=4.42 efficiency=49.21 run_s=453.5666
+engine=charades n=4 tag=df_cw5000_wps512_r3 status=ok committed=2004309447 M_ev_s=114.46 exec_s=17.51 wall=19.38 mean_window=5000
+engine=deva n=4 tag=df_d10000_r3 status=ok rc=0 wall=17.0 committed=2004309447 executed=2186685403 rolled_back=182375956 run_s=16.303184 M_ev_s=122.94
+engine=charades n=4 tag=df_cw10000_wps512_r3 status=ok committed=2004309447 M_ev_s=170.39 exec_s=11.76 wall=13.65 mean_window=10000
+engine=deva n=4 tag=df_d20000_r3 status=ok rc=0 wall=16.6 committed=2004309447 executed=2603683516 rolled_back=599374069 run_s=14.537503 M_ev_s=137.87
+engine=charades n=4 tag=df_cw20000_wps512_r3 status=ok committed=2004309447 M_ev_s=174.59 exec_s=11.48 wall=13.92 mean_window=20000
+engine=deva n=4 tag=df_d40000_r3 status=ok rc=0 wall=18.8 committed=2004309447 executed=3876253920 rolled_back=1871944473 run_s=15.277028 M_ev_s=131.20
+engine=charades n=4 tag=df_cw40000_wps512_r3 status=ok committed=2004309447 M_ev_s=99.84 exec_s=20.08 wall=22.40 mean_window=40000
+engine=charades n=4 tag=df_cdir10000_off_r3 status=ok committed=2004309447 M_ev_s=142.19 exec_s=14.10 wall=16.02 mean_window=10000
+engine=charades n=4 tag=df_cdir10000_off_r4 status=ok committed=2004309447 M_ev_s=141.67 exec_s=14.15 wall=17.38 mean_window=10000
+engine=charades n=4 tag=df_cw40000_wps512_r4 status=ok committed=2004309447 M_ev_s=99.86 exec_s=20.07 wall=21.99 mean_window=40000
+engine=deva n=4 tag=df_d40000_r4 status=ok rc=0 wall=18.0 committed=2004309447 executed=3895836147 rolled_back=1891526700 run_s=15.346316 M_ev_s=130.61
+engine=charades n=4 tag=df_cw20000_wps512_r4 status=ok committed=2004309447 M_ev_s=174.50 exec_s=11.49 wall=12.90 mean_window=20000
+engine=deva n=4 tag=df_d20000_r4 status=ok rc=0 wall=15.4 committed=2004309447 executed=2588475549 rolled_back=584166102 run_s=14.542434 M_ev_s=137.82
+engine=charades n=4 tag=df_cw10000_wps512_r4 status=ok committed=2004309447 M_ev_s=169.86 exec_s=11.80 wall=13.79 mean_window=10000
+engine=deva n=4 tag=df_d10000_r4 status=ok rc=0 wall=18.9 committed=2004309447 executed=2187647387 rolled_back=183337940 run_s=16.266135 M_ev_s=123.22
+engine=charades n=4 tag=df_cw5000_wps512_r4 status=ok committed=2004309447 M_ev_s=114.37 exec_s=17.52 wall=19.70 mean_window=5000
+engine=deva n=4 tag=df_d5000_r4 status=ok rc=0 wall=21.7 committed=2004309447 executed=2039899361 rolled_back=35589914 run_s=19.495729 M_ev_s=102.81
+engine=charades n=4 tag=df_cctl_wps512_r4 status=ok committed=2004309447 M_ev_s=184.59 exec_s=10.86 wall=12.17 mean_window=15374.9
+engine=charades n=4 tag=df_cctl_wps512_r5 status=ok committed=2004309447 M_ev_s=184.22 exec_s=10.88 wall=12.38 mean_window=14743.5
+engine=deva n=4 tag=df_d5000_r5 status=ok rc=0 wall=21.2 committed=2004309447 executed=2038663567 rolled_back=34354120 run_s=19.484358 M_ev_s=102.87
+engine=charades n=4 tag=df_cw5000_wps512_r5 status=ok committed=2004309447 M_ev_s=114.32 exec_s=17.53 wall=20.69 mean_window=5000
+engine=deva n=4 tag=df_d10000_r5 status=ok rc=0 wall=17.8 committed=2004309447 executed=2184639387 rolled_back=180329940 run_s=16.255788 M_ev_s=123.30
+engine=charades n=4 tag=df_cw10000_wps512_r5 status=ok committed=2004309447 M_ev_s=170.19 exec_s=11.78 wall=13.74 mean_window=10000
+engine=deva n=4 tag=df_d20000_r5 status=ok rc=0 wall=15.6 committed=2004309447 executed=2578391834 rolled_back=574082387 run_s=14.444994 M_ev_s=138.75
+engine=charades n=4 tag=df_cw20000_wps512_r5 status=ok committed=2004309447 M_ev_s=174.36 exec_s=11.50 wall=14.10 mean_window=20000
+engine=deva n=4 tag=df_d40000_r5 status=ok rc=0 wall=16.0 committed=2004309447 executed=3855588788 rolled_back=1851279341 run_s=15.215211 M_ev_s=131.73
+engine=charades n=4 tag=df_cw40000_wps512_r5 status=ok committed=2004309447 M_ev_s=99.34 exec_s=20.18 wall=23.17 mean_window=40000
+engine=charades n=4 tag=df_cdir10000_off_r5 status=ok committed=2004309447 M_ev_s=141.82 exec_s=14.13 wall=15.67 mean_window=10000
+engine=charades n=8 tag=df_cctl_wps512_r1 status=ok committed=3930462687 M_ev_s=345.17 exec_s=11.39 wall=13.20 mean_window=15681.5
+engine=deva n=8 tag=df_d5000_r1 status=ok rc=0 wall=25.4 committed=3930462687 executed=4010749034 rolled_back=80286347 run_s=23.929096 M_ev_s=164.25
+engine=ross n=8 tag=df_rdw20000_r1 status=ok rc=0 committed=3930462687 M_ev_s=7.84 efficiency=45.56 run_s=501.4502
+engine=charades n=8 tag=df_cw5000_wps512_r1 status=ok committed=3930462687 M_ev_s=187.65 exec_s=20.95 wall=22.98 mean_window=5000
+engine=deva n=8 tag=df_d10000_r1 status=ok rc=0 wall=21.8 committed=3930462687 executed=4326286092 rolled_back=395823405 run_s=20.551081 M_ev_s=191.25
+engine=charades n=8 tag=df_cw10000_wps512_r1 status=ok committed=3930462687 M_ev_s=298.49 exec_s=13.17 wall=17.00 mean_window=10000
+engine=deva n=8 tag=df_d20000_r1 status=ok rc=0 wall=21.9 committed=3930462687 executed=5449293254 rolled_back=1518830567 run_s=19.054528 M_ev_s=206.27
+engine=charades n=8 tag=df_cw20000_wps512_r1 status=ok committed=3930462687 M_ev_s=333.92 exec_s=11.77 wall=14.59 mean_window=20000
+engine=deva n=8 tag=df_d40000_r1 status=ok rc=0 wall=21.9 committed=3930462687 executed=8774020527 rolled_back=4843557840 run_s=20.753931 M_ev_s=189.38
+engine=charades n=8 tag=df_cw40000_wps512_r1 status=ok committed=3930462687 M_ev_s=190.90 exec_s=20.59 wall=24.30 mean_window=40000
+engine=charades n=8 tag=df_cdir10000_off_r1 status=ok committed=3930462687 M_ev_s=263.31 exec_s=14.93 wall=16.98 mean_window=10000
+engine=charades n=8 tag=df_cdir10000_off_r2 status=ok committed=3930462687 M_ev_s=262.82 exec_s=14.95 wall=17.04 mean_window=10000
+engine=charades n=8 tag=df_cw40000_wps512_r2 status=ok committed=3930462687 M_ev_s=190.47 exec_s=20.64 wall=22.74 mean_window=40000
+engine=deva n=8 tag=df_d40000_r2 status=ok rc=0 wall=21.9 committed=3930462687 executed=8736274523 rolled_back=4805811836 run_s=20.699316 M_ev_s=189.88
+engine=charades n=8 tag=df_cw20000_wps512_r2 status=ok committed=3930462687 M_ev_s=335.70 exec_s=11.71 wall=15.62 mean_window=20000
+engine=deva n=8 tag=df_d20000_r2 status=ok rc=0 wall=20.3 committed=3930462687 executed=5414311645 rolled_back=1483848958 run_s=18.954292 M_ev_s=207.37
+engine=charades n=8 tag=df_cw10000_wps512_r2 status=ok committed=3930462687 M_ev_s=299.51 exec_s=13.12 wall=15.09 mean_window=10000
+engine=deva n=8 tag=df_d10000_r2 status=ok rc=0 wall=21.7 committed=3930462687 executed=4320795565 rolled_back=390332878 run_s=20.519856 M_ev_s=191.54
+engine=charades n=8 tag=df_cw5000_wps512_r2 status=ok committed=3930462687 M_ev_s=187.52 exec_s=20.96 wall=24.27 mean_window=5000
+engine=ross n=8 tag=df_rdw20000_r2 status=ok rc=0 committed=3930462687 M_ev_s=7.84 efficiency=45.60 run_s=501.3821
+engine=deva n=8 tag=df_d5000_r2 status=ok rc=0 wall=25.2 committed=3930462687 executed=4006328702 rolled_back=75866015 run_s=23.923541 M_ev_s=164.29
+engine=charades n=8 tag=df_cctl_wps512_r2 status=ok committed=3930462687 M_ev_s=345.13 exec_s=11.39 wall=14.33 mean_window=15845.3
+engine=charades n=8 tag=df_cctl_wps512_r3 status=ok committed=3930462687 M_ev_s=343.94 exec_s=11.43 wall=13.62 mean_window=15184.0
+engine=deva n=8 tag=df_d5000_r3 status=ok rc=0 wall=27.4 committed=3930462687 executed=4009935053 rolled_back=79472366 run_s=23.980243 M_ev_s=163.90
+engine=ross n=8 tag=df_rdw20000_r3 status=ok rc=0 committed=3930462687 M_ev_s=7.85 efficiency=45.58 run_s=500.5445
+engine=charades n=8 tag=df_cw5000_wps512_r3 status=ok committed=3930462687 M_ev_s=187.77 exec_s=20.93 wall=23.09 mean_window=5000
+engine=deva n=8 tag=df_d10000_r3 status=ok rc=0 wall=21.7 committed=3930462687 executed=4321122303 rolled_back=390659616 run_s=20.511294 M_ev_s=191.62
+engine=charades n=8 tag=df_cw10000_wps512_r3 status=ok committed=3930462687 M_ev_s=299.23 exec_s=13.14 wall=14.71 mean_window=10000
+engine=deva n=8 tag=df_d20000_r3 status=ok rc=0 wall=20.5 committed=3930462687 executed=5459896037 rolled_back=1529433350 run_s=19.082241 M_ev_s=205.97
+engine=charades n=8 tag=df_cw20000_wps512_r3 status=ok committed=3930462687 M_ev_s=334.42 exec_s=11.75 wall=15.00 mean_window=20000
+engine=deva n=8 tag=df_d40000_r3 status=ok rc=0 wall=22.3 committed=3930462687 executed=8986101664 rolled_back=5055638977 run_s=21.009671 M_ev_s=187.08
+engine=charades n=8 tag=df_cw40000_wps512_r3 status=ok committed=3930462687 M_ev_s=190.26 exec_s=20.66 wall=22.77 mean_window=40000
+engine=charades n=8 tag=df_cdir10000_off_r3 status=ok committed=3930462687 M_ev_s=262.67 exec_s=14.96 wall=16.90 mean_window=10000
+engine=charades n=8 tag=df_cdir10000_off_r4 status=ok committed=3930462687 M_ev_s=262.96 exec_s=14.95 wall=17.51 mean_window=10000
+engine=charades n=8 tag=df_cw40000_wps512_r4 status=ok committed=3930462687 M_ev_s=191.14 exec_s=20.56 wall=22.51 mean_window=40000
+engine=deva n=8 tag=df_d40000_r4 status=ok rc=0 wall=23.4 committed=3930462687 executed=8878269641 rolled_back=4947806954 run_s=20.875692 M_ev_s=188.28
+engine=charades n=8 tag=df_cw20000_wps512_r4 status=ok committed=3930462687 M_ev_s=334.57 exec_s=11.75 wall=13.79 mean_window=20000
+engine=deva n=8 tag=df_d20000_r4 status=ok rc=0 wall=20.3 committed=3930462687 executed=5427016088 rolled_back=1496553401 run_s=18.995499 M_ev_s=206.92
+engine=charades n=8 tag=df_cw10000_wps512_r4 status=ok committed=3930462687 M_ev_s=298.84 exec_s=13.15 wall=15.10 mean_window=10000
+engine=deva n=8 tag=df_d10000_r4 status=ok rc=0 wall=21.7 committed=3930462687 executed=4316376568 rolled_back=385913881 run_s=20.495513 M_ev_s=191.77
+engine=charades n=8 tag=df_cw5000_wps512_r4 status=ok committed=3930462687 M_ev_s=187.42 exec_s=20.97 wall=22.61 mean_window=5000
+engine=deva n=8 tag=df_d5000_r4 status=ok rc=0 wall=25.7 committed=3930462687 executed=4009361499 rolled_back=78898812 run_s=23.939257 M_ev_s=164.18
+engine=charades n=8 tag=df_cctl_wps512_r4 status=ok committed=3930462687 M_ev_s=344.73 exec_s=11.40 wall=12.88 mean_window=15442.7
+engine=charades n=8 tag=df_cctl_wps512_r5 status=ok committed=3930462687 M_ev_s=343.93 exec_s=11.43 wall=13.60 mean_window=15855.8
+engine=deva n=8 tag=df_d5000_r5 status=ok rc=0 wall=25.2 committed=3930462687 executed=4008770769 rolled_back=78308082 run_s=23.906050 M_ev_s=164.41
+engine=charades n=8 tag=df_cw5000_wps512_r5 status=ok committed=3930462687 M_ev_s=187.54 exec_s=20.96 wall=22.99 mean_window=5000
+engine=deva n=8 tag=df_d10000_r5 status=ok rc=0 wall=21.7 committed=3930462687 executed=4320287185 rolled_back=389824498 run_s=20.539192 M_ev_s=191.36
+engine=charades n=8 tag=df_cw10000_wps512_r5 status=ok committed=3930462687 M_ev_s=299.42 exec_s=13.13 wall=14.65 mean_window=10000
+engine=deva n=8 tag=df_d20000_r5 status=ok rc=0 wall=20.3 committed=3930462687 executed=5411751483 rolled_back=1481288796 run_s=18.956237 M_ev_s=207.34
+engine=charades n=8 tag=df_cw20000_wps512_r5 status=ok committed=3930462687 M_ev_s=335.18 exec_s=11.73 wall=13.23 mean_window=20000
+engine=deva n=8 tag=df_d40000_r5 status=ok rc=0 wall=24.0 committed=3930462687 executed=8869611127 rolled_back=4939148440 run_s=20.865453 M_ev_s=188.37
+engine=charades n=8 tag=df_cw40000_wps512_r5 status=ok committed=3930462687 M_ev_s=190.31 exec_s=20.65 wall=22.74 mean_window=40000
+engine=charades n=8 tag=df_cdir10000_off_r5 status=ok committed=3930462687 M_ev_s=263.28 exec_s=14.93 wall=18.03 mean_window=10000

@@ -1,0 +1,5 @@
+dragonfly              n=64  reps=5 counts=32440999155
+    Charades ctl 2251.58 (cctl_wps512)  best fixed 2370.21 (cw20000_wps512)  ctl/fixed 0.95
+    Devastator 1095.74 (d10000)  ROSS 52.57 (rdw20000)  C/D 2.05  C/R 42.83  htram/direct 0.97 (cw10000_wps512)
+
+per-node rate / 1-node rate (each engine at its best arm; 1.0 is perfect):

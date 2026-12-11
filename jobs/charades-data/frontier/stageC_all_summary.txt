@@ -1,0 +1,115 @@
+σ 100                  n=1   reps=5 counts=220284834
+    Charades ctl 75.76 (cctl_pp2048)  best fixed 78.74 (cw300_pp2048)  ctl/fixed 0.96
+    Devastator 57.28 (d250)  ROSS 35.16 (rscons)  C/D 1.32  C/R 2.15  htram/direct 2.03 (cw300_pp2048)
+σ 100                  n=2   reps=5 counts=440562022
+    Charades ctl 150.63 (cctl_pp2048)  best fixed 157.92 (cw300_pp2048)  ctl/fixed 0.95
+    Devastator 111.78 (d250)  ROSS 3.10 (rcons)  C/D 1.35  C/R 48.59  htram/direct 2.05 (cw300_pp2048)
+σ 100                  n=4   reps=5 counts=881169555
+    Charades ctl 292.63 (cctl_pp2048)  best fixed 304.28 (cw300_pp2048)  ctl/fixed 0.96
+    Devastator 214.03 (d250)  ROSS 5.65 (rcons)  C/D 1.37  C/R 51.79  htram/direct 2.05 (cw300_pp2048)
+σ 100                  n=8   reps=5 counts=1762413822
+    Charades ctl 600.46 (cctl_pp2048)  best fixed 624.85 (cw400_pp2048)  ctl/fixed 0.96
+    Devastator 431.22 (d500)  ROSS 10.39 (rcons)  C/D 1.39  C/R 57.79  htram/direct 1.88 (cw300_pp2048)
+σ 100                  n=16  reps=5 counts=3524812135
+    Charades ctl 1169.62 (cctl_pp2048)  best fixed 1187.15 (cw400_pp2048)  ctl/fixed 0.99
+    Devastator 844.87 (d500)  ROSS 19.64 (rcons)  C/D 1.38  C/R 59.55  htram/direct 1.73 (cw300_pp2048)
+σ 100                  n=32  reps=5 counts=7049649966
+    Charades ctl 2314.04 (cctl_pp2048)  best fixed 2303.54 (cw600_pp2048)  ctl/fixed 1.00
+    Devastator 1688.78 (d500)  ROSS 36.72 (rcons)  C/D 1.37  C/R 63.02  htram/direct 1.49 (cw300_pp2048)
+σ 100                  n=64  reps=5 counts=14099209416
+    Charades ctl 4510.43 (cctl_pp2048)  best fixed 4663.09 (cw600_pp2048)  ctl/fixed 0.97
+    Devastator 3302.52 (d500)  ROSS 69.53 (rcons)  C/D 1.37  C/R 64.87  htram/direct 1.34 (cw300_pp2048)
+σ 2,000                n=1   reps=5 counts=220284136
+    Charades ctl 59.50 (cctl_pp512)  best fixed 61.28 (cw300_pp512)  ctl/fixed 0.97
+    Devastator 51.75 (d1000)  ROSS 25.01 (rscons)  C/D 1.15  C/R 2.38  htram/direct 4.40 (cw300_pp512)
+σ 2,000                n=2   reps=5 counts=440561386
+    Charades ctl 111.93 (cctl_pp512)  best fixed 117.09 (cw300_pp512)  ctl/fixed 0.96
+    Devastator 95.02 (d2000)  ROSS 7.57 (ropt)  C/D 1.18  C/R 14.79  htram/direct 4.21 (cw300_pp512)
+σ 2,000                n=4   reps=5 counts=881171148
+    Charades ctl 222.11 (cctl_pp512)  best fixed 227.59 (cw300_pp512)  ctl/fixed 0.98
+    Devastator 188.41 (d2000)  ROSS 14.62 (ropt)  C/D 1.18  C/R 15.19  htram/direct 4.19 (cw300_pp512)
+σ 2,000                n=8   reps=5 counts=1762414146
+    Charades ctl 439.98 (cctl_pp512)  best fixed 459.31 (cw400_pp512)  ctl/fixed 0.96
+    Devastator 367.06 (d2000)  ROSS 27.07 (ropt)  C/D 1.20  C/R 16.25  htram/direct 3.82 (cw300_pp512)
+σ 2,000                n=16  reps=5 counts=3524810923
+    Charades ctl 858.79 (cctl_pp512)  best fixed 873.78 (cw400_pp512)  ctl/fixed 0.98
+    Devastator 706.58 (d2000)  ROSS 51.41 (ropt)  C/D 1.22  C/R 16.70  htram/direct 3.64 (cw300_pp512)
+σ 2,000                n=32  reps=5 counts=7049646890
+    Charades ctl 1662.72 (cctl_pp512)  best fixed 1600.60 (cw400_pp512)  ctl/fixed 1.04
+    Devastator 1370.95 (d2000)  ROSS 95.33 (ropt)  C/D 1.21  C/R 17.44  htram/direct 3.26 (cw300_pp512)
+σ 2,000                n=64  reps=5 counts=14099202974
+    Charades ctl 3112.75 (cctl_pp512)  best fixed 3137.83 (cw600_pp512)  ctl/fixed 0.99
+    Devastator 2684.27 (d2000)  ROSS 180.34 (ropt)  C/D 1.16  C/R 17.26  htram/direct 3.01 (cw300_pp512)
+uniform                n=1   reps=5 counts=220283273
+    Charades ctl 62.48 (cctl_pp512)  best fixed 64.29 (cw300_pp512)  ctl/fixed 0.97
+    Devastator 52.86 (d1000)  ROSS 25.20 (rscons)  C/D 1.18  C/R 2.48  htram/direct 4.80 (cw300_pp512)
+uniform                n=2   reps=5 counts=440561239
+    Charades ctl 116.88 (cctl_pp512l1p1)  best fixed 123.29 (cw300_pp512l1p1)  ctl/fixed 0.95
+    Devastator 92.94 (d1000)  ROSS 12.94 (ropt)  C/D 1.26  C/R 9.03  htram/direct 4.41 (cw300_pp512)
+uniform                n=4   reps=5 counts=881170719
+    Charades ctl 216.44 (cctl_pp512l1p1)  best fixed 222.66 (cw300_pp512l1p1)  ctl/fixed 0.97
+    Devastator 167.37 (d2000)  ROSS 32.67 (ropt)  C/D 1.29  C/R 6.63  htram/direct 3.73 (cw300_pp512)
+uniform                n=8   reps=5 counts=1762412263
+    Charades ctl 395.50 (cctl_pp512l1p1)  best fixed 412.99 (cw400_pp512l1p1)  ctl/fixed 0.96
+    Devastator 273.89 (d2000)  ROSS 72.12 (ropt)  C/D 1.44  C/R 5.48  htram/direct 3.00 (cw300_pp512)
+uniform                n=16  reps=5 counts=3524814925
+    Charades ctl 688.82 (cctl_pp512l1p1)  best fixed 700.68 (cw400_pp512l1p1)  ctl/fixed 0.98
+    Devastator 383.27 (d2000)  ROSS 145.96 (ropt)  C/D 1.80  C/R 4.72  htram/direct 2.45 (cw300_pp512)
+uniform                n=32  reps=5 counts=7049651817
+    Charades ctl 1145.10 (cctl_pp512l1p1)  best fixed 1150.48 (cw600_pp512l1p1)  ctl/fixed 1.00
+    Devastator 521.06 (d2000)  ROSS 297.38 (ropt)  C/D 2.20  C/R 3.85  htram/direct 0.55 (cw300_pp512)
+uniform                n=64  reps=5 counts=14099204238
+    Charades ctl 1749.08 (cctl_pp512l1p1)  best fixed 1780.46 (cw600_pp512l1p1)  ctl/fixed 0.98
+    Devastator 724.67 (d1000)  ROSS 594.65 (ropt)  C/D 2.41  C/R 2.94  htram/direct 0.43 (cw300_pp512)
+lookahead 10, σ 2,000  n=1   reps=5 counts=275914643
+    Charades ctl 49.20 (cctl_pp512)  best fixed 50.31 (cw50_wps512)  ctl/fixed 0.98
+    Devastator 51.25 (d200)  ROSS 22.71 (rscons)  C/D 0.96  C/R 2.17  htram/direct —
+lookahead 10, σ 2,000  n=2   reps=5 counts=551831244
+    Charades ctl 93.56 (cctl_wps512)  best fixed 94.62 (cw50_wps512)  ctl/fixed 0.99
+    Devastator 94.98 (d400)  ROSS 8.81 (ropt)  C/D 0.99  C/R 10.62  htram/direct —
+lookahead 10, σ 2,000  n=4   reps=5 counts=1103700084
+    Charades ctl 179.67 (cctl_wps512)  best fixed 179.49 (cw50_pp512)  ctl/fixed 1.00
+    Devastator 181.35 (d400)  ROSS 16.33 (ropt)  C/D 0.99  C/R 11.00  htram/direct —
+lookahead 10, σ 2,000  n=8   reps=5 counts=2207490051
+    Charades ctl 359.78 (cctl_pp512)  best fixed 373.90 (cw70_wps512)  ctl/fixed 0.96
+    Devastator 353.96 (d400)  ROSS 31.04 (ropt)  C/D 1.02  C/R 11.59  htram/direct —
+lookahead 10, σ 2,000  n=16  reps=5 counts=4414950993
+    Charades ctl 704.30 (cctl_wps512)  best fixed 722.43 (cw70_wps512)  ctl/fixed 0.97
+    Devastator 683.51 (d400)  ROSS 57.94 (ropt)  C/D 1.03  C/R 12.16  htram/direct —
+lookahead 10, σ 2,000  n=32  reps=5 counts=8829883548
+    Charades ctl 1365.53 (cctl_pp512)  best fixed 1387.99 (cw70_wps512)  ctl/fixed 0.98
+    Devastator 1336.28 (d400)  ROSS 109.26 (ropt)  C/D 1.02  C/R 12.50  htram/direct —
+lookahead 10, σ 2,000  n=64  reps=5 counts=17659738132
+    Charades ctl 2618.28 (cctl_wps512)  best fixed 2606.04 (cw100_wps512)  ctl/fixed 1.00
+    Devastator 2619.03 (d400)  ROSS 207.50 (ropt)  C/D 1.00  C/R 12.62  htram/direct —
+dragonfly              n=1   reps=5 counts=486117423
+    Charades ctl 53.71 (cctl_wps512)  best fixed 52.22 (cw10000_wps512)  ctl/fixed 1.03
+    Devastator 62.34 (d20000)  ROSS 30.13 (rdw20000)  C/D 0.86  C/R 1.78  htram/direct 1.24 (cw10000_wps512)
+dragonfly              n=2   reps=5 counts=982861907
+    Charades ctl 98.15 (cctl_wps512)  best fixed 92.53 (cw10000_wps512)  ctl/fixed 1.06
+    Devastator 95.67 (d20000)  ROSS 2.20 (rdw20000)  C/D 1.03  C/R 44.61  htram/direct 1.21 (cw10000_wps512)
+dragonfly              n=4   reps=5 counts=2004309447
+    Charades ctl 184.34 (cctl_wps512)  best fixed 174.50 (cw20000_wps512)  ctl/fixed 1.06
+    Devastator 137.87 (d20000)  ROSS 4.42 (rdw20000)  C/D 1.34  C/R 41.71  htram/direct 1.20 (cw10000_wps512)
+dragonfly              n=8   reps=5 counts=3930462687
+    Charades ctl 344.73 (cctl_wps512)  best fixed 334.57 (cw20000_wps512)  ctl/fixed 1.03
+    Devastator 206.92 (d20000)  ROSS 7.84 (rdw20000)  C/D 1.67  C/R 43.97  htram/direct 1.14 (cw10000_wps512)
+dragonfly              n=16  reps=5 counts=7460637867
+    Charades ctl 616.88 (cctl_wps512)  best fixed 612.93 (cw20000_wps512)  ctl/fixed 1.01
+    Devastator 318.83 (d20000)  ROSS 15.09 (rdw20000)  C/D 1.93  C/R 40.88  htram/direct 1.15 (cw10000_wps512)
+dragonfly              n=32  reps=5 counts=16228295100
+    Charades ctl 1196.82 (cctl_wps512)  best fixed 1224.76 (cw20000_wps512)  ctl/fixed 0.98
+    Devastator 581.35 (d10000)  ROSS 29.66 (rdw20000)  C/D 2.06  C/R 40.35  htram/direct 1.06 (cw10000_wps512)
+dragonfly              n=64  reps=5 counts=32440999155
+    Charades ctl 2251.58 (cctl_wps512)  best fixed 2370.21 (cw20000_wps512)  ctl/fixed 0.95
+    Devastator 1095.74 (d10000)  ROSS 52.57 (rdw20000)  C/D 2.05  C/R 42.83  htram/direct 0.97 (cw10000_wps512)
+
+per-node rate / 1-node rate (each engine at its best arm; 1.0 is perfect):
+  σ 100                  C 1:1.00 2:0.99 4:0.97 8:0.99 16:0.96 32:0.95 64:0.93 | D 1:1.00 2:0.98 4:0.93 8:0.94 16:0.92 32:0.92 64:0.90 | R 1:1.00 2:0.04 4:0.04 8:0.04 16:0.03 32:0.03 64:0.03
+  σ 2,000                C 1:1.00 2:0.94 4:0.93 8:0.92 16:0.90 32:0.87 64:0.82 | D 1:1.00 2:0.92 4:0.91 8:0.89 16:0.85 32:0.83 64:0.81 | R 1:1.00 2:0.15 4:0.15 8:0.14 16:0.13 32:0.12 64:0.11
+  uniform                C 1:1.00 2:0.94 4:0.87 8:0.79 16:0.69 32:0.57 64:0.44 | D 1:1.00 2:0.88 4:0.79 8:0.65 16:0.45 32:0.31 64:0.21 | R 1:1.00 2:0.26 4:0.32 8:0.36 16:0.36 32:0.37 64:0.37
+  lookahead 10, σ 2,000  C 1:1.00 2:0.95 4:0.91 8:0.91 16:0.89 32:0.87 64:0.83 | D 1:1.00 2:0.93 4:0.88 8:0.86 16:0.83 32:0.81 64:0.80 | R 1:1.00 2:0.19 4:0.18 8:0.17 16:0.16 32:0.15 64:0.14
+  dragonfly              C 1:1.00 2:0.91 4:0.86 8:0.80 16:0.72 32:0.70 64:0.66 | D 1:1.00 2:0.77 4:0.55 8:0.41 16:0.32 32:0.29 64:0.27 | R 1:1.00 2:0.04 4:0.04 8:0.03 16:0.03 32:0.03 64:0.03
+
+runs not ok (1):
+  n=1 uni_d500_r5 stall
