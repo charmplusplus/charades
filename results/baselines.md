@@ -474,6 +474,7 @@ So on dragonfly and uniform, where Devastator's gain is largest, a wider grid co
 >   - a new mode `e32` runs the follow-up.
 >   Every timing job now also checks with `sacct`, at the end, that each step ran on the nodes of a series of its size (§316). A misplaced step is logged and marks `PLACEMENT_BAD`; the job's exit code does not change, since by then every run is complete.
 > - **The queued 64-node job 3818479 is cancelled** and resubmitted with the wider windows: a queued job keeps the script it was submitted with.
+> - **Submitted 2026-12-11 at about 17:15 CST** (3818479 cancelled first): 64 nodes **3819461** (`skx`, 3 h) and `e32` **3819462** (`skx`, 32 nodes, 1 h 45 min), both with the smoke job 3814182's staging; script md5 172323fa on Stampede3.
 > - **Checked on the Mac** with §309's stub harness (its fake `sacct` now reports each step's nodes from the fake `srun`'s log): smoke, then `e32` (165 timing runs, 225 steps each on its series) and `64` (270 runs, the wider windows only on the layouts below); a run with one arm's steps shifted by one node logs them and marks `PLACEMENT_BAD`. `check_job_script.sh --tacc` passes.
 
 **What changes.**
