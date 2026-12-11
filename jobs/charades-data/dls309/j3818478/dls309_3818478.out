@@ -1,0 +1,109 @@
+[14:05:30] job 3818478 mode 32 (staging of job 3814182); 32 nodes: c476-021 c477-032 c478-102 c478-103 c478-104 c480-114 c481-001 c481-043 c481-094 c482-004 c482-011 c483-014 c483-084 c483-113 c485-032 c486-102 c489-034 c489-101 c489-102 c490-084 c494-021 c494-104 c494-114 c495-011 c495-022 c495-102 c500-094 c500-101 c503-071 c503-072 c504-042 c504-043; out /scratch/09863/rrao/charades-runs/dls309/32_j3818478
+[14:05:30] time limit 150 min
+[14:05:31] staging of job 3814182: smoke job 3814182 passed 2026-12-10 11:36:22; 66 files unchanged
+n32 pf_g2000_2x23: ok, rc 0, 11.16s incl. launch; committed events/s = 3.699507e+07
+n32 pf_g2000_6x7: ok, rc 0, 1.46s incl. launch; committed events/s = 8.662662e+08
+n32 pf_g2000_pp512 r1_n32_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       2.69s
+n32 pf_g4000_2x23: ok, rc 0, 1.69s incl. launch; committed events/s = 5.098672e+08
+n32 pf_g4000_6x7: ok, rc 0, 1.46s incl. launch; committed events/s = 8.078675e+08
+n32 pf_g4000_pp512 r1_n32_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       2.46s
+n32 pf_uni_2x23: ok, rc 0, 2.11s incl. launch; committed events/s = 3.260774e+08
+n32 pf_uni_4x11: ok, rc 0, 1.90s incl. launch; committed events/s = 3.986411e+08
+n32 pf_uni_6x7: ok, rc 0, 1.69s incl. launch; committed events/s = 4.589259e+08
+n32 pf_uni_8x5: ok, rc 0, 2.31s incl. launch; committed events/s = 3.049814e+08
+n32 pf_uni_wps512 r1_n32_steady_100_1000_1.0_wps512_b8_m8_mb0                  ok       2.57s
+n32 pf_l10g2000_2x23: ok, rc 0, 1.48s incl. launch; committed events/s = 7.237404e+08
+n32 pf_l10g2000_6x7: ok, rc 0, 1.47s incl. launch; committed events/s = 8.606672e+08
+n32 pf_l10g2000_wps512 r1_n32_gauss_10_200_2000_wps512_b8_m8_mb0                    ok       2.56s
+[14:06:10] n32 preflight sigma 2,000 committed: Devastator 2 x 23 361646762, Charades 361646762 (the same LPs; equal expected)
+n32 label=pf_df_2x23 app=dragonfly nodes=32 layout=2x23 window=20000 status=ok rc=0 wall=4.8 committed=1363282576 executed=1899275277 rolled_back=53599270
+n32 label=pf_df_4x11 app=dragonfly nodes=32 layout=4x11 window=20000 status=ok rc=0 wall=4.1 committed=1363282576 executed=1874132094 rolled_back=51084951
+n32 label=pf_df_6x7 app=dragonfly nodes=32 layout=6x7 window=20000 status=ok rc=0 wall=3.9 committed=1363282576 executed=1760790901 rolled_back=397508325 
+n32 label=pf_df_8x5 app=dragonfly nodes=32 layout=8x5 window=20000 status=ok rc=0 wall=3.2 committed=1363282576 executed=1637030998 rolled_back=273748422 
+n32 pf_df_wps512 r1_n32_dragonfly_36_18_4_1_500_300000_wps512_b1000_m8_mb0    ok       4.07s
+[14:06:31] n32 preflight dragonfly committed: Devastator  committed=1363282576, Charades 1363282576
+[14:06:31] n32 PREFLIGHT PASS
+n32 probe_d: ok, rc 0, 9.09s incl. launch; committed events/s = 7.111057e+08
+n32 probe_c r1_n32_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       7.20s
+[14:06:47] PROBE n32: Devastator 711.11 M ev/s (stop below 629.6), committed 5790760168; Charades 1107.86 M ev/s (stop below 1047.2), committed 5790760168; F1's count 5790760168
+[14:06:47] PROBE PASS
+[14:27:39] n32 REP 1 DONE
+[14:47:03] n32 REP 2 DONE
+[15:05:34] n32 REP 3 DONE
+[15:20:59] n32 REP 4 DONE
+[15:36:24] n32 REP 5 DONE
+[15:36:24] per-PE files removed from /tmp (node:count): c476-021:46 c477-032:46 c478-102:46 c478-103:46 c478-104:46 c480-114:46 c481-001:46 c481-043:46 c481-094:46 c482-004:46 c482-011:46 c483-014:46 c483-084:46 c483-113:46 c485-032:46 c486-102:46 c489-034:46 c489-101:46 c489-102:46 c490-084:46 c494-021:46 c494-104:46 c494-114:46 c495-011:46 c495-022:46 
+[15:36:25] runs: 235; not ok: 0
+[15:36:25] Devastator exit crashes after a result (counted, flagged): 1: n32 uni_6x7_w1000_r1 rc=1
+[15:36:25] committed counts per node count, workload and layout (one value each):
+  n32 df 2x23: 13323722220
+  n32 df 4x11: 13323722220
+  n32 df 6x7: 13323722220
+  n32 df 8x5: 13323722220
+  n32 df charades: 13323722220
+  n32 g2000 2x23: 5790760168
+  n32 g2000 6x7: 5287191263
+  n32 g2000 charades: 5790760168
+  n32 g4000 2x23: 5790763559
+  n32 g4000 6x7: 5287194360
+  n32 g4000 charades: 5790763559
+  n32 l10g2000 2x23: 7253094082
+  n32 l10g2000 6x7: 6622373033
+  n32 l10g2000 charades: 7253094082
+  n32 uni 2x23: 5790767104
+  n32 uni 4x11: 5538971221
+  n32 uni 6x7: 5287195602
+  n32 uni 8x5: 5035416164
+  n32 uni charades: 5790767104
+[15:36:25] median per node count, engine, workload, layout and window (reps in order):
+  n32  C df        wps512  ctl     median   783.41  (5 reps)
+  n32  C g2000     pp512   ctl     median  1158.10  (5 reps)
+  n32  C g4000     pp512   ctl     median  1031.72  (5 reps)
+  n32  C l10g2000  wps512  ctl     median   984.75  (5 reps)
+  n32  C uni       wps512  ctl     median   617.60  (5 reps)
+  n32  D df        2x23    w10000  median   302.26  (5 reps)
+  n32  D df        2x23    w20000  median   345.45  (5 reps)
+  n32  D df        2x23    w40000  median   331.76  (5 reps)
+  n32  D df        4x11    w20000  median   408.57  (5 reps)
+  n32  D df        4x11    w40000  median   369.59  (5 reps)
+  n32  D df        4x11    w80000  median   175.84  (5 reps)
+  n32  D df        6x7     w20000  median   499.06  (5 reps)
+  n32  D df        6x7     w40000  median   446.97  (5 reps)
+  n32  D df        6x7     w80000  median   221.16  (5 reps)
+  n32  D df        8x5     w20000  median   594.97  (5 reps)
+  n32  D df        8x5     w40000  median   531.66  (5 reps)
+  n32  D df        8x5     w80000  median   248.50  (5 reps)
+  n32  D g2000     2x23    w500    median   610.76  (5 reps)
+  n32  D g2000     2x23    w1000   median   697.59  (5 reps)
+  n32  D g2000     2x23    w2000   median   652.06  (5 reps)
+  n32  D g2000     6x7     w500    median   700.97  (5 reps)
+  n32  D g2000     6x7     w1000   median   828.64  (5 reps)
+  n32  D g2000     6x7     w2000   median   808.10  (5 reps)
+  n32  D g4000     2x23    w500    median   514.92  (5 reps)
+  n32  D g4000     2x23    w1000   median   557.18  (5 reps)
+  n32  D g4000     2x23    w2000   median   422.95  (5 reps)
+  n32  D g4000     6x7     w500    median   651.50  (5 reps)
+  n32  D g4000     6x7     w1000   median   765.96  (5 reps)
+  n32  D g4000     6x7     w2000   median   781.80  (5 reps)
+  n32  D l10g2000  2x23    w100    median   584.29  (5 reps)
+  n32  D l10g2000  2x23    w200    median   665.97  (5 reps)
+  n32  D l10g2000  2x23    w400    median   577.03  (5 reps)
+  n32  D l10g2000  6x7     w100    median   683.22  (5 reps)
+  n32  D l10g2000  6x7     w200    median   803.71  (5 reps)
+  n32  D l10g2000  6x7     w400    median   802.12  (5 reps)
+  n32  D uni       2x23    w500    median   289.84  (5 reps)
+  n32  D uni       2x23    w1000   median   309.94  (5 reps)
+  n32  D uni       2x23    w2000   median   231.25  (5 reps)
+  n32  D uni       4x11    w500    median   365.42  (5 reps)
+  n32  D uni       4x11    w1000   median   429.78  (5 reps)
+  n32  D uni       4x11    w2000   median   408.57  (5 reps)
+  n32  D uni       6x7     w500    median   356.63  (5 reps)
+  n32  D uni       6x7     w1000   median   429.12  (5 reps)
+  n32  D uni       6x7     w2000   median   444.23  (5 reps)
+  n32  D uni       8x5     w500    median   343.73  (5 reps)
+  n32  D uni       8x5     w1000   median   427.03  (5 reps)
+  n32  D uni       8x5     w2000   median   448.70  (5 reps)
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+3818478      c476-021,c477-032,c478-[102-104],c480-114,c481-[001,043,094+   01:30:57 
+[15:36:25] DLS309 32 DONE (exit 0)

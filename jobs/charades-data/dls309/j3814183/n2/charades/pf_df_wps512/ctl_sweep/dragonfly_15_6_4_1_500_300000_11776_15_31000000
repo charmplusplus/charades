@@ -1,0 +1,9 @@
+routers-per-group=15
+global-channels=6
+terminals-per-router=4
+traffic=1
+routing=0
+arrive-rate=500
+gen-time=300000
+end-time=31000000
+lookahead=100

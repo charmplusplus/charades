@@ -1,0 +1,7 @@
+num-lps=5888
+lps-per-chare=16
+end-time=2048000
+start-events=15
+lookahead=100
+mean=1000
+remote=1.0

@@ -1,0 +1,144 @@
+n16 g2000_pp512_r1 r1_n16_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       6.76s
+n16 g2000_2x23_w500_r1: ok, rc 0, 9.88s incl. launch; committed events/s = 3.247162e+08
+n16 g2000_2x23_w1000_r1: ok, rc 0, 9.05s incl. launch; committed events/s = 3.607467e+08
+n16 g2000_2x23_w2000_r1: ok, rc 0, 9.75s incl. launch; committed events/s = 3.266724e+08
+n16 g2000_6x7_w500_r1: ok, rc 0, 8.14s incl. launch; committed events/s = 3.681553e+08
+n16 g2000_6x7_w1000_r1: ok, rc 0, 7.10s incl. launch; committed events/s = 4.339030e+08
+n16 g2000_6x7_w2000_r1: ok, rc 0, 9.08s incl. launch; committed events/s = 3.240950e+08
+n16 g4000_pp512_r1 r1_n16_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       7.20s
+n16 g4000_2x23_w500_r1: ok, rc 0, 32.00s incl. launch; committed events/s = 9.326658e+07
+n16 g4000_2x23_w1000_r1: ok, rc 0, 11.00s incl. launch; committed events/s = 2.880196e+08
+n16 g4000_2x23_w2000_r1: ok, rc 0, 14.56s incl. launch; committed events/s = 2.109730e+08
+n16 g4000_6x7_w500_r1: ok, rc 0, 8.61s incl. launch; committed events/s = 3.457698e+08
+n16 g4000_6x7_w1000_r1: ok, rc 0, 7.54s incl. launch; committed events/s = 4.034312e+08
+n16 g4000_6x7_w2000_r1: ok, rc 0, 7.75s incl. launch; committed events/s = 3.894301e+08
+n16 uni_pp512l1p1_r1 r1_n16_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       8.30s
+n16 uni_2x23_w500_r1: ok, rc 0, 16.83s incl. launch; committed events/s = 1.827209e+08
+n16 uni_2x23_w1000_r1: ok, rc 0, 15.80s incl. launch; committed events/s = 1.941486e+08
+n16 uni_2x23_w2000_r1: ok, rc 0, 22.42s incl. launch; committed events/s = 1.349059e+08
+n16 uni_4x11_w500_r1: ok, rc 0, 12.33s incl. launch; committed events/s = 2.446955e+08
+n16 uni_4x11_w1000_r1: ok, rc 0, 10.60s incl. launch; committed events/s = 2.885402e+08
+n16 uni_4x11_w2000_r1: ok, rc 0, 11.32s incl. launch; committed events/s = 2.647281e+08
+n16 uni_6x7_w500_r1: ok, rc 0, 11.63s incl. launch; committed events/s = 2.471364e+08
+n16 uni_6x7_w1000_r1: ok, rc 0, 9.94s incl. launch; committed events/s = 2.948403e+08
+n16 uni_6x7_w2000_r1: ok, rc 0, 9.58s incl. launch; committed events/s = 3.075175e+08
+n16 uni_8x5_w500_r1: ok, rc 0, 11.36s incl. launch; committed events/s = 2.440970e+08
+n16 uni_8x5_w1000_r1: ok, rc 0, 9.49s incl. launch; committed events/s = 2.968116e+08
+n16 uni_8x5_w2000_r1: ok, rc 0, 9.09s incl. launch; committed events/s = 3.125652e+08
+n16 l10g2000_pp512_r1 r1_n16_gauss_10_200_2000_pp512_b8_m8_mb0                     ok       8.93s
+n16 l10g2000_2x23_w100_r1: ok, rc 0, 12.68s incl. launch; committed events/s = 3.063224e+08
+n16 l10g2000_2x23_w200_r1: ok, rc 0, 11.70s incl. launch; committed events/s = 3.356913e+08
+n16 l10g2000_2x23_w400_r1: ok, rc 0, 13.48s incl. launch; committed events/s = 2.892543e+08
+n16 l10g2000_6x7_w100_r1: ok, rc 0, 10.34s incl. launch; committed events/s = 3.559033e+08
+n16 l10g2000_6x7_w200_r1: ok, rc 0, 8.85s incl. launch; committed events/s = 4.221787e+08
+n16 l10g2000_6x7_w400_r1: ok, rc 0, 9.09s incl. launch; committed events/s = 4.115844e+08
+n16 df_wps512_r1 r1_n16_dragonfly_28_14_4_1_500_300000_wps512_b1000_m8_mb0    ok      16.84s
+n16 label=df_2x23_w10000_r1 app=dragonfly nodes=16 layout=2x23 window=10000 status=ok rc=0 wall=34.2 committed=6252883131 executed=6891739031 rolled_back=
+n16 label=df_2x23_w20000_r1 app=dragonfly nodes=16 layout=2x23 window=20000 status=ok rc=0 wall=30.3 committed=6252883131 executed=8248140676 rolled_back=
+n16 label=df_2x23_w40000_r1 app=dragonfly nodes=16 layout=2x23 window=40000 status=ok rc=0 wall=31.8 committed=6252883131 executed=12625719154 rolled_back
+n16 label=df_4x11_w20000_r1 app=dragonfly nodes=16 layout=4x11 window=20000 status=ok rc=0 wall=55.6 committed=6252883131 executed=8286313967 rolled_back=
+n16 label=df_4x11_w40000_r1 app=dragonfly nodes=16 layout=4x11 window=40000 status=ok rc=0 wall=26.9 committed=6252883131 executed=12221687550 rolled_back
+n16 label=df_4x11_w80000_r1 app=dragonfly nodes=16 layout=4x11 window=80000 status=ok rc=0 wall=46.5 committed=6252883131 executed=27175216934 rolled_back
+n16 label=df_6x7_w20000_r1 app=dragonfly nodes=16 layout=6x7 window=20000 status=ok rc=0 wall=22.4 committed=6252883131 executed=7768881900 rolled_back=15
+n16 label=df_6x7_w40000_r1 app=dragonfly nodes=16 layout=6x7 window=40000 status=ok rc=0 wall=24.0 committed=6252883131 executed=11213864504 rolled_back=4
+n16 label=df_6x7_w80000_r1 app=dragonfly nodes=16 layout=6x7 window=80000 status=ok rc=0 wall=67.9 committed=6252883131 executed=22319216760 rolled_back=1
+n16 label=df_8x5_w20000_r1 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=21.1 committed=6252883131 executed=7520950282 rolled_back=12
+n16 label=df_8x5_w40000_r1 app=dragonfly nodes=16 layout=8x5 window=40000 status=ok rc=0 wall=25.7 committed=6252883131 executed=10771973390 rolled_back=4
+n16 label=df_8x5_w80000_r1 app=dragonfly nodes=16 layout=8x5 window=80000 status=ok rc=0 wall=42.2 committed=6252883131 executed=22980520723 rolled_back=1
+[21:47:26] n16 REP 1 DONE
+n16 label=df_8x5_w80000_r2 app=dragonfly nodes=16 layout=8x5 window=80000 status=ok rc=0 wall=45.5 committed=6252883131 executed=23950193846 rolled_back=1
+n16 label=df_8x5_w40000_r2 app=dragonfly nodes=16 layout=8x5 window=40000 status=ok rc=0 wall=22.3 committed=6252883131 executed=10601955111 rolled_back=4
+n16 label=df_8x5_w20000_r2 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=20.3 committed=6252883131 executed=7491879364 rolled_back=12
+n16 label=df_6x7_w80000_r2 app=dragonfly nodes=16 layout=6x7 window=80000 status=ok rc=0 wall=37.4 committed=6252883131 executed=22030010613 rolled_back=1
+n16 label=df_6x7_w40000_r2 app=dragonfly nodes=16 layout=6x7 window=40000 status=ok rc=0 wall=24.2 committed=6252883131 executed=11276001980 rolled_back=5
+n16 label=df_6x7_w20000_r2 app=dragonfly nodes=16 layout=6x7 window=20000 status=ok rc=0 wall=22.5 committed=6252883131 executed=7770742788 rolled_back=15
+n16 label=df_4x11_w80000_r2 app=dragonfly nodes=16 layout=4x11 window=80000 status=ok rc=0 wall=43.8 committed=6252883131 executed=26611216304 rolled_back
+n16 label=df_4x11_w40000_r2 app=dragonfly nodes=16 layout=4x11 window=40000 status=ok rc=0 wall=31.1 committed=6252883131 executed=12361797417 rolled_back
+n16 label=df_4x11_w20000_r2 app=dragonfly nodes=16 layout=4x11 window=20000 status=ok rc=0 wall=28.9 committed=6252883131 executed=8282736550 rolled_back=
+n16 label=df_2x23_w40000_r2 app=dragonfly nodes=16 layout=2x23 window=40000 status=ok rc=0 wall=63.2 committed=6252883131 executed=12613682594 rolled_back
+n16 label=df_2x23_w20000_r2 app=dragonfly nodes=16 layout=2x23 window=20000 status=ok rc=0 wall=62.2 committed=6252883131 executed=8259492563 rolled_back=
+n16 label=df_2x23_w10000_r2 app=dragonfly nodes=16 layout=2x23 window=10000 status=ok rc=0 wall=34.8 committed=6252883131 executed=6898733031 rolled_back=
+n16 df_wps512_r2 r1_n16_dragonfly_28_14_4_1_500_300000_wps512_b1000_m8_mb0    ok      20.52s
+n16 l10g2000_6x7_w400_r2: ok, rc 0, 9.53s incl. launch; committed events/s = 3.872169e+08
+n16 l10g2000_6x7_w200_r2: ok, rc 0, 8.85s incl. launch; committed events/s = 4.157615e+08
+n16 l10g2000_6x7_w100_r2: ok, rc 0, 10.07s incl. launch; committed events/s = 3.616641e+08
+n16 l10g2000_2x23_w400_r2: ok, rc 0, 13.22s incl. launch; committed events/s = 2.936094e+08
+n16 l10g2000_2x23_w200_r2: ok, rc 0, 11.42s incl. launch; committed events/s = 3.506523e+08
+n16 l10g2000_2x23_w100_r2: ok, rc 0, 12.92s incl. launch; committed events/s = 3.010456e+08
+n16 l10g2000_pp512_r2 r1_n16_gauss_10_200_2000_pp512_b8_m8_mb0                     ok       8.91s
+n16 uni_8x5_w2000_r2: ok, rc 0, 9.12s incl. launch; committed events/s = 3.089069e+08
+n16 uni_8x5_w1000_r2: ok, rc 0, 11.45s incl. launch; committed events/s = 2.428210e+08
+n16 uni_8x5_w500_r2: ok, rc 0, 12.28s incl. launch; committed events/s = 2.243737e+08
+n16 uni_6x7_w2000_r2: ok, rc 0, 9.38s incl. launch; committed events/s = 3.110222e+08
+n16 uni_6x7_w1000_r2: ok, rc 0, 9.97s incl. launch; committed events/s = 2.957196e+08
+n16 uni_6x7_w500_r2: ok, rc 0, 11.65s incl. launch; committed events/s = 2.468251e+08
+n16 uni_4x11_w2000_r2: ok, rc 0, 11.52s incl. launch; committed events/s = 2.607978e+08
+n16 uni_4x11_w1000_r2: ok, rc 0, 10.59s incl. launch; committed events/s = 2.874221e+08
+n16 uni_4x11_w500_r2: ok, rc 0, 12.13s incl. launch; committed events/s = 2.451651e+08
+n16 uni_2x23_w2000_r2: ok, rc 0, 22.41s incl. launch; committed events/s = 1.337920e+08
+n16 uni_2x23_w1000_r2: ok, rc 0, 16.03s incl. launch; committed events/s = 1.918500e+08
+n16 uni_2x23_w500_r2: ok, rc 0, 16.39s incl. launch; committed events/s = 1.856467e+08
+n16 uni_pp512l1p1_r2 r1_n16_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       8.31s
+n16 g4000_6x7_w2000_r2: ok, rc 0, 7.34s incl. launch; committed events/s = 4.071711e+08
+n16 g4000_6x7_w1000_r2: ok, rc 0, 7.79s incl. launch; committed events/s = 3.913555e+08
+n16 g4000_6x7_w500_r2: ok, rc 0, 8.63s incl. launch; committed events/s = 3.439839e+08
+n16 g4000_2x23_w2000_r2: ok, rc 0, 14.81s incl. launch; committed events/s = 2.083548e+08
+n16 g4000_2x23_w1000_r2: ok, rc 0, 10.82s incl. launch; committed events/s = 2.900470e+08
+n16 g4000_2x23_w500_r2: ok, rc 0, 11.65s incl. launch; committed events/s = 2.686873e+08
+n16 g4000_pp512_r2 r1_n16_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       7.10s
+n16 g2000_6x7_w2000_r2: ok, rc 0, 7.15s incl. launch; committed events/s = 4.333685e+08
+n16 g2000_6x7_w1000_r2: ok, rc 0, 7.09s incl. launch; committed events/s = 4.328407e+08
+n16 g2000_6x7_w500_r2: ok, rc 0, 8.17s incl. launch; committed events/s = 3.656615e+08
+n16 g2000_2x23_w2000_r2: ok, rc 0, 9.55s incl. launch; committed events/s = 3.307696e+08
+n16 g2000_2x23_w1000_r2: ok, rc 0, 8.81s incl. launch; committed events/s = 3.680266e+08
+n16 g2000_2x23_w500_r2: ok, rc 0, 9.91s incl. launch; committed events/s = 3.195269e+08
+n16 g2000_pp512_r2 r1_n16_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       6.56s
+[22:01:08] n16 REP 2 DONE
+n16 g2000_pp512_r3 r1_n16_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       6.77s
+n16 g2000_2x23_w500_r3: ok, rc 0, 9.71s incl. launch; committed events/s = 3.233035e+08
+n16 g2000_2x23_w1000_r3: ok, rc 0, 8.83s incl. launch; committed events/s = 3.651807e+08
+n16 g2000_2x23_w2000_r3: ok, rc 0, 9.95s incl. launch; committed events/s = 3.247100e+08
+n16 g2000_6x7_w500_r3: ok, rc 0, 8.17s incl. launch; committed events/s = 3.669346e+08
+n16 g2000_6x7_w1000_r3: ok, rc 0, 7.10s incl. launch; committed events/s = 4.333094e+08
+n16 g2000_6x7_w2000_r3: ok, rc 0, 7.11s incl. launch; committed events/s = 4.277676e+08
+n16 g4000_pp512_r3 r1_n16_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       7.11s
+n16 g4000_2x23_w500_r3: ok, rc 0, 11.42s incl. launch; committed events/s = 2.719969e+08
+n16 g4000_2x23_w1000_r3: ok, rc 0, 10.80s incl. launch; committed events/s = 2.904751e+08
+n16 g4000_2x23_w2000_r3: ok, rc 0, 14.96s incl. launch; committed events/s = 2.045750e+08
+n16 g4000_6x7_w500_r3: ok, rc 0, 8.62s incl. launch; committed events/s = 3.441212e+08
+n16 g4000_6x7_w1000_r3: ok, rc 0, 7.53s incl. launch; committed events/s = 4.023530e+08
+n16 g4000_6x7_w2000_r3: ok, rc 0, 7.58s incl. launch; committed events/s = 3.958018e+08
+n16 uni_pp512l1p1_r3 r1_n16_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       8.31s
+n16 uni_2x23_w500_r3: ok, rc 0, 16.60s incl. launch; committed events/s = 1.842426e+08
+n16 uni_2x23_w1000_r3: ok, rc 0, 15.80s incl. launch; committed events/s = 1.934270e+08
+n16 uni_2x23_w2000_r3: ok, rc 0, 22.62s incl. launch; committed events/s = 1.331189e+08
+n16 uni_4x11_w500_r3: ok, rc 0, 12.32s incl. launch; committed events/s = 2.433406e+08
+n16 uni_4x11_w1000_r3: ok, rc 0, 10.61s incl. launch; committed events/s = 2.876799e+08
+n16 uni_4x11_w2000_r3: ok, rc 0, 11.49s incl. launch; committed events/s = 2.624591e+08
+n16 uni_6x7_w500_r3: ok, rc 0, 13.43s incl. launch; committed events/s = 2.108525e+08
+n16 uni_6x7_w1000_r3: ok, rc 0, 10.17s incl. launch; committed events/s = 2.851841e+08
+n16 uni_6x7_w2000_r3: ok, rc 0, 9.54s incl. launch; committed events/s = 3.078425e+08
+n16 uni_8x5_w500_r3: ok, rc 0, 11.22s incl. launch; committed events/s = 2.445665e+08
+n16 uni_8x5_w1000_r3: ok, rc 0, 9.50s incl. launch; committed events/s = 2.964109e+08
+n16 uni_8x5_w2000_r3: ok, rc 0, 8.88s incl. launch; committed events/s = 3.152381e+08
+n16 l10g2000_pp512_r3 r1_n16_gauss_10_200_2000_pp512_b8_m8_mb0                     ok       8.93s
+n16 l10g2000_2x23_w100_r3: ok, rc 0, 12.73s incl. launch; committed events/s = 3.073288e+08
+n16 l10g2000_2x23_w200_r3: ok, rc 0, 11.39s incl. launch; committed events/s = 3.478433e+08
+n16 l10g2000_2x23_w400_r3: ok, rc 0, 13.70s incl. launch; committed events/s = 2.821236e+08
+n16 l10g2000_6x7_w100_r3: ok, rc 0, 10.11s incl. launch; committed events/s = 3.630597e+08
+n16 l10g2000_6x7_w200_r3: ok, rc 0, 8.85s incl. launch; committed events/s = 4.212845e+08
+n16 l10g2000_6x7_w400_r3: ok, rc 0, 8.84s incl. launch; committed events/s = 4.197806e+08
+n16 df_wps512_r3 r1_n16_dragonfly_28_14_4_1_500_300000_wps512_b1000_m8_mb0    ok      16.66s
+n16 label=df_2x23_w10000_r3 app=dragonfly nodes=16 layout=2x23 window=10000 status=ok rc=0 wall=34.3 committed=6252883131 executed=6894041589 rolled_back=
+n16 label=df_2x23_w20000_r3 app=dragonfly nodes=16 layout=2x23 window=20000 status=ok rc=0 wall=30.3 committed=6252883131 executed=8238694112 rolled_back=
+n16 label=df_2x23_w40000_r3 app=dragonfly nodes=16 layout=2x23 window=40000 status=ok rc=0 wall=31.7 committed=6252883131 executed=12510230087 rolled_back
+n16 label=df_4x11_w20000_r3 app=dragonfly nodes=16 layout=4x11 window=20000 status=ok rc=0 wall=25.9 committed=6252883131 executed=8286439948 rolled_back=
+n16 label=df_4x11_w40000_r3 app=dragonfly nodes=16 layout=4x11 window=40000 status=ok rc=0 wall=26.9 committed=6252883131 executed=12250341694 rolled_back
+n16 label=df_4x11_w80000_r3 app=dragonfly nodes=16 layout=4x11 window=80000 status=ok rc=0 wall=44.7 committed=6252883131 executed=26831669801 rolled_back
+n16 label=df_6x7_w20000_r3 app=dragonfly nodes=16 layout=6x7 window=20000 status=ok rc=0 wall=23.1 committed=6252883131 executed=7758930602 rolled_back=15
+n16 label=df_6x7_w40000_r3 app=dragonfly nodes=16 layout=6x7 window=40000 status=ok rc=0 wall=25.3 committed=6252883131 executed=11315002991 rolled_back=5
+n16 label=df_6x7_w80000_r3 app=dragonfly nodes=16 layout=6x7 window=80000 status=ok rc=0 wall=37.2 committed=6252883131 executed=21862570243 rolled_back=1
+n16 label=df_8x5_w20000_r3 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=20.4 committed=6252883131 executed=7497657593 rolled_back=12
+n16 label=df_8x5_w40000_r3 app=dragonfly nodes=16 layout=8x5 window=40000 status=ok rc=0 wall=22.3 committed=6252883131 executed=10617641496 rolled_back=4
+n16 label=df_8x5_w80000_r3 app=dragonfly nodes=16 layout=8x5 window=80000 status=ok rc=0 wall=33.8 committed=6252883131 executed=19875142312 rolled_back=1
+[22:13:25] n16 REP 3 DONE

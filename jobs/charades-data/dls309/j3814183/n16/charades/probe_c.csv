@@ -1,0 +1,2 @@
+rep,nodes,procs,pes,lps,workload,agg,bucket,margin,arm,status,wall_s,exec_s,committed,rolled_back,efficiency,event_rate,gvts,remote_sends,agg_events_per_msg,ctl_rounds,final_window,mean_window,stragglers_per_event,alpha,count_waves,kappa,ts_rollbacks,late_stragglers,gvt_lag,blocked_pct,blocked_min_pct,blocked_max_pct,spell_us,max_events,htram_events,htram_msgs,digest
+1,16,32,736,94208,gauss:100:1000:2000,pp:512,8,8,mb:0,ok,6.45,4.73,2895361550,1624380,99.94,612461760.59,27226,2886333919,57.89,3406,361,394.8,0.0002,,27255,,671866,17719,225.422,,,,,6624,1446672366,24991587,

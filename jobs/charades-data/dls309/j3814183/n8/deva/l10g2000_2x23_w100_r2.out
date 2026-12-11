@@ -1,0 +1,26 @@
+# 2026-12-10 21:17:55 job 3814183 on c477-032; conduit ofi-psm2; 16 procs x 23 workers = 368 ranks; 8 nodes x 2 procs, -c 24
+# FI_PROVIDER=psm2 LD_LIBRARY_PATH=/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release:/opt/apps/gcc/13.2.0/lib64:/opt/apps/gcc/13.2.0/lib:/opt/apps/python/3.12.11/lib:/usr/lib64 deva_static_look_dt=100
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J pg_l10g2000_2x23_w100_r2 -N 8 -n 16 --ntasks-per-node=2 -c 24 --cpu-bind=cores -m block:block --relative=1  /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p16w23 --lp-per-rank=128 --start-events=15 --lookahead=10 --mean=200 --sigma=2000 --end-time=512000 --rng=clcg4
+========================================
+Devastator Gaussian PHOLD (Charades-compatible)
+   World..................gasnet, 16 process(es) x 23 worker(s) = 368 ranks
+   Total LPs..............47104 (128 per rank)
+   Start events...........15
+   Lookahead..............10
+   Mean (total)...........200
+   Sigma..................2000 LP ids (Gaussian destinations)
+   End time...............512000
+   RNG....................clcg4 (Charades/ROSS streams)
+   Window.................static deva_static_look_dt=100
+========================================
+Committed events.........1813280452
+Executed events..........1822159014
+Rolled-back events.......8878562
+Efficiency...............0.995127 (committed / executed)
+Remote sends.............1766308825 (97.45% of committed events' sends; other rank)
+Dropped at end time......706560
+Wall time................11.109267 s (max over ranks, drain only)
+Committed events/s.......1.632223e+08
+Deterministic............0 (engine's subtime-tie flag)
+Window (look_dt).........last 100, mean 100, geo-mean 100, min 100, max 100, updates 14157
+PHOLD_GAUSS_RESULT world=gasnet procs=16 workers=23 ranks=368 num_lps=47104 start_events=15 lookahead=10 mean=200 sigma=2000 remote=0.1 end_time=512000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=10 alt_mean=200 alt_remote=0.1 window=100 committed=1813280452 executed=1822159014 rolled_back=8878562 efficiency=0.995127 remote_sends=1766308825 remote_pct=97.448 dropped=706560 wall_s=11.109267 committed_per_s=1.632223e+08 window_last=100 window_mean=100 window_geomean=100 window_min=100 window_max=100 window_updates=14157 deterministic=0

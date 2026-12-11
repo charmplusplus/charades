@@ -1,0 +1,7 @@
+num-lps=23552
+lps-per-chare=16
+end-time=128000
+start-events=15
+lookahead=100
+mean=1000
+sigma=2000

@@ -1,0 +1,24 @@
+========================================
+Devastator dragonfly (Charades-compatible)
+   World..................gasnet, 12 process(es) x 7 worker(s) = 84 ranks
+   Groups / routers.......91 / 1365 (15 per group), 6 global channels per router
+   Terminals..............5460 (4 per router); 16-17 routers per rank
+   Routing / traffic......0 / 1; arrive rate 500 ns (generation window)
+   End time...............31000000 ps
+   Window.................static deva_static_look_dt=20000
+========================================
+Committed events.........78105958
+Executed events..........86917945
+Rolled-back events.......8811987
+Wall time................1.097519 s
+Deterministic............1 (engine's subtime-tie flag)
+   MPI messages sent......332696
+   Packets injected.......332386
+   Packets finished.......330115
+   Total latency..........64649173570 ps
+   Total hops.............1269661
+   Average latency........195.838340 ns
+   Maximum latency........801.444000 ns
+   Chunks dropped.........0
+   Chunks that waited.....0
+DRAGONFLY_RESULT world=gasnet ranks=84 routers=1365 terminals=5460 traffic=1 routing=0 gen_time=300000 end_time=31000000 committed=78105958 executed=86917945 rolled_back=8811987 wall_s=1.097519 committed_per_s=7.116592e+07 deterministic=1

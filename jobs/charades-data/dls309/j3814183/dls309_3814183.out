@@ -1,0 +1,387 @@
+[20:58:28] job 3814183 mode 16 (staging of job 3814182); 16 nodes: c477-032 c479-112 c480-114 c481-102 c482-002 c482-012 c483-013 c484-091 c484-093 c492-084 c492-111 c494-003 c497-023 c502-011 c504-034 c506-013; out /scratch/09863/rrao/charades-runs/dls309/16_j3814183
+[20:58:28] time limit 165 min
+[20:58:29] staging of job 3814182: smoke job 3814182 passed 2026-12-10 11:36:22; 66 files unchanged
+n16 pf_g2000_2x23: ok, rc 0, 1.67s incl. launch; committed events/s = 3.891873e+08
+n16 pf_g2000_6x7: ok, rc 0, 1.46s incl. launch; committed events/s = 4.073802e+08
+n16 pf_g2000_pp512 r1_n16_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       2.24s
+n16 pf_g4000_2x23: ok, rc 0, 1.46s incl. launch; committed events/s = 3.072898e+08
+n16 pf_g4000_6x7: ok, rc 0, 1.26s incl. launch; committed events/s = 4.155834e+08
+n16 pf_g4000_pp512 r1_n16_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       2.04s
+n16 pf_uni_2x23: ok, rc 0, 1.70s incl. launch; committed events/s = 2.016425e+08
+n16 pf_uni_4x11: ok, rc 0, 1.47s incl. launch; committed events/s = 2.947348e+08
+n16 pf_uni_6x7: ok, rc 0, 1.47s incl. launch; committed events/s = 2.928610e+08
+n16 pf_uni_8x5: ok, rc 0, 1.47s incl. launch; committed events/s = 3.072966e+08
+n16 pf_uni_pp512l1p1 r1_n16_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       2.14s
+n16 pf_l10g2000_2x23: ok, rc 0, 1.47s incl. launch; committed events/s = 3.776540e+08
+n16 pf_l10g2000_6x7: ok, rc 0, 1.47s incl. launch; committed events/s = 4.478164e+08
+n16 pf_l10g2000_pp512 r1_n16_gauss_10_200_2000_pp512_b8_m8_mb0                     ok       2.46s
+[20:58:54] n16 preflight sigma 2,000 committed: Devastator 2 x 23 180822931, Charades 180822931 (the same LPs; equal expected)
+n16 label=pf_df_2x23 app=dragonfly nodes=16 layout=2x23 window=20000 status=ok rc=0 wall=3.7 committed=639836492 executed=839500795 rolled_back=199664303 
+n16 label=pf_df_4x11 app=dragonfly nodes=16 layout=4x11 window=20000 status=ok rc=0 wall=3.3 committed=639836492 executed=844693067 rolled_back=204856575 
+n16 label=pf_df_6x7 app=dragonfly nodes=16 layout=6x7 window=20000 status=ok rc=0 wall=3.0 committed=639836492 executed=792152557 rolled_back=152316065 ru
+n16 label=pf_df_8x5 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=2.9 committed=639836492 executed=762929473 rolled_back=123092981 ru
+n16 pf_df_wps512 r1_n16_dragonfly_28_14_4_1_500_300000_wps512_b1000_m8_mb0    ok       3.53s
+[20:59:11] n16 preflight dragonfly committed: Devastator  committed=639836492, Charades 639836492
+[20:59:11] n16 PREFLIGHT PASS
+n16 probe_d: ok, rc 0, 8.66s incl. launch; committed events/s = 3.688600e+08
+n16 probe_c r1_n16_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       6.45s
+[20:59:27] PROBE n16: Devastator 368.86 M ev/s (stop below 327.9), committed 2895361550; Charades 612.46 M ev/s (stop below 535.2), committed 2895361550; F1's count 2895361550
+[20:59:27] PROBE PASS
+[20:59:58] n1 PREFLIGHT PASS
+[21:06:56] n1 REP 1 DONE
+[21:13:56] n1 REP 2 DONE
+[21:20:55] n1 REP 3 DONE
+[21:00:00] n2 PREFLIGHT PASS
+[21:08:20] n2 REP 1 DONE
+[21:16:11] n2 REP 2 DONE
+[21:24:02] n2 REP 3 DONE
+[21:00:02] n4 PREFLIGHT PASS
+[21:09:01] n4 REP 1 DONE
+[21:19:09] n4 REP 2 DONE
+[21:28:09] n4 REP 3 DONE
+[21:00:34] n8 PREFLIGHT PASS
+[21:11:05] n8 REP 1 DONE
+[21:22:33] n8 REP 2 DONE
+[21:33:34] n8 REP 3 DONE
+[21:33:34] 1/2/4/8 DONE
+[21:47:26] n16 REP 1 DONE
+[22:01:08] n16 REP 2 DONE
+[22:13:25] n16 REP 3 DONE
+[22:13:26] per-PE files removed from /tmp (node:count): c477-032:46 c479-112:92 c480-114:92 c481-102:92 c482-002:92 c482-012:92 c483-013:92 c484-091:92 c484-093:92 c492-084:92 c492-111:92 c494-003:92 c497-023:92 c502-011:92 c504-034:92 c506-013:92
+[22:13:27] runs: 705; not ok: 0
+[22:13:27] committed counts per node count, workload and layout (one value each):
+  n1 df 2x23: 382524695
+  n1 df 4x11: 382524695
+  n1 df 6x7: 382524695
+  n1 df 8x5: 382524695
+  n1 df charades: 382524695
+  n1 g2000 2x23: 180942226
+  n1 g2000 6x7: 165207271
+  n1 g2000 charades: 180942226
+  n1 g4000 2x23: 180941245
+  n1 g4000 6x7: 165206689
+  n1 g4000 charades: 180941245
+  n1 l10g2000 2x23: 226641571
+  n1 l10g2000 6x7: 206934938
+  n1 l10g2000 charades: 226641571
+  n1 uni 2x23: 180941384
+  n1 uni 4x11: 173072186
+  n1 uni 6x7: 165206461
+  n1 uni 8x5: 157344058
+  n1 uni charades: 180941384
+  n2 df 2x23: 763505232
+  n2 df 4x11: 763505232
+  n2 df 6x7: 763505232
+  n2 df 8x5: 763505232
+  n2 df charades: 763505232
+  n2 g2000 2x23: 361891283
+  n2 g2000 6x7: 330421459
+  n2 g2000 charades: 361891283
+  n2 g4000 2x23: 361889243
+  n2 g4000 6x7: 330421532
+  n2 g4000 charades: 361889243
+  n2 l10g2000 2x23: 453282851
+  n2 l10g2000 6x7: 413866382
+  n2 l10g2000 charades: 453282851
+  n2 uni 2x23: 361891305
+  n2 uni 4x11: 346158238
+  n2 uni 6x7: 330421586
+  n2 uni 8x5: 314685664
+  n2 uni charades: 361891305
+  n4 df 2x23: 1445988962
+  n4 df 4x11: 1445988962
+  n4 df 6x7: 1445988962
+  n4 df 8x5: 1445988962
+  n4 df charades: 1445988962
+  n4 g2000 2x23: 723816353
+  n4 g2000 6x7: 660879194
+  n4 g2000 charades: 723816353
+  n4 g4000 2x23: 723814716
+  n4 g4000 6x7: 660878161
+  n4 g4000 charades: 723814716
+  n4 l10g2000 2x23: 906612927
+  n4 l10g2000 6x7: 827783496
+  n4 l10g2000 charades: 906612927
+  n4 uni 2x23: 723815947
+  n4 uni 4x11: 692348483
+  n4 uni 6x7: 660879974
+  n4 uni 8x5: 629411296
+  n4 uni charades: 723815947
+  n8 df 2x23: 3298165033
+  n8 df 4x11: 3298165033
+  n8 df 6x7: 3298165033
+  n8 df 8x5: 3298165033
+  n8 df charades: 3298165033
+  n8 g2000 2x23: 1447681432
+  n8 g2000 6x7: 1321802028
+  n8 g2000 charades: 1447681432
+  n8 g4000 2x23: 1447679286
+  n8 g4000 6x7: 1321803463
+  n8 g4000 charades: 1447679286
+  n8 l10g2000 2x23: 1813280452
+  n8 l10g2000 6x7: 1655608109
+  n8 l10g2000 charades: 1813280452
+  n8 uni 2x23: 1447683514
+  n8 uni 4x11: 1384735421
+  n8 uni 6x7: 1321801639
+  n8 uni 8x5: 1258858607
+  n8 uni charades: 1447683514
+  n16 df 2x23: 6252883131
+  n16 df 4x11: 6252883131
+  n16 df 6x7: 6252883131
+  n16 df 8x5: 6252883131
+  n16 df charades: 6252883131
+  n16 g2000 2x23: 2895361550
+  n16 g2000 6x7: 2643583339
+  n16 g2000 charades: 2895361550
+  n16 g4000 2x23: 2895358752
+  n16 g4000 6x7: 2643577388
+  n16 g4000 charades: 2895358752
+  n16 l10g2000 2x23: 3626537254
+  n16 l10g2000 6x7: 3311194550
+  n16 l10g2000 charades: 3626537254
+  n16 uni 2x23: 2895361579
+  n16 uni 4x11: 2769475946
+  n16 uni 6x7: 2643582245
+  n16 uni 8x5: 2517707862
+  n16 uni charades: 2895361579
+[22:13:27] median per node count, engine, workload, layout and window (reps in order):
+  n1   C df        wps512  ctl     median    43.34  (3 reps)
+  n1   C g2000     pp512   ctl     median    40.71  (3 reps)
+  n1   C g4000     pp512   ctl     median    40.55  (3 reps)
+  n1   C l10g2000  wps512  ctl     median    35.56  (3 reps)
+  n1   C uni       wps512  ctl     median    44.33  (3 reps)
+  n1   D df        2x23    w10000  median    39.68  (3 reps)
+  n1   D df        2x23    w20000  median    38.71  (3 reps)
+  n1   D df        2x23    w40000  median    34.93  (3 reps)
+  n1   D df        4x11    w20000  median    40.29  (3 reps)
+  n1   D df        4x11    w40000  median    38.14  (3 reps)
+  n1   D df        4x11    w80000  median    36.83  (3 reps)
+  n1   D df        6x7     w20000  median    39.99  (3 reps)
+  n1   D df        6x7     w40000  median    39.64  (3 reps)
+  n1   D df        6x7     w80000  median    38.87  (3 reps)
+  n1   D df        8x5     w20000  median    39.79  (3 reps)
+  n1   D df        8x5     w40000  median    39.48  (3 reps)
+  n1   D df        8x5     w80000  median    38.80  (3 reps)
+  n1   D g2000     2x23    w500    median    28.63  (3 reps)
+  n1   D g2000     2x23    w1000   median    26.42  (3 reps)
+  n1   D g2000     2x23    w2000   median    13.51  (3 reps)
+  n1   D g2000     6x7     w500    median    30.32  (3 reps)
+  n1   D g2000     6x7     w1000   median    33.38  (3 reps)
+  n1   D g2000     6x7     w2000   median    31.98  (3 reps)
+  n1   D g4000     2x23    w500    median    27.55  (3 reps)
+  n1   D g4000     2x23    w1000   median    24.54  (3 reps)
+  n1   D g4000     2x23    w2000   median    10.34  (3 reps)
+  n1   D g4000     6x7     w500    median    30.19  (3 reps)
+  n1   D g4000     6x7     w1000   median    33.31  (3 reps)
+  n1   D g4000     6x7     w2000   median    31.95  (3 reps)
+  n1   D l10g2000  2x23    w100    median    27.80  (3 reps)
+  n1   D l10g2000  2x23    w200    median    23.74  (3 reps)
+  n1   D l10g2000  2x23    w400    median    10.38  (3 reps)
+  n1   D l10g2000  6x7     w100    median    29.44  (3 reps)
+  n1   D l10g2000  6x7     w200    median    32.75  (3 reps)
+  n1   D l10g2000  6x7     w400    median    30.90  (3 reps)
+  n1   D uni       2x23    w500    median    28.00  (3 reps)
+  n1   D uni       2x23    w1000   median    23.64  (3 reps)
+  n1   D uni       2x23    w2000   median     9.39  (3 reps)
+  n1   D uni       4x11    w500    median    31.19  (3 reps)
+  n1   D uni       4x11    w1000   median    34.20  (3 reps)
+  n1   D uni       4x11    w2000   median    32.45  (3 reps)
+  n1   D uni       6x7     w500    median    31.37  (3 reps)
+  n1   D uni       6x7     w1000   median    34.96  (3 reps)
+  n1   D uni       6x7     w2000   median    32.66  (3 reps)
+  n1   D uni       8x5     w500    median    31.65  (3 reps)
+  n1   D uni       8x5     w1000   median    35.33  (3 reps)
+  n1   D uni       8x5     w2000   median    33.13  (3 reps)
+  n2   C df        wps512  ctl     median    75.34  (3 reps)
+  n2   C g2000     pp512   ctl     median    79.50  (3 reps)
+  n2   C g4000     pp512   ctl     median    77.08  (3 reps)
+  n2   C l10g2000  wps512  ctl     median    67.46  (3 reps)
+  n2   C uni       pp512   ctl     median    81.84  (3 reps)
+  n2   D df        2x23    w10000  median    61.70  (3 reps)
+  n2   D df        2x23    w20000  median    64.25  (3 reps)
+  n2   D df        2x23    w40000  median    55.39  (3 reps)
+  n2   D df        4x11    w20000  median    67.94  (3 reps)
+  n2   D df        4x11    w40000  median    65.12  (3 reps)
+  n2   D df        4x11    w80000  median    46.76  (3 reps)
+  n2   D df        6x7     w20000  median    69.09  (3 reps)
+  n2   D df        6x7     w40000  median    69.04  (3 reps)
+  n2   D df        6x7     w80000  median    53.74  (3 reps)
+  n2   D df        8x5     w20000  median    70.49  (3 reps)
+  n2   D df        8x5     w40000  median    70.91  (3 reps)
+  n2   D df        8x5     w80000  median    56.29  (3 reps)
+  n2   D g2000     2x23    w500    median    49.74  (3 reps)
+  n2   D g2000     2x23    w1000   median    51.64  (3 reps)
+  n2   D g2000     2x23    w2000   median    43.45  (3 reps)
+  n2   D g2000     6x7     w500    median    55.93  (3 reps)
+  n2   D g2000     6x7     w1000   median    62.79  (3 reps)
+  n2   D g2000     6x7     w2000   median    61.00  (3 reps)
+  n2   D g4000     2x23    w500    median    41.29  (3 reps)
+  n2   D g4000     2x23    w1000   median    38.82  (3 reps)
+  n2   D g4000     2x23    w2000   median    17.29  (3 reps)
+  n2   D g4000     6x7     w500    median    53.74  (3 reps)
+  n2   D g4000     6x7     w1000   median    61.02  (3 reps)
+  n2   D g4000     6x7     w2000   median    59.69  (3 reps)
+  n2   D l10g2000  2x23    w100    median    48.21  (3 reps)
+  n2   D l10g2000  2x23    w200    median    48.32  (3 reps)
+  n2   D l10g2000  2x23    w400    median    34.35  (3 reps)
+  n2   D l10g2000  6x7     w100    median    54.10  (3 reps)
+  n2   D l10g2000  6x7     w200    median    61.19  (3 reps)
+  n2   D l10g2000  6x7     w400    median    58.50  (3 reps)
+  n2   D uni       2x23    w500    median    40.26  (3 reps)
+  n2   D uni       2x23    w1000   median    36.21  (3 reps)
+  n2   D uni       2x23    w2000   median    14.71  (3 reps)
+  n2   D uni       4x11    w500    median    53.61  (3 reps)
+  n2   D uni       4x11    w1000   median    58.84  (3 reps)
+  n2   D uni       4x11    w2000   median    51.89  (3 reps)
+  n2   D uni       6x7     w500    median    55.25  (3 reps)
+  n2   D uni       6x7     w1000   median    63.10  (3 reps)
+  n2   D uni       6x7     w2000   median    60.41  (3 reps)
+  n2   D uni       8x5     w500    median    56.09  (3 reps)
+  n2   D uni       8x5     w1000   median    63.52  (3 reps)
+  n2   D uni       8x5     w2000   median    60.58  (3 reps)
+  n4   C df        wps512  ctl     median   125.97  (3 reps)
+  n4   C g2000     pp512   ctl     median   152.33  (3 reps)
+  n4   C g4000     pp512   ctl     median   141.23  (3 reps)
+  n4   C l10g2000  wps512  ctl     median   130.73  (3 reps)
+  n4   C uni       pp512   ctl     median   151.31  (3 reps)
+  n4   D df        2x23    w10000  median    78.76  (3 reps)
+  n4   D df        2x23    w20000  median    85.81  (3 reps)
+  n4   D df        2x23    w40000  median    68.09  (3 reps)
+  n4   D df        4x11    w20000  median   100.47  (3 reps)
+  n4   D df        4x11    w40000  median    93.97  (3 reps)
+  n4   D df        4x11    w80000  median    72.33  (3 reps)
+  n4   D df        6x7     w20000  median   109.36  (3 reps)
+  n4   D df        6x7     w40000  median   107.94  (3 reps)
+  n4   D df        6x7     w80000  median    83.36  (3 reps)
+  n4   D df        8x5     w20000  median   119.72  (3 reps)
+  n4   D df        8x5     w40000  median   120.51  (3 reps)
+  n4   D df        8x5     w80000  median    96.48  (3 reps)
+  n4   D g2000     2x23    w500    median    92.32  (3 reps)
+  n4   D g2000     2x23    w1000   median    99.72  (3 reps)
+  n4   D g2000     2x23    w2000   median    80.73  (3 reps)
+  n4   D g2000     6x7     w500    median   103.78  (3 reps)
+  n4   D g2000     6x7     w1000   median   117.35  (3 reps)
+  n4   D g2000     6x7     w2000   median   115.89  (3 reps)
+  n4   D g4000     2x23    w500    median    75.34  (3 reps)
+  n4   D g4000     2x23    w1000   median    76.29  (3 reps)
+  n4   D g4000     2x23    w2000   median    34.89  (3 reps)
+  n4   D g4000     6x7     w500    median    95.93  (3 reps)
+  n4   D g4000     6x7     w1000   median   110.06  (3 reps)
+  n4   D g4000     6x7     w2000   median   109.30  (3 reps)
+  n4   D l10g2000  2x23    w100    median    87.70  (3 reps)
+  n4   D l10g2000  2x23    w200    median    93.97  (3 reps)
+  n4   D l10g2000  2x23    w400    median    66.63  (3 reps)
+  n4   D l10g2000  6x7     w100    median   100.37  (3 reps)
+  n4   D l10g2000  6x7     w200    median   113.66  (3 reps)
+  n4   D l10g2000  6x7     w400    median   111.25  (3 reps)
+  n4   D uni       2x23    w500    median    66.75  (3 reps)
+  n4   D uni       2x23    w1000   median    62.13  (3 reps)
+  n4   D uni       2x23    w2000   median    24.84  (3 reps)
+  n4   D uni       4x11    w500    median    88.43  (3 reps)
+  n4   D uni       4x11    w1000   median   103.77  (3 reps)
+  n4   D uni       4x11    w2000   median    85.04  (3 reps)
+  n4   D uni       6x7     w500    median    96.30  (3 reps)
+  n4   D uni       6x7     w1000   median   110.61  (3 reps)
+  n4   D uni       6x7     w2000   median   108.19  (3 reps)
+  n4   D uni       8x5     w500    median    96.60  (3 reps)
+  n4   D uni       8x5     w1000   median   110.03  (3 reps)
+  n4   D uni       8x5     w2000   median   110.01  (3 reps)
+  n8   C df        wps512  ctl     median   231.47  (3 reps)
+  n8   C g2000     pp512   ctl     median   306.54  (3 reps)
+  n8   C g4000     pp512   ctl     median   278.33  (3 reps)
+  n8   C l10g2000  pp512   ctl     median   256.70  (3 reps)
+  n8   C uni       pp512   ctl     median   226.52  (3 reps)
+  n8   D df        2x23    w10000  median   122.69  (3 reps)
+  n8   D df        2x23    w20000  median   139.37  (3 reps)
+  n8   D df        2x23    w40000  median   118.92  (3 reps)
+  n8   D df        4x11    w20000  median   166.93  (3 reps)
+  n8   D df        4x11    w40000  median   162.68  (3 reps)
+  n8   D df        4x11    w80000  median   107.94  (3 reps)
+  n8   D df        6x7     w20000  median   180.19  (3 reps)
+  n8   D df        6x7     w40000  median   173.65  (3 reps)
+  n8   D df        6x7     w80000  median   119.06  (3 reps)
+  n8   D df        8x5     w20000  median   195.20  (3 reps)
+  n8   D df        8x5     w40000  median   187.29  (3 reps)
+  n8   D df        8x5     w80000  median   129.78  (3 reps)
+  n8   D g2000     2x23    w500    median   172.07  (3 reps)
+  n8   D g2000     2x23    w1000   median   194.92  (3 reps)
+  n8   D g2000     2x23    w2000   median   162.91  (3 reps)
+  n8   D g2000     6x7     w500    median   197.53  (3 reps)
+  n8   D g2000     6x7     w1000   median   227.61  (3 reps)
+  n8   D g2000     6x7     w2000   median   226.21  (3 reps)
+  n8   D g4000     2x23    w500    median   145.77  (3 reps)
+  n8   D g4000     2x23    w1000   median   153.24  (3 reps)
+  n8   D g4000     2x23    w2000   median    90.73  (3 reps)
+  n8   D g4000     6x7     w500    median   183.43  (3 reps)
+  n8   D g4000     6x7     w1000   median   213.23  (3 reps)
+  n8   D g4000     6x7     w2000   median   214.94  (3 reps)
+  n8   D l10g2000  2x23    w100    median   163.22  (3 reps)
+  n8   D l10g2000  2x23    w200    median   184.71  (3 reps)
+  n8   D l10g2000  2x23    w400    median   139.17  (3 reps)
+  n8   D l10g2000  6x7     w100    median   193.42  (3 reps)
+  n8   D l10g2000  6x7     w200    median   219.65  (3 reps)
+  n8   D l10g2000  6x7     w400    median   219.50  (3 reps)
+  n8   D uni       2x23    w500    median   112.80  (3 reps)
+  n8   D uni       2x23    w1000   median   115.90  (3 reps)
+  n8   D uni       2x23    w2000   median    70.00  (3 reps)
+  n8   D uni       4x11    w500    median   156.02  (3 reps)
+  n8   D uni       4x11    w1000   median   174.81  (3 reps)
+  n8   D uni       4x11    w2000   median   162.62  (3 reps)
+  n8   D uni       6x7     w500    median   161.98  (3 reps)
+  n8   D uni       6x7     w1000   median   196.01  (3 reps)
+  n8   D uni       6x7     w2000   median   200.92  (3 reps)
+  n8   D uni       8x5     w500    median   158.35  (3 reps)
+  n8   D uni       8x5     w1000   median   196.01  (3 reps)
+  n8   D uni       8x5     w2000   median   198.88  (3 reps)
+  n16  C df        wps512  ctl     median   417.85  (3 reps)
+  n16  C g2000     pp512   ctl     median   598.77  (3 reps)
+  n16  C g4000     pp512   ctl     median   544.00  (3 reps)
+  n16  C l10g2000  pp512   ctl     median   511.53  (3 reps)
+  n16  C uni       pp512l1p1 ctl     median   444.57  (3 reps)
+  n16  D df        2x23    w10000  median   186.27  (3 reps)
+  n16  D df        2x23    w20000  median   212.00  (3 reps)
+  n16  D df        2x23    w40000  median   201.32  (3 reps)
+  n16  D df        4x11    w20000  median   222.13  (3 reps)
+  n16  D df        4x11    w40000  median   239.78  (3 reps)
+  n16  D df        4x11    w80000  median   142.31  (3 reps)
+  n16  D df        6x7     w20000  median   288.36  (3 reps)
+  n16  D df        6x7     w40000  median   268.21  (3 reps)
+  n16  D df        6x7     w80000  median   171.02  (3 reps)
+  n16  D df        8x5     w20000  median   321.04  (3 reps)
+  n16  D df        8x5     w40000  median   292.07  (3 reps)
+  n16  D df        8x5     w80000  median   151.25  (3 reps)
+  n16  D g2000     2x23    w500    median   323.30  (3 reps)
+  n16  D g2000     2x23    w1000   median   365.18  (3 reps)
+  n16  D g2000     2x23    w2000   median   326.67  (3 reps)
+  n16  D g2000     6x7     w500    median   366.94  (3 reps)
+  n16  D g2000     6x7     w1000   median   433.31  (3 reps)
+  n16  D g2000     6x7     w2000   median   427.77  (3 reps)
+  n16  D g4000     2x23    w500    median   268.69  (3 reps)
+  n16  D g4000     2x23    w1000   median   290.05  (3 reps)
+  n16  D g4000     2x23    w2000   median   208.35  (3 reps)
+  n16  D g4000     6x7     w500    median   344.12  (3 reps)
+  n16  D g4000     6x7     w1000   median   402.35  (3 reps)
+  n16  D g4000     6x7     w2000   median   395.80  (3 reps)
+  n16  D l10g2000  2x23    w100    median   306.32  (3 reps)
+  n16  D l10g2000  2x23    w200    median   347.84  (3 reps)
+  n16  D l10g2000  2x23    w400    median   289.25  (3 reps)
+  n16  D l10g2000  6x7     w100    median   361.66  (3 reps)
+  n16  D l10g2000  6x7     w200    median   421.28  (3 reps)
+  n16  D l10g2000  6x7     w400    median   411.58  (3 reps)
+  n16  D uni       2x23    w500    median   184.24  (3 reps)
+  n16  D uni       2x23    w1000   median   193.43  (3 reps)
+  n16  D uni       2x23    w2000   median   133.79  (3 reps)
+  n16  D uni       4x11    w500    median   244.70  (3 reps)
+  n16  D uni       4x11    w1000   median   287.68  (3 reps)
+  n16  D uni       4x11    w2000   median   262.46  (3 reps)
+  n16  D uni       6x7     w500    median   246.82  (3 reps)
+  n16  D uni       6x7     w1000   median   294.84  (3 reps)
+  n16  D uni       6x7     w2000   median   307.84  (3 reps)
+  n16  D uni       8x5     w500    median   244.10  (3 reps)
+  n16  D uni       8x5     w1000   median   296.41  (3 reps)
+  n16  D uni       8x5     w2000   median   312.56  (3 reps)
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+3814183      c477-032,c479-112,c480-114,c481-102,c482-[002,012],c483-013+   01:15:01 
+[22:13:27] DLS309 16 DONE (exit 0)

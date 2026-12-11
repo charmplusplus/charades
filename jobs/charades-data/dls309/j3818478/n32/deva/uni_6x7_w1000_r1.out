@@ -1,0 +1,77 @@
+# 2026-12-11 14:11:51 job 3818478 on c476-021; conduit ofi-psm2; 192 procs x 7 workers = 1344 ranks; 32 nodes x 6 procs, -c 8
+# FI_PROVIDER=psm2 LD_LIBRARY_PATH=/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release:/opt/apps/gcc/13.2.0/lib64:/opt/apps/gcc/13.2.0/lib:/opt/apps/python/3.12.11/lib:/usr/lib64 deva_static_look_dt=1000
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J pg_uni_6x7_w1000_r1 -N 32 -n 192 --ntasks-per-node=6 -c 8 --cpu-bind=cores -m block:block --relative=0  /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=0 --end-time=2048000 --rng=clcg4 --remote=1.0
+========================================
+Devastator Gaussian PHOLD (Charades-compatible)
+   World..................gasnet, 192 process(es) x 7 worker(s) = 1344 ranks
+   Total LPs..............172032 (128 per rank)
+   Start events...........15
+   Lookahead..............100
+   Mean (total)...........1000
+   Remote.................1
+   End time...............2048000
+   RNG....................clcg4 (Charades/ROSS streams)
+   Window.................static deva_static_look_dt=1000
+========================================
+Committed events.........5287195602
+Executed events..........5955032777
+Rolled-back events.......667837175
+Efficiency...............0.887853 (committed / executed)
+Remote sends.............5280681247 (99.93% of committed events' sends; other rank)
+Dropped at end time......2580480
+Wall time................13.629959 s (max over ranks, drain only)
+Committed events/s.......3.879099e+08
+Deterministic............0 (engine's subtime-tie flag)
+Window (look_dt).........last 1000, mean 1000, geo-mean 1000, min 1000, max 1000, updates 5643
+PHOLD_GAUSS_RESULT world=gasnet procs=192 workers=7 ranks=1344 num_lps=172032 start_events=15 lookahead=100 mean=1000 sigma=0 remote=1 end_time=2048000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=100 alt_mean=1000 alt_remote=1 window=1000 committed=5287195602 executed=5955032777 rolled_back=667837175 efficiency=0.887853 remote_sends=5280681247 remote_pct=99.926 dropped=2580480 wall_s=13.629959 committed_per_s=3.879099e+08 window_last=1000 window_mean=1000 window_geomean=1000 window_min=1000 window_max=1000 window_updates=5643 deterministic=0
+gasnet_exit(): ERROR: signal 11 received during exit... goodbye.  [in gasnetc_ofi_exit()]
+[2026-12-11T14:12:07.704] error: *** STEP 3818478.43 ON c476-021 CANCELLED AT 2026-12-11T14:12:07 DUE TO TASK FAILURE ***
+*** Caught a signal (proc 0): SIGTERM(15)
+*** Caught a signal (proc 24): SIGTERM(15)
+*** Caught a signal (proc 12): SIGTERM(15)
+*** Caught a signal (proc 42): SIGTERM(15)
+*** Caught a signal (proc 6): SIGTERM(15)
+*** Caught a signal (proc 66): SIGTERM(15)
+*** Caught a signal (proc 70): SIGTERM(15)
+*** Caught a signal (proc 72): SIGTERM(15)
+*** Caught a signal (proc 71): SIGTERM(15)
+*** Caught a signal (proc 54): SIGTERM(15)
+*** Caught a signal (proc 18): SIGTERM(15)
+*** Caught a signal (proc 57): SIGTERM(15)
+*** Caught a signal (proc 48): SIGTERM(15)
+*** Caught a signal (proc 84): SIGTERM(15)
+*** Caught a signal (proc 36): SIGTERM(15)
+*** Caught a signal (proc 78): SIGTERM(15)
+*** Caught a signal (proc 96): SIGTERM(15)
+*** Caught a signal (proc 121): SIGTERM(15)
+*** Caught a signal (proc 120): SIGTERM(15)
+*** Caught a signal (proc 156): SIGTERM(15)
+*** Caught a signal (proc 150): SIGTERM(15)
+*** Caught a signal (proc 125): SIGTERM(15)
+*** Caught a signal (proc 90): SIGTERM(15)
+*** Caught a signal (proc 144): SIGTERM(15)
+*** Caught a signal (proc 102): SIGTERM(15)
+*** Caught a signal (proc 126): SIGTERM(15)
+*** Caught a signal (proc 168): SIGTERM(15)
+*** Caught a signal (proc 162): SIGTERM(15)
+*** Caught a signal (proc 132): SIGTERM(15)
+*** Caught a signal (proc 108): SIGTERM(15)
+*** Caught a signal (proc 114): SIGTERM(15)
+*** Caught a signal (proc 30): SIGTERM(15)
+*** Caught a signal (proc 180): SIGTERM(15)
+*** Caught a signal (proc 174): SIGTERM(15)
+*** Caught a signal (proc 183): SIGTERM(15)
+*** Caught a signal (proc 185): SIGTERM(15)
+*** Caught a signal (proc 85): SIGTERM(15)
+*** Caught a signal (proc 61): SIGTERM(15)
+*** Caught a signal (proc 60): SIGTERM(15)
+*** Caught a signal (proc 62): SIGTERM(15)
+*** Caught a signal (proc 89): SIGTERM(15)
+*** Caught a signal (proc 63): SIGTERM(15)
+*** Caught a signal (proc 64): SIGTERM(15)
+*** Caught a signal (proc 138): SIGTERM(15)
+*** Caught a signal (proc 139): SIGTERM(15)
+*** Caught a signal (proc 140): SIGTERM(15)
+*** Caught a signal (proc 141): SIGTERM(15)
+srun: error: c504-043: task 186: Exited with exit code 1
+srun: Terminating StepId=3818478.43

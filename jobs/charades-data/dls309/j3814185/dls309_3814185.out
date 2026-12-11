@@ -1,0 +1,37 @@
+[07:29:40] job 3814185 mode 64 (staging of job 3814182); 64 nodes: c476-021 c476-081 c476-102 c477-093 c478-014 c478-023 c478-024 c478-093 c478-103 c478-104 c478-111 c479-013 c479-023 c479-041 c479-072 c480-003 c480-012 c480-032 c480-104 c481-004 c482-101 c482-102 c483-004 c483-111 c484-002 c484-114 c489-003 c489-004 c489-011 c494-103 c494-104 c494-111 c494-112 c494-113 c494-114 c495-001 c498-021 c498-023 c498-024 c499-072 c500-012 c500-013 c500-014 c500-111 c501-021 c501-072 c501-073 c502-004 c503-073 c503-074 c503-081 c504-012 c504-013 c504-014 c504-033 c504-034 c505-042 c505-043 c505-044 c505-071 c505-082 c505-083 c505-084 c506-012; out /scratch/09863/rrao/charades-runs/dls309/64_j3814185
+[07:29:40] time limit 165 min
+[07:29:41] staging of job 3814182: smoke job 3814182 passed 2026-12-10 11:36:22; 66 files unchanged
+n64 pf_g2000_2x23: ok, rc 0, 36.40s incl. launch; committed events/s = 2.145961e+07
+n64 pf_g2000_6x7: ok, rc 0, 18.65s incl. launch; committed events/s = 3.798625e+07
+n64 pf_g2000_pp512 r1_n64_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       4.05s
+n64 pf_g4000_2x23: ok, rc 0, 12.88s incl. launch; committed events/s = 6.124703e+07
+n64 pf_g4000_6x7: ok, rc 0, 1.45s incl. launch; committed events/s = 1.544448e+09
+n64 pf_g4000_pp512 r1_n64_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       3.84s
+n64 pf_uni_2x23: ok, rc 0, 31.26s incl. launch; committed events/s = 2.393326e+07
+n64 pf_uni_4x11: ok, rc 0, 2.12s incl. launch; committed events/s = 6.040414e+08
+n64 pf_uni_6x7: ok, rc 0, 2.13s incl. launch; committed events/s = 5.652829e+08
+n64 pf_uni_8x5: ok, rc 0, 2.11s incl. launch; committed events/s = 6.294177e+08
+n64 pf_uni_pp512l1p1 r1_n64_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       3.74s
+n64 pf_l10g2000_2x23: ok, rc 0, 1.69s incl. launch; committed events/s = 1.346142e+09
+n64 pf_l10g2000_6x7: ok, rc 0, 1.67s incl. launch; committed events/s = 1.634122e+09
+n64 pf_l10g2000_wps512 r1_n64_gauss_10_200_2000_wps512_b8_m8_mb0                    ok       3.74s
+[07:31:48] n64 preflight sigma 2,000 committed: Devastator 2 x 23 723333296, Charades 723333296 (the same LPs; equal expected)
+n64 label=pf_df_2x23 app=dragonfly nodes=64 layout=2x23 window=20000 status=ok rc=0 wall=6.1 committed=2726229508 executed=4053458187 rolled_back=13272286
+n64 label=pf_df_4x11 app=dragonfly nodes=64 layout=4x11 window=20000 status=ok rc=0 wall=5.5 committed=2726229508 executed=3901891510 rolled_back=11756620
+n64 label=pf_df_6x7 app=dragonfly nodes=64 layout=6x7 window=20000 status=ok rc=0 wall=4.0 committed=2726229508 executed=3627240290 rolled_back=901010782 
+n64 label=pf_df_8x5 app=dragonfly nodes=64 layout=8x5 window=20000 status=ok rc=0 wall=3.8 committed=2726229508 executed=3396647592 rolled_back=670418084 
+n64 pf_df_wps512 r1_n64_dragonfly_46_22_4_1_500_300000_wps512_b1000_m8_mb0    ok       5.34s
+[07:32:14] n64 preflight dragonfly committed: Devastator  committed=2726229508, Charades 2726229508
+[07:32:14] n64 PREFLIGHT PASS
+n64 probe_d: ok, rc 0, 9.76s incl. launch; committed events/s = 1.309010e+09
+n64 probe_c r1_n64_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       8.78s
+[07:32:32] PROBE n64: Devastator 1309.01 M ev/s (stop below 1218.8), committed 11581451841; Charades 2065.30 M ev/s (stop below 2076.7), committed 11581451841; F1's count 11581451841
+[07:32:32] PROBE: below 0.90 of F1 or P64; stopping before the timing runs
+[07:32:33] per-PE files removed from /tmp (node:count): c476-021:46 c476-081:46 c476-102:46 c477-093:46 c478-014:46 c478-023:46 c478-024:46 c478-093:46 c478-103:46 c478-104:46 c478-111:46 c479-013:46 c479-023:46 c479-041:46 c479-072:46 c480-003:46 c480-012:46 c480-032:46 c480-104:46 c481-004:46 c482-101:46 c482-102:46 c483-004:46 c483-111:46 c484-002:46 
+[07:32:33] runs: 0; not ok: 0
+[07:32:33] committed counts per node count, workload and layout (one value each):
+[07:32:33] median per node count, engine, workload, layout and window (reps in order):
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+3814185      c476-[021,081,102],c477-093,c478-[014,023-024,093,103-104,1+   00:02:55 
+[07:32:33] DLS309 64 DONE (exit 0)

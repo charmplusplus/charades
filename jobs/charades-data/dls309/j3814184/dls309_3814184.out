@@ -1,0 +1,30 @@
+[21:03:28] job 3814184 mode 32 (staging of job 3814182); 32 nodes: c476-081 c478-102 c478-103 c478-104 c478-111 c478-112 c480-071 c480-072 c480-073 c482-014 c482-021 c482-022 c486-024 c486-031 c489-001 c489-002 c496-101 c496-102 c498-004 c498-011 c500-114 c501-001 c501-002 c501-003 c501-004 c501-011 c501-012 c501-032 c501-033 c501-034 c501-041 c501-042; out /scratch/09863/rrao/charades-runs/dls309/32_j3814184
+[21:03:28] time limit 150 min
+[21:03:29] staging of job 3814182: smoke job 3814182 passed 2026-12-10 11:36:22; 66 files unchanged
+n32 pf_g2000_2x23: ok, rc 0, 1.87s incl. launch; committed events/s = 7.615524e+08
+n32 pf_g2000_6x7: ok, rc 0, 1.26s incl. launch; committed events/s = 8.790729e+08
+n32 pf_g2000_pp512 r1_n32_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       2.56s
+n32 pf_g4000_2x23: ok, rc 0, 1.47s incl. launch; committed events/s = 5.923864e+08
+n32 pf_g4000_6x7: ok, rc 0, 1.47s incl. launch; committed events/s = 7.973787e+08
+n32 pf_g4000_pp512 r1_n32_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       2.35s
+n32 pf_uni_2x23: ok, rc 0, 2.11s incl. launch; committed events/s = 2.985615e+08
+n32 pf_uni_4x11: ok, rc 0, 1.68s incl. launch; committed events/s = 4.429514e+08
+n32 pf_uni_6x7: ok, rc 0, 1.91s incl. launch; committed events/s = 3.452340e+08
+n32 pf_uni_8x5: ok, rc 0, 1.92s incl. launch; committed events/s = 3.545883e+08
+n32 pf_uni_wps512 r1_n32_steady_100_1000_1.0_wps512_b8_m8_mb0                  ok       2.67s
+n32 pf_l10g2000_2x23: ok, rc 0, 1.68s incl. launch; committed events/s = 5.909169e+08
+n32 pf_l10g2000_6x7: ok, rc 0, 1.67s incl. launch; committed events/s = 7.524945e+08
+n32 pf_l10g2000_wps512 r1_n32_gauss_10_200_2000_wps512_b8_m8_mb0                    ok       2.35s
+[21:03:58] n32 preflight sigma 2,000 committed: Devastator 2 x 23 361646762, Charades 361646762 (the same LPs; equal expected)
+n32 label=pf_df_2x23 app=dragonfly nodes=32 layout=2x23 window=20000 status=ok rc=0 wall=4.9 committed=1363282576 executed=1898051252 rolled_back=53476867
+n32 label=pf_df_4x11 app=dragonfly nodes=32 layout=4x11 window=20000 status=fail rc=1 wall=19.4 committed=1363282576 executed=1877074600 rolled_back=51379
+[21:04:22] PREFLIGHT FAILED: Devastator dragonfly at 32 nodes, 4 x 11
+[21:04:22] STOP: preflight at 32 nodes
+[21:04:23] per-PE files removed from /tmp (node:count): c476-081:46 c478-102:46 c478-103:46 c478-104:46 c478-111:46 c478-112:46 c480-071:46 c480-072:46 c480-073:46 c482-014:46 c482-021:46 c482-022:46 c486-024:46 c486-031:46 c489-001:46 c489-002:46 c496-101:46 c496-102:46 c498-004:46 c498-011:46 c500-114:46 c501-001:46 c501-002:46 c501-003:46 c501-004:46 
+[21:04:23] runs: 0; not ok: 0
+[21:04:23] committed counts per node count, workload and layout (one value each):
+[21:04:23] median per node count, engine, workload, layout and window (reps in order):
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+3814184      c476-081,c478-[102-104,111-112],c480-[071-073],c482-[014,02+   00:00:57 
+[21:04:23] DLS309 32 DONE (exit 1)

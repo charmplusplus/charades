@@ -1,0 +1,90 @@
+========================================
+Devastator dragonfly (Charades-compatible)
+   World..................gasnet, 128 process(es) x 11 worker(s) = 1408 ranks
+   Groups / routers.......649 / 23364 (36 per group), 18 global channels per router
+   Terminals..............93456 (4 per router); 16-17 routers per rank
+   Routing / traffic......0 / 1; arrive rate 500 ns (generation window)
+   End time...............31000000 ps
+   Window.................static deva_static_look_dt=20000
+========================================
+Committed events.........1363282576
+Executed events..........1877074600
+Rolled-back events.......513792024
+Wall time................3.189349 s
+Deterministic............1 (engine's subtime-tie flag)
+   MPI messages sent......5694219
+   Packets injected.......5689558
+   Packets finished.......5653904
+   Total latency..........1027880354950 ps
+   Total hops.............22284287
+   Average latency........181.800107 ns
+   Maximum latency........737.866000 ns
+   Chunks dropped.........0
+   Chunks that waited.....0
+DRAGONFLY_RESULT world=gasnet ranks=1408 routers=23364 terminals=93456 traffic=1 routing=0 gen_time=300000 end_time=31000000 committed=1363282576 executed=1877074600 rolled_back=513792024 wall_s=3.189349 committed_per_s=4.274485e+08 deterministic=1
+gasnet_exit(): ERROR: signal 11 received during exit... goodbye.  [in gasnetc_ofi_exit()]
+c501-012.stampede3.tacc.utexas.edu.1305422Received eager message(s) ptype=0x1 opcode=0xc9 from an unknown process (err=49)
+[2026-12-10T21:04:08.913] error: *** STEP 3814184.15 ON c476-081 CANCELLED AT 2026-12-10T21:04:08 DUE TO TASK FAILURE ***
+*** Caught a signal (proc 32): SIGTERM(15)
+*** Caught a signal (proc 4): SIGTERM(15)
+*** Caught a signal (proc 0): SIGTERM(15)
+*** Caught a signal (proc 3): SIGTERM(15)
+*** Caught a signal (proc 2): SIGTERM(15)
+*** Caught a signal (proc 12): SIGTERM(15)
+*** Caught a signal (proc 24): SIGTERM(15)
+*** Caught a signal (proc 14): SIGTERM(15)
+*** Caught a signal (proc 7): SIGTERM(15)
+*** Caught a signal (proc 15): SIGTERM(15)
+*** Caught a signal (proc 36): SIGTERM(15)
+*** Caught a signal (proc 27): SIGTERM(15)
+*** Caught a signal (proc 44): SIGTERM(15)
+*** Caught a signal (proc 56): SIGTERM(15)
+*** Caught a signal (proc 28): SIGTERM(15)
+*** Caught a signal (proc 48): SIGTERM(15)
+*** Caught a signal (proc 20): SIGTERM(15)
+*** Caught a signal (proc 72): SIGTERM(15)
+*** Caught a signal (proc 52): SIGTERM(15)
+*** Caught a signal (proc 16): SIGTERM(15)
+*** Caught a signal (proc 87): SIGTERM(15)
+*** Caught a signal (proc 68): SIGTERM(15)
+*** Caught a signal (proc 92): SIGTERM(15)
+*** Caught a signal (proc 96): SIGTERM(15)
+*** Caught a signal (proc 60): SIGTERM(15)
+*** Caught a signal (proc 18): SIGTERM(15)
+*** Caught a signal (proc 69): SIGTERM(15)
+*** Caught a signal (proc 19): SIGTERM(15)
+*** Caught a signal (proc 70): SIGTERM(15)
+*** Caught a signal (proc 95): SIGTERM(15)
+*** Caught a signal (proc 71): SIGTERM(15)
+*** Caught a signal (proc 116): SIGTERM(15)
+*** Caught a signal (proc 94): SIGTERM(15)
+*** Caught a signal (proc 100): SIGTERM(15)
+*** Caught a signal (proc 88): SIGTERM(15)
+*** Caught a signal (proc 108): SIGTERM(15)
+*** Caught a signal (proc 104): SIGTERM(15)
+*** Caught a signal (proc 112): SIGTERM(15)
+*** Caught a signal (proc 114): SIGTERM(15)
+*** Caught a signal (proc 80): SIGTERM(15)
+*** Caught a signal (proc 65): SIGTERM(15)
+*** Caught a signal (proc 67): SIGTERM(15)
+*** Caught a signal (proc 40): SIGTERM(15)
+*** Caught a signal (proc 64): SIGTERM(15)
+*** Caught a signal (proc 41): SIGTERM(15)
+*** Caught a signal (proc 42): SIGTERM(15)
+*** Caught a signal (proc 43): SIGTERM(15)
+*** Caught a signal (proc 124): SIGTERM(15)
+*** Caught a signal (proc 125): SIGTERM(15)
+*** Caught a signal (proc 76): SIGTERM(15)
+*** Caught a signal (proc 123): SIGTERM(15)
+*** Caught a signal (proc 50): SIGTERM(15)
+*** Caught a signal (proc 61): SIGTERM(15)
+*** Caught a signal (proc 62): SIGTERM(15)
+*** Caught a signal (proc 63): SIGTERM(15)
+*** Caught a signal (proc 78): SIGTERM(15)
+*** Caught a signal (proc 79): SIGTERM(15)
+*** Caught a signal (proc 103): SIGTERM(15)
+*** Caught a signal (proc 84): SIGTERM(15)
+*** Caught a signal (proc 8): SIGTERM(15)
+*** Caught a signal (proc 122): SIGTERM(15)
+srun: error: c501-041: task 120: Exited with exit code 1
+srun: Terminating StepId=3814184.15
