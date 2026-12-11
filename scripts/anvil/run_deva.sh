@@ -17,8 +17,8 @@
 #   LABEL=...    run label (default from the binary, nodes and time)
 #   RUNS=...     output directory (one .out per run, results.txt), required
 #   AFFINITY=1   first print each task's CPU list (one extra short srun)
-#   SRUN_EXTRA   extra srun options, e.g. --relative=<i> to place the step on
-#                the allocation's nodes i.. (stage C's side-by-side streams)
+#   SRUN_EXTRA   extra srun options, e.g. --nodelist=<a stream's nodes, from
+#                the job's own node list> (stage C's side-by-side streams)
 # Prints one line (also appended to $RUNS/results.txt):
 #   engine=deva label= bench= nodes= procs= workers= window= status= rc= wall=
 #   committed= executed= rolled_back= run_s= M_ev_s=

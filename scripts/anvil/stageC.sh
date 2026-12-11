@@ -6,7 +6,8 @@
 #SBATCH --exclusive
 #SBATCH -t 00:50:00
 #SBATCH -o /anvil/scratch/x-rrao/pads27/logs/C_%j.out
-# NOT YET RUN (written 2026-12-10). Stage C on Anvil (results section 312,
+# Written 2026-12-10; Cpre ran as 22643111. Placement by --nodelist since
+# 2026-12-11 (see below). Stage C on Anvil (results section 312,
 # design approved by Ritvik 2026-12-10): the series at 1-16 nodes, three
 # engines, the F1 pattern, adapted from scripts/frontier/stageC.sh with the
 # launch wrappers of scripts/anvil/stageB2.sh. First argument, the job:
@@ -18,11 +19,19 @@
 #        dragonfly; 5 reps (ROSS 3)
 #   b    sbatch -t <limit> scripts/anvil/stageC.sh b   sigma 100, lookahead
 #        10 sigma 2,000; 5 reps (ROSS 3)
+#   pre1 sbatch -t 00:25:00 scripts/anvil/stageC.sh pre1   pre's phase 1 and
+#        ROSS check only, after the placement fix (Cpre's phase 2 and 16-node
+#        reference were alone on the allocation and stand)
 # Layout: phase 1, streams of 8, 4, 2 and 1 nodes side by side on nodes 1-15
 # (node 0 idle); phase 2, 16 nodes alone (only if phase 1 had no failure).
-# Charades and Devastator place their steps with srun --relative=<i>; ROSS,
-# which starts only under mvapich2's mpiexec (section 302), gets the same
-# nodes of this allocation by name (mpiexec -hosts), never a node request.
+# Each stream's steps name its nodes, taken from this job's own node list:
+# srun --nodelist for Charades and Devastator, mpiexec -hosts for ROSS (which
+# starts only under mvapich2's mpiexec, section 302). On Anvil srun
+# --relative=<i> did not keep a step on nodes i.. (Cpre 22643111: the 8-node
+# stream's steps landed on the other streams' nodes), so Ritvik approved
+# --nodelist inside this allocation on 2026-12-11 (Anvil only; the job itself
+# never requests nodes). sacct checks every step's nodes after the first probe
+# (a wrong placement stops the job) and at the end.
 # Settings (sections 304 and 311): Charades 8 x 15 per node (+pemap
 # 1-15,17-31,...,113-127 +lci_ndevices 15 +mempool_remote_free, srun
 # --mpi=pmi2, --chdir=/tmp so its per-PE files stay off scratch); Devastator
@@ -42,8 +51,9 @@
 # and scripts/stampede3/ctl_sweep.sh to $P/scripts/, then on Anvil:
 #   sbatch /anvil/scratch/x-rrao/pads27/scripts/stageC.sh pre
 set -u
-JOB=${1:?usage: stageC.sh pre|a|b}
-case $JOB in pre|a|b) ;; *) echo "usage: stageC.sh pre|a|b"; exit 1 ;; esac
+JOB=${1:?usage: stageC.sh pre|pre1|a|b}
+case $JOB in pre|pre1|a|b) ;; *) echo "usage: stageC.sh pre|pre1|a|b"; exit 1 ;; esac
+PRE=0; case $JOB in pre*) PRE=1 ;; esac
 DRY=0; [ -z "${SLURM_JOB_ID:-}" ] && DRY=1
 NA=${SLURM_JOB_NUM_NODES:-16}
 P=${STAGEC_ROOT:-/anvil/scratch/x-rrao/pads27}; F=$P/scripts; REF=$P/stageC_refs
@@ -62,7 +72,7 @@ PH1="8:1 4:9 2:13 1:15"; PH2="16:0"                # nodes:first relative node
 NODELIST="8 4 2 1 16"
 REPS=5 RREPS=3 Q=1 WLS=""
 case $JOB in
-  pre) WLS="g100 g2000 uni l10 df"; REPS=1 RREPS=1 Q=4 ;;
+  pre|pre1) WLS="g100 g2000 uni l10 df"; REPS=1 RREPS=1 Q=4 ;;
   a) WLS="g2000 uni df" ;;
   b) WLS="g100 l10" ;;
 esac
@@ -71,6 +81,20 @@ shape() { case $1 in 1) echo 17:6 ;; 2) echo 21:8 ;; 4) echo 25:12 ;; 8) echo 32
 if [ $DRY = 1 ]; then HOSTS=($(for i in $(seq 0 15); do printf 'a%03d ' $((900 + i)); done))
 else HOSTS=($(scontrol show hostnames "$SLURM_JOB_NODELIST")); fi
 hosts() { local rel=$1 n=$2 i out=""; for ((i = rel; i < rel + n; i++)); do out="$out,${HOSTS[i]}"; done; echo ${out#,}; }   # rel nodes
+# every step of this job so far must sit on the nodes of a stream (or probe) of
+# its size; prints each step that does not and returns 1 (sacct, run here)
+place_check() { # label
+  local id nn nl got s ok n=0 bad=0
+  while IFS='|' read -r id nn nl; do
+    case $id in *.batch|*.extern|*.interactive) continue ;; *.*) ;; *) continue ;; esac
+    n=$((n + 1)) got=$(scontrol show hostnames "$nl" 2>/dev/null | sort | paste -sd, -) ok=0
+    for s in $PH1 $PH2 2:1; do
+      [ "${s%%:*}" = "$nn" ] && [ "$(hosts ${s##*:} $nn | tr , '\n' | sort | paste -sd, -)" = "$got" ] && ok=1
+    done
+    [ $ok = 1 ] || { log "PLACEMENT $1: step $id on $nn nodes $nl, not a stream's nodes"; bad=1; }
+  done < <(sacct -j $SLURM_JOB_ID -n -P -o JobID,NNodes,NodeList 2>/dev/null)
+  log "PLACEMENT $1: $n steps checked, $([ $bad = 0 ] && echo 'all on their stream' || echo 'some misplaced')"
+  [ $n -gt 0 ] && [ $bad = 0 ]; }
 log "job ${SLURM_JOB_ID:-dry} $JOB; nodes ${SLURM_JOB_NODELIST:-none} (${#HOSTS[@]}); out $OUT; workloads $WLS; reps $REPS (ROSS $RREPS); end / $Q"
 log "charades-r6 $(git -C $C log --oneline -1 2>/dev/null | cut -c1-50); ROSS $(git -C $P/ROSS log --oneline -1 2>/dev/null | cut -c1-50)"
 log "scripts: $(cd $F && md5sum env.sh run_deva.sh ctl_sweep.sh stageC.sh 2>/dev/null | awk '{printf "%s %s; ", $2, substr($1,1,8)}')"
@@ -123,11 +147,11 @@ ok_count() { # tag workload nodes class committed status -> status (the first ok
 cls() { [ $1 = df ] && echo all || echo $2; }   # count class: dragonfly one count for all engines; PHOLD cr (Charades, ROSS) or d
 cs() { # tag nodes rel workload agg charades-workload arm end buckets
   local tag=$1 N=$2 rel=$3 wl=$4 agg=$5 cw=$6 arm=$7 end=$8 bk=$9 d=$OUT/n$2/charades
-  [ $DRY = 1 ] && { echo "plan n=$N rel=$rel charades $tag agg=$agg $cw $arm end=$end buckets=$bk"; return; }
+  [ $DRY = 1 ] && { echo "plan n=$N rel=$rel hosts=$(hosts $rel $N) charades $tag agg=$agg $cw $arm end=$end buckets=$bk"; return; }
   mkdir -p $d
   ( export ENV_SH=$F/env.sh WORK=$P TREE=charades-r6 XPORT=ibv NODES=$N PPN=8 PEPP=15 CPT=16 LPS_PER_PE=128 LPC=16 \
       START=15 AGG=$agg WORKLOADS=$cw ARMS=$arm END=$end BUCKETS=$bk CAP=$CDCAP RUNS=$d/$tag \
-      SRUN_ARGS="--relative=$rel --ntasks-per-node=8 --cpu-bind=none -m block:block --chdir=/tmp" \
+      SRUN_ARGS="--nodelist=$(hosts $rel $N) --ntasks-per-node=8 --cpu-bind=none -m block:block --chdir=/tmp" \
       EXTRA_ARGS="+pemap $CMAP +lci_ndevices 15 +mempool_remote_free"
     bash $S 1 $d/$tag.csv > $d/$tag.sweep.log 2>&1 )
   local lf=$(ls $d/$tag/ctl_sweep/logs/*.out 2>/dev/null | head -1)
@@ -140,8 +164,8 @@ cs() { # tag nodes rel workload agg charades-workload arm end buckets
 dv() { # tag nodes rel workload window args...
   local tag=$1 N=$2 rel=$3 wl=$4 w=$5; shift 5
   local bin=$DB/phold-gauss-p$((16 * N))w7; [ $wl = df ] && bin=$DB/dragonfly-p$((16 * N))w7
-  [ $DRY = 1 ] && { echo "plan n=$N rel=$rel deva $tag $(basename $bin) W=$w $*"; return; }
-  local line=$( ( export RUNS=$OUT/n$N/deva CAP=$CDCAP WINDOW=$w LABEL=$tag SRUN_EXTRA="--relative=$rel"
+  [ $DRY = 1 ] && { echo "plan n=$N rel=$rel hosts=$(hosts $rel $N) deva $tag $(basename $bin) W=$w $*"; return; }
+  local line=$( ( export RUNS=$OUT/n$N/deva CAP=$CDCAP WINDOW=$w LABEL=$tag SRUN_EXTRA="--nodelist=$(hosts $rel $N)"
       bash $F/run_deva.sh $bin $N "$@" ) | head -1)
   local st=$(sed -n 's/.* status=\([^ ]*\).*/\1/p' <<< "$line") co=$(sed -n 's/.* committed=\([^ ]*\).*/\1/p' <<< "$line")
   st=${st:-fail}
@@ -269,7 +293,7 @@ stream() { # nodes rel
     done
     # pre: a full-length ROSS run at 2 nodes, side by side with the other streams,
     # against section 311's 39.39 M ev/s (sigma 2,000, optimistic W 2,000)
-    if [ $JOB = pre ] && [ $N = 2 ]; then
+    if [ $PRE = 1 ] && [ $N = 2 ]; then
       local line=$(CK=_full FULL=1 run_tok r:w2000 g2000 2 $rel full 0); echo "$line"
       [ $DRY = 0 ] && log "ROSS CHECK 2 nodes, full length: $(grep -o 'M_ev_s=[^ ]*' <<< "$line") (section 311: 39.39; placement passes at 33.5-45.3); $(grep -o 'status=[^ ]*' <<< "$line"); $(grep -o 'committed=[^ ]*' <<< "$line") (expect 944120483)"
     fi
@@ -298,7 +322,8 @@ if [ $DRY = 0 ]; then
   log "PROBE 2 nodes: ${rate:-failed} M ev/s (stop below 180.8)"
   [ -n "$rate" ] || { log "PROBE failed or wrong count: stopping"; exit 1; }
   awk -v r=$rate 'BEGIN{exit !(r < 180.8)}' && { log "PROBE below 180.8: slow allocation, stopping"; exit 0; }
-  if [ $JOB != pre ]; then   # pre probes 16 nodes after phase 1 (Charades' first runs beyond 2 nodes here)
+  place_check "after the probe" || { sleep 30; place_check "after the probe, again" || { log "the probe's step is not on nodes 1-2 (or sacct failed): stopping"; exit 1; }; }
+  if [ $PRE = 0 ]; then   # pre probes 16 nodes after phase 1; pre1 keeps pre's reference (Charades' first runs beyond 2 nodes here)
     rate=$(probe 16 0)
     [ -n "$rate" ] || { log "PROBE at 16 nodes failed: stopping"; exit 1; }
     ref=$(cat $REF/probe_n16.txt 2>/dev/null)
@@ -316,7 +341,8 @@ pre_probe16() { # pre only, after phase 1: record the 16-node reference; a failu
 # ---- the job
 log "PHASE 1: $PH1"; phase "$PH1"; log "PHASE 1 DONE"
 [ $JOB = pre ] && [ ! -e $OUT/STOP ] && pre_probe16
-if [ -e $OUT/STOP ]; then log "PHASE 2 not run: $(cat $OUT/STOP)"
+if [ $JOB = pre1 ]; then log "PHASE 2 not run: pre1 is phase 1 only"
+elif [ -e $OUT/STOP ]; then log "PHASE 2 not run: $(cat $OUT/STOP)"
 elif [ $DRY = 0 ] && [ $(left) -lt $(( $(cat $OUT/longest_rep_n8 2>/dev/null || echo 600) * 13 / 10 + 300 )) ]; then
   log "TIME GUARD: $(left) s left: phase 2 not run"; echo "phase 2" >> $OUT/time_guard
 else log "PHASE 2: $PH2"; phase "$PH2"; log "PHASE 2 DONE"; fi
@@ -329,6 +355,7 @@ fi
 timeout 120 srun -N $NA --ntasks-per-node=1 bash -c 'rm -f /tmp/gvt_*.out' >/dev/null 2>&1 || log "cleanup of /tmp failed (rc $?)"
 
 # ---- summary
+place_check "at the end" || echo "placement: steps outside their stream's nodes (see the log)" >> $OUT/STOP
 cat $OUT/results_n*.txt > $OUT/results.txt 2>/dev/null
 log "counts per workload, node count and class (each must hold one value):"
 for f in $OUT/count_*; do printf '  %s: %s\n' ${f##*/count_} "$(cat $f)"; done
@@ -344,7 +371,7 @@ log "longest rep per stream (s): $(for n in $NODELIST; do printf 'n=%s %s; ' $n 
 [ -e $OUT/STOP ] && log "STOPPED: $(cat $OUT/STOP)"
 [ -e $OUT/time_guard ] && log "time guard ended streams: $(tr '\n' ' ' < $OUT/time_guard)"
 sacct -j $SLURM_JOB_ID -X -o JobID,NodeList%60,Elapsed
-[ $JOB = pre ] && { [ -e $OUT/STOP ] && log "PREFLIGHT FAIL" || log "PREFLIGHT runs done: check counts, bindings, the ROSS check and the times"; }
+[ $PRE = 1 ] && { [ -e $OUT/STOP ] && log "PREFLIGHT FAIL" || log "PREFLIGHT runs done: check counts, bindings, the ROSS check and the times"; }
 log "STAGE C $JOB DONE"
 [ -e $OUT/STOP ] && exit 1   # a failed run or a wrong count; a slow probe exits 0 above
 exit 0
