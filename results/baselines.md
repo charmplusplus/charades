@@ -9,6 +9,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 307 | 2026-12-10 | current | DL results: on Stampede3, Devastator runs 1.12–1.56× faster in smaller processes on the five workloads that… |
 | 309 | 2026-12-10 | design | DLS: Devastator's layouts at 1–64 nodes on Stampede3, with Charades' controller in the same allocation |
 | 317 | 2026-12-11 | current | DLS results at 1–32 nodes: in its best layout Devastator runs 1.10–1.73× faster than at 2 × 23 on the five work… |
+| 318 | 2026-12-11 | design | DLS edge windows: the 64-node job with wider windows, and a follow-up at 8–32 nodes |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -222,7 +223,7 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 
 ### §309 · DLS: Devastator's layouts at 1–64 nodes on Stampede3, with Charades' controller in the same allocation (design, 2026-12-10; written before any runs)
 
-> **Status: design; results at 1–32 nodes in §317** (64 nodes queued as 3818479). User decision 2026-12-10, after §307: option (ii), rerun Devastator's columns for the five workloads where smaller processes helped it (σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000, dragonfly) at 1–64 nodes, with Charades in the same allocation ("queue the jobs").
+> **Status: design; results at 1–32 nodes in §317;** the 64-node job runs with wider windows under §318 (3818479 cancelled 2026-12-11). User decision 2026-12-10, after §307: option (ii), rerun Devastator's columns for the five workloads where smaller processes helped it (σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000, dragonfly) at 1–64 nodes, with Charades in the same allocation ("queue the jobs").
 > - **Job script:** `jobs/charades-data/dls309/dls309.slurm` (md5 10c08421), four jobs: a 2-node smoke job on `skx-dev` (at most 45 min), then 16, 32 and 64 nodes on `skx` (at most 2 h 45 min, 2 h 30 min, 2 h 45 min), each queued with `--dependency=afterok` on the smoke job. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
 > - **Submitted 2026-12-10 at 11:27 CST:** smoke 3814182 (`skx-dev`, 2 nodes); 16 nodes 3814183, 32 nodes 3814184, 64 nodes 3814185 (`skx`, each `--dependency=afterok:3814182`, with the smoke job's id as the second argument).
 > - **Smoke job 3814182 PASSED** (c454-[022-023], 2026-12-10 11:27–11:36 CST, 9 min 6 s; log `/scratch/09863/rrao/charades-jobs/dls309_3814182.out`):
@@ -464,6 +465,50 @@ So on dragonfly and uniform, where Devastator's gain is largest, a wider grid co
 - **The grid edges above.** Widening dragonfly (W 10,000 at 8 × 5, or smaller processes) and uniform (W 4,000) could lower Charades ÷ Devastator further in those cells.
 - **Traffic** keeps Devastator at 2 × 23 on DL's 2-node check, where smaller layouts ran at 0.86–0.96 of it. Dragonfly's gain grew from 1.10 at 2 nodes to 1.72 at 32, so traffic's may also change with node count. Not measured.
 - **VLSI** is not covered (§309).
+
+### §318 · DLS edge windows: the 64-node job with wider windows, and a follow-up at 8–32 nodes (design, 2026-12-11; written before any runs)
+
+> **Status: design, approved by Ritvik on 2026-12-11** ("yes, widen the 64-node job and submit the follow-up"), after §317 found Devastator's best window at the grid's edge in the cells where its gain is largest.
+> - **Job script:** `jobs/charades-data/dls309/dls309.slurm`, two changes; the smoke job 3814182's staging (all 56 binaries) is reused unchanged:
+>   - mode `64` gains the wider windows below;
+>   - a new mode `e32` runs the follow-up.
+>   Every timing job now also checks with `sacct`, at the end, that each step ran on the nodes of a series of its size (§316). A misplaced step is logged and marks `PLACEMENT_BAD`; the job's exit code does not change, since by then every run is complete.
+> - **The queued 64-node job 3818479 is cancelled** and resubmitted with the wider windows: a queued job keeps the script it was submitted with.
+> - **Checked on the Mac** with §309's stub harness (its fake `sacct` now reports each step's nodes from the fake `srun`'s log): smoke, then `e32` (165 timing runs, 225 steps each on its series) and `64` (270 runs, the wider windows only on the layouts below); a run with one arm's steps shifted by one node logs them and marks `PLACEMENT_BAD`. `check_job_script.sh --tacc` passes.
+
+**What changes.**
+- **64 nodes** (mode `64`; otherwise §309's job):
+  - dragonfly: W 10,000 / 20,000 / 40,000 / 80,000 in 4 × 11, 6 × 7 and 8 × 5 (was 20,000 / 40,000 / 80,000);
+  - uniform: W 500 / 1,000 / 2,000 / 4,000 in 4 × 11, 6 × 7 and 8 × 5;
+  - σ 4,000: W 500 / 1,000 / 2,000 / 4,000 in 6 × 7;
+  - 54 runs per rep instead of 47 (Charades 5, Devastator 49), 5 reps; a rep starts only with 35 min left; limit 3 h (was 2 h 45 min).
+- **Follow-up `e32`** (32 nodes, skx): preflight and probe on all 32 nodes, as §309's 32-node job; then the 16- and 8-node series side by side on nodes 1–24, node 0 idle, each after its own preflight, 3 reps; then 32 nodes, 5 reps. Per node count and rep, 15 runs:
+
+  | workload | new windows | controls: §317's best arms, rerun here |
+  |---|---|---|
+  | σ 4,000 | 6 × 7 W 4,000 | 6 × 7 W 1,000 and 2,000 (best at 16 and at 8, 32) |
+  | uniform | 4 × 11, 6 × 7 and 8 × 5 W 4,000 | 6 × 7 W 2,000 (best at 8), 8 × 5 W 2,000 (best at 16, 32) |
+  | dragonfly | 4 × 11, 6 × 7 and 8 × 5 W 10,000 | 8 × 5 W 20,000 (best at 8–32) |
+  | all three | | Charades' controller at the paper's htram setting |
+
+  The controls put each new window against the cell's best in the same allocation, and give Charades ÷ Devastator within it.
+- **Not covered:** smaller processes than 8 × 5 (dragonfly's best at 2–32 nodes is the smallest layout run); they need new binaries. 1–4 nodes (their edges are at 1 node only, and at 2 × 23).
+
+**Predictions** (written before any run; ratios of medians in the same allocation):
+1. **Dragonfly:** 8 × 5 W 10,000 ÷ 8 × 5 W 20,000 is 0.90–1.08 at 8–32 nodes. Basis: going from W 40,000 to 20,000 gained 4–12% at 8–32 nodes, growing with node count, but 2 × 23 at W 10,000 runs 0.88 of W 20,000. 4 × 11 and 6 × 7 at W 10,000 stay below 8 × 5's best.
+2. **Uniform:** W 4,000 ÷ W 2,000 is 0.95–1.04 in 6 × 7 and 8 × 5 (W 2,000 gained 2–5% over W 1,000).
+3. **σ 4,000:** 6 × 7 W 4,000 ÷ W 2,000 is 0.90–1.02 (W 2,000 against 1,000: 0.98–1.02).
+4. **Controls:** the rerun arms and Charades' controller are within 0.93–1.07 of §317's medians.
+5. **Charades ÷ Devastator at 8–32 nodes** (Devastator's best of the arms here) is within 0.08 of §317's: σ 4,000 1.29 / 1.35 / 1.32, uniform 1.13 / 1.42 / 1.38, dragonfly 1.19 / 1.30 / 1.32 at 8 / 16 / 32 nodes. Charades leads in every cell.
+6. **64 nodes,** if the probe passes (it stopped at 0.895 of P64 on 2026-12-11): Devastator's best layout ÷ 2 × 23 about 1.19 (σ 2,000), 1.40 (σ 4,000), 1.21 (lookahead 10), 1.3–1.5 (uniform), 1.7–2.0 (dragonfly). Charades ÷ Devastator at its best: σ 2,000 1.35–1.50, σ 4,000 1.30–1.45, lookahead 10 σ 2,000 1.20–1.35, uniform 1.9–2.4 (Charades runs local 1 at 64 nodes), dragonfly 1.35–1.75. Charades leads in every cell.
+7. **Counts:** one per node count, workload, layout and end time; on dragonfly one count across the layouts and Charades.
+8. **Time and cost:** `e32` about 50 min, about 27 SUs (at most 56 at its limit of 1 h 45 min); `64` about 2 h, about 130 SUs (at most 192 at 3 h). TG-ASC050039N had 1,622 SUs before DLS.
+
+**Decision rules** (after the results):
+- **A new window that beats the cell's control** by more than its spread between reps becomes Devastator's value for the cell; Charades ÷ Devastator for the cell then comes from the same allocation (`e32` at 8–32 nodes, `64` at 64).
+- **A best again at the grid's edge** is reported, not widened, unless Ritvik decides.
+- **A probe stop** is reported; I resubmit only after Ritvik agrees.
+- **A failed run** stops the job, as in §309; a misplaced step is reported with the results.
 
 ## Checks on the Mac
 

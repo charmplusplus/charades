@@ -33,7 +33,20 @@
 #          section 261), each with its own preflight, 3 reps; then 16 nodes,
 #          3 reps
 #   32 <smoke job id>  32 nodes: preflight, probe, 5 reps
-#   64 <smoke job id>  64 nodes: preflight, probe, 5 reps
+#   64 <smoke job id>  64 nodes: preflight, probe, 5 reps; since 2026-12-11
+#          (section 318) with wider windows: dragonfly W 10,000 also in 4 x 11,
+#          6 x 7 and 8 x 5; uniform W 4,000 also in 4 x 11, 6 x 7 and 8 x 5;
+#          sigma 4,000 W 4,000 also in 6 x 7
+#   e32 <smoke job id>  32 nodes (section 318): the windows at section 317's
+#          grid edges at 8-32 nodes, with each cell's best from section 317 and
+#          Charades' controller: sigma 4,000 6 x 7 W 1,000 / 2,000 / 4,000;
+#          uniform 4 x 11 W 4,000, 6 x 7 and 8 x 5 W 2,000 / 4,000; dragonfly
+#          4 x 11 and 6 x 7 W 10,000, 8 x 5 W 10,000 / 20,000. Preflight and
+#          probe on all 32 nodes; then the 16- and 8-node series side by side on
+#          nodes 1-24 (node 0 idle), each after its own preflight, 3 reps; then
+#          32 nodes, 5 reps
+# Every timing job checks at the end, with sacct, that each step ran on the
+# nodes of a series of its size (section 316: on Anvil srun --relative did not).
 # Timing jobs read only the smoke job's staged copies on $SCRATCH (no $WORK).
 # Runs are placed with srun --relative (no node names anywhere). Charades runs
 # with srun --chdir=/tmp, so its per-PE statistics files go to node-local /tmp
@@ -59,12 +72,16 @@
 #   sbatch -p skx -N 16 -n 768  -t 02:45:00 --dependency=afterok:$S dls309.slurm 16 $S
 #   sbatch -p skx -N 32 -n 1536 -t 02:30:00 --dependency=afterok:$S dls309.slurm 32 $S
 #   sbatch -p skx -N 64 -n 3072 -t 02:45:00 --dependency=afterok:$S dls309.slurm 64 $S
+# Section 318 (after the smoke job 3814182 passed):
+#   sbatch -p skx -N 64 -n 3072 -t 03:00:00 dls309.slurm 64 3814182
+#   sbatch -p skx -N 32 -n 1536 -t 01:45:00 dls309.slurm e32 3814182
 set -u
 MODE=${1:-}
 case $MODE in
   smoke) NEED=2; SMOKE=${SLURM_JOB_ID:-none} ;;
   16|32|64) NEED=$MODE; SMOKE=${2:-} ;;
-  *) echo "usage: dls309.slurm smoke | 16|32|64 <smoke job id>"; exit 1 ;;
+  e32) NEED=32; SMOKE=${2:-} ;;
+  *) echo "usage: dls309.slurm smoke | 16|32|64|e32 <smoke job id>"; exit 1 ;;
 esac
 [[ $SMOKE =~ ^[0-9]+$ ]] || { echo "dls309.slurm: need the smoke job's id (got '$SMOKE')"; exit 1; }
 W=/work2/09863/rrao/stampede3
@@ -96,7 +113,7 @@ limit_s() {
   echo $(( ((10#$d * 24 + 10#$h) * 60 + 10#$m) * 60 + 10#$s )); }
 LIMIT=$(limit_s)
 if [ $LIMIT -lt 1200 ]; then
-  case $MODE in smoke) LIMIT=2700 ;; 32) LIMIT=9000 ;; *) LIMIT=9900 ;; esac
+  case $MODE in smoke) LIMIT=2700 ;; 32) LIMIT=9000 ;; e32) LIMIT=6300 ;; 64) LIMIT=10800 ;; *) LIMIT=9900 ;; esac
   log "time limit unreadable from squeue; using the planned $((LIMIT / 60)) min"
 fi
 left_min() { echo $(( (LIMIT - ($(date +%s) - T0)) / 60 )); }
@@ -106,12 +123,21 @@ log "time limit $((LIMIT / 60)) min"
 NS_ALL="1 2 4 8 16 32 64"
 LAYS_ALL="2:23 4:11 6:7 8:5"         # processes:workers per node
 BENCHES="phold-gauss dragonfly"
-WLS="g2000 g4000 uni l10g2000 df"
-lays() { case $1 in uni|df) echo "2:23 4:11 6:7 8:5" ;; *) echo "2:23 6:7" ;; esac; }
+WLS="g2000 g4000 uni l10g2000 df"; [ $MODE = e32 ] && WLS="g4000 uni df"
+# e32's own arms apply to its timing runs only; preflight (PF=1) runs the usual layouts
+lays() { # workload -> Devastator layouts
+  if [ $MODE = e32 ] && [ "${PF:-0}" = 0 ]; then case $1 in uni|df) echo "4:11 6:7 8:5" ;; g4000) echo "6:7" ;; esac; return; fi
+  case $1 in uni|df) echo "2:23 4:11 6:7 8:5" ;; *) echo "2:23 6:7" ;; esac; }
 grid() { # workload layout -> Devastator windows
+  if [ $MODE = e32 ] && [ "${PF:-0}" = 0 ]; then
+    case $1:$2 in df:8:5) echo "10000 20000" ;; df:*) echo "10000" ;; uni:4:11) echo "4000" ;; uni:*) echo "2000 4000" ;; g4000:6:7) echo "1000 2000 4000" ;; esac
+    return; fi
+  local wide=0; [ $MODE = 64 ] && [ $2 != 2:23 ] && wide=1   # section 318
   case $1 in
     l10g2000) echo "100 200 400" ;;
-    df) if [ $2 = 2:23 ]; then echo "10000 20000 40000"; else echo "20000 40000 80000"; fi ;;
+    df) if [ $2 = 2:23 ]; then echo "10000 20000 40000"; elif [ $wide = 1 ]; then echo "10000 20000 40000 80000"; else echo "20000 40000 80000"; fi ;;
+    uni) [ $wide = 1 ] && echo "500 1000 2000 4000" || echo "500 1000 2000" ;;
+    g4000) [ $wide = 1 ] && echo "500 1000 2000 4000" || echo "500 1000 2000" ;;
     *) echo "500 1000 2000" ;;
   esac; }
 agg() { # workload nodes -> Charades' htram setting (RESULTS.md, settings table)
@@ -245,7 +271,7 @@ d_cell() { # workload procs workers window nodes rel rep
 
 # ---- preflight: a short run of every arm at one node count
 preflight() { # nodes rel [affinity]
-  local N=$1 rel=$2 aff=${3:-0} wl lw p k a pend ws c1 c2
+  local N=$1 rel=$2 aff=${3:-0} wl lw p k a pend ws c1 c2 PF=1
   for wl in g2000 g4000 uni l10g2000; do
     spec $wl; pend=128000; [ $LA = 10 ] && pend=32000
     for lw in $(lays $wl); do
@@ -336,8 +362,25 @@ summary() {
   sort -k1,1n -k2,2 -k3,3 -k4,4 -k5,5 -k8,8g $OUT/runs.txt | awk '$6 == "ok" {k = sprintf("n%-3s %s %-9s %-7s %-7s", $1, $2, $3, $4, $5); r[k] = r[k] " " $8; n[k]++}
     END {for (k in r) {m = split(substr(r[k], 2), a, " "); printf "  %s median %8.2f  (%d reps)\n", k, a[int((m + 1) / 2)], m}}' | sort -V; }
 
+# every step on the nodes of a series of its size (sacct); logs each one that is not
+place_check() {
+  local id nn nl got s st ok n=0 bad=0 sets
+  case $MODE in 16) sets="8:1 4:9 2:13 1:15 16:0" ;; e32) sets="16:1 8:17 32:0" ;; *) sets="$NN:0" ;; esac
+  while IFS='|' read -r id nn nl; do
+    case $id in *.batch|*.extern) continue ;; *.*) ;; *) continue ;; esac
+    n=$((n + 1)) got=$(scontrol show hostnames "$nl" 2>/dev/null | sort | paste -sd, -) ok=0
+    for s in $sets; do
+      st=${s##*:}
+      [ "${s%%:*}" = "$nn" ] && [ "$(printf '%s\n' "${NL[@]:$st:$nn}" | sort | paste -sd, -)" = "$got" ] && ok=1
+    done
+    [ $ok = 1 ] || { log "PLACEMENT: step $id on $nn nodes $nl, not a series' nodes"; bad=1; }
+  done < <(sacct -j $SLURM_JOB_ID -n -P -o JobID,NNodes,NodeList 2>/dev/null)
+  log "PLACEMENT: $n steps checked, $([ $bad = 0 ] && echo 'each on its series' || echo 'SOME MISPLACED')"
+  [ $bad = 0 ] || touch $OUT/PLACEMENT_BAD; }
+
 finish() { # exit code
   clean_tmp
+  place_check
   summary
   sacct -j $SLURM_JOB_ID -X -o JobID,NodeList%60,Elapsed 2>/dev/null
   log "DLS309 $MODE DONE (exit $1)"
@@ -459,8 +502,17 @@ if [ $MODE = 16 ]; then
   log "1/2/4/8 DONE"
   [ -e $OUT/STOP ] || stream 16 0 3 25 0 > $OUT/stream_n16.log 2>&1
   grep -h -E "REP|STOP|stall" $OUT/stream_n16.log
+elif [ $MODE = e32 ]; then
+  # node 0 idle while the 16- and 8-node series run side by side on nodes 1-24
+  stream 16 1 3 45 1 > $OUT/stream_n16.log 2>&1 &
+  stream 8 17 3 45 1 > $OUT/stream_n8.log 2>&1 &
+  wait
+  grep -h -E "PREFLIGHT|REP|STOP|stall" $OUT/stream_n16.log $OUT/stream_n8.log
+  log "16/8 DONE"
+  [ -e $OUT/STOP ] || stream 32 0 5 12 0 > $OUT/stream_n32.log 2>&1
+  grep -h -E "REP|STOP|stall" $OUT/stream_n32.log
 else
-  stream $NN 0 5 $([ $MODE = 64 ] && echo 30 || echo 25) 0 > $OUT/stream_n$NN.log 2>&1
+  stream $NN 0 5 $([ $MODE = 64 ] && echo 35 || echo 25) 0 > $OUT/stream_n$NN.log 2>&1
   grep -h -E "REP|STOP|stall" $OUT/stream_n$NN.log
 fi
 if [ -e $OUT/STOP ]; then finish 1; else finish 0; fi
