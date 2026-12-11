@@ -1,0 +1,16 @@
+[12:50:49] node frontier01732; steps: deva; gcc (SUSE Linux) 13.3.1 20250313 [revision 4ef1d8c84faeebffeb0cc01ee22e891b41e5c4e0]; cmake version 3.31.11; Python 3.10.10
+[12:50:49] modules: craype-x86-trento libfabric/2.3.1 craype-network-ofi xpmem/1.0.1-1.5_1_gfb6998056825 Core/26.05 tmux/3.6a lfs-wrapper/0.0.1 DefApps cray-pmi/6.1.17 perftools-base/26.03.0 cpe/26.03 craype/2.7.36 cray-dsmml/0.3.1 PrgEnv-gnu/8.7.0 gcc-native/13.2 cray-libsci/26.03.0 cray-mpich/9.1.0 cmake/3.31.11 hwloc/2.13.0 cray-python/3.10.10 
+[12:50:49] charm-pads                     9d6a55780 Allow user-driven interop on Reconverse (#4055)
+[12:50:49] charm-pads/contrib/reconverse  75719d5 One-process runs skip the scheduler's network poll; 
+[12:50:49] lci-pads27                     82ff447 ofi: native psm2 provider support, as built for the 
+[12:50:49] htram                          978e065 PP shared counters' layout as a setting (htram_pp_pa
+[12:50:49] charades-r6                    9f7480a Merge branch 'pp-pad': PP local buffer size (--agg-p
+[12:50:49] devastator-src                 c73dec6 Charades-matched benchmarks and Stampede3 build for 
+[12:50:49] ROSS                           348e12f models: Charades-matched PHOLD (Gaussian), traffic, 
+[12:50:50] devastator: ofi-cxi, layouts 1024:7 2048:7, tree /tmp/deva_build_rrao/ofi-cxi
+[12:51:42] devastator build rc=0
+OK   ofi-cxi phold-gauss p1024w7 /ccs/proj/csc710/rrao/pads27/deva/bin/ofi-cxi/phold-gauss-p1024w7
+OK   ofi-cxi dragonfly p1024w7 /ccs/proj/csc710/rrao/pads27/deva/bin/ofi-cxi/dragonfly-p1024w7
+OK   ofi-cxi phold-gauss p2048w7 /ccs/proj/csc710/rrao/pads27/deva/bin/ofi-cxi/phold-gauss-p2048w7
+OK   ofi-cxi dragonfly p2048w7 /ccs/proj/csc710/rrao/pads27/deva/bin/ofi-cxi/dragonfly-p2048w7
+[12:51:42] BUILD_STAGEA DONE

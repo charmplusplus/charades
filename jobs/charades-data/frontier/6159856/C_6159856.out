@@ -1,0 +1,46 @@
+[12:53:18] job 6159856 x2; 2 nodes frontier[08539-08540]; out /lustre/orion/csc710/proj-shared/rrao/pads27/Cx2_6159856; workloads g2000 uni g100 l10 df; node counts 2; reps 1 (ROSS 1); end / 4
+[12:53:18] repo 330d3b6 §315: Frontier 128/256-node design and its scripts (
+engine=charades n=2 tag=probe_n2 status=ok committed=440561386 M_ev_s=105.66 exec_s=4.17 wall=7.26 mean_window=400
+[12:53:26] PROBE 2 nodes: 105.66 M ev/s (stop below 96.4)
+[12:53:26] PROBE at 2 nodes: the 2-node probe above
+[12:53:26] PHASE 2: 2:0
+[12:59:16] PHASE 2 DONE
+[12:59:17] counts per workload and node count (each must hold one value):
+  df_n2: 253025064
+  g100_n2: 110134826
+  g2000_n2: 110135271
+  l10_n2: 137963435
+  probe_n2: 440561386
+  uni_n2: 110135912
+[12:59:17] median M ev/s per arm (higher is better):
+  n=2   df_cctl_wps512           93.21  median 93.21
+  n=2   df_cw20000_wps512        89.99  median 89.99
+  n=2   df_d10000                85.49  median 85.49
+  n=2   df_d20000                96.49  median 96.49
+  n=2   df_rdw20000              1.56  median 1.56
+  n=2   g100_cctl_pp2048         140.98  median 140.98
+  n=2   g100_cw600_pp2048        127.11  median 127.11
+  n=2   g100_d1000               92.16  median 92.16
+  n=2   g100_d500                104.05  median 104.05
+  n=2   g100_rcons               6.91  median 6.91
+  n=2   g2000_cctl_pp512         105.68  median 105.68
+  n=2   g2000_cw600_pp512        87.26  median 87.26
+  n=2   g2000_d2000              92.13  median 92.13
+  n=2   g2000_d4000              79.56  median 79.56
+  n=2   g2000_ropt               4.19  median 4.19
+  n=2   l10_cctl_wps512          88.42  median 88.42
+  n=2   l10_cw100_wps512         81.98  median 81.98
+  n=2   l10_d400                 92.62  median 92.62
+  n=2   l10_d800                 80.67  median 80.67
+  n=2   l10_ropt                 3.59  median 3.59
+  n=2   uni_cctl_pp512l1p1       110.04  median 110.04
+  n=2   uni_cw600_pp512l1p1      87.78  median 87.78
+  n=2   uni_d1000                91.82  median 91.82
+  n=2   uni_d2000                91.05  median 91.05
+  n=2   uni_ropt                 7.26  median 7.26
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+6159856                                             frontier[08539-08540]   00:06:03 
+[12:59:17] KVS CHECK ok: a step sees PMI_MAX_KVS_ENTRIES=4194304
+[12:59:17] PREFLIGHT runs done: check counts, stalls and the plan of every node count
+[12:59:17] STAGE C x2 DONE
