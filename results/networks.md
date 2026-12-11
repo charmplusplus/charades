@@ -1754,3 +1754,7 @@ htram ÷ direct sends at the same W, from 1 to 64 nodes:
 - **Before each submission,** Frontier's total plus every unfinished job's worst case (nodes × time limit) must stay under 2,000 node-hours.
 - **If x256pre projects x256 above 3 h or 650 node-hours, or Charades' 256-node start above 200 s per run,** it goes to Ritvik before x256 is submitted.
 - **A 128- or 256-node cell whose best arm is at the edge of these two-arm lists** is reported as such, not widened.
+
+### §316 · Stage C on Anvil, pre-test (Cpre): correctness passes; the side-by-side streams were misplaced by srun --relative (2026-12-10; batch job 22643111, 16 nodes)
+
+> **Status: being written** (stub, 2026-12-11).
