@@ -1641,3 +1641,7 @@ htram ÷ direct sends at the same W, from 1 to 64 nodes:
 **Stage C on Frontier is done.**
 - **Grid edges:** Ritvik decided on 2026-12-11 not to widen any grid. The three edges above stay as reported: Charades σ 100 W 600 at 32–64 nodes, Devastator σ 100 W 250 at 1–4, Charades lookahead 10 W 100 at 64.
 - **Still open, for Ritvik:** how the Frontier table goes into the paper (PAPER.md item 8).
+
+### §315 · Stage C on Frontier at 128 and 256 nodes (design, 2026-12-11; written before any runs)
+
+> **Status: design, being written.**
