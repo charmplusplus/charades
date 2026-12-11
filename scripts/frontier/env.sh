@@ -17,7 +17,8 @@ export FI_CXI_RX_MATCH_MODE=hybrid FI_MR_CACHE_MONITOR=userfaultfd
 export LCI_ATTR_PACKET_SIZE=${LCI_ATTR_PACKET_SIZE:-65536}
 export LCI_ATTR_NPACKETS=${LCI_ATTR_NPACKETS:-16384}
 # The paper's LCI publishes one PMI key per pair of processes (P^2 entries).
-export PMI_MAX_KVS_ENTRIES=300000
+# 300,000 covers 64 nodes; stageC.sh sets 2 x P^2 above that (results §315).
+export PMI_MAX_KVS_ENTRIES=${PMI_MAX_KVS_ENTRIES:-300000}
 # Slurm must not bind: the runtime pins PEs with +pemap.
 export SLURM_CPU_BIND=none SRUN_CPU_BIND=none
 unset SLURM_CPUS_PER_TASK

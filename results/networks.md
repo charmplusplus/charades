@@ -26,6 +26,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 311 | 2026-12-10 | current | Stage B part 2 on Anvil, results: Devastator stays at 16 × 7 (32 × 3 scores 0.943), no engine's best fixed… |
 | 312 | 2026-12-10 | design | Stage C on Anvil: the series at 1–16 nodes |
 | 314 | 2026-12-10 | current | Stage C on Frontier, Cp2, Cd and Cd64, and stage C's final tables: Charades ÷ Devastator is 1.32–1.39 on σ… |
+| 315 | 2026-12-11 | design | Stage C on Frontier at 128 and 256 nodes: each engine's headline arms, one node count per job |
 
 ## Current
 
@@ -1642,6 +1643,114 @@ htram ÷ direct sends at the same W, from 1 to 64 nodes:
 - **Grid edges:** Ritvik decided on 2026-12-11 not to widen any grid. The three edges above stay as reported: Charades σ 100 W 600 at 32–64 nodes, Devastator σ 100 W 250 at 1–4, Charades lookahead 10 W 100 at 64.
 - **Still open, for Ritvik:** how the Frontier table goes into the paper (PAPER.md item 8).
 
-### §315 · Stage C on Frontier at 128 and 256 nodes (design, 2026-12-11; written before any runs)
+### §315 · Stage C on Frontier at 128 and 256 nodes: each engine's headline arms, one node count per job (design, 2026-12-11; written before any runs)
 
-> **Status: design, being written.**
+> **Status: design.** Ritvik asked on 2026-12-11 whether Frontier could run past 64 nodes, then approved this plan ("write the design and then submit the jobs"). The jobs go in the order below, each submitted only after the one before it has been read and has passed.
+> - **Scripts:** `scripts/frontier/stageC.sh x2|x128pre|x128|x256pre|x256`. These are new modes of stage C's script: the same run functions, checks, probes, time guard and stops. `scripts/frontier/build_stageC.sh "1024:7 2048:7"` builds the Devastator binaries. `jobs/charades-data/frontier/stageX_project.py` turns each pre-test into ROSS caps and a job length.
+> - **Not the paper's main check:** Stampede3 has no runs past 64 nodes, so these columns compare the three engines on Frontier only. They extend §314's tables; they do not change them.
+
+**What it answers:** whether §314's results hold past 64 nodes on Slingshot:
+- Charades' leads over Devastator (flat on σ 2,000 and σ 100, level on lookahead 10, growing on uniform and dragonfly);
+- its lead over ROSS, which falls with node count on uniform (2.94 at 64 nodes);
+- each engine's per-node rate.
+
+**Why 256 is the top** (§314's reply to Ritvik):
+- **The paper's LCI** (ca88ce2c) writes one PMI key per pair of processes, so P processes need about P² keys.
+  - 128 nodes is 1,024 processes, so this design sets `PMI_MAX_KVS_ENTRIES` to 2 × P² (2.1 M).
+  - 256 nodes is 2,048 processes: 8.4 M keys. ACIC ran 8.4 M at 2,048 processes on this LCI (`charm_graph_code` design notes, job 6050195).
+  - 512 nodes (4,096 processes) overflows Cray PMI's 32-bit exchange buffer. Only a newer LCI fixes that, and it is not the paper's.
+- **LCI's start also grows with P².** It takes about 4.4 s per Charades run at 64 nodes (stage C's logs). ACIC measured 15–18 s at 1,024 processes and 104–113 s at 2,048. This start is outside each run's measured time and costs only node-hours. It is the reason for the lean arm list below.
+
+**Jobs** (in this order; the estimates scale stage C's 64-node runs by the per-node rates measured from 32 to 64 nodes, and add the start costs above):
+
+| job | what | nodes | time limit | estimate |
+|---|---|---|---|---|
+| build | Devastator `phold-gauss` and `dragonfly` at p1024w7 and p2048w7 (`debug`) | 1 | 0:30 | 3 min, 0.05 node-hours |
+| x2 | smoke test of the new code paths at 2 nodes: every arm once at quarter length, its own 2-node probe, and a check that a step sees the raised `PMI_MAX_KVS_ENTRIES` (`debug`) | 2 | 0:30 | 7 min, 0.25 |
+| x128pre | every arm once at quarter length; records the 128-node probe reference | 128 | 0:45 | 17 min, ~36 |
+| x128 | full length, 3 reps (ROSS 3) | 128 | 2:30 | ~90 min, ~190 |
+| x256pre | as x128pre at 256 nodes | 256 | 1:00 | ~29 min, ~125 |
+| x256 | full length, 3 reps (ROSS 3) | 256 | 3:00 | ~115 min, ~500 |
+
+- **Total:** about 850 node-hours (700–1,100). Frontier has used 372.65 of its 2,000.
+- **If every job ran to its time limit,** the total would be 1,441.5 node-hours and Frontier's 1,814. That is still under the cap, and the time guard stops jobs short of their limits.
+- **Time limits** are inside OLCF's bins (2024 policy: 92–183 nodes up to 6 h, 184–1,881 nodes up to 12 h). Charging is by use.
+- **Order:**
+  - build and x2 first;
+  - then x128pre;
+  - after it is read: x128 and x256pre together (x256pre uses the code path x128pre will have checked);
+  - after x256pre is read: x256.
+  - Each timing job needs its probe reference and ROSS caps from its pre-test, and stops without them.
+
+**Arms** (every rep; only each engine's headline arms, so every Charades run's start counts):
+
+| workload | Charades | Devastator W | ROSS |
+|---|---|---|---|
+| σ 2,000 | controller (PP 512); W 600 | 2,000; 4,000 | optimistic |
+| uniform | controller (padded local 1); W 600 (padded local 1) | 1,000; 2,000 | optimistic |
+| σ 100 | controller (PP 2,048); W 600 | 500; 1,000 | conservative |
+| lookahead 10 σ 2,000 | controller (WPs 512); W 100 (WPs 512) | 400; 800 | optimistic |
+| dragonfly | controller (WPs 512); W 20,000 | 10,000; 20,000 | stock W 20,000, at 128 nodes only |
+
+- **Charades:** its controller at the htram setting that led at 64 nodes, and the best fixed W at 64 nodes (§308, §314). The controller ÷ that W stands in for "÷ best fixed W". The grids are not re-run or widened (Ritvik, 2026-12-11).
+- **Devastator:** its best W at 64 nodes and the runner-up there.
+- **ROSS:** its 64-node arm. Its dragonfly model refuses 2^20 LPs or more (`dragonfly.main.c:836`, the tie-break priority). 256 nodes at stage C's 14.0–15.9 routers per PE needs 1.92 M LPs, so ROSS runs no dragonfly at 256 nodes.
+- **Dropped: htram ÷ direct sends.** It would need two more Charades runs per workload, each with the full start, and stage C has measured it at 1–64 nodes. (The reply that proposed this plan said the headline arms give every ratio in §314's tables; this one is the exception.)
+- **Per rep:** 10 Charades, 10 Devastator and 5 ROSS runs (4 at 256 nodes). Engines are interleaved per workload, and the order is reversed in even reps.
+
+**Settings** (otherwise stage C's: 8 × 7 per node, default NIC, LCI pool 16,384, 128 LPs per PE, 15 start events per LP, CLCG4, ROSS per §289's option (b) with software matching):
+- **`PMI_MAX_KVS_ENTRIES`** = 2 × (8 × nodes)² for Charades above 64 nodes (300,000 at and below 64, unchanged). `env.sh` now keeps a value set before it. Devastator (GASNet, P keys) and ROSS (cray-mpich) keep their own settings.
+- **Charades and Devastator cap:** 480 s (240 in stage C), to cover LCI's start at 2,048 processes.
+- **ROSS caps:** 600 s on PHOLD and 900 s on dragonfly in the pre-tests (projected under 400 s). In the timing jobs, 3 × the projection from the pre-test (`stageX_project.py`), with the same floors, appended to `scripts/frontier/stageC_caps.txt`.
+- **Dragonfly shapes** (MACHINES.md section 7.4's criteria: h even, p = 4, 14.0–15.9 routers per PE, h/a 0.31–0.63, the least imbalance under the block map):
+
+  | nodes | PEs | a | h | groups | routers | routers per PE | h/a | most-loaded PE ÷ mean | LPs |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 128 | 7,168 | 56 | 34 | 1,905 | 106,680 | 14.88 | 0.61 | 1.008 | 960,120 |
+  | 256 | 14,336 | 75 | 38 | 2,851 | 213,825 | 14.92 | 0.51 | 1.006 | 1,924,425 |
+
+  - The same search reproduces section 7.4's 64-node shape (45, 28; 1.011).
+  - Charades' and Devastator's group fields are 16-bit; 2,851 groups fit. Neither has an LP limit near these sizes. ROSS's PHOLD model has none either; its 1.84 M LPs at 256 nodes are checked by the one-count rule.
+
+**Probes:**
+- Charades σ 2,000, htram W 400, on nodes 1–2 (stop below 96.4 M ev/s, §291).
+- On all nodes: the pre-test records the reference, and the timing job stops below 0.90 of it.
+- x2 runs only its 2-node probe.
+
+**Running rules:** stage C's (§297).
+- A failed run or a wrong count stops the job.
+- A stall in rep 1 skips that arm after.
+- The time guard starts no rep it cannot finish.
+- A low probe stops the job with exit 0: resubmit once, and a second slow probe goes to Ritvik.
+- Charades' per-PE files go to node-local /tmp (§308).
+
+**Results:** one section per pre-test and timing job, then §314's tables with 128- and 256-node columns:
+- Charades ÷ Devastator and Charades ÷ ROSS;
+- per-node rate from 64 to 128 and 128 to 256 nodes, and from 1 to 256;
+- the controller ÷ the 64-node best fixed W;
+- Charades' start time per run.
+
+**Predictions** (Charades ÷ other; higher is better for Charades):
+1. Each workload and node count commits one count across every engine and arm, at 128 and 256 nodes.
+2. **Charades ÷ Devastator:**
+   - within ±0.15 of its 64-node value on σ 100 (1.37), σ 2,000 (1.16) and lookahead 10 (1.00);
+   - 1.9–2.3 on dragonfly (2.06 and 2.05 at 32 and 64);
+   - on uniform, 2.4–3.0, at least its 64-node 2.41 (it rose by 0.40 and then 0.21 per doubling).
+3. Charades leads Devastator in every cell except on lookahead 10, where the two stay within 0.90–1.10.
+4. **Charades ÷ ROSS:**
+   - σ 2,000 15–20, σ 100 55–80 and lookahead 10 11–15 at both node counts;
+   - dragonfly 35–50 at 128 nodes;
+   - on uniform it keeps falling but stays above 1: 1.8–2.8 at 128 nodes and 1.3–2.4 at 256.
+5. **Per-node rate per doubling** (64 → 128 and 128 → 256):
+   - Charades 0.90–1.00 on σ 100, σ 2,000, lookahead 10 and dragonfly, and 0.65–0.85 on uniform;
+   - Devastator 0.90–1.00 on σ 100, σ 2,000 and lookahead 10, 0.85–1.00 on dragonfly, and 0.60–0.80 on uniform.
+   - At 32 → 64 nodes these were 0.94–0.97 and 0.76 for Charades, and 0.94–0.98 and 0.70 for Devastator.
+6. Charades' controller runs at 0.93–1.07 of the 64-node best fixed W in every cell.
+7. Charades' start (wall minus run time) is 12–25 s per run at 128 nodes and 90–130 s at 256.
+8. §315 costs 700–1,100 node-hours.
+
+**Decision rules:**
+- **A pre-test or the smoke test fails** (a failed run, a wrong count, a missing banner, the KVS check): nothing further is submitted. I diagnose it and report to Ritvik.
+- **Before each submission,** Frontier's total plus every unfinished job's worst case (nodes × time limit) must stay under 2,000 node-hours.
+- **If x256pre projects x256 above 3 h or 650 node-hours, or Charades' 256-node start above 200 s per run,** it goes to Ritvik before x256 is submitted.
+- **A 128- or 256-node cell whose best arm is at the edge of these two-arm lists** is reported as such, not widened.

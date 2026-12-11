@@ -32,6 +32,21 @@
 # from stageC_caps.txt. After p1 (section 308): Charades runs with --chdir=/tmp,
 # so its per-PE statistics files (gvt_<pe>.out, unused) go to node-local /tmp
 # rather than Lustre (582,369 files in p1); its inputs are all absolute paths.
+# Section 315 (2026-12-11) adds 128 and 256 nodes, each alone in its own job,
+# with each engine's headline arms only (Charades' controller and its 64-node
+# best fixed W; Devastator's 64-node best W and the runner-up; ROSS's one arm;
+# no ROSS dragonfly at 256 nodes, whose 1.92M LPs its model refuses):
+#   x2       sbatch -N 2 -q debug -t 0:30:00 ... x2   smoke test of these code
+#            paths at 2 nodes (quarter length, one rep, its own 2-node probe)
+#   x128pre  sbatch -N 128 -t 0:45:00 ... x128pre     quarter length, one rep;
+#            records the 128-node probe reference
+#   x128     sbatch -N 128 -t 2:30:00 ... x128        full length, 3 reps
+#   x256pre  sbatch -N 256 -t 1:00:00 ... x256pre
+#   x256     sbatch -N 256 -t 3:00:00 ... x256
+# Above 64 nodes Charades runs with PMI_MAX_KVS_ENTRIES = 2 x processes^2 (the
+# paper's LCI writes one PMI key per pair of processes; ACIC ran 8.4M at 2,048
+# processes), and the Charades and Devastator cap is 480 s (LCI's start takes
+# about 15-18 s at 1,024 processes and 104-113 s at 2,048).
 # Dry run (login node): bash scripts/frontier/stageC.sh <job> [nodes]: checks
 # the builds and prints every run the job would make, without running any.
 # Settings (section 297): 8 x 7 per node, default NIC, LCI pool 16,384
@@ -44,8 +59,11 @@
 # that arm after; a time guard keeps every job inside its limit. No
 # diagnostics. Submit from the repository root.
 set -u
-JOB=${1:?usage: stageC.sh pre16|pre|p1|p2|d|d64 [nodes, dry run only]}
-case $JOB in pre16) WANT=16 ;; pre|p1|p2|d|d64) WANT=64 ;; *) echo "usage: stageC.sh pre16|pre|p1|p2|d|d64"; exit 1 ;; esac
+JOB=${1:?usage: stageC.sh pre16|pre|p1|p2|d|d64|x2|x128pre|x128|x256pre|x256 [nodes, dry run only]}
+case $JOB in pre16) WANT=16 ;; pre|p1|p2|d|d64) WANT=64 ;; x2) WANT=2 ;; x128pre|x128) WANT=128 ;; x256pre|x256) WANT=256 ;;
+  *) echo "usage: stageC.sh pre16|pre|p1|p2|d|d64|x2|x128pre|x128|x256pre|x256"; exit 1 ;; esac
+XA=0; case $JOB in x*) XA=1 ;; esac   # section 315: headline arms, one node count alone
+PRE=0; case $JOB in pre16|pre|x2|x128pre|x256pre) PRE=1 ;; esac
 DRY=0; [ -z "${SLURM_JOB_ID:-}" ] && DRY=1
 NA=${SLURM_JOB_NUM_NODES:-${2:-$WANT}}
 R=/autofs/nccs-svm1_home2/$USER/charades; P=/ccs/proj/csc710/$USER/pads27; F=$R/scripts/frontier
@@ -62,6 +80,7 @@ PEMAP=1-7,9-15,17-23,25-31,33-39,41-47,49-55,57-63
 L8="+pemap $PEMAP +lci_ndevices 7 +backend_poll_thread 1 +mempool_remote_free"
 # streams: nodes:first relative node; phase 1 side by side (node 0 idle), phase 2 alone
 if [ $NA = 16 ]; then PH1="8:1 4:9 2:13 1:15"; PH2="16:0"; else PH1="32:1 16:33 8:49 4:57 2:61 1:63"; PH2="64:0"; fi
+[ $XA = 1 ] && PH1="" PH2="$NA:0"
 REPS=5 RREPS=3 Q=1 DO1=1 DO2=1 WLS=""
 case $JOB in
   pre16|pre) WLS="g100 g2000 uni l10 df"; REPS=1 RREPS=1 Q=4 ;;
@@ -69,10 +88,12 @@ case $JOB in
   p2) WLS="g100 l10" ;;
   d)  WLS="df"; DO2=0 ;;
   d64) WLS="df"; DO1=0 ;;
+  x2|x128pre|x256pre) WLS="g2000 uni g100 l10 df"; DO1=0; REPS=1 RREPS=1 Q=4 ;;
+  x128|x256) WLS="g2000 uni g100 l10 df"; DO1=0; REPS=3 RREPS=3 ;;
 esac
 NODELIST=""; [ $DO1 = 1 ] && NODELIST="$NODELIST $(for s in $PH1; do printf '%s ' ${s%%:*}; done)"; [ $DO2 = 1 ] && NODELIST="$NODELIST ${PH2%%:*}"
 # dragonfly shapes for 56 PEs per node (MACHINES.md section 7.4): nodes -> a:h
-shape() { case $1 in 1) echo 12:6 ;; 2) echo 17:6 ;; 4) echo 21:8 ;; 8) echo 24:12 ;; 16) echo 33:12 ;; 32) echo 45:14 ;; 64) echo 45:28 ;; esac; }
+shape() { case $1 in 1) echo 12:6 ;; 2) echo 17:6 ;; 4) echo 21:8 ;; 8) echo 24:12 ;; 16) echo 33:12 ;; 32) echo 45:14 ;; 64) echo 45:28 ;; 128) echo 56:34 ;; 256) echo 75:38 ;; esac; }
 log "job ${SLURM_JOB_ID:-dry} $JOB; $NA nodes ${SLURM_JOB_NODELIST:-}; out $OUT; workloads $WLS; node counts$NODELIST; reps $REPS (ROSS $RREPS); end / $Q"
 log "repo $(git -C $R log --oneline -1 | cut -c1-60)"
 [ "$(git -C $C rev-parse --short=7 HEAD)" = 9f7480a ] || { log "charades-r6 not at 9f7480a"; exit 1; }
@@ -84,6 +105,7 @@ for n in $NODELIST; do for bench in phold-gauss dragonfly; do
 done; done
 # Charades and Devastator cap (s): 150 in the pre jobs, 240 after (section 301)
 CDCAP=240; [ $Q != 1 ] && CDCAP=150
+[ $XA = 1 ] && CDCAP=480   # section 315: LCI's start grows with processes^2
 # ROSS caps (s): pre jobs fixed; timing jobs from stageC_caps.txt (set from the
 # preflight's times; lines "<workload> <nodes> <cap>", workload g100 g2000 uni l10 df)
 CAPS=$F/stageC_caps.txt
@@ -108,7 +130,8 @@ cs() { # tag nodes rel workload agg charades-workload arm end buckets
   [ $DRY = 1 ] && { echo "plan n=$N rel=$rel charades $tag agg=$agg $cw $arm end=$end buckets=$bk"; return; }
   [ $N = 1 ] && net=--network=single_node_vni
   mkdir -p $d
-  ( export ENV_SH=$F/env.sh SRUN_MPI= WORK=$P TREE=charades-r6 NODES=$N PPN=8 PEPP=7 CPT=7 LPS_PER_PE=128 LPC=16 \
+  local kvs=300000; [ $N -gt 64 ] && kvs=$((2 * 64 * N * N))   # 2 x (8 N)^2 keys above 64 nodes (section 315)
+  ( export PMI_MAX_KVS_ENTRIES=$kvs ENV_SH=$F/env.sh SRUN_MPI= WORK=$P TREE=charades-r6 NODES=$N PPN=8 PEPP=7 CPT=7 LPS_PER_PE=128 LPC=16 \
       START=15 AGG=$agg WORKLOADS=$cw ARMS=$arm END=$end BUCKETS=$bk CAP=$CDCAP RUNS=$d/$tag \
       SRUN_ARGS="--relative=$rel --ntasks-per-node=8 --cpu-bind=none -m block:block --chdir=/tmp $net" EXTRA_ARGS="$L8"
     bash $S 1 $d/$tag.csv > $d/$tag.sweep.log 2>&1 )
@@ -151,6 +174,15 @@ ross() { # tag nodes rel workload cap binary args...
 # ---- arms of a workload at N nodes in rep r: one token per run, engines interleaved
 arms() { # workload nodes rep
   local wl=$1 N=$2 r=$3 c="" d="" o="" a
+  if [ $XA = 1 ]; then   # section 315: each engine's headline arms
+    case $wl in
+      g2000) c="ctl:pp:512 w600:pp:512"; d="2000 4000"; o="opt" ;;
+      uni) c="ctl:pp:512:l1:p1 w600:pp:512:l1:p1"; d="1000 2000"; o="opt" ;;
+      g100) c="ctl:pp:2048 w600:pp:2048"; d="500 1000"; o="cons" ;;
+      l10) c="ctl:wps:512 w100:wps:512"; d="400 800"; o="opt" ;;
+      df) c="ctl:wps:512 w20000:wps:512"; d="10000 20000"; o="dw20000"; [ $N -ge 256 ] && o="" ;;
+    esac
+  else
   case $wl in
     g100) c="ctl:pp:2048 w200:pp:2048 w300:pp:2048 w400:pp:2048 w600:pp:2048 dir300:off"; d="250 500 1000 2000 4000"; o="opt cons"
           [ $Q = 1 ] && [ $N -gt 1 ] && o="cons" ;;
@@ -160,6 +192,7 @@ arms() { # workload nodes rep
     df) c="ctl:wps:512 w5000:wps:512 w10000:wps:512 w20000:wps:512 w40000:wps:512 dir10000:off"; d="10000 20000 40000"; o="dw20000 dw10000"
         [ $Q = 1 ] && o="dw20000" && d="5000 $d" ;;
   esac
+  fi
   [ $N = 1 ] && [ $wl != df ] && o="$o sopt scons"
   [ $r -gt $RREPS ] && o=""
   local -a A=($c) B=($d) O=($o) out=(); local i n=${#A[@]}
@@ -263,19 +296,21 @@ probe() { # nodes rel -> M ev/s (empty if the run failed or miscounted)
   [ $1 = 2 ] && [[ "$line" != *"committed=440561386 "* ]] && return 0
   sed -n 's/.*M_ev_s=\([^ ]*\).*/\1/p' <<< "$line"; }
 if [ $DRY = 0 ]; then
-  rate=$(probe 2 1)
+  if [ $NA = 2 ]; then rate=$(probe 2 0); else rate=$(probe 2 1); fi
   log "PROBE 2 nodes: ${rate:-failed} M ev/s (stop below 96.4)"
   [ -n "$rate" ] || { log "PROBE failed or wrong count: stopping"; exit 1; }
   awk -v r=$rate 'BEGIN{exit !(r < 96.4)}' && { log "PROBE below 96.4: slow allocation, stopping"; exit 0; }
+  if [ $NA = 2 ]; then log "PROBE at $NA nodes: the 2-node probe above"; else
   rate=$(probe $NA 0)
   [ -n "$rate" ] || { log "PROBE at $NA nodes failed: stopping"; exit 1; }
   ref=$(cat $REF/probe_n$NA.txt 2>/dev/null)
-  if [ $JOB = pre16 ] || [ $JOB = pre ]; then
+  if [ $PRE = 1 ]; then
     echo $rate > $REF/probe_n$NA.txt; log "PROBE $NA nodes: $rate M ev/s (recorded as the reference)"
   else
     [ -n "$ref" ] || { log "no $NA-node probe reference ($REF/probe_n$NA.txt): stopping"; exit 1; }
     log "PROBE $NA nodes: $rate M ev/s (reference $ref; stop below $(awk -v r=$ref 'BEGIN{printf "%.1f", 0.9 * r}'))"
     awk -v r=$rate -v f=$ref 'BEGIN{exit !(r < 0.9 * f)}' && { log "PROBE below 0.90 of the reference: stopping"; exit 0; }
+  fi
   fi
 fi
 
@@ -310,5 +345,9 @@ done
 [ -e $OUT/STOP ] && log "STOPPED: $(cat $OUT/STOP)"
 [ -e $OUT/time_guard ] && log "time guard ended streams: $(tr '\n' ' ' < $OUT/time_guard)"
 sacct -j $SLURM_JOB_ID -X -o JobID,NodeList%60,Elapsed
-case $JOB in pre16|pre) [ -e $OUT/STOP ] && log "PREFLIGHT FAIL" || log "PREFLIGHT runs done: check counts, stalls and the plan of every node count" ;; esac
+if [ $JOB = x2 ]; then   # section 315: env.sh must keep a PMI_MAX_KVS_ENTRIES set before it, and srun must pass it on
+  v=$( ( export PMI_MAX_KVS_ENTRIES=4194304; source $F/env.sh; srun -N 1 -n 1 --network=job_vni printenv PMI_MAX_KVS_ENTRIES ) 2>&1 | tail -1)
+  [ "$v" = 4194304 ] && log "KVS CHECK ok: a step sees PMI_MAX_KVS_ENTRIES=$v" || log "KVS CHECK FAIL: a step sees '$v', not 4194304"
+fi
+case $JOB in pre16|pre|x2|x128pre|x256pre) [ -e $OUT/STOP ] && log "PREFLIGHT FAIL" || log "PREFLIGHT runs done: check counts, stalls and the plan of every node count" ;; esac
 log "STAGE C $JOB DONE"

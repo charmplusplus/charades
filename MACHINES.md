@@ -119,7 +119,7 @@ command.
 
 ### Frontier
 
-- **Stage:** B done (2026-12-09); C designed (results §297) and approved by Ritvik on 2026-12-09; C's preflights passed (§300, §301); C done on 2026-12-10: Cp1 (§308), Cp2, Cd and Cd64 (§314), final tables against Stampede3 in §314.
+- **Stage:** B done (2026-12-09); C designed (results §297) and approved by Ritvik on 2026-12-09; C's preflights passed (§300, §301); C done on 2026-12-10: Cp1 (§308), Cp2, Cd and Cd64 (§314), final tables against Stampede3 in §314. 128 and 256 nodes designed (§315) and approved by Ritvik on 2026-12-11.
   - Part 1 (§291): 8 × 7 for both engines, the default NIC, LCI pool 16,384, probe reference 107.1 M ev/s (stop below 96.4).
   - Part 2a (§293, job 6121965): Charades' and Devastator's grids for stage C are chosen there.
   - Part 2b (§295, job 6122633): ROSS on PHOLD runs optimistic without a window in stage C (conservative is below 0.9 of it). Its best dragonfly window, 7,500, was the grid's edge.
@@ -152,6 +152,7 @@ command.
   - Stage C (§297) is done: the Devastator build (job 6130813), Cpre16 (job 6130840, §300), Cpre (job 6131213, §301), Cp1 (job 6132314, §308), Cp2 (6143727), Cd (6143728) and Cd64 (6143729) (§314). Stage C took 364.46 node-hours. Since §308 Charades runs with `--chdir=/tmp` (its per-PE gvt files stay off Lustre).
   - Grid edges (Charades σ 100 W 600 at 32–64 nodes, Devastator σ 100 W 250 at 1–4, Charades lookahead 10 W 100 at 64): not widened, left as reported (Ritvik, 2026-12-11).
   - Open, for Ritvik: how the Frontier table goes into the paper (PAPER.md item 8).
+  - 128 and 256 nodes (§315): build and x2 (smoke test), then x128pre, then x128 with x256pre, then x256, each after the one before has been read. `stageC.sh x...` modes; `PMI_MAX_KVS_ENTRIES` = 2 × P² for Charades above 64 nodes; 512 nodes is out of reach with the paper's LCI.
   - ROSS's caps for the timing jobs are in `scripts/frontier/stageC_caps.txt` (§301); its dragonfly run took 617 s at 64 nodes in Cd64.
   - The dragonfly shapes for stage C are proposed in section 7.4.
 
