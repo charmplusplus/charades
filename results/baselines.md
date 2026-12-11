@@ -389,6 +389,10 @@ The estimates come from F1's, P64's and A64's rates and counts. Dragonfly takes 
 
 **If it fails:** the job stops at the failing step. I diagnose before any resubmission and record what happened here.
 
+### §317 · DLS results at 1–32 nodes (2026-12-11; batch jobs 3814183, 16 nodes, and 3818478, 32 nodes)
+
+> **Status: being written** (stub, 2026-12-11).
+
 ## Checks on the Mac
 
 
