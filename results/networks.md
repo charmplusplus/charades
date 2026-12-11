@@ -1638,6 +1638,6 @@ htram ÷ direct sends at the same W, from 1 to 64 nodes:
 - **Charades and Devastator** took at most 38 s (cap 240 s).
 - **Frontier's total** for this work is now 372.65 of 2,000 node-hours.
 
-**Stage C on Frontier is done.** Two open choices are Ritvik's:
-- whether to widen any grid edge (§297: only if asked);
-- how the Frontier table goes into the paper (PAPER.md item 8).
+**Stage C on Frontier is done.**
+- **Grid edges:** Ritvik decided on 2026-12-11 not to widen any grid. The three edges above stay as reported: Charades σ 100 W 600 at 32–64 nodes, Devastator σ 100 W 250 at 1–4, Charades lookahead 10 W 100 at 64.
+- **Still open, for Ritvik:** how the Frontier table goes into the paper (PAPER.md item 8).
