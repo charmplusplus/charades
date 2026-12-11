@@ -46,7 +46,14 @@
 # and Charades runs before Devastator in odd reps and after it in even ones.
 # A run that fails stops the job; a run that hits its time cap is recorded as
 # a stall and that arm is skipped in later reps; a rep starts only if enough
-# time is left.
+# time is left. Every Devastator run's committed count must equal the first
+# count of its key (nodes, workload, layout, end time; dragonfly: nodes and end
+# time, one count across layouts); a different count stops the job.
+# Exit crashes (Ritvik, 2026-12-11, after 3814184): a Devastator run that
+# printed its result line and then crashed in GASNet's exit ("signal 11
+# received during exit", in gasnetc_ofi_exit) counts as done when its count
+# passes that check; it is flagged (exit=crash in results.txt) and tallied in
+# exit_crash.txt and the summary. Any other nonzero exit is a failure.
 # Submit (no node choice, no --export; the timing jobs wait for the smoke):
 #   S=$(sbatch --parsable -p skx-dev -N 2 -n 96 -t 00:45:00 dls309.slurm smoke)
 #   sbatch -p skx -N 16 -n 768  -t 02:45:00 --dependency=afterok:$S dls309.slurm 16 $S
@@ -133,6 +140,21 @@ cancel_deps() { # the jobs queued with --dependency=afterok on this one
   ids=$(squeue -h -u $USER -o "%i %E" 2>/dev/null | awk -v j=$SLURM_JOB_ID 'index($2, "afterok:" j) {print $1}' | paste -sd' ' -)
   [ -n "$ids" ] && scancel $ids && log "cancelled the jobs queued after this one: $ids"; }
 
+# ---- Devastator's counts and exit crashes (see the header)
+dcount() { # key committed label -> 0 if it equals the key's first count (which it sets)
+  local f=$OUT/counts/$1; mkdir -p $OUT/counts
+  [ -n "$2" ] || { log "$3: no committed count"; return 1; }
+  [ -e $f ] || echo "$2 $3" > $f
+  [ "$(cut -d' ' -f1 $f)" = "$2" ] || { log "$3: committed $2, but $(cut -d' ' -f2 $f) committed $(cut -d' ' -f1 $f) (key $1): wrong count"; return 1; }; }
+exit_crash() { # out-file rc -> 0 if the run printed its result and then crashed in GASNet's exit
+  [ "$2" != 0 ] && [ "$2" != 124 ] && grep -q -E '^[A-Z_]+_RESULT ' $1 && grep -q 'received during exit' $1; }
+dcheck() { # nodes label result-line key results-file: an ok run's count; tally an accepted exit crash
+  [ "$(field "$3" status)" = ok ] || return 0
+  dcount $4 "$(field "$3" committed)" "n$1 $2" || { sed -i "/label=$2 /s/ status=ok / status=wrong_count /" $5; return 1; }
+  [ "$(field "$3" exit)" = crash ] || return 0
+  echo "n$1 $2 rc=$(field "$3" rc)" >> $OUT/exit_crash.txt
+  log "n$1 $2: result printed, then a crash in GASNet's exit (rc $(field "$3" rc)); count matches: counted, flagged exit=crash"; }
+
 # ---- run helpers; each returns 0 (ok), 2 (stall: hit its cap) or 1 (failed)
 cs() { # tag nodes rel agg workload end bucket cap: Charades' controller, one run
   [ -e $OUT/STOP ] && return 1
@@ -160,13 +182,18 @@ dph() { # tag workload ppn workers window end nodes rel [affinity]: Devastator P
       AFFINITY=${9:-0} LABEL=$1 SRUN_EXTRA="--relative=$8"
     bash $ST/run_phold.sh $SB/phold-gauss-p$(($3 * N))w$4 $N --rng=clcg4 ${extra[@]+"${extra[@]}"} | awk 'NR == 1' | cut -c1-110 | sed "s/^/n$N /" )
   l=$(grep "label=$1 " $OUT/n$N/deva/results.txt 2>/dev/null | tail -1); st=$(field "$l" status)
+  if [[ $st == ok_rc* ]] && exit_crash $OUT/n$N/deva/$1.out "$(field "$l" rc)"; then
+    sed -i "/label=$1 /s/ status=$st / status=ok exit=crash /" $OUT/n$N/deva/results.txt
+    l=$(grep "label=$1 " $OUT/n$N/deva/results.txt | tail -1); st=$(field "$l" status)
+  fi
+  dcheck $N $1 "$l" n${N}_${2}_${3}x${4}_e$6 $OUT/n$N/deva/results.txt || return 1
   case $st in ok) return 0 ;; stall) return 2 ;; *) return 1 ;; esac; }
 dlast() { grep "label=$2 " $OUT/n$1/deva/results.txt 2>/dev/null | tail -1; }   # nodes tag
 margs() { set -- $(shape $1)
   echo "--routers-per-group=$1 --global-channels=$2 --terminals-per-router=4 --traffic=1 --routing=0 --arrive-rate=500 --gen-time=$DF_GEN"; }
 dap() { # tag ppn workers window end nodes rel: Devastator dragonfly
   [ -e $OUT/STOP ] && return 1
-  local N=$6 d=$OUT/n$6/apps st
+  local N=$6 d=$OUT/n$6/apps st l
   mkdir -p $d
   ( f=$d/$1.out
     export GASNET_BACKTRACE=1 GASNET_OFI_SPAWNER=pmi FI_PROVIDER=psm2 deva_static_look_dt=$4; unset FI_PROVIDER_PATH
@@ -177,11 +204,15 @@ dap() { # tag ppn workers window end nodes rel: Devastator dragonfly
     rc=$?; wall=$(printf %.1f "$(echo "$(date +%s.%N) - $t0" | bc)")
     line=$(grep -m1 '^DRAGONFLY_RESULT' $f)
     v() { tr ' ' '\n' <<< "$line" | sed -n "s/^$1=//p"; }
-    st=ok; [ -z "$line" ] && st=fail; [ $rc = 124 ] && st=stall; [ $st = ok ] && [ $rc != 0 ] && st=fail
-    echo "label=$1 app=dragonfly nodes=$N layout=${2}x$3 window=$4 status=$st rc=$rc wall=$wall committed=$(v committed) executed=$(v executed) rolled_back=$(v rolled_back) run_s=$(v wall_s) M_ev_s=$(awk -v r="$(v committed_per_s)" 'BEGIN{if (r != "") printf "%.2f", r / 1e6}')" \
+    st=ok xc=""; [ -z "$line" ] && st=fail; [ $rc = 124 ] && st=stall
+    if [ $st = ok ] && [ $rc != 0 ]; then
+      if exit_crash $f $rc; then xc=" exit=crash"; else st=fail; fi
+    fi
+    echo "label=$1 app=dragonfly nodes=$N layout=${2}x$3 window=$4 status=$st rc=$rc wall=$wall committed=$(v committed) executed=$(v executed) rolled_back=$(v rolled_back) run_s=$(v wall_s) M_ev_s=$(awk -v r="$(v committed_per_s)" 'BEGIN{if (r != "") printf "%.2f", r / 1e6}')$xc" \
       >> $d/results.txt
     tail -1 $d/results.txt | cut -c1-150 | sed "s/^/n$N /" )
-  st=$(field "$(grep "label=$1 " $d/results.txt | tail -1)" status)
+  l=$(grep "label=$1 " $d/results.txt | tail -1); st=$(field "$l" status)
+  dcheck $N $1 "$l" n${N}_df_e$5 $d/results.txt || return 1
   case $st in ok) return 0 ;; stall) return 2 ;; *) return 1 ;; esac; }
 
 # ---- one cell of a rep; a stall marks the arm to skip in later reps; a failure stops the job
@@ -297,6 +328,7 @@ summary() {
       b=$(basename $f .csv); awk -F, -v b=$b 'NR == 2 {split(b, t, "_"); print $2, "C", t[1], t[2], "ctl", $11, $14, $17 / 1e6}' $f
     done; } > $OUT/runs.txt
   log "runs: $(wc -l < $OUT/runs.txt); not ok: $(awk '$6 != "ok"' $OUT/runs.txt | wc -l)"
+  log "Devastator exit crashes after a result (counted, flagged): $(cat $OUT/exit_crash.txt 2>/dev/null | wc -l)$([ -e $OUT/exit_crash.txt ] && echo ": $(paste -sd';' $OUT/exit_crash.txt)")"
   log "committed counts per node count, workload and layout (one value each):"
   awk '$6 == "ok" {k = $1 " " $3 " " ($2 == "C" ? "charades" : $4); if (!((k, $7) in s)) {s[k, $7] = 1; c[k] = c[k] " " $7}}
     END {for (k in c) print "  n" k ":" c[k]}' $OUT/runs.txt | sort -V
