@@ -1437,3 +1437,7 @@ It also times every engine at every node count, which sets ROSS's caps and check
 - **ROSS's placement fails** (wrong binding, or its 2-node rate outside 0.85–1.15 of §311's): ROSS's streams run one at a time on the allocation's first nodes after the side-by-side phase, and the change is recorded here before Ca and Cb.
 - **A best fixed W at a grid edge** on σ 100 or lookahead 10 is reported as such; a widening job runs only if Ritvik asks (the controller is the headline arm, and the grid only checks it). On σ 2,000, uniform and dragonfly, an edge at 8 or 16 nodes is also reported.
 - **Charades' dragonfly setting** stays htram unless direct sends beat it by more than 2 % at its best W in most node counts.
+
+### §314 · Stage C on Frontier, Cp2, Cd and Cd64: σ 100, lookahead 10 and dragonfly at 1–64 nodes, full length, 5 reps (2026-12-10; batch jobs 6143727, 6143728, 6143729, 64 nodes each)
+
+> **Status: results, being written.**
