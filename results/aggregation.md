@@ -2642,3 +2642,34 @@ None of this touches the WPs path the SSSP client uses. GRAPH, GRAPH with compac
 - **Smoke on a 1-node idev:** every arm ran and each workload committed one count (dragonfly 39,149,330; σ 2,000 22,619,684; uniform 22,619,776). The first idev's node (c454-021) carried another user's processes (11+ `python` at ~90% CPU, load ~72), which made every Charades run there ~45× slower than DLS's identical run; on a clean node (c454-001) the dragonfly arm ran at 43.43 M ev/s against DLS's 43.48. The job checks every node for other users' busy processes first and stops (exit 0) if it finds one.
 - **The script itself** ran clean in the idev (`TEST=1`: 1 node, 16 short runs, one count per workload).
 - **htram in these binaries:** dragonfly (`charades-r5`) 42d347f, PHOLD (`charades-r6`) 978e065. For WPs, WW and eager, master (dc2c886) behaves the same: the later commits change only PP's local buffers and counter layout, the quiescence count, how the keyed insert finds its destination index, and printing.
+
+### §313 · WAMTA E4, results: flushing by key beats eager flushing on dragonfly by 1.18× (4 nodes) and 1.26× (16), through efficiency, not packing; WW loses 16–45% on σ 2,000 and uniform but only 2% on dragonfly (2026-12-11; job 3814438, 16 nodes, skx)
+
+> **Status: current.** Design and predictions: §310. For the WAMTA 2027 htram paper, not PADS. Full table: `~/wamta2027/results/e4_job_3814438.md` (script `~/wamta2027/analysis/e4_analyze.py`); runs in `/scratch/09863/rrao/wamta27/e4/j3814438/`.
+
+- **Clean run.** No node had another user's busy process; preflight and all 48 timed runs ok, no stall; one committed count per workload and node count (dragonfly 1,445,988,962 / 6,252,883,131; σ 2,000 723,816,353 / 2,895,361,550; uniform 723,815,947 / 2,895,361,579 at 4 / 16 nodes). Spread between reps (max − min) / median at most 0.063.
+
+| nodes | arm | M committed ev/s (median of 3, higher is better) | events per htram message | efficiency (%) | events rolled back per committed event |
+|---|---|---|---|---|---|
+| 4 | dragonfly WPs 512, deadline | 124.3 | 1.95 | 95.5 | 0.047 |
+| 4 | dragonfly WPs 512, eager | 105.1 | 1.93 | 87.8 | 0.140 |
+| 4 | dragonfly WW 512 | 122.2 | 1.44 | 94.5 | 0.058 |
+| 4 | σ 2,000 PP 512 (table) | 153.6 | 63.8 | 100.0 | 0.000 |
+| 4 | σ 2,000 WW 512 | 128.7 | 6.34 | 99.9 | 0.001 |
+| 4 | uniform PP 512 (table) | 153.4 | 99.0 | 99.8 | 0.002 |
+| 4 | uniform WPs 512 | 130.9 | 31.4 | 99.9 | 0.001 |
+| 4 | uniform WW 512 | 97.0 | 4.78 | 99.8 | 0.002 |
+| 16 | dragonfly WPs 512, deadline | 421.3 | 1.76 | 95.8 | 0.044 |
+| 16 | dragonfly WPs 512, eager | 334.4 | 1.46 | 88.7 | 0.128 |
+| 16 | dragonfly WW 512 | 411.7 | 1.44 | 95.2 | 0.051 |
+| 16 | σ 2,000 PP 512 (table) | 592.2 | 60.4 | 100.0 | 0.000 |
+| 16 | σ 2,000 WW 512 | 491.3 | 6.24 | 100.0 | 0.001 |
+| 16 | uniform padded local 1 (table) | 450.9 | 105.2 | 100.0 | 0.000 |
+| 16 | uniform WPs 512 | 378.7 | 12.6 | 100.0 | 0.000 |
+| 16 | uniform WW 512 | 248.0 | 2.45 | 99.8 | 0.002 |
+
+**Predictions:**
+- **E4-1 fails in both parts.** Deadline ÷ eager throughput 1.18 (4 nodes) and 1.26 (16), above the predicted 0.95–1.15; events per message 1.01 and 1.21 (asked ≥ 1.2 at both). The gain is not packing. At 16 nodes (rep 1), eager's idle flushes sent 651 M of its 692 M htram messages (deadline: 2,419 idle-flush messages; 319 M urgent, 198 M at GVT updates), eager rolled back 2.9× the events (0.128 vs 0.044 per committed event), and the controller settled on a smaller window (time-weighted mean 10,275 vs 15,447) with 1.7× the rounds (19,569 vs 11,635). The controller's aggregation bound (κ, deadline-only) is not in play: the measured-cost controller used here does not apply it. Why eager rolls back more is not yet tested.
+- **E4-2 holds on PHOLD, fails on dragonfly.** WW ÷ the table's setting: σ 2,000 0.838 / 0.830, uniform 0.632 / 0.550 at 4 / 16 nodes (≤ 0.90 holds), with events per message 0.02–0.10 of the table's (≤ 0.20 holds). Dragonfly at 16 nodes: 0.977 and 0.82 of the events per message: dragonfly's messages carry under 2 events in every arm, so per-process buffers have little to pack.
+- **E4-3 holds.** Uniform: PP 512 ÷ WPs 512 1.172 at 4 nodes; padded local 1 ÷ WPs 512 1.191 at 16 (§278: 1.17).
+
