@@ -12,6 +12,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 318 | 2026-12-11 | design | DLS edge windows: the 64-node job with wider windows, and a follow-up at 8–32 nodes |
 | 321 | 2026-12-12 | current | DLS edge-window results: §317's best arms stand, Charades ÷ Devastator within 0.04 of §317; the 64-node job stopped at its probe; some Devastator runs lose about 30 s |
 | 322 | 2026-12-12 | design | Devastator's 30-second stalls on Stampede3: a diagnostic job at 32 nodes |
+| 323 | 2026-12-12 | results | STALL results: Devastator's lost time is a slow phase, with GVT rounds of about 170 ms instead of 5 ms |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -625,6 +626,10 @@ Charades ÷ Devastator (Devastator's best arm here), with §317's value in brack
 - **Stalls tied by the counters to lost packets on particular nodes or links:** reported as a fabric problem. The ≤ 32-node medians stand (§321).
 - **No stall in the job:** reported; no automatic resubmission.
 - **Timings:** no number from this job goes into a table, because the diagnostics perturb the runs.
+
+### §323 · STALL results (2026-12-12; batch job 3821720, 32 nodes, skx)
+
+> **Status: being written.**
 
 ## Checks on the Mac
 
