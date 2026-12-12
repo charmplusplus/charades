@@ -10,6 +10,8 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 309 | 2026-12-10 | design | DLS: Devastator's layouts at 1–64 nodes on Stampede3, with Charades' controller in the same allocation |
 | 317 | 2026-12-11 | current | DLS results at 1–32 nodes: in its best layout Devastator runs 1.10–1.73× faster than at 2 × 23 on the five work… |
 | 318 | 2026-12-11 | design | DLS edge windows: the 64-node job with wider windows, and a follow-up at 8–32 nodes |
+| 321 | 2026-12-12 | current | DLS edge-window results; the 64-node probe stop; Devastator loses about 30 s in some runs at 2–64 nodes (being written) |
+| 322 | 2026-12-12 | design | Devastator's 30-second stalls on Stampede3: a diagnostic job (being written) |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -510,6 +512,14 @@ So on dragonfly and uniform, where Devastator's gain is largest, a wider grid co
 - **A best again at the grid's edge** is reported, not widened, unless Ritvik decides.
 - **A probe stop** is reported; I resubmit only after Ritvik agrees.
 - **A failed run** stops the job, as in §309; a misplaced step is reported with the results.
+
+### §321 · DLS edge-window results and the 64-node probe stop; Devastator loses about 30 s in some runs (2026-12-12; jobs 3819462 and 3819461, skx)
+
+> **Status: being written** (stub pushed 2026-12-12 to hold the number).
+
+### §322 · Devastator's 30-second stalls on Stampede3: a diagnostic job (design, 2026-12-12; written before any runs)
+
+> **Status: being written** (stub pushed 2026-12-12 to hold the number).
 
 ## Checks on the Mac
 
