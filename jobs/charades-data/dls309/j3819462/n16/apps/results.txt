@@ -1,0 +1,16 @@
+label=pf_df_2x23 app=dragonfly nodes=16 layout=2x23 window=20000 status=ok rc=0 wall=3.9 committed=639836492 executed=843626079 rolled_back=203789587 run_s=3.113107 M_ev_s=205.53
+label=pf_df_4x11 app=dragonfly nodes=16 layout=4x11 window=20000 status=ok rc=0 wall=3.3 committed=639836492 executed=844897375 rolled_back=205060883 run_s=2.463483 M_ev_s=259.73
+label=pf_df_6x7 app=dragonfly nodes=16 layout=6x7 window=20000 status=ok rc=0 wall=3.3 committed=639836492 executed=794202607 rolled_back=154366115 run_s=2.271523 M_ev_s=281.68
+label=pf_df_8x5 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=2.9 committed=639836492 executed=764678504 rolled_back=124842012 run_s=1.907856 M_ev_s=335.37
+label=df_4x11_w10000_r1 app=dragonfly nodes=16 layout=4x11 window=10000 status=ok rc=0 wall=28.2 committed=6252883131 executed=6842342390 rolled_back=589459259 run_s=27.411646 M_ev_s=228.11
+label=df_6x7_w10000_r1 app=dragonfly nodes=16 layout=6x7 window=10000 status=ok rc=0 wall=53.8 committed=6252883131 executed=6667577553 rolled_back=414694422 run_s=52.929737 M_ev_s=118.14
+label=df_8x5_w10000_r1 app=dragonfly nodes=16 layout=8x5 window=10000 status=ok rc=0 wall=21.9 committed=6252883131 executed=6594825185 rolled_back=341942054 run_s=20.980180 M_ev_s=298.04
+label=df_8x5_w20000_r1 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=20.3 committed=6252883131 executed=7505664400 rolled_back=1252781269 run_s=19.346290 M_ev_s=323.21
+label=df_8x5_w20000_r2 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=20.3 committed=6252883131 executed=7507560066 rolled_back=1254676935 run_s=19.382880 M_ev_s=322.60
+label=df_8x5_w10000_r2 app=dragonfly nodes=16 layout=8x5 window=10000 status=ok rc=0 wall=22.2 committed=6252883131 executed=6595368865 rolled_back=342485734 run_s=21.248447 M_ev_s=294.27
+label=df_6x7_w10000_r2 app=dragonfly nodes=16 layout=6x7 window=10000 status=ok rc=0 wall=54.6 committed=6252883131 executed=6675013668 rolled_back=422130537 run_s=53.742787 M_ev_s=116.35
+label=df_4x11_w10000_r2 app=dragonfly nodes=16 layout=4x11 window=10000 status=ok rc=0 wall=58.7 committed=6252883131 executed=6846512642 rolled_back=593629511 run_s=57.593682 M_ev_s=108.57
+label=df_4x11_w10000_r3 app=dragonfly nodes=16 layout=4x11 window=10000 status=ok rc=0 wall=28.3 committed=6252883131 executed=6843426082 rolled_back=590542951 run_s=27.537646 M_ev_s=227.07
+label=df_6x7_w10000_r3 app=dragonfly nodes=16 layout=6x7 window=10000 status=ok rc=0 wall=24.2 committed=6252883131 executed=6673471261 rolled_back=420588130 run_s=23.333303 M_ev_s=267.98
+label=df_8x5_w10000_r3 app=dragonfly nodes=16 layout=8x5 window=10000 status=ok rc=0 wall=22.0 committed=6252883131 executed=6597412300 rolled_back=344529169 run_s=21.109616 M_ev_s=296.21
+label=df_8x5_w20000_r3 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=49.7 committed=6252883131 executed=7507898629 rolled_back=1255015498 run_s=48.808152 M_ev_s=128.11

@@ -1,0 +1,70 @@
+n16 pf_g2000_2x23: ok, rc 0, 1.45s incl. launch; committed events/s = 3.977473e+08
+n16 pf_g2000_6x7: ok, rc 0, 1.66s incl. launch; committed events/s = 3.203313e+08
+n16 pf_g2000_pp512 r1_n16_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       2.11s
+n16 pf_g4000_2x23: ok, rc 0, 1.44s incl. launch; committed events/s = 3.078303e+08
+n16 pf_g4000_6x7: ok, rc 0, 1.44s incl. launch; committed events/s = 4.339331e+08
+n16 pf_g4000_pp512 r1_n16_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       2.12s
+n16 pf_uni_2x23: ok, rc 0, 1.85s incl. launch; committed events/s = 1.911879e+08
+n16 pf_uni_4x11: ok, rc 0, 1.65s incl. launch; committed events/s = 2.797095e+08
+n16 pf_uni_6x7: ok, rc 0, 1.65s incl. launch; committed events/s = 2.894574e+08
+n16 pf_uni_8x5: ok, rc 0, 1.65s incl. launch; committed events/s = 3.204273e+08
+n16 pf_uni_pp512l1p1 r1_n16_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       2.33s
+n16 pf_l10g2000_2x23: ok, rc 0, 1.44s incl. launch; committed events/s = 3.755646e+08
+n16 pf_l10g2000_6x7: ok, rc 0, 1.65s incl. launch; committed events/s = 4.536075e+08
+n16 pf_l10g2000_pp512 r1_n16_gauss_10_200_2000_pp512_b8_m8_mb0                     ok       2.32s
+[23:48:23] n16 preflight sigma 2,000 committed: Devastator 2 x 23 180822931, Charades 180822931 (the same LPs; equal expected)
+n16 label=pf_df_2x23 app=dragonfly nodes=16 layout=2x23 window=20000 status=ok rc=0 wall=3.9 committed=639836492 executed=843626079 rolled_back=203789587 
+n16 label=pf_df_4x11 app=dragonfly nodes=16 layout=4x11 window=20000 status=ok rc=0 wall=3.3 committed=639836492 executed=844897375 rolled_back=205060883 
+n16 label=pf_df_6x7 app=dragonfly nodes=16 layout=6x7 window=20000 status=ok rc=0 wall=3.3 committed=639836492 executed=794202607 rolled_back=154366115 ru
+n16 label=pf_df_8x5 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=2.9 committed=639836492 executed=764678504 rolled_back=124842012 ru
+n16 pf_df_wps512 r1_n16_dragonfly_28_14_4_1_500_300000_wps512_b1000_m8_mb0    ok       3.27s
+[23:48:41] n16 preflight dragonfly committed: Devastator  committed=639836492, Charades 639836492
+[23:48:41] n16 PREFLIGHT PASS
+n16 g4000_pp512_r1 r1_n16_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       6.97s
+n16 g4000_6x7_w1000_r1: ok, rc 0, 7.41s incl. launch; committed events/s = 4.125394e+08
+n16 g4000_6x7_w2000_r1: ok, rc 0, 7.20s incl. launch; committed events/s = 4.193404e+08
+n16 g4000_6x7_w4000_r1: ok, rc 0, 8.02s incl. launch; committed events/s = 3.771594e+08
+n16 uni_pp512l1p1_r1 r1_n16_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       8.13s
+n16 uni_4x11_w4000_r1: ok, rc 0, 65.34s incl. launch; committed events/s = 4.298612e+07
+n16 uni_6x7_w2000_r1: ok, rc 0, 9.25s incl. launch; committed events/s = 3.152384e+08
+n16 uni_6x7_w4000_r1: ok, rc 0, 11.51s incl. launch; committed events/s = 2.481096e+08
+n16 uni_8x5_w2000_r1: ok, rc 0, 8.84s incl. launch; committed events/s = 3.227761e+08
+n16 uni_8x5_w4000_r1: ok, rc 0, 10.48s incl. launch; committed events/s = 2.671363e+08
+n16 df_wps512_r1 r1_n16_dragonfly_28_14_4_1_500_300000_wps512_b1000_m8_mb0    ok      16.44s
+n16 label=df_4x11_w10000_r1 app=dragonfly nodes=16 layout=4x11 window=10000 status=ok rc=0 wall=28.2 committed=6252883131 executed=6842342390 rolled_back=
+n16 label=df_6x7_w10000_r1 app=dragonfly nodes=16 layout=6x7 window=10000 status=ok rc=0 wall=53.8 committed=6252883131 executed=6667577553 rolled_back=41
+n16 label=df_8x5_w10000_r1 app=dragonfly nodes=16 layout=8x5 window=10000 status=ok rc=0 wall=21.9 committed=6252883131 executed=6594825185 rolled_back=34
+n16 label=df_8x5_w20000_r1 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=20.3 committed=6252883131 executed=7505664400 rolled_back=12
+[23:53:26] n16 REP 1 DONE
+n16 label=df_8x5_w20000_r2 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=20.3 committed=6252883131 executed=7507560066 rolled_back=12
+n16 label=df_8x5_w10000_r2 app=dragonfly nodes=16 layout=8x5 window=10000 status=ok rc=0 wall=22.2 committed=6252883131 executed=6595368865 rolled_back=34
+n16 label=df_6x7_w10000_r2 app=dragonfly nodes=16 layout=6x7 window=10000 status=ok rc=0 wall=54.6 committed=6252883131 executed=6675013668 rolled_back=42
+n16 label=df_4x11_w10000_r2 app=dragonfly nodes=16 layout=4x11 window=10000 status=ok rc=0 wall=58.7 committed=6252883131 executed=6846512642 rolled_back=
+n16 df_wps512_r2 r1_n16_dragonfly_28_14_4_1_500_300000_wps512_b1000_m8_mb0    ok      16.89s
+n16 uni_8x5_w4000_r2: ok, rc 0, 10.48s incl. launch; committed events/s = 2.677176e+08
+n16 uni_8x5_w2000_r2: ok, rc 0, 8.63s incl. launch; committed events/s = 3.285331e+08
+n16 uni_6x7_w4000_r2: ok, rc 0, 11.71s incl. launch; committed events/s = 2.451781e+08
+n16 uni_6x7_w2000_r2: ok, rc 0, 9.25s incl. launch; committed events/s = 3.160528e+08
+n16 uni_4x11_w4000_r2: ok, rc 0, 33.55s incl. launch; committed events/s = 8.498184e+07
+n16 uni_pp512l1p1_r2 r1_n16_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       8.24s
+n16 g4000_6x7_w4000_r2: ok, rc 0, 8.23s incl. launch; committed events/s = 3.598847e+08
+n16 g4000_6x7_w2000_r2: ok, rc 0, 7.19s incl. launch; committed events/s = 4.169420e+08
+n16 g4000_6x7_w1000_r2: ok, rc 0, 7.81s incl. launch; committed events/s = 3.882421e+08
+n16 g4000_pp512_r2 r1_n16_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       6.97s
+[23:58:12] n16 REP 2 DONE
+n16 g4000_pp512_r3 r1_n16_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       7.07s
+n16 g4000_6x7_w1000_r3: ok, rc 0, 7.40s incl. launch; committed events/s = 4.109756e+08
+n16 g4000_6x7_w2000_r3: ok, rc 0, 7.20s incl. launch; committed events/s = 4.226462e+08
+n16 g4000_6x7_w4000_r3: ok, rc 0, 8.22s incl. launch; committed events/s = 3.684295e+08
+n16 uni_pp512l1p1_r3 r1_n16_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       8.23s
+n16 uni_4x11_w4000_r3: ok, rc 0, 34.72s incl. launch; committed events/s = 8.391481e+07
+n16 uni_6x7_w2000_r3: ok, rc 0, 9.25s incl. launch; committed events/s = 3.209023e+08
+n16 uni_6x7_w4000_r3: ok, rc 0, 11.71s incl. launch; committed events/s = 2.479969e+08
+n16 uni_8x5_w2000_r3: ok, rc 0, 8.84s incl. launch; committed events/s = 3.238867e+08
+n16 uni_8x5_w4000_r3: ok, rc 0, 11.31s incl. launch; committed events/s = 2.468785e+08
+n16 df_wps512_r3 r1_n16_dragonfly_28_14_4_1_500_300000_wps512_b1000_m8_mb0    ok      16.76s
+n16 label=df_4x11_w10000_r3 app=dragonfly nodes=16 layout=4x11 window=10000 status=ok rc=0 wall=28.3 committed=6252883131 executed=6843426082 rolled_back=
+n16 label=df_6x7_w10000_r3 app=dragonfly nodes=16 layout=6x7 window=10000 status=ok rc=0 wall=24.2 committed=6252883131 executed=6673471261 rolled_back=42
+n16 label=df_8x5_w10000_r3 app=dragonfly nodes=16 layout=8x5 window=10000 status=ok rc=0 wall=22.0 committed=6252883131 executed=6597412300 rolled_back=34
+n16 label=df_8x5_w20000_r3 app=dragonfly nodes=16 layout=8x5 window=20000 status=ok rc=0 wall=49.7 committed=6252883131 executed=7507898629 rolled_back=12
+[00:02:29] n16 REP 3 DONE

@@ -10,7 +10,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 309 | 2026-12-10 | design | DLS: Devastator's layouts at 1–64 nodes on Stampede3, with Charades' controller in the same allocation |
 | 317 | 2026-12-11 | current | DLS results at 1–32 nodes: in its best layout Devastator runs 1.10–1.73× faster than at 2 × 23 on the five work… |
 | 318 | 2026-12-11 | design | DLS edge windows: the 64-node job with wider windows, and a follow-up at 8–32 nodes |
-| 321 | 2026-12-12 | current | DLS edge-window results; the 64-node probe stop; Devastator loses about 30 s in some runs at 2–64 nodes (being written) |
+| 321 | 2026-12-12 | current | DLS edge-window results: §317's best arms stand, Charades ÷ Devastator within 0.04 of §317; the 64-node job stopped at its probe; some Devastator runs lose about 30 s |
 | 322 | 2026-12-12 | design | Devastator's 30-second stalls on Stampede3: a diagnostic job at 32 nodes |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
@@ -515,7 +515,75 @@ So on dragonfly and uniform, where Devastator's gain is largest, a wider grid co
 
 ### §321 · DLS edge-window results and the 64-node probe stop; Devastator loses about 30 s in some runs (2026-12-12; jobs 3819462 and 3819461, skx)
 
-> **Status: being written** (stub pushed 2026-12-12 to hold the number).
+> **Status: current.** Results of §318. The follow-up e32 (3819462, 32 nodes) ran to the end: no new window beat §317's best arms, so Devastator's values from §317 stand. Charades ÷ Devastator in the same allocation is within 0.04 of §317. The 64-node job (3819461) stopped at its probe, because Devastator's probe lost 72 s. Every DLS job has such losses: some Devastator runs take about 30 s longer than the other reps of their arm. Medians absorb them at 1–32 nodes; at 64 nodes they are too frequent. The cause is open; the diagnostic job is §322. §317 did not flag the spread between reps; it should have (this section is the note).
+
+**Data:** `jobs/charades-data/dls309/j3819462` and `j3819461` (logs, run outputs). Numbers below are from `jobs/charades-data/dls309/dls_321.py`, which reads the jobs' `runs.txt` and `steps_sacct_321.txt` (`sacct` of the five DLS jobs).
+
+**e32 (3819462), 2026-12-11 23:46–00:33 CST, 32 nodes:**
+- 165 runs, all ok; one count per node count, workload and layout; on dragonfly one count across the layouts and Charades.
+- Every step ran on its series' nodes (the `sacct` placement check, 225 steps).
+- 46 min, about 24.6 SUs.
+
+New windows against the current best arm, in the same allocation (ratio of medians, higher is better for the new window):
+
+| nodes | dragonfly 8 × 5: W 10,000 ÷ W 20,000 | uniform: W 4,000 ÷ W 2,000 (6 × 7 / 8 × 5) | σ 4,000, 6 × 7: W 4,000 ÷ W 2,000 | σ 4,000, 6 × 7: W 1,000 ÷ W 2,000 |
+|---|---|---|---|---|
+| 8 | 0.910 | 0.859 / 0.877 | 0.886 | 1.014 |
+| 16 | 0.918 | 0.785 / 0.825 | 0.879 | 0.980 |
+| 32 | 0.918 | 0.702 / 0.805 | 0.880 | 1.005 |
+
+- §317's edges are closed at 8–32 nodes. Dragonfly's best is 8 × 5 at W 20,000 (W 10,000 and W 40,000 are lower). Uniform's best stays at W 2,000, and σ 4,000's at W 1,000–2,000.
+- Dragonfly at W 10,000 in 4 × 11 and 6 × 7 is below 8 × 5's best even in its fastest rep (0.65–0.83). Its medians at 16 and 32 nodes (0.35–0.77) include stalled reps (below).
+- Uniform at W 4,000 in 4 × 11 runs at 0.18–0.30 of the best arm in every rep (34, 84 and 130 M committed ev/s at 8, 16 and 32 nodes). It is steady across reps, so it is not the stall: Devastator's own behaviour at that window and layout.
+
+Charades ÷ Devastator (Devastator's best arm here), with §317's value in brackets; rates in M committed ev/s, higher is better:
+
+| workload | 8 nodes | 16 nodes | 32 nodes |
+|---|---|---|---|
+| σ 4,000 | 1.31 (1.29): 275.87 / 209.79 | 1.31 (1.35): 548.78 / 419.34 | 1.33 (1.32): 1,029.35 / 772.91 |
+| uniform | 1.16 (1.13): 225.89 / 194.02 | 1.39 (1.42): 450.17 / 323.89 | 1.41 (1.38): 618.96 / 439.73 |
+| dragonfly | 1.21 (1.19): 231.87 / 190.91 | 1.29 (1.30): 417.42 / 322.60 | 1.29 (1.32): 762.23 / 590.28 |
+
+- **Controls:** the 15 Devastator arms that §317 also ran are 0.961–1.059 of §317's medians; Charades' 9 are 0.973–1.013.
+
+**The 64-node job (3819461), 2026-12-11 23:41–23:44 CST, stopped at its probe (exit 0, as designed).**
+- **Preflight:** passed (counts equal across engines and layouts).
+- **Probe:** Devastator 142.58 M committed ev/s against a stop line of 1,218.8 (0.90 of P64's 1,354.2). It committed the right count (11,581,451,841) with normal efficiency (0.987). Its simulation took 81.2 s, against 8.85 s for the same probe in 3814185: 72 s lost. Charades' probe passed (2,105.51 against 2,076.7).
+- 2 min 41 s, about 2.9 SUs.
+- In the earlier 64-node attempt (3814185, stopped on Charades' probe), 4 of its 11 Devastator preflight runs took 12.9–36.4 s from launch to exit, against about 1.5 s.
+
+**Devastator loses about 30 s in some runs.** A run counts as stalled here if its simulation (count ÷ rate) took more than 1.3 times, and more than 3 s longer than, the fastest rep of the same arm in the same job:
+
+| nodes | Devastator runs stalled | Charades runs stalled |
+|---|---|---|
+| 1 | 0 of 126 | 0 of 15 |
+| 2–8 | 5 of 414 | 0 of 54 |
+| 16 | 11 of 162 | 0 of 24 |
+| 32 | 35 of 270 | 0 of 40 |
+
+(jobs 3814183, 3818478 and 3819462)
+
+- **How much:** 35 of the 51 stalled runs lost 25–35 s, and 5 lost 50–65 s; the rest lost 3–80 s.
+- **Counts and efficiency** of stalled runs are normal; the time is lost inside the timed simulation.
+- **Not one node:** the affected nodes differ from job to job.
+- **Not the clock:** by `sacct`, the 50 stalled steps started across all six 10-minute bins of the hour. They come in bursts: 3818478 had 20 in 14:10–15:00 and 1 after 15:00.
+- **Effect on the tables at 1–32 nodes:** none that matters. The medians absorb them: the best Devastator arm per node count and workload changes by at most 0.7% if stalled reps are dropped. So §317's ratios, and the table above, stand.
+- **At 64 nodes** the stall hits a large share of runs (4 of 11 preflight runs in 3814185, and the probe in 3819461), so a 64-node job would stop at its probe, or its medians could include stalls.
+
+**Predictions (§318), scored:**
+1. Dragonfly 8 × 5 W 10,000 ÷ W 20,000 within 0.90–1.08: **right** (0.910–0.918); 4 × 11 and 6 × 7 below 8 × 5's best: **right**.
+2. Uniform W 4,000 ÷ W 2,000 within 0.95–1.04: **wrong** (0.70–0.88).
+3. σ 4,000 W 4,000 ÷ W 2,000 within 0.90–1.02: **wrong**, just below (0.879–0.886).
+4. Controls within 0.93–1.07 of §317: **right** (0.961–1.059).
+5. Charades ÷ Devastator within 0.08 of §317, Charades ahead in every cell: **right** (at most 0.04).
+6. 64 nodes: **not tested** (probe stop).
+7. Counts: **right** for e32.
+8. Time and cost: e32 **right** (46 min, about 24.6 SUs, against about 50 min and 27). The 64-node job used 2.9 SUs.
+
+**Decisions:**
+- **Ritvik (2026-12-12):** hold the 64-node resubmission and look for the stall.
+- **Source search:** found no 30-s timer on the data path (§322).
+- **Next:** the diagnostic job, §322 (3821720).
 
 ### §322 · Devastator's 30-second stalls on Stampede3: a diagnostic job (design, 2026-12-12; written before any runs)
 

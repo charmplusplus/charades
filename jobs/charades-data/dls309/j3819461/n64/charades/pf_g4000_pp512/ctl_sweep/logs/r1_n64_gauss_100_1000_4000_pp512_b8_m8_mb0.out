@@ -1,0 +1,162 @@
+Reconverse> Starting Reconverse with 128 processes, 2944 PEs (1 PE = 1 thread), and 23 PEs per process
+CharmLB> Load balancer assumes all CPUs are same.
+Charm++> cpu affinity enabled. 
+Charm++> cpuaffinity PE-core map (OS indices): 2-46:2,3-47:2
+Charm++> cpu topology info is gathered in 0.002 seconds.
+CharmLB> Load balancing instrumentation for communication is off.
+========================================
+Charades Configuration..................
+   Synch Protocol.........3
+   End time...............128000
+   Lookahead..............100
+   Batch Size.............16
+   GVT Interval...........16
+   Total LPs..............376832
+   Chares.................23552
+   Buffer size............655360
+========================================
+
+Local fast path: events for other chares in this process are handed over by pointer (--local-fast-path=1)
+Aggregation: htram PP, 512-event buffers, 24-byte payload slot, deadline policy, events with ts < GVT + 16 ship at once (to start: the horizon follows --ctl), scope all remote chares
+Aggregation: node receives deliver through per-PE input buffers
+Aggregation type: WPs with buffer size 16384
+Bucketed GVT: count waves combined per process (--gvt-node-waves)
+========================================
+PHOLD Model Configuration..............
+   Start events...........15
+   Mean...................900
+   Sigma..................4000.000000 (Gaussian destinations)
+========================================
+
+Simulation Starting: 0.00 MB, Unix time 1797054126.152
+GVT     64:       7560 (  5.91%), 0.00 MB, 0.0504 s
+GVT    128:      14408 ( 11.26%), 0.00 MB, 0.0885 s
+GVT    192:      18680 ( 14.59%), 0.00 MB, 0.1077 s
+GVT    256:      24000 ( 18.75%), 0.00 MB, 0.1268 s
+GVT    320:      30304 ( 23.67%), 0.00 MB, 0.1429 s
+GVT    384:      35000 ( 27.34%), 0.00 MB, 0.1609 s
+GVT    448:      40192 ( 31.40%), 0.00 MB, 0.1750 s
+GVT    512:      45184 ( 35.30%), 0.00 MB, 0.1883 s
+GVT    576:      49376 ( 38.57%), 0.00 MB, 0.2016 s
+GVT    640:      55632 ( 43.46%), 0.00 MB, 0.2176 s
+GVT    704:      61240 ( 47.84%), 0.00 MB, 0.2453 s
+GVT    768:      66944 ( 52.30%), 0.00 MB, 0.2627 s
+GVT    832:      72560 ( 56.69%), 0.00 MB, 0.2784 s
+GVT    896:      77696 ( 60.70%), 0.00 MB, 0.2921 s
+GVT    960:      82760 ( 64.66%), 0.00 MB, 0.3061 s
+GVT   1024:      87968 ( 68.73%), 0.00 MB, 0.3193 s
+GVT   1088:      91960 ( 71.84%), 0.00 MB, 0.3306 s
+GVT   1152:      96200 ( 75.16%), 0.00 MB, 0.3426 s
+GVT   1216:     101288 ( 79.13%), 0.00 MB, 0.3572 s
+GVT   1280:     106160 ( 82.94%), 0.00 MB, 0.3715 s
+GVT   1344:     111248 ( 86.91%), 0.00 MB, 0.3846 s
+GVT   1408:     115816 ( 90.48%), 0.00 MB, 0.3972 s
+GVT   1472:     120504 ( 94.14%), 0.00 MB, 0.4157 s
+GVT   1536:     125648 ( 98.16%), 0.00 MB, 0.4293 s
+GVT   1560:     128000 (100.00%), 0.00 MB, 0.4342 s
+
+==== BUCKET GVT REDUCTION STATISTICS ========
+Start Reductions : 5
+Count Reductions : 1566
+Total Reductions : 1571
+Slowest PE's lead over GVT, mean over count waves : 245.129
+
+==== WINDOW CONTROLLER ==============
+Policy                         measured cost (PE time per committed event), W within the delay histogram's 0.01-0.99 quantiles, the upper end at least 2 buckets
+Least 0.99 quantile of delay      4153.4
+Trials past it (reach buckets)  0
+Trials judged against          the base before and after
+Trials kept                    2 of 9
+Final step                     1.256
+Last measured cost             1357.8 PE ns per committed event
+Reduction                      shared with GVT waves
+Rounds                         195
+Final window                   450
+Time-weighted mean window      586.4
+Stragglers per executed event  0.0012
+Late share of stragglers       0.005
+Held share of stragglers       0.165 (excluded from calibration)
+
+
+==== SUMMARY                          ==================================
+	Events Committed                                     723334444
+	Execution Time                                            0.43
+	Event Rate                                         1665522725.48
+
+
+==== EVENT STATISTICS                 ==================================
+	Total Events Processed                               725472870
+	Events Committed                                     723334444
+	Events Rolled Back                                     2138426
+	Efficiency                                               99.71
+
+
+==== GVT STATISTICS                   ==================================
+	Total GVT Computations                                    1560
+
+
+==== SCHEDULER ITERATIONS             ==================================
+	Batches: Full                                         43458530
+	Batches: Window Blocked                              272436298
+	Batches: Out of Events                                       0
+	Time in execute() %                                       0.00
+
+
+==== SEND STATISTICS                  ==================================
+	Self Sends                                             5724306
+	Local Sends                                            1076993
+	Remote Sends                                         718670513
+	Anti Event Sends                                       2133884
+	Shared-Memory Messages Received                              0
+	Process Sends (fast path)                            201169692
+	Process Anti Sends (fast path)                          596104
+	Input Buffer Push Retries (fast path)                  3587103
+	Message Pool Misses (allocated)                       11874878
+	Message Pool Frees                                           0
+
+
+==== ROLLBACK STATISTICS              ==================================
+	Total Rollback Calls                                    948378
+	Timestamp Rollback Calls                                899106
+	Late Stragglers (delay >= window)                         4278
+	Held Stragglers (late or held by htram)                 148654
+	Event Rollback Calls                                     49272
+
+
+==== AGGREGATION STATISTICS           ==================================
+	Events Through htram                                 517500821
+	Events Shipped Urgently                                8814516
+	Events Sent Directly                                         0
+	htram Messages                                        18533990
+	Events per htram Message                                 27.92
+	Bytes per htram Message                                2249.74
+	htram Idle Flushes                                           0
+	htram PP Local Bypasses                                1351424
+	htram Messages: Buffer Full                            1731318
+	htram Messages: Urgent Event                           8735059
+	htram Messages: Idle Flush                               12675
+	htram Messages: GVT Update                             8054938
+	htram Messages: GVT Round                                    0
+
+
+==== HELD STRAGGLERS                  ==================================
+	Held Stragglers, us after its GVT 0-5                       16
+	Held Stragglers, us after its GVT 5-10                      32
+	Held Stragglers, us after its GVT 10-20                    243
+	Held Stragglers, us after its GVT 20-50                  17413
+	Held Stragglers, us after its GVT 50-100                105591
+	Held Stragglers, us after its GVT 100+                   25358
+	Held Stragglers, past previous horizon below               166
+	Held Stragglers, past previous horizon 0-8               70600
+	Held Stragglers, past previous horizon 8-16              39530
+	Held Stragglers, past previous horizon 16-32             29207
+	Held Stragglers, past previous horizon 32-64              7953
+	Held Stragglers, past previous horizon 64+                1197
+	Held Stragglers, at a PE blocked at its window          140803
+
+
+==== MEMORY STATISTICS                ==================================
+	Max Events Allocated on a PE                              6475
+	Remote Event Allocations                                     0
+	Remote Event Dealloactions                                   0
+Simulation Executed Successfully!

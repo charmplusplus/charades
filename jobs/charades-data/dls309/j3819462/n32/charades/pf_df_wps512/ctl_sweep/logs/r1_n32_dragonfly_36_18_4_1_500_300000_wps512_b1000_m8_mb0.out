@@ -1,0 +1,309 @@
+Reconverse> Starting Reconverse with 64 processes, 1472 PEs (1 PE = 1 thread), and 23 PEs per process
+CharmLB> Load balancer assumes all CPUs are same.
+Charm++> cpu affinity enabled. 
+Charm++> cpuaffinity PE-core map (OS indices): 2-46:2,3-47:2
+Charm++> cpu topology info is gathered in 0.014 seconds.
+CharmLB> Load balancing instrumentation for communication is off.
+========================================
+Charades Configuration..................
+   Synch Protocol.........3
+   End time...............31000000
+   Lookahead..............100
+   Batch Size.............16
+   GVT Interval...........16
+   Total LPs..............210276
+   Chares.................23364
+   Buffer size............655360
+========================================
+
+Local fast path: events for other chares in this process are handed over by pointer (--local-fast-path=1)
+Aggregation: htram WPs, 512-event buffers, 24-byte payload slot, deadline policy, events with ts < GVT + 1008 ship at once (to start: the horizon follows --ctl), scope all remote chares
+Aggregation: node receives deliver through per-PE input buffers
+Aggregation type: WPs with buffer size 16384
+Bucketed GVT: count waves combined per process (--gvt-node-waves)
+========================================
+Dragonfly Model Configuration...........
+   Groups.................649
+   Routers................23364 (36 per group)
+   Global channels........18 per router
+   Terminals..............93456 (4 per router)
+   Routing................0
+   Traffic................1
+   Arrive rate............500.000000 ns, generating until 300000 ns (about 600 messages per process)
+   VC sizes...............local 32768, global 65536, terminal 16384 chunks
+   Routers per chare......1
+   Time unit..............1 ps (1000 per ns)
+   Message sizes (B)......generate 8, router arrive 24, terminal arrive 16, credit 8; self: terminal send 24, router send 24, wait 16, finish 16, process send 8
+========================================
+
+Simulation Starting: 0.00 MB, Unix time 1797054458.463
+GVT     64:     110000 (  0.35%), 0.00 MB, 0.0384 s
+GVT    128:     283000 (  0.91%), 0.00 MB, 0.0512 s
+GVT    192:     444000 (  1.43%), 0.00 MB, 0.0629 s
+GVT    256:     583000 (  1.88%), 0.00 MB, 0.0716 s
+GVT    320:     765000 (  2.47%), 0.00 MB, 0.0840 s
+GVT    384:     973000 (  3.14%), 0.00 MB, 0.0954 s
+GVT    448:    1123000 (  3.62%), 0.00 MB, 0.1059 s
+GVT    512:    1335000 (  4.31%), 0.00 MB, 0.1186 s
+GVT    576:    1635000 (  5.27%), 0.00 MB, 0.1393 s
+GVT    640:    1851000 (  5.97%), 0.00 MB, 0.1559 s
+GVT    704:    2050000 (  6.61%), 0.00 MB, 0.1656 s
+GVT    768:    2187000 (  7.05%), 0.00 MB, 0.1756 s
+GVT    832:    2416000 (  7.79%), 0.00 MB, 0.1878 s
+GVT    896:    2665000 (  8.60%), 0.00 MB, 0.2032 s
+GVT    960:    2905000 (  9.37%), 0.00 MB, 0.2200 s
+GVT   1024:    3114000 ( 10.05%), 0.00 MB, 0.2295 s
+GVT   1088:    3285000 ( 10.60%), 0.00 MB, 0.2407 s
+GVT   1152:    3515000 ( 11.34%), 0.00 MB, 0.2521 s
+GVT   1216:    3700000 ( 11.94%), 0.00 MB, 0.2625 s
+GVT   1280:    3828000 ( 12.35%), 0.00 MB, 0.2714 s
+GVT   1344:    3979000 ( 12.84%), 0.00 MB, 0.2806 s
+GVT   1408:    4168000 ( 13.45%), 0.00 MB, 0.2911 s
+GVT   1472:    4388000 ( 14.15%), 0.00 MB, 0.3041 s
+GVT   1536:    4576000 ( 14.76%), 0.00 MB, 0.3128 s
+GVT   1600:    4766000 ( 15.37%), 0.00 MB, 0.3261 s
+GVT   1664:    5030000 ( 16.23%), 0.00 MB, 0.3443 s
+GVT   1728:    5289000 ( 17.06%), 0.00 MB, 0.3663 s
+GVT   1792:    5544000 ( 17.88%), 0.00 MB, 0.3785 s
+GVT   1856:    5700000 ( 18.39%), 0.00 MB, 0.3873 s
+GVT   1920:    5906000 ( 19.05%), 0.00 MB, 0.4007 s
+GVT   1984:    6175000 ( 19.92%), 0.00 MB, 0.4162 s
+GVT   2048:    6381000 ( 20.58%), 0.00 MB, 0.4350 s
+GVT   2112:    6637000 ( 21.41%), 0.00 MB, 0.4465 s
+GVT   2176:    6821000 ( 22.00%), 0.00 MB, 0.4581 s
+GVT   2240:    7066000 ( 22.79%), 0.00 MB, 0.4704 s
+GVT   2304:    7277000 ( 23.47%), 0.00 MB, 0.4824 s
+GVT   2368:    7466000 ( 24.08%), 0.00 MB, 0.4929 s
+GVT   2432:    7600000 ( 24.52%), 0.00 MB, 0.5003 s
+GVT   2496:    7790000 ( 25.13%), 0.00 MB, 0.5124 s
+GVT   2560:    8045000 ( 25.95%), 0.00 MB, 0.5276 s
+GVT   2624:    8271000 ( 26.68%), 0.00 MB, 0.5405 s
+GVT   2688:    8459000 ( 27.29%), 0.00 MB, 0.5513 s
+GVT   2752:    8639000 ( 27.87%), 0.00 MB, 0.5601 s
+GVT   2816:    8839000 ( 28.51%), 0.00 MB, 0.5715 s
+GVT   2880:    9083000 ( 29.30%), 0.00 MB, 0.5839 s
+GVT   2944:    9293000 ( 29.98%), 0.00 MB, 0.5954 s
+GVT   3008:    9490000 ( 30.61%), 0.00 MB, 0.6085 s
+GVT   3072:    9683000 ( 31.24%), 0.00 MB, 0.6178 s
+GVT   3136:    9878000 ( 31.86%), 0.00 MB, 0.6295 s
+GVT   3200:   10115000 ( 32.63%), 0.00 MB, 0.6400 s
+GVT   3264:   10309000 ( 33.25%), 0.00 MB, 0.6514 s
+GVT   3328:   10507000 ( 33.89%), 0.00 MB, 0.6624 s
+GVT   3392:   10712000 ( 34.55%), 0.00 MB, 0.6722 s
+GVT   3456:   10892000 ( 35.14%), 0.00 MB, 0.6832 s
+GVT   3520:   11120000 ( 35.87%), 0.00 MB, 0.6938 s
+GVT   3584:   11321000 ( 36.52%), 0.00 MB, 0.7048 s
+GVT   3648:   11522000 ( 37.17%), 0.00 MB, 0.7157 s
+GVT   3712:   11726000 ( 37.83%), 0.00 MB, 0.7255 s
+GVT   3776:   11919000 ( 38.45%), 0.00 MB, 0.7373 s
+GVT   3840:   12144000 ( 39.17%), 0.00 MB, 0.7486 s
+GVT   3904:   12339000 ( 39.80%), 0.00 MB, 0.7599 s
+GVT   3968:   12547000 ( 40.47%), 0.00 MB, 0.7702 s
+GVT   4032:   12752000 ( 41.14%), 0.00 MB, 0.7805 s
+GVT   4096:   12954000 ( 41.79%), 0.00 MB, 0.7919 s
+GVT   4160:   13177000 ( 42.51%), 0.00 MB, 0.8018 s
+GVT   4224:   13366000 ( 43.12%), 0.00 MB, 0.8138 s
+GVT   4288:   13569000 ( 43.77%), 0.00 MB, 0.8267 s
+GVT   4352:   13767000 ( 44.41%), 0.00 MB, 0.8369 s
+GVT   4416:   13958000 ( 45.03%), 0.00 MB, 0.8482 s
+GVT   4480:   14147000 ( 45.64%), 0.00 MB, 0.8622 s
+GVT   4544:   14349000 ( 46.29%), 0.00 MB, 0.8734 s
+GVT   4608:   14540000 ( 46.90%), 0.00 MB, 0.8835 s
+GVT   4672:   14754000 ( 47.59%), 0.00 MB, 0.8934 s
+GVT   4736:   14938000 ( 48.19%), 0.00 MB, 0.9048 s
+GVT   4800:   15140000 ( 48.84%), 0.00 MB, 0.9144 s
+GVT   4864:   15328000 ( 49.45%), 0.00 MB, 0.9249 s
+GVT   4928:   15532000 ( 50.10%), 0.00 MB, 0.9360 s
+GVT   4992:   15750000 ( 50.81%), 0.00 MB, 0.9462 s
+GVT   5056:   15935000 ( 51.40%), 0.00 MB, 0.9575 s
+GVT   5120:   16137000 ( 52.05%), 0.00 MB, 0.9671 s
+GVT   5184:   16333000 ( 52.69%), 0.00 MB, 0.9774 s
+GVT   5248:   16532000 ( 53.33%), 0.00 MB, 0.9884 s
+GVT   5312:   16747000 ( 54.02%), 0.00 MB, 0.9981 s
+GVT   5376:   16942000 ( 54.65%), 0.00 MB, 1.0099 s
+GVT   5440:   17145000 ( 55.31%), 0.00 MB, 1.0195 s
+GVT   5504:   17336000 ( 55.92%), 0.00 MB, 1.0300 s
+GVT   5568:   17534000 ( 56.56%), 0.00 MB, 1.0413 s
+GVT   5632:   17748000 ( 57.25%), 0.00 MB, 1.0511 s
+GVT   5696:   17919000 ( 57.80%), 0.00 MB, 1.0620 s
+GVT   5760:   18121000 ( 58.45%), 0.00 MB, 1.0720 s
+GVT   5824:   18314000 ( 59.08%), 0.00 MB, 1.0818 s
+GVT   5888:   18509000 ( 59.71%), 0.00 MB, 1.0935 s
+GVT   5952:   18723000 ( 60.40%), 0.00 MB, 1.1030 s
+GVT   6016:   18915000 ( 61.02%), 0.00 MB, 1.1144 s
+GVT   6080:   19117000 ( 61.67%), 0.00 MB, 1.1245 s
+GVT   6144:   19310000 ( 62.29%), 0.00 MB, 1.1345 s
+GVT   6208:   19498000 ( 62.90%), 0.00 MB, 1.1454 s
+GVT   6272:   19709000 ( 63.58%), 0.00 MB, 1.1564 s
+GVT   6336:   19909000 ( 64.22%), 0.00 MB, 1.1689 s
+GVT   6400:   20105000 ( 64.85%), 0.00 MB, 1.1802 s
+GVT   6464:   20300000 ( 65.48%), 0.00 MB, 1.1900 s
+GVT   6528:   20488000 ( 66.09%), 0.00 MB, 1.2008 s
+GVT   6592:   20702000 ( 66.78%), 0.00 MB, 1.2119 s
+GVT   6656:   20897000 ( 67.41%), 0.00 MB, 1.2224 s
+GVT   6720:   21092000 ( 68.04%), 0.00 MB, 1.2339 s
+GVT   6784:   21295000 ( 68.69%), 0.00 MB, 1.2436 s
+GVT   6848:   21488000 ( 69.32%), 0.00 MB, 1.2550 s
+GVT   6912:   21704000 ( 70.01%), 0.00 MB, 1.2650 s
+GVT   6976:   21905000 ( 70.66%), 0.00 MB, 1.2760 s
+GVT   7040:   22101000 ( 71.29%), 0.00 MB, 1.2865 s
+GVT   7104:   22300000 ( 71.94%), 0.00 MB, 1.2957 s
+GVT   7168:   22493000 ( 72.56%), 0.00 MB, 1.3070 s
+GVT   7232:   22705000 ( 73.24%), 0.00 MB, 1.3175 s
+GVT   7296:   22907000 ( 73.89%), 0.00 MB, 1.3282 s
+GVT   7360:   23104000 ( 74.53%), 0.00 MB, 1.3389 s
+GVT   7424:   23307000 ( 75.18%), 0.00 MB, 1.3497 s
+GVT   7488:   23493000 ( 75.78%), 0.00 MB, 1.3612 s
+GVT   7552:   23708000 ( 76.48%), 0.00 MB, 1.3714 s
+GVT   7616:   23905000 ( 77.11%), 0.00 MB, 1.3820 s
+GVT   7680:   24085000 ( 77.69%), 0.00 MB, 1.3934 s
+GVT   7744:   24301000 ( 78.39%), 0.00 MB, 1.4036 s
+GVT   7808:   24510000 ( 79.06%), 0.00 MB, 1.4156 s
+GVT   7872:   24714000 ( 79.72%), 0.00 MB, 1.4259 s
+GVT   7936:   24923000 ( 80.40%), 0.00 MB, 1.4366 s
+GVT   8000:   25145000 ( 81.11%), 0.00 MB, 1.4491 s
+GVT   8064:   25379000 ( 81.87%), 0.00 MB, 1.4610 s
+GVT   8128:   25580000 ( 82.52%), 0.00 MB, 1.4731 s
+GVT   8192:   25791000 ( 83.20%), 0.00 MB, 1.4827 s
+GVT   8256:   25976000 ( 83.79%), 0.00 MB, 1.4952 s
+GVT   8320:   26199000 ( 84.51%), 0.00 MB, 1.5076 s
+GVT   8384:   26426000 ( 85.25%), 0.00 MB, 1.5217 s
+GVT   8448:   26631000 ( 85.91%), 0.00 MB, 1.5334 s
+GVT   8512:   26846000 ( 86.60%), 0.00 MB, 1.5432 s
+GVT   8576:   27043000 ( 87.24%), 0.00 MB, 1.5561 s
+GVT   8640:   27276000 ( 87.99%), 0.00 MB, 1.5673 s
+GVT   8704:   27490000 ( 88.68%), 0.00 MB, 1.5792 s
+GVT   8768:   27688000 ( 89.32%), 0.00 MB, 1.5902 s
+GVT   8832:   27921000 ( 90.07%), 0.00 MB, 1.6020 s
+GVT   8896:   28121000 ( 90.71%), 0.00 MB, 1.6146 s
+GVT   8960:   28365000 ( 91.50%), 0.00 MB, 1.6260 s
+GVT   9024:   28561000 ( 92.13%), 0.00 MB, 1.6389 s
+GVT   9088:   28812000 ( 92.94%), 0.00 MB, 1.6509 s
+GVT   9152:   29050000 ( 93.71%), 0.00 MB, 1.6649 s
+GVT   9216:   29303000 ( 94.53%), 0.00 MB, 1.6774 s
+GVT   9280:   29522000 ( 95.23%), 0.00 MB, 1.6919 s
+GVT   9344:   29781000 ( 96.07%), 0.00 MB, 1.7058 s
+GVT   9408:   30005000 ( 96.79%), 0.00 MB, 1.7214 s
+GVT   9472:   30233000 ( 97.53%), 0.00 MB, 1.7347 s
+GVT   9536:   30456000 ( 98.25%), 0.00 MB, 1.7464 s
+GVT   9600:   30658000 ( 98.90%), 0.00 MB, 1.7592 s
+GVT   9664:   30905000 ( 99.69%), 0.00 MB, 1.7709 s
+GVT   9695:   31000000 (100.00%), 0.00 MB, 1.7761 s
+
+==== BUCKET GVT REDUCTION STATISTICS ========
+Start Reductions : 40
+Count Reductions : 9853
+Total Reductions : 9893
+Slowest PE's lead over GVT, mean over count waves : 9450.12
+
+==== WINDOW CONTROLLER ==============
+Policy                         measured cost (PE time per committed event), W within the delay histogram's 0.01-0.99 quantiles, the upper end at least 2 buckets
+Least 0.99 quantile of delay      11279.4
+Trials past it (reach buckets)  0
+Trials judged against          the base before and after
+Trials kept                    12 of 55
+Final step                     1.280
+Last measured cost             1898.7 PE ns per committed event
+Reduction                      shared with GVT waves
+Rounds                         1231
+Final window                   16929
+Time-weighted mean window      16245.0
+Stragglers per executed event  0.0185
+Late share of stragglers       0.012
+Held share of stragglers       0.322 (excluded from calibration)
+
+
+==== SUMMARY                          ==================================
+	Events Committed                                    1363282576
+	Execution Time                                            1.78
+	Event Rate                                         767549653.50
+
+
+==== EVENT STATISTICS                 ==================================
+	Total Events Processed                              1439396655
+	Events Committed                                    1363282576
+	Events Rolled Back                                    76114079
+	Efficiency                                               94.71
+
+
+==== GVT STATISTICS                   ==================================
+	Total GVT Computations                                    9695
+
+
+==== SCHEDULER ITERATIONS             ==================================
+	Batches: Full                                         81526622
+	Batches: Window Blocked                             1288820417
+	Batches: Out of Events                                       0
+	Time in execute() %                                       0.00
+
+
+==== SEND STATISTICS                  ==================================
+	Self Sends                                           484794698
+	Local Sends                                          380419263
+	Remote Sends                                         571561630
+	Anti Event Sends                                      37453200
+	Shared-Memory Messages Received                              0
+	Process Sends (fast path)                            366998549
+	Process Anti Sends (fast path)                        23327078
+	Input Buffer Push Retries (fast path)                  1585097
+	Message Pool Misses (allocated)                        3489290
+	Message Pool Frees                                           0
+
+
+==== ROLLBACK STATISTICS              ==================================
+	Total Rollback Calls                                  32710769
+	Timestamp Rollback Calls                              26610435
+	Late Stragglers (delay >= window)                       321749
+	Held Stragglers (late or held by htram)                8582245
+	Event Rollback Calls                                   6100334
+
+
+==== AGGREGATION STATISTICS           ==================================
+	Events Through htram                                 204563081
+	Events Shipped Urgently                               72287640
+	Events Sent Directly                                         0
+	htram Messages                                       123621172
+	Events per htram Message                                  1.65
+	Bytes per htram Message                                 148.38
+	htram Idle Flushes                                           0
+	htram Messages: Buffer Full                                  0
+	htram Messages: Urgent Event                          72287640
+	htram Messages: Idle Flush                                6781
+	htram Messages: GVT Update                            51326751
+	htram Messages: GVT Round                                    0
+
+
+==== HELD STRAGGLERS                  ==================================
+	Held Stragglers, us after its GVT 0-5                      341
+	Held Stragglers, us after its GVT 5-10                    3986
+	Held Stragglers, us after its GVT 10-20                 172067
+	Held Stragglers, us after its GVT 20-50                5307125
+	Held Stragglers, us after its GVT 50-100               3042358
+	Held Stragglers, us after its GVT 100+                   56368
+	Held Stragglers, past previous horizon below             70209
+	Held Stragglers, past previous horizon 0-8              149258
+	Held Stragglers, past previous horizon 8-16             149399
+	Held Stragglers, past previous horizon 16-32            293500
+	Held Stragglers, past previous horizon 32-64            571311
+	Held Stragglers, past previous horizon 64+             7348568
+	Held Stragglers, at a PE blocked at its window         8491493
+
+
+==== MEMORY STATISTICS                ==================================
+	Max Events Allocated on a PE                              3008
+	Remote Event Allocations                                     0
+	Remote Event Dealloactions                                   0
+Simulation Executed Successfully!
+========================================
+Dragonfly Statistics....................
+   MPI messages sent......5694219
+   Packets injected.......5689558
+   Packets finished.......5653904
+   Total latency..........1027880354950 ps
+   Total hops.............22284287
+   Average latency........181.800107 ns
+   Maximum latency........737.866000 ns
+   Average hops...........3.941398
+   Chunks dropped.........0
+   Chunks that waited.....0
+========================================

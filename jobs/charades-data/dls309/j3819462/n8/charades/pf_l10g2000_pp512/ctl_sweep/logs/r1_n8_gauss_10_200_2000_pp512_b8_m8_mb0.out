@@ -1,0 +1,177 @@
+Reconverse> Starting Reconverse with 16 processes, 368 PEs (1 PE = 1 thread), and 23 PEs per process
+CharmLB> Load balancer assumes all CPUs are same.
+Charm++> cpu affinity enabled. 
+Charm++> cpuaffinity PE-core map (OS indices): 2-46:2,3-47:2
+Charm++> cpu topology info is gathered in 0.001 seconds.
+CharmLB> Load balancing instrumentation for communication is off.
+========================================
+Charades Configuration..................
+   Synch Protocol.........3
+   End time...............32000
+   Lookahead..............10
+   Batch Size.............16
+   GVT Interval...........16
+   Total LPs..............47104
+   Chares.................2944
+   Buffer size............655360
+========================================
+
+Local fast path: events for other chares in this process are handed over by pointer (--local-fast-path=1)
+Aggregation: htram PP, 512-event buffers, 24-byte payload slot, deadline policy, events with ts < GVT + 16 ship at once (to start: the horizon follows --ctl), scope all remote chares
+Aggregation: node receives deliver through per-PE input buffers
+Aggregation type: WPs with buffer size 16384
+Bucketed GVT: count waves combined per process (--gvt-node-waves)
+========================================
+PHOLD Model Configuration..............
+   Start events...........15
+   Mean...................190
+   Sigma..................2000.000000 (Gaussian destinations)
+========================================
+
+Simulation Starting: 0.00 MB, Unix time 1797054500.489
+GVT     64:       1088 (  3.40%), 0.00 MB, 0.0314 s
+GVT    128:       2400 (  7.50%), 0.00 MB, 0.0649 s
+GVT    192:       3248 ( 10.15%), 0.00 MB, 0.0818 s
+GVT    256:       4160 ( 13.00%), 0.00 MB, 0.0964 s
+GVT    320:       5088 ( 15.90%), 0.00 MB, 0.1111 s
+GVT    384:       6024 ( 18.82%), 0.00 MB, 0.1279 s
+GVT    448:       6936 ( 21.68%), 0.00 MB, 0.1411 s
+GVT    512:       7752 ( 24.22%), 0.00 MB, 0.1524 s
+GVT    576:       8504 ( 26.57%), 0.00 MB, 0.1635 s
+GVT    640:       9376 ( 29.30%), 0.00 MB, 0.1760 s
+GVT    704:      10112 ( 31.60%), 0.00 MB, 0.1859 s
+GVT    768:      10696 ( 33.42%), 0.00 MB, 0.1947 s
+GVT    832:      11360 ( 35.50%), 0.00 MB, 0.2043 s
+GVT    896:      12184 ( 38.07%), 0.00 MB, 0.2169 s
+GVT    960:      13040 ( 40.75%), 0.00 MB, 0.2288 s
+GVT   1024:      13776 ( 43.05%), 0.00 MB, 0.2387 s
+GVT   1088:      14328 ( 44.77%), 0.00 MB, 0.2588 s
+GVT   1152:      15032 ( 46.98%), 0.00 MB, 0.2684 s
+GVT   1216:      15824 ( 49.45%), 0.00 MB, 0.2792 s
+GVT   1280:      16664 ( 52.08%), 0.00 MB, 0.2901 s
+GVT   1344:      17368 ( 54.27%), 0.00 MB, 0.2997 s
+GVT   1408:      17992 ( 56.23%), 0.00 MB, 0.3084 s
+GVT   1472:      18696 ( 58.43%), 0.00 MB, 0.3180 s
+GVT   1536:      19496 ( 60.92%), 0.00 MB, 0.3286 s
+GVT   1600:      20296 ( 63.42%), 0.00 MB, 0.3391 s
+GVT   1664:      21040 ( 65.75%), 0.00 MB, 0.3490 s
+GVT   1728:      21880 ( 68.38%), 0.00 MB, 0.3599 s
+GVT   1792:      22736 ( 71.05%), 0.00 MB, 0.3713 s
+GVT   1856:      23600 ( 73.75%), 0.00 MB, 0.3825 s
+GVT   1920:      24392 ( 76.22%), 0.00 MB, 0.4148 s
+GVT   1984:      25096 ( 78.42%), 0.00 MB, 0.4279 s
+GVT   2048:      25944 ( 81.08%), 0.00 MB, 0.4388 s
+GVT   2112:      26808 ( 83.78%), 0.00 MB, 0.4509 s
+GVT   2176:      27672 ( 86.48%), 0.00 MB, 0.4620 s
+GVT   2240:      28488 ( 89.03%), 0.00 MB, 0.4725 s
+GVT   2304:      29264 ( 91.45%), 0.00 MB, 0.4827 s
+GVT   2368:      30104 ( 94.08%), 0.00 MB, 0.4936 s
+GVT   2432:      30968 ( 96.78%), 0.00 MB, 0.5048 s
+GVT   2496:      31808 ( 99.40%), 0.00 MB, 0.5160 s
+GVT   2511:      32000 (100.00%), 0.00 MB, 0.5178 s
+
+==== BUCKET GVT REDUCTION STATISTICS ========
+Start Reductions : 5
+Count Reductions : 2544
+Total Reductions : 2549
+Slowest PE's lead over GVT, mean over count waves : 37.7201
+
+==== WINDOW CONTROLLER ==============
+Policy                         measured cost (PE time per committed event), W within the delay histogram's 0.01-0.99 quantiles, the upper end at least 2 buckets
+Least 0.99 quantile of delay      885.6
+Trials past it (reach buckets)  0
+Trials judged against          the base before and after
+Trials kept                    3 of 14
+Final step                     1.067
+Last measured cost             1334.2 PE ns per committed event
+Reduction                      shared with GVT waves
+Rounds                         318
+Final window                   62
+Time-weighted mean window      85.6
+Stragglers per executed event  0.0012
+Late share of stragglers       0.000
+Held share of stragglers       0.007 (excluded from calibration)
+
+
+==== SUMMARY                          ==================================
+	Events Committed                                     113302466
+	Execution Time                                            0.52
+	Event Rate                                         218768839.21
+
+
+==== EVENT STATISTICS                 ==================================
+	Total Events Processed                               113671956
+	Events Committed                                     113302466
+	Events Rolled Back                                      369490
+	Efficiency                                               99.67
+
+
+==== GVT STATISTICS                   ==================================
+	Total GVT Computations                                    2511
+
+
+==== SCHEDULER ITERATIONS             ==================================
+	Batches: Full                                          6788604
+	Batches: Window Blocked                               80938163
+	Batches: Out of Events                                       0
+	Time in execute() %                                       0.00
+
+
+==== SEND STATISTICS                  ==================================
+	Self Sends                                              729326
+	Local Sends                                             338300
+	Remote Sends                                         112604309
+	Anti Event Sends                                        368243
+	Shared-Memory Messages Received                              0
+	Process Sends (fast path)                             56164865
+	Process Anti Sends (fast path)                          184336
+	Input Buffer Push Retries (fast path)                  1455488
+	Message Pool Misses (allocated)                        1497750
+	Message Pool Frees                                           0
+
+
+==== ROLLBACK STATISTICS              ==================================
+	Total Rollback Calls                                    152010
+	Timestamp Rollback Calls                                132309
+	Late Stragglers (delay >= window)                           26
+	Held Stragglers (late or held by htram)                    950
+	Event Rollback Calls                                     19701
+
+
+==== AGGREGATION STATISTICS           ==================================
+	Events Through htram                                  56439444
+	Events Shipped Urgently                                2243294
+	Events Sent Directly                                         0
+	htram Messages                                         3498901
+	Events per htram Message                                 16.13
+	Bytes per htram Message                                1306.45
+	htram Idle Flushes                                           0
+	htram PP Local Bypasses                                  92016
+	htram Messages: Buffer Full                             103897
+	htram Messages: Urgent Event                           2192290
+	htram Messages: Idle Flush                               26570
+	htram Messages: GVT Update                             1176144
+	htram Messages: GVT Round                                    0
+
+
+==== HELD STRAGGLERS                  ==================================
+	Held Stragglers, us after its GVT 0-5                        4
+	Held Stragglers, us after its GVT 5-10                      14
+	Held Stragglers, us after its GVT 10-20                     27
+	Held Stragglers, us after its GVT 20-50                     54
+	Held Stragglers, us after its GVT 50-100                   418
+	Held Stragglers, us after its GVT 100+                     432
+	Held Stragglers, past previous horizon below                65
+	Held Stragglers, past previous horizon 0-8                 786
+	Held Stragglers, past previous horizon 8-16                 65
+	Held Stragglers, past previous horizon 16-32                27
+	Held Stragglers, past previous horizon 32-64                 6
+	Held Stragglers, past previous horizon 64+                   0
+	Held Stragglers, at a PE blocked at its window             801
+
+
+==== MEMORY STATISTICS                ==================================
+	Max Events Allocated on a PE                              6418
+	Remote Event Allocations                                     0
+	Remote Event Dealloactions                                   0
+Simulation Executed Successfully!

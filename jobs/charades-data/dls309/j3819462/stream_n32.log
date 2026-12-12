@@ -1,0 +1,80 @@
+n32 g4000_pp512_r1 r1_n32_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       7.60s
+n32 g4000_6x7_w1000_r1: ok, rc 0, 7.75s incl. launch; committed events/s = 7.729133e+08
+n32 g4000_6x7_w2000_r1: ok, rc 0, 7.76s incl. launch; committed events/s = 7.875365e+08
+n32 g4000_6x7_w4000_r1: ok, rc 0, 8.61s incl. launch; committed events/s = 6.941200e+08
+n32 uni_wps512_r1 r1_n32_steady_100_1000_1.0_wps512_b8_m8_mb0                  ok      11.26s
+n32 uni_4x11_w4000_r1: ok, rc 0, 70.99s incl. launch; committed events/s = 7.910873e+07
+n32 uni_6x7_w2000_r1: ok, rc 0, 12.98s incl. launch; committed events/s = 4.507813e+08
+n32 uni_6x7_w4000_r1: ok, rc 0, 18.49s incl. launch; committed events/s = 3.011139e+08
+n32 uni_8x5_w2000_r1: ok, rc 0, 15.34s incl. launch; committed events/s = 3.507520e+08
+n32 uni_8x5_w4000_r1: ok, rc 0, 15.22s incl. launch; committed events/s = 3.538200e+08
+n32 df_wps512_r1 r1_n32_dragonfly_36_18_4_1_500_300000_wps512_b1000_m8_mb0    ok      22.54s
+n32 label=df_4x11_w10000_r1 app=dragonfly nodes=32 layout=4x11 window=10000 status=ok rc=0 wall=36.4 committed=13323722220 executed=14659279424 rolled_bac
+n32 label=df_6x7_w10000_r1 app=dragonfly nodes=32 layout=6x7 window=10000 status=ok rc=0 wall=29.1 committed=13323722220 executed=14345781693 rolled_back=
+n32 label=df_8x5_w10000_r1 app=dragonfly nodes=32 layout=8x5 window=10000 status=ok rc=0 wall=25.2 committed=13323722220 executed=14053638966 rolled_back=
+n32 label=df_8x5_w20000_r1 app=dragonfly nodes=32 layout=8x5 window=20000 status=ok rc=0 wall=23.5 committed=13323722220 executed=16072446400 rolled_back=
+[00:07:43] n32 REP 1 DONE
+n32 label=df_8x5_w20000_r2 app=dragonfly nodes=32 layout=8x5 window=20000 status=ok rc=0 wall=23.8 committed=13323722220 executed=16072489902 rolled_back=
+n32 label=df_8x5_w10000_r2 app=dragonfly nodes=32 layout=8x5 window=10000 status=ok rc=0 wall=54.6 committed=13323722220 executed=14049554144 rolled_back=
+n32 label=df_6x7_w10000_r2 app=dragonfly nodes=32 layout=6x7 window=10000 status=ok rc=0 wall=30.1 committed=13323722220 executed=14347270698 rolled_back=
+n32 label=df_4x11_w10000_r2 app=dragonfly nodes=32 layout=4x11 window=10000 status=ok rc=0 wall=71.8 committed=13323722220 executed=14658307061 rolled_bac
+n32 df_wps512_r2 r1_n32_dragonfly_36_18_4_1_500_300000_wps512_b1000_m8_mb0    ok      19.59s
+n32 uni_8x5_w4000_r2: ok, rc 0, 14.52s incl. launch; committed events/s = 3.724087e+08
+n32 uni_8x5_w2000_r2: ok, rc 0, 12.55s incl. launch; committed events/s = 4.397320e+08
+n32 uni_6x7_w4000_r2: ok, rc 0, 18.67s incl. launch; committed events/s = 3.093070e+08
+n32 uni_6x7_w2000_r2: ok, rc 0, 13.39s incl. launch; committed events/s = 4.289388e+08
+n32 uni_4x11_w4000_r2: ok, rc 0, 38.91s incl. launch; committed events/s = 1.458109e+08
+n32 uni_wps512_r2 r1_n32_steady_100_1000_1.0_wps512_b8_m8_mb0                  ok      11.59s
+n32 g4000_6x7_w4000_r2: ok, rc 0, 37.86s incl. launch; committed events/s = 1.459566e+08
+n32 g4000_6x7_w2000_r2: ok, rc 0, 7.76s incl. launch; committed events/s = 7.948520e+08
+n32 g4000_6x7_w1000_r2: ok, rc 0, 7.73s incl. launch; committed events/s = 7.781580e+08
+n32 g4000_pp512_r2 r1_n32_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       7.62s
+[00:13:55] n32 REP 2 DONE
+n32 g4000_pp512_r3 r1_n32_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       7.74s
+n32 g4000_6x7_w1000_r3: ok, rc 0, 7.75s incl. launch; committed events/s = 7.777818e+08
+n32 g4000_6x7_w2000_r3: ok, rc 0, 37.33s incl. launch; committed events/s = 1.457185e+08
+n32 g4000_6x7_w4000_r3: ok, rc 0, 8.87s incl. launch; committed events/s = 6.703106e+08
+n32 uni_wps512_r3 r1_n32_steady_100_1000_1.0_wps512_b8_m8_mb0                  ok      12.25s
+n32 uni_4x11_w4000_r3: ok, rc 0, 43.63s incl. launch; committed events/s = 1.297858e+08
+n32 uni_6x7_w2000_r3: ok, rc 0, 13.43s incl. launch; committed events/s = 4.214934e+08
+n32 uni_6x7_w4000_r3: ok, rc 0, 18.51s incl. launch; committed events/s = 3.035119e+08
+n32 uni_8x5_w2000_r3: ok, rc 0, 12.35s incl. launch; committed events/s = 4.449199e+08
+n32 uni_8x5_w4000_r3: ok, rc 0, 44.62s incl. launch; committed events/s = 1.152428e+08
+n32 df_wps512_r3 r1_n32_dragonfly_36_18_4_1_500_300000_wps512_b1000_m8_mb0    ok      19.27s
+n32 label=df_4x11_w10000_r3 app=dragonfly nodes=32 layout=4x11 window=10000 status=ok rc=0 wall=75.9 committed=13323722220 executed=14673257966 rolled_bac
+n32 label=df_6x7_w10000_r3 app=dragonfly nodes=32 layout=6x7 window=10000 status=ok rc=0 wall=73.2 committed=13323722220 executed=14345307567 rolled_back=
+n32 label=df_8x5_w10000_r3 app=dragonfly nodes=32 layout=8x5 window=10000 status=ok rc=0 wall=25.2 committed=13323722220 executed=14050551939 rolled_back=
+n32 label=df_8x5_w20000_r3 app=dragonfly nodes=32 layout=8x5 window=20000 status=ok rc=0 wall=23.5 committed=13323722220 executed=16060215070 rolled_back=
+[00:21:01] n32 REP 3 DONE
+n32 label=df_8x5_w20000_r4 app=dragonfly nodes=32 layout=8x5 window=20000 status=ok rc=0 wall=23.4 committed=13323722220 executed=16074097115 rolled_back=
+n32 label=df_8x5_w10000_r4 app=dragonfly nodes=32 layout=8x5 window=10000 status=ok rc=0 wall=54.5 committed=13323722220 executed=14045473248 rolled_back=
+n32 label=df_6x7_w10000_r4 app=dragonfly nodes=32 layout=6x7 window=10000 status=ok rc=0 wall=31.4 committed=13323722220 executed=14352478196 rolled_back=
+n32 label=df_4x11_w10000_r4 app=dragonfly nodes=32 layout=4x11 window=10000 status=ok rc=0 wall=65.7 committed=13323722220 executed=14666486388 rolled_bac
+n32 df_wps512_r4 r1_n32_dragonfly_36_18_4_1_500_300000_wps512_b1000_m8_mb0    ok      20.16s
+n32 uni_8x5_w4000_r4: ok, rc 0, 42.39s incl. launch; committed events/s = 1.225503e+08
+n32 uni_8x5_w2000_r4: ok, rc 0, 15.57s incl. launch; committed events/s = 3.455216e+08
+n32 uni_6x7_w4000_r4: ok, rc 0, 18.70s incl. launch; committed events/s = 3.011868e+08
+n32 uni_6x7_w2000_r4: ok, rc 0, 41.94s incl. launch; committed events/s = 1.298216e+08
+n32 uni_4x11_w4000_r4: ok, rc 0, 41.89s incl. launch; committed events/s = 1.348801e+08
+n32 uni_wps512_r4 r1_n32_steady_100_1000_1.0_wps512_b8_m8_mb0                  ok      11.29s
+n32 g4000_6x7_w4000_r4: ok, rc 0, 8.45s incl. launch; committed events/s = 6.997655e+08
+n32 g4000_6x7_w2000_r4: ok, rc 0, 7.73s incl. launch; committed events/s = 7.692183e+08
+n32 g4000_6x7_w1000_r4: ok, rc 0, 7.94s incl. launch; committed events/s = 7.557857e+08
+n32 g4000_pp512_r4 r1_n32_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       7.72s
+[00:27:41] n32 REP 4 DONE
+n32 g4000_pp512_r5 r1_n32_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       7.51s
+n32 g4000_6x7_w1000_r5: ok, rc 0, 7.95s incl. launch; committed events/s = 7.600774e+08
+n32 g4000_6x7_w2000_r5: ok, rc 0, 7.99s incl. launch; committed events/s = 7.473400e+08
+n32 g4000_6x7_w4000_r5: ok, rc 0, 8.67s incl. launch; committed events/s = 6.771636e+08
+n32 uni_wps512_r5 r1_n32_steady_100_1000_1.0_wps512_b8_m8_mb0                  ok      11.26s
+n32 uni_4x11_w4000_r5: ok, rc 0, 46.23s incl. launch; committed events/s = 1.221500e+08
+n32 uni_6x7_w2000_r5: ok, rc 0, 12.93s incl. launch; committed events/s = 4.409258e+08
+n32 uni_6x7_w4000_r5: ok, rc 0, 48.01s incl. launch; committed events/s = 1.123771e+08
+n32 uni_8x5_w2000_r5: ok, rc 0, 12.34s incl. launch; committed events/s = 4.482871e+08
+n32 uni_8x5_w4000_r5: ok, rc 0, 14.55s incl. launch; committed events/s = 3.743673e+08
+n32 df_wps512_r5 r1_n32_dragonfly_36_18_4_1_500_300000_wps512_b1000_m8_mb0    ok      18.95s
+n32 label=df_4x11_w10000_r5 app=dragonfly nodes=32 layout=4x11 window=10000 status=ok rc=0 wall=35.7 committed=13323722220 executed=14641243553 rolled_bac
+n32 label=df_6x7_w10000_r5 app=dragonfly nodes=32 layout=6x7 window=10000 status=ok rc=0 wall=29.3 committed=13323722220 executed=14350367786 rolled_back=
+n32 label=df_8x5_w10000_r5 app=dragonfly nodes=32 layout=8x5 window=10000 status=ok rc=0 wall=25.5 committed=13323722220 executed=14051544928 rolled_back=
+n32 label=df_8x5_w20000_r5 app=dragonfly nodes=32 layout=8x5 window=20000 status=ok rc=0 wall=23.4 committed=13323722220 executed=16066279280 rolled_back=
+[00:32:53] n32 REP 5 DONE

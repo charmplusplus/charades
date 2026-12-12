@@ -1,0 +1,4 @@
+label=pf_df_2x23 app=dragonfly nodes=64 layout=2x23 window=20000 status=ok rc=0 wall=5.6 committed=2726229508 executed=4045783695 rolled_back=1319554187 run_s=4.754583 M_ev_s=573.39
+label=pf_df_4x11 app=dragonfly nodes=64 layout=4x11 window=20000 status=ok rc=0 wall=4.9 committed=2726229508 executed=3883355748 rolled_back=1157126240 run_s=3.943541 M_ev_s=691.32
+label=pf_df_6x7 app=dragonfly nodes=64 layout=6x7 window=20000 status=ok rc=0 wall=4.0 committed=2726229508 executed=3612975322 rolled_back=886745814 run_s=3.059685 M_ev_s=891.02
+label=pf_df_8x5 app=dragonfly nodes=64 layout=8x5 window=20000 status=ok rc=0 wall=3.8 committed=2726229508 executed=3371837938 rolled_back=645608430 run_s=2.591088 M_ev_s=1052.16
