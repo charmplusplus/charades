@@ -54,7 +54,8 @@ def main():
     res, N = sys.argv[1], int(sys.argv[2])
     rat = ratios()
     proj, probe = {}, 0.0
-    for l in open(res):
+    pf = os.path.join(os.path.dirname(os.path.abspath(res)), 'probes.txt')
+    for l in open(pf if os.path.exists(pf) else res):   # the job's probes are in probes.txt
         d = dict(re.findall(r'(\w+)=(\S+)', l))
         if d.get('tag') == 'probe_n%d' % N:
             probe = float(d['wall'])

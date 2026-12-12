@@ -1,0 +1,28 @@
+projected full-length runs at 128 nodes (quarter run time, 64-node ratio, projected s):
+  charades df    cctl_wps512          5.0 x  3.69 ->    55.0
+  charades df    cw20000_wps512       4.0 x  3.79 ->    50.3
+  charades g100  cctl_pp2048          1.0 x  3.82 ->    43.8
+  charades g100  cw600_pp2048         1.0 x  3.82 ->    43.3
+  charades g2000 cctl_pp512           1.3 x  3.84 ->    41.6
+  charades g2000 cw600_pp512          1.2 x  4.05 ->    46.1
+  charades l10   cctl_wps512          1.9 x  3.87 ->    39.2
+  charades l10   cw100_wps512         1.8 x  3.99 ->    39.6
+  charades uni   cctl_pp512l1p1       3.1 x  3.95 ->    51.8
+  charades uni   cw600_pp512l1p1      3.8 x  4.02 ->    50.4
+  deva     df    d10000               7.8 x  3.87 ->    34.8
+  deva     df    d20000               8.3 x  3.88 ->    35.3
+  deva     g100  d1000                1.2 x  3.92 ->     6.1
+  deva     g100  d500                 1.2 x  3.94 ->     6.1
+  deva     g2000 d2000                1.3 x  3.98 ->     8.9
+  deva     g2000 d4000                1.5 x  3.87 ->     7.1
+  deva     l10   d400                 1.7 x  3.99 ->     9.5
+  deva     l10   d800                 1.8 x  3.86 ->    11.7
+  deva     uni   d1000                6.9 x  3.92 ->    28.7
+  deva     uni   d2000                7.0 x  3.93 ->    29.0
+  ross     df    rdw20000           331.2 x  1.95 ->   676.9
+  ross     g100  rcons               22.0 x  9.67 ->   242.9
+  ross     g2000 ropt                35.3 x  2.31 ->   111.7
+  ross     l10   ropt                54.2 x  1.65 ->   119.5
+  ross     uni   ropt                 6.5 x  3.71 ->    54.0
+ROSS caps: df 2040 s, g100 780 s, g2000 600 s, l10 600 s, uni 600 s
+per rep: Charades and Devastator 638 s, ROSS 1205 s; job about 94 min (probes 79 s, 3 reps, 1 min cleanup), 202 node-hours

@@ -27,7 +27,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 312 | 2026-12-10 | design | Stage C on Anvil: the series at 1–16 nodes |
 | 314 | 2026-12-10 | current | Stage C on Frontier, Cp2, Cd and Cd64, and stage C's final tables: Charades ÷ Devastator is 1.32–1.39 on σ… |
 | 315 | 2026-12-11 | design | Stage C on Frontier at 128 and 256 nodes: each engine's headline arms, one node count per job |
-| 316 | 2026-12-11 | current | Stage C on Anvil, pre-test (Cpre): correctness passes, but `srun --relative` did not keep the side-by-side stre… |
+| 316 | 2026-12-11 | current | Stage C on Anvil, pre-test (Cpre): correctness passes, but `srun --relative` did not keep the side-by-side… |
+| 319 | 2026-12-11 | current | Stage C on Frontier at 128 nodes, pre-test (x128pre): all 25 quarter-length runs finish with one count per… |
 
 ## Current
 
@@ -1794,3 +1795,71 @@ htram ÷ direct sends at the same W, from 1 to 64 nodes:
 - Each stream's Charades and Devastator steps name its nodes, taken from the job's own node list, with `srun --nodelist`, as ROSS's `mpiexec -hosts` already did. This is an exception to section 2 of MACHINES.md for Anvil, inside our own allocation; `check_job_script.sh --step-nodelist` allows it on srun step lines only.
 - `stageC.sh` checks every step's nodes with `sacct` after the first probe (a misplaced step stops the job, after one 30-s retry) and at the end (it fails the job).
 - **Cpre1** (job `pre1`) runs phase 1 and the full-length ROSS check again, without the 16-node probe or phase 2, whose results stand. Submitted 2026-12-11 as **22655261** (`wide`, 25 min, about 300–350 SUs). Then `stageC_caps.txt` (ROSS's caps) from Cpre's phase 2 and Cpre1, and Ca and Cb after Ritvik has read it.
+
+### §319 · Stage C on Frontier at 128 nodes, pre-test (x128pre): all 25 quarter-length runs finish with one count per workload; Charades' start is 32–41 s per run, about twice §315's prediction, which puts 256 nodes as designed at roughly 1,000–1,200 node-hours; x128 is queued and x256pre held for Ritvik (2026-12-11; batch job 6159985, 128 nodes; build 6159759 and smoke test 6159856 before it)
+
+> **Status: current.** §315's first three jobs.
+> - **Data:** `jobs/charades-data/frontier/6159985/`: the log, `results.txt`, `probes.txt`, `summary.txt` (`stageC_summary.py`) and `projection.txt` (`stageX_project.py`). Also `jobs/charades-data/frontier/6159856/` (x2) and `buildC_6159759.out`.
+> - **What ran:** `scripts/frontier/stageC.sh x128pre` at bc35301, 21:39:24–21:56:12 (16 min 48 s, 35.84 node-hours). Every §315 arm once at quarter length on all 128 nodes.
+
+**Build and smoke test** (§315's first two jobs, both on 2026-12-11):
+- **Build 6159759** (frontier01732, 56 s, 0.02 node-hours): Devastator `phold-gauss` and `dragonfly` at p1024w7 and p2048w7, with stage C's source and flags. All four OK.
+- **x2 6159856** (frontier[08539-08540], `debug`, 6 min 3 s, 0.20 node-hours):
+  - all 25 runs ok;
+  - each workload's count equals Cpre's 2-node quarter-length count (§301);
+  - the 2-node probe ran 105.66 M ev/s;
+  - a job step saw `PMI_MAX_KVS_ENTRIES=4194304` through `env.sh` ("KVS CHECK ok");
+  - no per-PE file reached Lustre.
+- `debug` takes one submitted job per user, so x2 went in after the build.
+
+**Probes:**
+- 104.66 M ev/s on nodes 1–2 (stop below 96.4).
+- 5,155.41 M ev/s on all 128 nodes, recorded as x128's reference (x128 stops below 4,639.9). That is 1.749× the 64-node reference (2,947.44): 0.875 per node.
+
+**Correctness:**
+- All 25 runs ok: Charades 10, Devastator 10, ROSS 5. Every Charades run started once with 1,024 processes.
+- One count per workload across the three engines:
+
+| workload | count at 128 nodes (quarter length) |
+|---|---|
+| σ 2,000 | 7,048,589,833 |
+| uniform | 7,048,592,857 |
+| σ 100 | 7,048,592,189 |
+| lookahead 10 σ 2,000 | 8,829,430,000 |
+| dragonfly (56, 34) | 15,732,386,341 |
+| probe (σ 2,000, full length) | 28,198,373,248 |
+
+- No per-PE file reached Lustre.
+- ROSS ran dragonfly at 960,120 LPs (below its 2^20 limit) with the same count as Charades and Devastator.
+
+**Charades' start** (wall minus run time) is 31.9–41.3 s per run, and 40.8 s for the 128-node probe. At 64 nodes it was 4.4 s (median, stage C), so the start grew 8.4× from 512 to 1,024 processes. ACIC's runs grew about 4× over the same step and reached 15–18 s, and §315 predicted 12–25 s (prediction 7). The start is outside every measured run time; it costs only node-hours.
+
+**What the pre-test projects for x128** (`stageX_project.py`: each quarter-length run scaled by its arm's full ÷ quarter ratio at 64 nodes):
+- **Per rep:** Charades 461 s (runs of 39–55 s, mostly start), Devastator 177 s, ROSS 1,205 s (dragonfly 677 s, σ 100 243 s).
+- **Job:** about 94 min and 202 node-hours, against §315's 90 min and 190. The limit is 2:30.
+- **ROSS caps** (appended to `scripts/frontier/stageC_caps.txt`): dragonfly 2,040 s, σ 100 780 s, 600 s for the others.
+
+**Early signs** (quarter length, one rep; x128 decides). Each column is the controller ÷ the 64-node best fixed W / Charades ÷ Devastator (the better of its two Ws) / Charades ÷ ROSS:
+
+| workload | Cpre, 64 nodes | x128pre, 128 nodes |
+|---|---|---|
+| σ 2,000 | 0.95 / 1.12 / 28.8 | 0.91 / 1.04 / 27.2 |
+| uniform | 0.96 / 2.43 / 3.13 | 1.22 / 2.23 / 2.08 |
+| σ 100 | 0.96 / 1.32 / 25.5 | 0.96 / 1.17 / 22.2 |
+| lookahead 10 σ 2,000 | 0.98 / 0.97 / 29.6 | 0.95 / 0.93 / 29.0 |
+| dragonfly | 0.92 / 1.96 / 80.9 | 0.80 / 1.57 / 66.6 |
+
+- Charades ÷ Devastator is lower at 128 nodes on every workload in these short runs.
+- On dragonfly the controller runs at 0.80 of W 20,000.
+- On uniform it runs 1.22× W 600, so the best fixed W has moved.
+- ROSS's lead on uniform shrinks: Charades ÷ ROSS is 2.08.
+
+**What this means for 256 nodes:**
+- **Charades' start.** If it grows 6.5–8.4× again from 1,024 to 2,048 processes (ACIC's step, or this one), it will be about 240–310 s per run, inside the 480 s cap.
+- **x256pre as designed:** 11 Charades runs (with its probe) of 4–5 min each, so about 50–65 min and 220–280 node-hours, against its 1:00 limit and §315's 125. The time guard would end it short.
+- **x256 as designed:** 30 Charades runs of 4.5–5.5 min plus Devastator and ROSS, so about 2.9–3.4 h and 750–880 node-hours. That is above §315's 650 node-hour threshold for asking Ritvik and around its 3 h one, and the start is above the 200 s one.
+- **x256pre is therefore held, not submitted with x128** as §315 planned. Its own estimate no longer holds, and the 256-node choice goes to Ritvik now instead of after a pre-test.
+
+**Node-hours:** 35.84 (x128pre), 0.22 (build and x2). Frontier's total is 408.71 of 2,000.
+
+**Queued:** x128 (6164420, 128 nodes, limit 2:30).
