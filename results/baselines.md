@@ -519,7 +519,7 @@ So on dragonfly and uniform, where Devastator's gain is largest, a wider grid co
 
 ### §322 · Devastator's 30-second stalls on Stampede3: a diagnostic job (design, 2026-12-12; written before any runs)
 
-> **Status: design.** Ritvik approved the search on 2026-12-12 ("look for the stall"): first the source code, then, if that did not find it, one diagnostic job of about 20 min at 32 nodes (about 11 SUs). The source search did not find it. Job STALL: `jobs/charades-data/stall322/stall322.slurm` (md5 9519c899).
+> **Status: design.** Ritvik approved the search on 2026-12-12 ("look for the stall"): first the source code, then, if that did not find it, one diagnostic job of about 20 min at 32 nodes (about 11 SUs). The source search did not find it. Job STALL: `jobs/charades-data/stall322/stall322.slurm` (md5 9519c899). Submitted 2026-12-12 as **3821720** (`sbatch -p skx -N 32 -n 1536 -t 00:20:00 stall322.slurm 3814182`; `check_job_script.sh --tacc` passed).
 
 **What is known (§321):**
 - Some Devastator runs take about 30 s longer than the other reps of the same arm, and a few about 60 s longer. Their counts and efficiency are normal.
