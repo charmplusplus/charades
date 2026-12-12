@@ -1,0 +1,367 @@
+# c496-073 1797104020.570169
+## pid 472788 /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-ran
+thr 472788 R 0 1889
+thr 472816 S poll_schedule_timeout.constprop.0 0
+thr 472827 R 0 1887
+thr 472831 R 0 1888
+thr 472838 R 0 1895
+thr 472845 R 0 1902
+thr 472851 R 0 1908
+thr 472860 R 0 1913
+thr 472865 R 0 1917
+PID 472788 - process
+TID 472788:
+#0  0x000014b812cf4e1b __sched_yield
+#1  0x000000000041fb24 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e698 (anonymous namespace)::tmain(void*)
+#3  0x0000000000415bc8 main
+#4  0x000014b812c2a610 __libc_start_call_main
+#5  0x000014b812c2a6c0 __libc_start_main@@GLIBC_2.34
+#6  0x0000000000416115 _start
+TID 472816:
+#0  0x000014b812d0345f __poll
+#1  0x000014b81537df50 ips_ptl_pollintr
+#2  0x000014b812c8b569 start_thread
+#3  0x000014b812d10760 __clone3
+TID 472827:
+#0  0x000000000041e21f deva::threads::progress_begin(deva::threads::progress_state&)
+#1  0x00000000004260fd deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014b812c8b569 start_thread
+#7  0x000014b812d10760 __clone3
+TID 472831:
+#0  0x000000000041e21f deva::threads::progress_begin(deva::threads::progress_state&)
+#1  0x00000000004260fd deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014b812c8b569 start_thread
+#7  0x000014b812d10760 __clone3
+TID 472838:
+#0  0x00000000004200d1 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#1  0x000000000042291b main::{lambda()#1}::operator()() const
+#2  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#3  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#4  0x000014b812c8b569 start_thread
+#5  0x000014b812d10760 __clone3
+TID 472845:
+#0  0x00000000004260bb deva::progress(bool) [clone .isra.0]
+#1  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#2  0x000000000042291b main::{lambda()#1}::operator()() const
+#3  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#4  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#5  0x000014b812c8b569 start_thread
+#6  0x000014b812d10760 __clone3
+TID 472851:
+#0  0x0000000000425f19 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#1  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014b812c8b569 start_thread
+#7  0x000014b812d10760 __clone3
+TID 472860:
+#0  0x000000000041eab4 int deva::threads::signal_slots<unsigned int, 8>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425f39 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x000014b812c8b569 start_thread
+#8  0x000014b812d10760 __clone3
+TID 472865:
+#0  0x000000000041ece5 int deva::threads::signal_slots<unsigned int, 1>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425e72 void deva::threads::channels_r<1>::receive<(anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>((anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426135 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x000014b812c8b569 start_thread
+#8  0x000014b812d10760 __clone3
+## pid 472789 /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-ran
+thr 472789 R 0 1951
+thr 472819 S poll_schedule_timeout.constprop.0 0
+thr 472825 R 0 1942
+thr 472832 R 0 1944
+thr 472837 R 0 1947
+thr 472842 R 0 1951
+thr 472847 R 0 1954
+thr 472854 R 0 1957
+thr 472859 R 0 1960
+PID 472789 - process
+TID 472789:
+#0  0x00001467464f4e1b __sched_yield
+#1  0x000000000041fb24 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e698 (anonymous namespace)::tmain(void*)
+#3  0x0000000000415bc8 main
+#4  0x000014674642a610 __libc_start_call_main
+#5  0x000014674642a6c0 __libc_start_main@@GLIBC_2.34
+#6  0x0000000000416115 _start
+TID 472819:
+#0  0x000014674650345f __poll
+#1  0x0000146746f1ef50 ips_ptl_pollintr
+#2  0x000014674648b569 start_thread
+#3  0x0000146746510760 __clone3
+TID 472825:
+#0  0x000000000041e215 deva::threads::progress_begin(deva::threads::progress_state&)
+#1  0x00000000004260fd deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014674648b569 start_thread
+#7  0x0000146746510760 __clone3
+TID 472832:
+#0  0x0000000000425e72 void deva::threads::channels_r<1>::receive<(anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>((anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#1  0x0000000000426135 deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014674648b569 start_thread
+#7  0x0000146746510760 __clone3
+TID 472837:
+#0  0x000000000041eaa0 int deva::threads::signal_slots<unsigned int, 8>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425f39 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x000014674648b569 start_thread
+#8  0x0000146746510760 __clone3
+TID 472842:
+#0  0x0000000000420246 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#1  0x000000000042291b main::{lambda()#1}::operator()() const
+#2  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#3  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#4  0x000014674648b569 start_thread
+#5  0x0000146746510760 __clone3
+TID 472847:
+#0  0x000000000041e1ee deva::threads::progress_begin(deva::threads::progress_state&)
+#1  0x00000000004260fd deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014674648b569 start_thread
+#7  0x0000146746510760 __clone3
+TID 472854:
+#0  0x0000000000425e72 void deva::threads::channels_r<1>::receive<(anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>((anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#1  0x0000000000426135 deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014674648b569 start_thread
+#7  0x0000146746510760 __clone3
+TID 472859:
+#0  0x000000000041e240 deva::threads::progress_begin(deva::threads::progress_state&)
+#1  0x00000000004260fd deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014674648b569 start_thread
+#7  0x0000146746510760 __clone3
+## pid 472790 /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-ran
+thr 472790 R 0 1982
+thr 472814 S poll_schedule_timeout.constprop.0 0
+thr 472826 R 0 1975
+thr 472834 R 0 1974
+thr 472839 R 0 1956
+thr 472844 R 0 1981
+thr 472850 R 0 1983
+thr 472855 R 0 1986
+thr 472861 R 0 1985
+PID 472790 - process
+TID 472790:
+#0  0x000000000041f387 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#1  0x000000000041e698 (anonymous namespace)::tmain(void*)
+#2  0x0000000000415bc8 main
+#3  0x000014d51122a610 __libc_start_call_main
+#4  0x000014d51122a6c0 __libc_start_main@@GLIBC_2.34
+#5  0x0000000000416115 _start
+TID 472814:
+#0  0x000014d51130345f __poll
+#1  0x000014d511cdbf50 ips_ptl_pollintr
+#2  0x000014d51128b569 start_thread
+#3  0x000014d511310760 __clone3
+TID 472826:
+#0  0x000000000041eade int deva::threads::signal_slots<unsigned int, 8>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425f39 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x000014d51128b569 start_thread
+#8  0x000014d511310760 __clone3
+TID 472834:
+#0  0x000000000041e21f deva::threads::progress_begin(deva::threads::progress_state&)
+#1  0x00000000004260fd deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014d51128b569 start_thread
+#7  0x000014d511310760 __clone3
+TID 472839:
+#0  0x000000000041ead7 int deva::threads::signal_slots<unsigned int, 8>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425f39 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x000014d51128b569 start_thread
+#8  0x000014d511310760 __clone3
+TID 472844:
+#0  0x000000000041e28b deva::threads::progress_begin(deva::threads::progress_state&)
+#1  0x00000000004260fd deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x000014d51128b569 start_thread
+#7  0x000014d511310760 __clone3
+TID 472850:
+#0  0x00000000004200ee deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#1  0x000000000042291b main::{lambda()#1}::operator()() const
+#2  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#3  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#4  0x000014d51128b569 start_thread
+#5  0x000014d511310760 __clone3
+TID 472855:
+#0  0x000000000041ece5 int deva::threads::signal_slots<unsigned int, 1>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425e72 void deva::threads::channels_r<1>::receive<(anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>((anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426135 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x000014d51128b569 start_thread
+#8  0x000014d511310760 __clone3
+TID 472861:
+#0  0x000000000041ebc5 int deva::threads::signal_slots<unsigned int, 8>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425f39 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x000014d51128b569 start_thread
+#8  0x000014d511310760 __clone3
+## pid 472791 /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-ran
+thr 472791 R 0 2012
+thr 472818 S poll_schedule_timeout.constprop.0 0
+thr 472828 R 0 2003
+thr 472833 R 0 2006
+thr 472841 R 0 2008
+thr 472848 R 0 2008
+thr 472853 R 0 2014
+thr 472858 R 0 2015
+thr 472864 R 0 2020
+PID 472791 - process
+TID 472791:
+#0  0x0000151d0faf4e1b __sched_yield
+#1  0x000000000041fb24 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e698 (anonymous namespace)::tmain(void*)
+#3  0x0000000000415bc8 main
+#4  0x0000151d0fa2a610 __libc_start_call_main
+#5  0x0000151d0fa2a6c0 __libc_start_main@@GLIBC_2.34
+#6  0x0000000000416115 _start
+TID 472818:
+#0  0x0000151d0fb0345f __poll
+#1  0x0000151d12183f50 ips_ptl_pollintr
+#2  0x0000151d0fa8b569 start_thread
+#3  0x0000151d0fb10760 __clone3
+TID 472828:
+#0  0x000000000041e21f deva::threads::progress_begin(deva::threads::progress_state&)
+#1  0x00000000004260fd deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x0000151d0fa8b569 start_thread
+#7  0x0000151d0fb10760 __clone3
+TID 472833:
+#0  0x000000000041e3d2 deva::threads::barrier_state_local<8>::advance(deva::threads::barrier_state_global<8>&, int)
+#1  0x000000000042619b deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x0000151d0fa8b569 start_thread
+#7  0x0000151d0fb10760 __clone3
+TID 472841:
+#0  0x000000000041eab4 int deva::threads::signal_slots<unsigned int, 8>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425f39 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x0000151d0fa8b569 start_thread
+#8  0x0000151d0fb10760 __clone3
+TID 472848:
+#0  0x000000000041ece5 int deva::threads::signal_slots<unsigned int, 1>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425e72 void deva::threads::channels_r<1>::receive<(anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>((anonymous namespace)::progress_remote_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426135 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x0000151d0fa8b569 start_thread
+#8  0x0000151d0fb10760 __clone3
+TID 472853:
+#0  0x0000000000426069 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#1  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#2  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#3  0x000000000042291b main::{lambda()#1}::operator()() const
+#4  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#5  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#6  0x0000151d0fa8b569 start_thread
+#7  0x0000151d0fb10760 __clone3
+TID 472858:
+#0  0x000000000041eab4 int deva::threads::signal_slots<unsigned int, 8>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425f39 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x0000151d0fa8b569 start_thread
+#8  0x0000151d0fb10760 __clone3
+TID 472864:
+#0  0x000000000041eaa0 int deva::threads::signal_slots<unsigned int, 8>::reap<true, false>(deva::threads::hot_slot<unsigned int>*)
+#1  0x0000000000425f39 void deva::threads::channels_r<8>::receive<deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}>(deva::threads::progress_stage2_recieves(deva::threads::progress_state&)::{lambda(deva::threads::message*)#1}&&, deva::threads::progress_state&) [clone .isra.0]
+#2  0x0000000000426119 deva::progress(bool) [clone .isra.0]
+#3  0x00000000004200c5 deva::pdes::drain(unsigned long, bool) [clone .constprop.0] [clone .isra.0]
+#4  0x000000000042291b main::{lambda()#1}::operator()() const
+#5  0x000000000041faf0 void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#6  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#7  0x0000151d0fa8b569 start_thread
+#8  0x0000151d0fb10760 __clone3
+## pid 472792 /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-ran
+thr 472792 R 0 2042
+thr 472815 S poll_schedule_timeout.constprop.0 
+thr 472829   
+thr 472835   
+thr 472840   
+thr 472846   
+thr 472852   
+thr 472857   
+thr 472863   
+eu-stack: dwfl_linux_proc_report pid 472792: Permission denied
+## pid 472793 
+thr 472793 Z 0 2041
+eu-stack: dwfl_linux_proc_report pid 472793: Permission denied
+# c496-073 done 1797104022.300991

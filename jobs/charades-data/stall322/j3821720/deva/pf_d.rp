@@ -1,0 +1,2 @@
+pf_d: ok, rc 0, 21.41s incl. launch; committed events/s = 1.635094e+07
+committed=330207526 executed=503847143 rolled_back=173639617 efficiency=0.655372 remote_pct=99.926 wall_s=20.195021 window_last=2000 window_geomean=2000 window_updates=220

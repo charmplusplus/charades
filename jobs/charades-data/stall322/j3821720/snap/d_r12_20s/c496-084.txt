@@ -1,0 +1,27 @@
+# c496-084 1797104304.194750
+## pid 516065 /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-ran
+thr 516065 R 0 1864
+thr 516078 S poll_schedule_timeout.constprop.0 0
+PID 516065 - process
+TID 516065:
+#0  0x000014623f901220 ips_ptl_poll
+#1  0x000014623f8ff0cf psmi_poll_internal
+#2  0x000014623f90739a ips_proto_fini
+#3  0x000014623f900bd3 ips_ptl_fini
+#4  0x000014623f8efd60 psm2_ep_close
+#5  0x000014623f4f752e psmx2_trx_ctxt_free
+#6  0x000014623f500486 psmx2_ep_close
+#7  0x0000000000430239 gasnetc_ofi_exit
+#8  0x0000000000427db6 gasnetc_exit
+#9  0x0000000000427f91 gasnetc_exit_cautious
+#10 0x000014623ee41ccb __run_exit_handlers
+#11 0x000014623ee41ed0 exit
+#12 0x000014623ee2a617 __libc_start_call_main
+#13 0x000014623ee2a6c0 __libc_start_main@@GLIBC_2.34
+#14 0x0000000000416115 _start
+TID 516078:
+#0  0x000014623ef0345f __poll
+#1  0x000014623f901f50 ips_ptl_pollintr
+#2  0x000014623ee8b569 start_thread
+#3  0x000014623ef10760 __clone3
+# c496-084 done 1797104304.239743

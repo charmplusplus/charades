@@ -1,0 +1,28 @@
+d_r13: ok_rc1, rc 1, 36.45s incl. launch; committed events/s = 3.304744e+08
+committed=5287195602 executed=7715644550 rolled_back=2428448948 efficiency=0.685257 remote_pct=99.926 wall_s=15.998806 window_last=2000 window_geomean=2000 window_updates=3175
+--- tail of /scratch/09863/rrao/charades-runs/stall322/j3821720/deva/d_r13.out
+*** Caught a signal (proc 23): SIGTERM(15)
+*** Caught a signal (proc 97): SIGTERM(15)
+*** Caught a signal (proc 98): SIGTERM(15)
+*** Caught a signal (proc 101): SIGTERM(15)
+*** Caught a signal (proc 157): SIGTERM(15)
+*** Caught a signal (proc 75): SIGTERM(15)
+*** Caught a signal (proc 185): SIGTERM(15)
+*** Caught a signal (proc 158): SIGTERM(15)
+*** Caught a signal (proc 140): SIGTERM(15)
+*** Caught a signal (proc 143): SIGTERM(15)
+*** Caught a signal (proc 138): SIGTERM(15)
+*** Caught a signal (proc 9): SIGTERM(15)
+*** Caught a signal (proc 178): SIGTERM(15)
+*** Caught a signal (proc 177): SIGTERM(15)
+*** Caught a signal (proc 179): SIGTERM(15)
+*** Caught a signal (proc 169): SIGTERM(15)
+*** Caught a signal (proc 172): SIGTERM(15)
+*** Caught a signal (proc 151): SIGTERM(15)
+*** Caught a signal (proc 153): SIGTERM(15)
+*** Caught a signal (proc 152): SIGTERM(15)
+*** Caught a signal (proc 155): SIGTERM(15)
+*** Caught a signal (proc 34): SIGTERM(15)
+*** Caught a signal (proc 121): SIGTERM(15)
+srun: error: c502-081: task 180: Exited with exit code 1
+srun: Terminating StepId=3821720.24

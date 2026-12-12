@@ -12,7 +12,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 318 | 2026-12-11 | design | DLS edge windows: the 64-node job with wider windows, and a follow-up at 8–32 nodes |
 | 321 | 2026-12-12 | current | DLS edge-window results: §317's best arms stand, Charades ÷ Devastator within 0.04 of §317; the 64-node job stopped at its probe; some Devastator runs lose about 30 s |
 | 322 | 2026-12-12 | design | Devastator's 30-second stalls on Stampede3: a diagnostic job at 32 nodes |
-| 323 | 2026-12-12 | results | STALL results: Devastator's lost time is a slow phase, with GVT rounds of about 170 ms instead of 5 ms |
+| 323 | 2026-12-12 | results | STALL results: Devastator's lost time is a slow phase with GVT rounds of 166–173 ms instead of 5–6 ms, close to libpsm2's 160-ms resend timeout |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -588,7 +588,7 @@ Charades ÷ Devastator (Devastator's best arm here), with §317's value in brack
 
 ### §322 · Devastator's 30-second stalls on Stampede3: a diagnostic job (design, 2026-12-12; written before any runs)
 
-> **Status: design.** Ritvik approved the search on 2026-12-12 ("look for the stall"): first the source code, then, if that did not find it, one diagnostic job of about 20 min at 32 nodes (about 11 SUs). The source search did not find it. Job STALL: `jobs/charades-data/stall322/stall322.slurm` (md5 9519c899). Submitted 2026-12-12 as **3821720** (`sbatch -p skx -N 32 -n 1536 -t 00:20:00 stall322.slurm 3814182`; `check_job_script.sh --tacc` passed).
+> **Status: design.** Ritvik approved the search on 2026-12-12 ("look for the stall"): first the source code, then, if that did not find it, one diagnostic job of about 20 min at 32 nodes (about 11 SUs). The source search did not find it. Job STALL: `jobs/charades-data/stall322/stall322.slurm` (md5 9519c899). Submitted 2026-12-12 as **3821720** (`sbatch -p skx -N 32 -n 1536 -t 00:20:00 stall322.slurm 3814182`; `check_job_script.sh --tacc` passed). Ran 2026-12-12 13:33–13:50; results in §323.
 
 **What is known (§321):**
 - Some Devastator runs take about 30 s longer than the other reps of the same arm, and a few about 60 s longer. Their counts and efficiency are normal.
@@ -627,9 +627,81 @@ Charades ÷ Devastator (Devastator's best arm here), with §317's value in brack
 - **No stall in the job:** reported; no automatic resubmission.
 - **Timings:** no number from this job goes into a table, because the diagnostics perturb the runs.
 
-### §323 · STALL results (2026-12-12; batch job 3821720, 32 nodes, skx)
+### §323 · STALL results: Devastator's lost time is a slow phase, not a stop: each GVT round takes 166–173 ms instead of 5–6 ms, close to libpsm2's 160-ms resend timeout; no node, error counter or blocked thread stands out (2026-12-12; batch job 3821720, 32 nodes, skx)
 
-> **Status: being written.**
+> **Status: current.** Results of §322. The job caught three slow Devastator runs out of 38. In each, the simulation does not stop: GVT rounds go on, but each takes about 170 ms instead of 5 ms, for 9–55 s, and then the run returns to full speed at once. All 32 nodes slow down together; no card error counter changes; every thread keeps running in its normal polling loop. A round time of 166–173 ms matches libpsm2's minimum resend timeout (160 ms, `PSM2_ERRCHK_TIMEOUT`) plus one normal round, which suggests that in a slow phase some message in each round is recovered only by that timeout. This is a hypothesis; §324 would test it, if Ritvik agrees. No number from this job goes into a table (§322's rule).
+
+**What ran.** 16 min 43 s, 8.9 SUs (§322 predicted at most 10.7).
+- **Runs:** 37 full-length Devastator runs (uniform PHOLD, 6 × 7 per node, W 2,000) and the preflight run, all with the correct count. 9 Charades controls and the Charades preflight, all correct.
+- **Placement:** all 62 steps on all 32 nodes.
+- **GASNet's exit crash:** 3 Devastator runs (d_r8, d_r12, d_r13) printed their result and then crashed in GASNet's exit, about 20 s after the simulation ended. This is the crash DLS already accepts. Their simulations were normal (16.0–16.7 s).
+- **Diagnostics:**
+  - `eu-stack` attaches on compute nodes: the baseline snapshot (d_r2, 8 s) has all 1,728 threads (192 processes × 9).
+  - The sampler wrote every second on all 32 nodes. Its end-of-job counter dumps exist only on c476-092 (the node running the batch script). On the other 31 nodes the sampler did not see its stop file within 20 s and was cancelled, probably because Lustre caches the failed lookup. A future sampler should write its final dump on SIGTERM.
+- **Data:** `jobs/charades-data/stall322/` (log, `j3821720/`), with the scripts `chitter_322.py` (status lines), `samp_322.py` (sampler windows), `timeline_322.py` (overflows by run), `rounds_322.py` (round times), `stacks_322.py` and `topframe_322.py` (stacks), and `fulldiff_322.py` (start/end dumps).
+
+**The slow runs.** The other 35 runs: simulation 15.14–18.36 s, median 16.15 s. Each status line below is rank 0's, about once a second, timestamped by the batch node. Round times come from the GVT advance in each phase and the run's sim time per round (end time ÷ window updates; every run takes 3,121–3,196 rounds, slow or not).
+
+| run | simulation (s) | lost (s) | slow phase (s after launch) | commits in slow phase (M/s) | GVT round, slow phase (ms) | GVT round, rest of run (ms) |
+|---|---|---|---|---|---|---|
+| pf_d (preflight, end 128,000) | 20.20 | about 19 (§321: the preflight takes 1.7 s from launch to exit) | 0–19.5 | 9.5–16.5 | 99 | (too short to measure) |
+| d_r14 | 28.88 | 12.7 | 0–13 | 6.6–15.2 | 166 | 6.3 |
+| d_r32 | 71.38 | 55.2 | 14.5–69.5 | 1.2–16.3 | 173 | 5.7 |
+| normal run (d_r1) | 15.14 | — | none | — | — | 4.8 |
+
+- Only d_r32 lost more than 20 s, so the job's summary flagged only it.
+- The slow phase starts either at launch (pf_d, d_r14) or in the middle of a run (d_r32, at GVT 1,570,140 of 2,048,000). It ends from one status line to the next: d_r32 goes from 10.3 to 210 to 325 M commits/s in two seconds.
+- Efficiency during slow phases varies more from line to line (0.22–1.08 in d_r32) but averages 0.66–0.71 by run, as in normal phases, so rollbacks are not the cause.
+
+**The sampler: all nodes slow down together; no errors.**
+- **Traffic:** in d_r32, each node sent 1.21–1.30 × 10⁸ counter units/s (`port_xmit_data`) in the 12 s before the slow phase, and 4.22–4.38 × 10⁶ during it: 3.4% on every node, the same fraction as the commit rate. No node stands out.
+- **Error counters** (`port_xmit_discards`, `port_rcv_errors`, `link_error_recovery`, `link_downed`, `local_link_integrity_errors`, `excessive_buffer_overrun_errors`, `symbol_error`, `PktDrop`, `DcRxReplay`, `DcTxReplay`): no change on any node in either window.
+- **Receive-queue overflows** (`RcvHdrOvr`: packets the card drops because a receive context's header queue is full) do not follow the slow phases:
+  - pf_d: 0 in its 19-s slow phase;
+  - d_r32: 464 in 72 s, on 3 nodes;
+  - d_r20, a normal run: 7,962 in 16 s, on 8 nodes;
+  - 24 of the 35 normal runs had none.
+- **Threads:** every Devastator process had 8 running threads (the main thread and 7 workers) and about 796% CPU, before and during the slow phase. The 9th thread, libpsm2's interrupt thread, sleeps in `poll`. No thread was waiting in the kernel, other than the snapshots' own ptrace stops.
+- **c476-092 over the whole job** (the one node with both dumps): one bad link transfer packet in 9.6 × 10¹⁰ and 6 congestion notifications received (`DcRcvBcn`).
+
+**The stacks: the same loops as a normal run.** Only the two d_r32 snapshots (20 s and 30 s) fell inside a slow phase. d_r14's had ended before 20 s, and pf_d's 20-s snapshot caught its exit.
+
+| where the thread was (threads, of 192 main threads and 1,344 workers) | baseline (d_r2, 8 s) | d_r32, 20 s | d_r32, 30 s |
+|---|---|---|---|
+| main thread in `sched_yield` | 23 | 45 | 46 |
+| main thread inside GASNet, libfabric or libpsm2 polling | 89 | 98 | 97 |
+| workers in `deva::threads::progress_begin` | 277 | 387 | 411 |
+| workers in the local barrier (`barrier_state_local::advance`) | 25 | 67 | 59 |
+| frames on a connection, resend or timer path | 0 | 0 | 0 |
+
+The only shifts are towards idle: more main threads yield, and more workers wait at the start of their progress loop. That is what waiting for messages looks like. No thread is stuck anywhere.
+
+**Why 170 ms points at libpsm2's resend timer.**
+- Every run takes about 3,150 GVT rounds. A slow phase does not add rounds; it makes each one about 30 times longer.
+- libpsm2 resends a packet that has not been acknowledged after 160 ms at first, then doubles the wait up to 640 ms (`PSM2_ERRCHK_TIMEOUT`, default `160:640:2`). If one message of each round is lost or not acknowledged, the round takes 160 ms plus its normal 5–6 ms: 166 ms. That matches d_r14 exactly and d_r32 within 4% (an occasional doubled wait would add the rest).
+- pf_d's 99 ms/round is shorter than one timeout, so in that run not every round waited. The run is short (220 rounds).
+- **What this does not explain:**
+  - why messages would be lost when no counter shows a drop;
+  - why the slow phase starts and stops at once;
+  - why Charades, which also uses libpsm2 on the same nodes, never shows it.
+- **Other 100-ms-scale timers checked:**
+  - libpsm2's receive thread polls at 10–100 Hz, but only when the main thread is not polling. Here the main threads poll all the time.
+  - GASNet and libfabric's psm2 provider have no timer in this range (§322's source search).
+
+**Predictions (§322):**
+1. **Partly right.** 3 of 38 Devastator runs had a slow phase, inside the predicted 3–10. But they lost 13, 19 and 55 s, not 25–35 s, and only one passed the summary's flag. None of the 10 Charades runs did: right.
+2. **Wrong.** The status lines did not stop. GVT kept advancing, with commits below 5% of their normal rate.
+3. **Wrong in its second half.** Most threads were in their polling loops (right). No thread was blocked in a system call or on a connection or resend path.
+4. **Right.** No drops or link resends in slow runs that normal runs lack. Receive-queue overflows were more frequent in some normal runs.
+5. **Right.** 8.9 SUs.
+
+**Decision (§322's rules).**
+- The counters tie the slow phases to no particular node or link. So this is not reported as a fabric problem, and the ≤ 32-node medians stand (§321).
+- The evidence points at a setting, libpsm2's resend timeout. So the next step is the follow-up §322 allows, only after Ritvik agrees: a job of about 20 min at 32 nodes (at most 10.7 SUs) that alternates Devastator runs with the default `PSM2_ERRCHK_TIMEOUT` and with `20:80:2`, set in the environment of `run_phold.sh`'s `srun`.
+  - **If the timer is the cause:** slow phases in the shortened arm have rounds of about 26 ms instead of about 166 ms, and lose about one sixth as much time. Normal phases do not change.
+  - **If not:** slow phases look the same in both arms.
+  - **Power:** slow phases hit 3 of 38 runs here and 35 of 270 in §321. With about 18 runs per arm, the chance of at least one slow run in the shortened arm is about 0.75–0.9.
+- Whether the paper's Devastator numbers would use a changed timeout is Ritvik's decision. At ≤ 32 nodes it changes medians by at most 0.7% (§321); at 64 nodes it decides whether the DLS job can run.
 
 ## Checks on the Mac
 

@@ -1,0 +1,70 @@
+[13:33:11] job 3821720; 32 nodes: c476-092 c476-112 c481-023 c484-112 c485-033 c489-014 c489-071 c489-083 c489-094 c489-104 c490-081 c494-003 c494-031 c494-074 c495-111 c496-073 c496-084 c497-072 c498-112 c499-021 c499-092 c499-112 c500-022 c500-043 c502-034 c502-044 c502-071 c502-072 c502-073 c502-074 c502-081 c502-082; out /scratch/09863/rrao/charades-runs/stall322/j3821720
+[13:33:11] time limit 20 min
+[13:33:12] staging of job 3814182: smoke job 3814182 passed 2026-12-10 11:36:22; 66 files unchanged
+[13:33:20] sampler: 32 of 32 nodes writing
+[13:33:44] pf_d: 16.35 M ev/s, simulation 20.195021 s, launch to exit 21.41 s, 1 snapshot(s)
+[13:33:47] pf_c (Charades): 567.83 M ev/s, simulation 0.64 s, launch to exit 2.99 s
+[13:33:47] PREFLIGHT PASS
+[13:34:04] d_r1: 349.30 M ev/s, simulation 15.136554 s, launch to exit 16.10 s
+[13:34:24] d_r2: 300.79 M ev/s, simulation 17.577786 s, launch to exit 18.48 s, 1 snapshot(s)
+[13:34:25] baseline snapshot: 32 nodes, 1728 thread stacks
+[13:34:43] d_r3: 345.40 M ev/s, simulation 15.307552 s, launch to exit 16.29 s
+[13:35:01] d_r4: 345.83 M ev/s, simulation 15.288385 s, launch to exit 16.29 s
+[13:35:21] c_r4 (Charades): 574.82 M ev/s, simulation 10.07 s, launch to exit 19.26 s
+[13:35:39] d_r5: 329.78 M ev/s, simulation 16.032486 s, launch to exit 17.01 s
+[13:35:57] d_r6: 331.77 M ev/s, simulation 15.936373 s, launch to exit 17.00 s
+[13:36:16] d_r7: 314.19 M ev/s, simulation 16.828124 s, launch to exit 17.89 s
+[13:36:55] d_r8: result printed, then a crash in GASNet's exit (rc 1); flagged exit=crash
+[13:36:55] d_r8: 316.94 M ev/s, simulation 16.682023 s, launch to exit 37.15 s, 2 snapshot(s)
+[13:37:07] c_r8 (Charades): 595.83 M ev/s, simulation 9.72 s, launch to exit 11.73 s
+[13:37:26] d_r9: 319.60 M ev/s, simulation 16.543205 s, launch to exit 17.53 s
+[13:37:45] d_r10: 325.68 M ev/s, simulation 16.234500 s, launch to exit 17.32 s
+[13:38:04] d_r11: 325.11 M ev/s, simulation 16.262739 s, launch to exit 17.15 s
+[13:38:44] d_r12: result printed, then a crash in GASNet's exit (rc 1); flagged exit=crash
+[13:38:44] d_r12: 323.69 M ev/s, simulation 16.334236 s, launch to exit 37.73 s, 2 snapshot(s)
+[13:38:55] c_r12 (Charades): 600.84 M ev/s, simulation 9.64 s, launch to exit 11.62 s
+[13:39:34] d_r13: result printed, then a crash in GASNet's exit (rc 1); flagged exit=crash
+[13:39:34] d_r13: 330.47 M ev/s, simulation 15.998806 s, launch to exit 36.45 s, 2 snapshot(s)
+[13:40:07] d_r14: 183.09 M ev/s, simulation 28.876935 s, launch to exit 32.09 s, 2 snapshot(s)
+[13:40:26] d_r15: 321.70 M ev/s, simulation 16.435002 s, launch to exit 17.37 s
+[13:40:45] d_r16: 329.09 M ev/s, simulation 16.066328 s, launch to exit 17.02 s
+[13:40:56] c_r16 (Charades): 602.80 M ev/s, simulation 9.61 s, launch to exit 11.52 s
+[13:41:16] d_r17: 325.72 M ev/s, simulation 16.232445 s, launch to exit 17.17 s
+[13:41:35] d_r18: 327.84 M ev/s, simulation 16.127536 s, launch to exit 17.17 s
+[13:41:53] d_r19: 333.73 M ev/s, simulation 15.842939 s, launch to exit 16.90 s
+[13:42:11] d_r20: 330.18 M ev/s, simulation 16.013140 s, launch to exit 16.96 s
+[13:42:23] c_r20 (Charades): 591.41 M ev/s, simulation 9.79 s, launch to exit 11.73 s
+[13:42:42] d_r21: 334.77 M ev/s, simulation 15.793327 s, launch to exit 16.75 s
+[13:43:00] d_r22: 336.14 M ev/s, simulation 15.729147 s, launch to exit 16.75 s
+[13:43:18] d_r23: 327.90 M ev/s, simulation 16.124302 s, launch to exit 17.12 s
+[13:43:37] d_r24: 322.34 M ev/s, simulation 16.402327 s, launch to exit 17.39 s
+[13:43:49] c_r24 (Charades): 588.44 M ev/s, simulation 9.84 s, launch to exit 11.83 s
+[13:44:09] d_r25: 327.43 M ev/s, simulation 16.147374 s, launch to exit 17.13 s
+[13:44:28] d_r26: 324.11 M ev/s, simulation 16.313017 s, launch to exit 17.36 s
+[13:44:47] d_r27: 329.20 M ev/s, simulation 16.060647 s, launch to exit 17.18 s
+[13:45:08] d_r28: 287.97 M ev/s, simulation 18.360411 s, launch to exit 19.32 s
+[13:45:21] c_r28 (Charades): 553.69 M ev/s, simulation 10.46 s, launch to exit 12.60 s
+[13:45:41] d_r29: 291.90 M ev/s, simulation 18.113004 s, launch to exit 19.11 s
+[13:46:00] d_r30: 330.51 M ev/s, simulation 15.996997 s, launch to exit 16.98 s
+[13:46:19] d_r31: 317.66 M ev/s, simulation 16.644361 s, launch to exit 17.60 s
+[13:47:33] d_r32: 74.07 M ev/s, simulation 71.381365 s, launch to exit 72.49 s, 2 snapshot(s)
+[13:47:46] c_r32 (Charades): 541.52 M ev/s, simulation 10.69 s, launch to exit 12.70 s
+[13:48:05] d_r33: 325.21 M ev/s, simulation 16.257635 s, launch to exit 17.35 s
+[13:48:24] d_r34: 328.99 M ev/s, simulation 16.071169 s, launch to exit 17.15 s
+[13:48:43] d_r35: 326.72 M ev/s, simulation 16.182566 s, launch to exit 17.17 s
+[13:49:02] d_r36: 331.19 M ev/s, simulation 15.964416 s, launch to exit 16.93 s
+[13:49:14] c_r36 (Charades): 581.66 M ev/s, simulation 9.96 s, launch to exit 11.96 s
+[13:49:32] d_r37: 326.51 M ev/s, simulation 16.193019 s, launch to exit 17.10 s
+[13:49:32] runs ended: 37 Devastator; 219 s left
+[13:49:52] sampler did not stop within 20 s; cancelled
+[13:49:52] per-PE files removed from /tmp (node:count): c476-092:46 c476-112:46 c481-023:46 c484-112:46 c485-033:46 c489-014:46 c489-071:46 c489-083:46 c489-094:46 c489-104:46 c490-081:46 c494-003:46 c494-031:46 c494-074:46 c495-111:46 c496-073:46 c496-084
+[13:49:53] PLACEMENT: 62 steps checked, each on all 32 nodes
+[13:49:53] Devastator runs: 37; fastest simulation 15.136554 s; capped: 0
+  STALLED d_r32: simulation 71.4 s (+56.2 s), 74.07 M ev/s
+  stalled runs: 1
+[13:49:53] snapshots: d_r12_20s d_r12_30s d_r13_20s d_r13_30s d_r14_20s d_r14_30s d_r2_8s d_r32_20s d_r32_30s d_r8_20s d_r8_30s pf_d_20s
+[13:49:53] sampler files: 32 of 32 nodes
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+3821720      c476-[092,112],c481-023,c484-112,c485-033,c489-[014,071,083+   00:16:43 
+[13:49:53] STALL322 DONE (exit 0)

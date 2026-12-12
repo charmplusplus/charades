@@ -1,0 +1,25 @@
+# c502-034 1797104197.178682
+## pid 411090 /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-ran
+thr 411090 R 0 1965
+thr 411105 S poll_schedule_timeout.constprop.0 0
+PID 411090 - process
+TID 411090:
+#0  0x0000152afcd8a38c ips_proto_fini
+#1  0x0000152afcd83bd3 ips_ptl_fini
+#2  0x0000152afcd72d60 psm2_ep_close
+#3  0x0000152afacb752e psmx2_trx_ctxt_free
+#4  0x0000152afacc0486 psmx2_ep_close
+#5  0x0000000000430239 gasnetc_ofi_exit
+#6  0x0000000000427db6 gasnetc_exit
+#7  0x0000000000427f91 gasnetc_exit_cautious
+#8  0x0000152afa641ccb __run_exit_handlers
+#9  0x0000152afa641ed0 exit
+#10 0x0000152afa62a617 __libc_start_call_main
+#11 0x0000152afa62a6c0 __libc_start_main@@GLIBC_2.34
+#12 0x0000000000416115 _start
+TID 411105:
+#0  0x0000152afa70345f __poll
+#1  0x0000152afcd84f50 ips_ptl_pollintr
+#2  0x0000152afa68b569 start_thread
+#3  0x0000152afa710760 __clone3
+# c502-034 done 1797104197.223460

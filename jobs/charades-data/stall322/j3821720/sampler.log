@@ -1,0 +1,134 @@
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/371391/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/16847/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/905264/task/905415/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/905264/task/905421/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/905264/task/905427/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/905264/task/905433/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/905264/task/905439/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/905264/task/905446/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/488563/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/511019/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/305390/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/305393/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/764163/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/334264/task/334274/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 27: /proc/3744552/task/3744552/wchan: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/374306/task/374326/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/374306/task/374333/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/374306/task/374337/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/374306/task/374343/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/374306/task/374349/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/374306/task/374355/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/374306/task/374363/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/481800/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/379519/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/315169/task/315214/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/315169/task/315217/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/315169/task/315223/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/315169/task/315229/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/315169/task/315234/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/483877/task/483916/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/483877/task/483923/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/483877/task/483928/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/483877/task/483932/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/483877/task/483937/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/483877/task/483943/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/483877/task/483953/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/493581/task/493604/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/313675/task/313730/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/313675/task/313732/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/313675/task/313734/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/313675/task/313736/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/313675/task/313738/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/313675/task/313739/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/313675/task/313742/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/23232/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/923723/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/923724/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/498184/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/634277/task/634318/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/634277/task/634324/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/634277/task/634331/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/634277/task/634337/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/634277/task/634343/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/634277/task/634349/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/557111/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/1953644/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/499550/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/394406/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 27: /proc/394407/task/394407/wchan: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/394408/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/316823/task/316866/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/316823/task/316872/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/316823/task/316877/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/939331/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775117/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775119/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775121/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775122/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775123/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775129/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775131/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775132/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775134/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775136/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/775054/task/775138/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/561094/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/420803/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/384486/task/*/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/639004/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/323168/task/*/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 24: /proc/1957016/task/*/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/323169/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/639009/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/1957018/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/1957021/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/856651/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/319577/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/640073/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/562902/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/1958468/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/383036/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/320674/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/3758133/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/3758134/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/347434/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/860346/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/446678/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/3760364/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/34989/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/426630/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/644473/stat: No such file or directory
+/scratch/09863/rrao/charades-runs/stall322/j3821720/sampler.sh: line 21: /proc/567871/stat: No such file or directory
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+srun: error: c494-031: task 12: Killed
+srun: error: c498-112: task 18: Killed
+srun: error: c499-021: task 19: Killed
+srun: error: c484-112: task 3: Killed
+srun: error: c485-033: task 4: Killed
+srun: error: c490-081: task 10: Killed
+srun: error: c496-073: task 15: Killed
+srun: error: c494-074: task 13: Killed
+srun: error: c489-071: task 6: Killed
+srun: error: c496-084: task 16: Killed
+srun: error: c494-003: task 11: Killed
+srun: error: c489-094: task 8: Killed
+srun: error: c499-112: task 21: Killed
+srun: error: c489-014: task 5: Killed
+srun: error: c495-111: task 14: Killed
+srun: error: c481-023: task 2: Killed
+srun: error: c502-072: task 27: Killed
+srun: error: c502-071: task 26: Killed
+srun: error: c502-081: task 30: Killed
+srun: error: c489-083: task 7: Killed
+srun: error: c502-034: task 24: Killed
+srun: error: c502-073: task 28: Killed
+srun: error: c502-074: task 29: Killed
+srun: error: c499-092: task 20: Killed
+srun: error: c500-022: task 22: Killed
+srun: error: c502-082: task 31: Killed
+srun: error: c489-104: task 9: Killed
+srun: error: c476-112: task 1: Killed
+srun: error: c500-043: task 23: Killed
+srun: error: c502-044: task 25: Killed
+srun: error: c497-072: task 17: Killed

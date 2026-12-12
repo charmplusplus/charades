@@ -1,0 +1,78 @@
+# c502-082 1797104197.170533
+## pid 308327 /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-ran
+thr 308327 R 0 1966
+thr 308356 S poll_schedule_timeout.constprop.0 0
+thr 308367 R 0 1957
+thr 308372 R 0 1958
+thr 308379 R 0 1959
+thr 308385 R 0 1959
+thr 308391 R 0 1961
+thr 308397 R 0 1962
+thr 308403 R 0 1963
+PID 308327 - process
+TID 308327:
+#0  0x0000146c137c6a1c ips_proto_disconnect
+#1  0x0000146c137bf664 ips_proto_fini
+#2  0x0000146c137b8bd3 ips_ptl_fini
+#3  0x0000146c137a7d60 psm2_ep_close
+#4  0x0000146c1367f52e psmx2_trx_ctxt_free
+#5  0x0000146c13688486 psmx2_ep_close
+#6  0x0000000000430239 gasnetc_ofi_exit
+#7  0x0000000000427db6 gasnetc_exit
+#8  0x0000000000427fbb gasnetc_exit_reqh
+#9  0x00000000004313b4 gasnetc_ofi_poll
+#10 0x0000000000427890 gasnetc_AMPoll
+#11 0x000000000041f24d void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#12 0x000000000041e698 (anonymous namespace)::tmain(void*)
+#13 0x0000000000415bc8 main
+#14 0x0000146c1302a610 __libc_start_call_main
+#15 0x0000146c1302a6c0 __libc_start_main@@GLIBC_2.34
+#16 0x0000000000416115 _start
+TID 308356:
+#0  0x0000146c1310345f __poll
+#1  0x0000146c137b9f50 ips_ptl_pollintr
+#2  0x0000146c1308b569 start_thread
+#3  0x0000146c13110760 __clone3
+TID 308367:
+#0  0x00000000004184f0 deva::barrier(bool)
+#1  0x000000000041fafa void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#3  0x0000146c1308b569 start_thread
+#4  0x0000146c13110760 __clone3
+TID 308372:
+#0  0x00000000004184f0 deva::barrier(bool)
+#1  0x000000000041fafa void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#3  0x0000146c1308b569 start_thread
+#4  0x0000146c13110760 __clone3
+TID 308379:
+#0  0x00000000004184f0 deva::barrier(bool)
+#1  0x000000000041fafa void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#3  0x0000146c1308b569 start_thread
+#4  0x0000146c13110760 __clone3
+TID 308385:
+#0  0x00000000004184f0 deva::barrier(bool)
+#1  0x000000000041fafa void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#3  0x0000146c1308b569 start_thread
+#4  0x0000146c13110760 __clone3
+TID 308391:
+#0  0x00000000004184f0 deva::barrier(bool)
+#1  0x000000000041fafa void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#3  0x0000146c1308b569 start_thread
+#4  0x0000146c13110760 __clone3
+TID 308397:
+#0  0x00000000004184f0 deva::barrier(bool)
+#1  0x000000000041fafa void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#3  0x0000146c1308b569 start_thread
+#4  0x0000146c13110760 __clone3
+TID 308403:
+#0  0x00000000004184f0 deva::barrier(bool)
+#1  0x000000000041fafa void upcxx::detail::function_ref<void ()>::the_functor_invoker<deva::run(upcxx::detail::function_ref<void ()>)::{lambda()#1}>(void*)
+#2  0x000000000041e8f9 (anonymous namespace)::tmain(void*)
+#3  0x0000146c1308b569 start_thread
+#4  0x0000146c13110760 __clone3
+# c502-082 done 1797104197.292324

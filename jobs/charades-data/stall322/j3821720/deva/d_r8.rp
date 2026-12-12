@@ -1,0 +1,28 @@
+d_r8: ok_rc1, rc 1, 37.15s incl. launch; committed events/s = 3.169397e+08
+committed=5287195602 executed=7683992139 rolled_back=2396796537 efficiency=0.688079 remote_pct=99.926 wall_s=16.682023 window_last=2000 window_geomean=2000 window_updates=3161
+--- tail of /scratch/09863/rrao/charades-runs/stall322/j3821720/deva/d_r8.out
+*** Caught a signal (proc 120): SIGTERM(15)
+*** Caught a signal (proc 178): SIGTERM(15)
+*** Caught a signal (proc 114): SIGTERM(15)
+*** Caught a signal (proc 115): SIGTERM(15)
+*** Caught a signal (proc 116): SIGTERM(15)
+*** Caught a signal (proc 84): SIGTERM(15)
+*** Caught a signal (proc 66): SIGTERM(15)
+*** Caught a signal (proc 67): SIGTERM(15)
+*** Caught a signal (proc 68): SIGTERM(15)
+*** Caught a signal (proc 69): SIGTERM(15)
+*** Caught a signal (proc 165): SIGTERM(15)
+*** Caught a signal (proc 166): SIGTERM(15)
+*** Caught a signal (proc 167): SIGTERM(15)
+gasnet_exit(): ERROR: signal 11 received during exit... goodbye.  [in gasnetc_ofi_exit()]
+*** Caught a signal (proc 131): SIGTERM(15)
+*** Caught a signal (proc 130): SIGTERM(15)
+*** Caught a signal (proc 81): SIGTERM(15)
+*** Caught a signal (proc 32): SIGTERM(15)
+*** Caught a signal (proc 31): SIGTERM(15)
+*** Caught a signal (proc 33): SIGTERM(15)
+*** Caught a signal (proc 111): SIGTERM(15)
+*** Caught a signal (proc 70): SIGTERM(15)
+srun: error: c496-073: task 90: Exited with exit code 1
+srun: Terminating StepId=3821720.13
+srun: error: c500-043: task 138: Exited with exit code 1
