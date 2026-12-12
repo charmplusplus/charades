@@ -1,0 +1,29 @@
+[11:47:36] node frontier05760; gcc (SUSE Linux) 13.3.1 20250313 [revision 4ef1d8c84faeebffeb0cc01ee22e891b41e5c4e0]; cmake version 3.31.11; Python 3.10.10
+[11:47:36] /ccs/proj/csc710/rrao/pads27/lci-pads27-ag cfa1ba3 Use allgather for OFI bootstrap (#194)
+[11:47:36] /ccs/proj/csc710/rrao/pads27/charm-pads-ag 9d6a55780 Allow user-driven interop on Reconverse (#4055)
+[11:47:37] /ccs/proj/csc710/rrao/pads27/charm-pads-ag/contrib/reconverse 75719d5 One-process runs skip the scheduler's network poll; 
+[11:47:37] /ccs/proj/csc710/rrao/pads27/charades-r6-ag 9f7480a Merge branch 'pp-pad': PP local buffer size (--agg-p
+[11:47:37] /ccs/proj/csc710/rrao/pads27/htram-ag    978e065 PP shared counters' layout as a setting (htram_pp_pa
+[11:47:37] runtime: ./build (production, LCI from /ccs/proj/csc710/rrao/pads27/lci-pads27-ag, ofi backend only)
+[11:49:55] runtime build rc=0; Build successful.
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:FILEPATH=/opt/cray/pe/gcc-native/13/bin/g++
+FETCHCONTENT_SOURCE_DIR_LCI:PATH=/ccs/proj/csc710/rrao/pads27/lci-pads27-ag
+HWLOC_INCLUDE_DIR:PATH=/sw/frontier/spack-envs/core-26.05/opt/gcc-14.2/hwloc-2.13.0-mkk3rxwytvxqiqy5eoy5vdr3fifxqmv5/include
+HWLOC_ROOT_DIR:STRING=/sw/frontier/spack-envs/core-26.05/opt/gcc-14.2/hwloc-2.13.0-mkk3rxwytvxqiqy5eoy5vdr3fifxqmv5
+LCI_NETWORK_BACKENDS:STRING=ofi
+RECONVERSE_ENABLE_CPU_AFFINITY:BOOL=ON
+[11:49:55] /ccs/proj/csc710/rrao/pads27/charm-pads-ag/reconverse-linux-x86_64/lib/liblci.so: /opt/cray/libfabric/2.3.1/lib64/libfabric.so.1 /opt/cray/pe/pmi/6.1.17/lib/libpmi.so.0 /opt/cray/pe/pmi/6.1.17/lib/libpmi2.so.0 
+[11:49:55] /ccs/proj/csc710/rrao/pads27/charm-pads-ag/reconverse-linux-x86_64/lib/liblci-ucx.so: 
+[11:49:55] /ccs/proj/csc710/rrao/pads27/charm-pads-ag/reconverse-linux-x86_64/lib/libreconverse.so: /sw/frontier/spack-envs/core-26.05/opt/gcc-14.2/hwloc-2.13.0-mkk3rxwytvxqiqy5eoy5vdr3fifxqmv5/lib/libhwloc.so.15 /opt/cray/libfabric/2.3.1/lib64/libfabric.so.1 /opt/cray/pe/pmi/6.1.17/lib/libpmi.so.0 /opt/cray/pe/pmi/6.1.17/lib/libpmi2.so.0 
+[11:49:55] lci::bootstrap::allgather symbols in liblci: 1
+CHARADES_SRC  = /ccs/proj/csc710/rrao/pads27/charades-r6-ag/src
+CHARM_DIR = /ccs/proj/csc710/rrao/pads27/charm-pads-ag/reconverse-linux-x86_64
+CFLAGS = -O3 -DNDEBUG
+HTRAM_DIR = /ccs/proj/csc710/rrao/pads27/htram-ag
+HTRAM_FLAGS = -DPDES -DBUCKETS_BY_DEST -DPDES_PAYLOAD_BYTES=24 -DNDEBUG
+/ccs/proj/csc710/rrao/pads27/charades-r6-ag/models/phold/simple/phold built; reach-buckets 1; spare list 1; agg-pp-local 4; links /ccs/proj/csc710/rrao/pads27/charm-pads-ag/reconverse-linux-x86_64: 4
+/ccs/proj/csc710/rrao/pads27/charades-r6-ag/models/dragonfly/dragonfly built; reach-buckets 1; spare list 1; agg-pp-local 4; links /ccs/proj/csc710/rrao/pads27/charm-pads-ag/reconverse-linux-x86_64: 4
+[11:50:24] phold/simple/phold feature strings: paper's 6, this build's 6
+[11:50:24] dragonfly/dragonfly feature strings: paper's 6, this build's 6
+[11:50:24] BUILD_LCIAG DONE

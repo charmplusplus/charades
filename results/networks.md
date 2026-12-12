@@ -29,6 +29,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 315 | 2026-12-11 | design | Stage C on Frontier at 128 and 256 nodes: each engine's headline arms, one node count per job |
 | 316 | 2026-12-11 | current | Stage C on Anvil, pre-test (Cpre): correctness passes, but `srun --relative` did not keep the side-by-side… |
 | 319 | 2026-12-11 | current | Stage C on Frontier at 128 nodes, pre-test (x128pre): all 25 quarter-length runs finish with one count per… |
+| 320 | 2026-12-12 | current | Frontier: a Charades build on LCI with upstream's allgather start-up, for 256 nodes. The 2-node A/B check p… |
 
 ## Current
 
@@ -1863,3 +1864,68 @@ htram ÷ direct sends at the same W, from 1 to 64 nodes:
 **Node-hours:** 35.84 (x128pre), 0.22 (build and x2). Frontier's total is 408.71 of 2,000.
 
 **Queued:** x128 (6164420, 128 nodes, limit 2:30).
+
+### §320 · Frontier: a Charades build on LCI with upstream's allgather start-up, for 256 nodes. The 2-node A/B check passes: all 38 runs commit stage C's counts, rates are 0.990–1.008 of the paper's build, and LCI's log names each build's exchange (2026-12-12; build 6164449, 1 node; check 6164510, 2 nodes, `debug`)
+
+> **Status: current.** Ritvik's decision of 2026-12-12, after §319 found Charades' start at 1,024 processes was 32–41 s per run: "use a newer lci commit. do a 2 node debug check".
+> - **Data:** `jobs/charades-data/frontier/6164510/` (the log and `results.txt`) and `jobs/charades-data/frontier/buildAG_6164449.out`.
+> - **Scripts:** `scripts/frontier/build_lciag.sh`, `scripts/frontier/lciag_check.sh`. `stageC.sh` now runs x256pre and x256 on this build (`CTREE`).
+
+**Why:**
+- The paper's LCI (82ff447 = upstream ca88ce2 + the psm2 provider) exchanges endpoint addresses at start-up through Cray PMI.
+  - Each process writes one key per peer, so P processes write P² keys (`src/bootstrap/bootstrap.cpp:91`).
+  - Then a PMI fence copies the whole key store to every node, and each process reads P keys.
+- §319's step splits put almost all of Charades' start there:
+  - launch to "Simulation Starting" takes 3.8 s at 512 processes and 35 s at 1,024, on every workload;
+  - Devastator starts 1,024 processes in 2–4 s, and ROSS 7,168 in about 7 s.
+- At 2,048 processes it would be about 4–5 min per run.
+
+**The change:**
+- **LCI:** branch `pads27-psm2-allgather`, commit cfa1ba3 = the paper's 82ff447 plus a cherry-pick of upstream 0674802, "Use allgather for OFI bootstrap" (#194). That commit is ca88ce2's direct child upstream. The patch is identical to upstream's (`git patch-id`: 185f38d5…, both).
+  - It touches only start-up: `bootstrap.cpp`, `bootstrap.hpp` and five lines of `backend_ofi.cpp`.
+  - Each process publishes one key, and every process reads the P keys.
+  - Devices 1–6 exchange by LCI's allgather over device 0, instead of its all-to-all.
+  - The data path is unchanged.
+- **Every other commit is the paper's:** Charm++ 9d6a55780, Reconverse 75719d5, Charades r6 9f7480a, htram 978e065.
+  - They are clean clones beside the paper's trees, in `/ccs/proj/csc710/rrao/pads27/`: `lci-pads27-ag`, `charm-pads-ag`, `charades-r6-ag`, `htram-ag`.
+  - htram has its own clone because Charades' make writes htram's generated headers into it.
+  - The paper's trees and builds are untouched.
+
+**Build 6164449** (frontier05760, 2 min 51 s, 0.05 node-hours):
+- These are build_stageA.sh's runtime and Charades steps with the new paths.
+- Release, -O3 -DNDEBUG, gcc 13, hwloc 2.13.0, libfabric 2.3.1 and Cray PMI 6.1.17: the same as the paper's runtime.
+- `lci::bootstrap::allgather` is in liblci.
+- Both Charades binaries link only the new runtime, and they carry the same feature strings as the paper's (6 and 6).
+
+**Check 6164510** (frontier[05760,09088], 5 min 19 s, 0.18 node-hours):
+- Both builds ran A/B in one allocation, 2 nodes at 8 × 7, as stage C's `cs()` runs them, at full length.
+- The six arms: the probe (σ 2,000, htram W 400), and the controller on σ 2,000 (PP 512), uniform (padded local 1), σ 100 (PP 2,048), lookahead 10 σ 2,000 (WPs 512) and dragonfly (WPs 512, 17, 6).
+- 3 reps, the order alternating. Then one probe per build with `LCI_LOG_LEVEL=info`.
+
+| arm | paper's build (M ev/s, median of 3) | new build | new ÷ paper's |
+|---|---|---|---|
+| probe | 104.61 | 103.57 | 0.990 |
+| σ 2,000 | 109.56 | 109.46 | 0.999 |
+| uniform | 114.78 | 114.99 | 1.002 |
+| σ 100 | 144.40 | 145.60 | 1.008 |
+| lookahead 10 σ 2,000 | 89.60 | 89.87 | 1.003 |
+| dragonfly | 96.59 | 96.39 | 0.998 |
+
+- **Counts:** all 38 runs are ok. Each committed stage C's 2-node count (440,561,386; 440,561,239; 440,562,022; 551,831,244; 982,861,907), with the 16-process banner once.
+- **Run times agree to about 0.1 s** in every arm: for example, dragonfly 10.17–10.21 s against 10.17–10.22 s.
+- **The info logs name the exchange in all 16 processes:**
+  - paper's build: "Bootstrap round 0 with LCT PMI", then "round 1… with LCI alltoall";
+  - new build: "round 0 with LCT PMI allgather", then "with LCI allgather".
+  - Round 0 took 14 ms and 6 ms (rank 0's log times).
+- **The start** (wall minus run time) is 1.3–4.4 s in both builds at 16 processes. The difference only shows at scale, and x256pre measures it.
+
+**Use** (from this section on):
+- **x256pre and x256 run Charades on this build.** `PMI_MAX_KVS_ENTRIES` stays 300,000 for it (P keys per exchange).
+- **x128 (6164420, queued) keeps the paper's build,** as its pre-test did.
+- **The Frontier table** states the change for the 256-node column: LCI one upstream commit past the paper's, start-up exchange only, 2-node rates within 1% of the paper's build.
+- **§315's 256-node estimates return to about the design's, or below:**
+  - x256pre about 10 min (about 45 node-hours);
+  - x256 about 1 h (about 260 node-hours), if the start is a few seconds at 2,048 processes.
+  - §315's prediction 7 (90–130 s at 256 nodes) assumed the paper's LCI and is withdrawn for this build.
+
+**Node-hours:** 0.23. Frontier's total is 408.94 of 2,000.

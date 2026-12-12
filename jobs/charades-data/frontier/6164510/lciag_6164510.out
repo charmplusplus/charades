@@ -1,0 +1,67 @@
+[11:50:59] job 6164510 on frontier[05760,09088]; repo 6245cd7 Frontier: build and 2-node check for LCI with the al
+[11:50:59] charades-r6/phold/simple/phold -> /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64 
+[11:50:59] charades-r6/dragonfly/dragonfly -> /ccs/proj/csc710/rrao/pads27/charm-pads/reconverse-linux-x86_64 
+[11:50:59] charades-r6-ag/phold/simple/phold -> /ccs/proj/csc710/rrao/pads27/charm-pads-ag/reconverse-linux-x86_64 
+[11:50:59] charades-r6-ag/dragonfly/dragonfly -> /ccs/proj/csc710/rrao/pads27/charm-pads-ag/reconverse-linux-x86_64 
+build=a arm=probe rep=1 status=ok check=ok committed=440561386 want=440561386 M_ev_s=103.79 exec_s=4.24 wall=8.11 start=3.87 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_probe_r1/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out
+build=b arm=probe rep=1 status=ok check=ok committed=440561386 want=440561386 M_ev_s=105.14 exec_s=4.19 wall=6.22 start=2.03 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_probe_r1/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out
+build=a arm=g2000 rep=1 status=ok check=ok committed=440561386 want=440561386 M_ev_s=109.04 exec_s=4.04 wall=5.91 start=1.87 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_g2000_r1/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_mb0.out
+build=b arm=g2000 rep=1 status=ok check=ok committed=440561386 want=440561386 M_ev_s=109.46 exec_s=4.02 wall=5.92 start=1.90 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_g2000_r1/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_mb0.out
+build=a arm=uni rep=1 status=ok check=ok committed=440561239 want=440561239 M_ev_s=115.03 exec_s=3.83 wall=5.68 start=1.85 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_uni_r1/ctl_sweep/logs/r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0.out
+build=b arm=uni rep=1 status=ok check=ok committed=440561239 want=440561239 M_ev_s=114.99 exec_s=3.83 wall=7.67 start=3.84 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_uni_r1/ctl_sweep/logs/r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0.out
+build=a arm=g100 rep=1 status=ok check=ok committed=440562022 want=440562022 M_ev_s=144.40 exec_s=3.05 wall=7.11 start=4.06 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_g100_r1/ctl_sweep/logs/r1_n2_gauss_100_1000_100_pp2048_b8_m8_mb0.out
+build=b arm=g100 rep=1 status=ok check=ok committed=440562022 want=440562022 M_ev_s=145.60 exec_s=3.03 wall=4.81 start=1.78 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_g100_r1/ctl_sweep/logs/r1_n2_gauss_100_1000_100_pp2048_b8_m8_mb0.out
+build=a arm=l10 rep=1 status=ok check=ok committed=551831244 want=551831244 M_ev_s=89.50 exec_s=6.17 wall=9.64 start=3.47 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_l10_r1/ctl_sweep/logs/r1_n2_gauss_10_200_2000_wps512_b8_m8_mb0.out
+build=b arm=l10 rep=1 status=ok check=ok committed=551831244 want=551831244 M_ev_s=89.87 exec_s=6.14 wall=8.17 start=2.03 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_l10_r1/ctl_sweep/logs/r1_n2_gauss_10_200_2000_wps512_b8_m8_mb0.out
+build=a arm=df rep=1 status=ok check=ok committed=982861907 want=982861907 M_ev_s=96.65 exec_s=10.17 wall=11.49 start=1.32 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_df_r1/ctl_sweep/logs/r1_n2_dragonfly_17_6_4_1_500_300000_wps512_b1000_m8_mb0.out
+build=b arm=df rep=1 status=ok check=ok committed=982861907 want=982861907 M_ev_s=96.61 exec_s=10.17 wall=13.19 start=3.02 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_df_r1/ctl_sweep/logs/r1_n2_dragonfly_17_6_4_1_500_300000_wps512_b1000_m8_mb0.out
+[11:52:38] rep 1 done
+build=b arm=probe rep=2 status=ok check=ok committed=440561386 want=440561386 M_ev_s=103.57 exec_s=4.25 wall=7.36 start=3.11 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_probe_r2/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out
+build=a arm=probe rep=2 status=ok check=ok committed=440561386 want=440561386 M_ev_s=104.65 exec_s=4.21 wall=7.14 start=2.93 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_probe_r2/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out
+build=b arm=g2000 rep=2 status=ok check=ok committed=440561386 want=440561386 M_ev_s=109.94 exec_s=4.01 wall=6.01 start=2.00 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_g2000_r2/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_mb0.out
+build=a arm=g2000 rep=2 status=ok check=ok committed=440561386 want=440561386 M_ev_s=109.65 exec_s=4.02 wall=5.90 start=1.88 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_g2000_r2/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_mb0.out
+build=b arm=uni rep=2 status=ok check=ok committed=440561239 want=440561239 M_ev_s=115.35 exec_s=3.82 wall=5.90 start=2.08 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_uni_r2/ctl_sweep/logs/r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0.out
+build=a arm=uni rep=2 status=ok check=ok committed=440561239 want=440561239 M_ev_s=114.78 exec_s=3.84 wall=6.72 start=2.88 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_uni_r2/ctl_sweep/logs/r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0.out
+build=b arm=g100 rep=2 status=ok check=ok committed=440562022 want=440562022 M_ev_s=145.96 exec_s=3.02 wall=5.02 start=2.00 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_g100_r2/ctl_sweep/logs/r1_n2_gauss_100_1000_100_pp2048_b8_m8_mb0.out
+build=a arm=g100 rep=2 status=ok check=ok committed=440562022 want=440562022 M_ev_s=145.22 exec_s=3.03 wall=6.90 start=3.87 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_g100_r2/ctl_sweep/logs/r1_n2_gauss_100_1000_100_pp2048_b8_m8_mb0.out
+build=b arm=l10 rep=2 status=ok check=ok committed=551831244 want=551831244 M_ev_s=90.37 exec_s=6.11 wall=9.83 start=3.72 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_l10_r2/ctl_sweep/logs/r1_n2_gauss_10_200_2000_wps512_b8_m8_mb0.out
+build=a arm=l10 rep=2 status=ok check=ok committed=551831244 want=551831244 M_ev_s=90.28 exec_s=6.11 wall=7.96 start=1.85 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_l10_r2/ctl_sweep/logs/r1_n2_gauss_10_200_2000_wps512_b8_m8_mb0.out
+build=b arm=df rep=2 status=ok check=ok committed=982861907 want=982861907 M_ev_s=96.15 exec_s=10.22 wall=12.02 start=1.80 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_df_r2/ctl_sweep/logs/r1_n2_dragonfly_17_6_4_1_500_300000_wps512_b1000_m8_mb0.out
+build=a arm=df rep=2 status=ok check=ok committed=982861907 want=982861907 M_ev_s=96.25 exec_s=10.21 wall=12.53 start=2.32 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_df_r2/ctl_sweep/logs/r1_n2_dragonfly_17_6_4_1_500_300000_wps512_b1000_m8_mb0.out
+[11:54:16] rep 2 done
+build=a arm=probe rep=3 status=ok check=ok committed=440561386 want=440561386 M_ev_s=104.61 exec_s=4.21 wall=7.28 start=3.07 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_probe_r3/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out
+build=b arm=probe rep=3 status=ok check=ok committed=440561386 want=440561386 M_ev_s=103.26 exec_s=4.27 wall=6.11 start=1.84 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_probe_r3/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out
+build=a arm=g2000 rep=3 status=ok check=ok committed=440561386 want=440561386 M_ev_s=109.56 exec_s=4.02 wall=6.00 start=1.98 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_g2000_r3/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_mb0.out
+build=b arm=g2000 rep=3 status=ok check=ok committed=440561386 want=440561386 M_ev_s=109.09 exec_s=4.04 wall=5.91 start=1.87 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_g2000_r3/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_mb0.out
+build=a arm=uni rep=3 status=ok check=ok committed=440561239 want=440561239 M_ev_s=114.67 exec_s=3.84 wall=5.77 start=1.93 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_uni_r3/ctl_sweep/logs/r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0.out
+build=b arm=uni rep=3 status=ok check=ok committed=440561239 want=440561239 M_ev_s=114.84 exec_s=3.84 wall=7.66 start=3.82 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_uni_r3/ctl_sweep/logs/r1_n2_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0.out
+build=a arm=g100 rep=3 status=ok check=ok committed=440562022 want=440562022 M_ev_s=144.36 exec_s=3.05 wall=6.89 start=3.84 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_g100_r3/ctl_sweep/logs/r1_n2_gauss_100_1000_100_pp2048_b8_m8_mb0.out
+build=b arm=g100 rep=3 status=ok check=ok committed=440562022 want=440562022 M_ev_s=145.38 exec_s=3.03 wall=6.90 start=3.87 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_g100_r3/ctl_sweep/logs/r1_n2_gauss_100_1000_100_pp2048_b8_m8_mb0.out
+build=a arm=l10 rep=3 status=ok check=ok committed=551831244 want=551831244 M_ev_s=89.60 exec_s=6.16 wall=8.07 start=1.91 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_l10_r3/ctl_sweep/logs/r1_n2_gauss_10_200_2000_wps512_b8_m8_mb0.out
+build=b arm=l10 rep=3 status=ok check=ok committed=551831244 want=551831244 M_ev_s=89.82 exec_s=6.14 wall=7.43 start=1.29 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_l10_r3/ctl_sweep/logs/r1_n2_gauss_10_200_2000_wps512_b8_m8_mb0.out
+build=a arm=df rep=3 status=ok check=ok committed=982861907 want=982861907 M_ev_s=96.59 exec_s=10.18 wall=11.68 start=1.50 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_df_r3/ctl_sweep/logs/r1_n2_dragonfly_17_6_4_1_500_300000_wps512_b1000_m8_mb0.out
+build=b arm=df rep=3 status=ok check=ok committed=982861907 want=982861907 M_ev_s=96.39 exec_s=10.20 wall=14.64 start=4.44 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_df_r3/ctl_sweep/logs/r1_n2_dragonfly_17_6_4_1_500_300000_wps512_b1000_m8_mb0.out
+[11:55:57] rep 3 done
+build=a arm=info rep=9 status=ok check=ok committed=440561386 want=440561386 M_ev_s=104.83 exec_s=4.20 wall=8.11 start=3.91 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/a/a_info_r9/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out
+build=b arm=info rep=9 status=ok check=ok committed=440561386 want=440561386 M_ev_s=103.45 exec_s=4.26 wall=6.24 start=1.98 log=/lustre/orion/csc710/proj-shared/rrao/pads27/lciag_6164510/b/b_info_r9/ctl_sweep/logs/r1_n2_gauss_100_1000_2000_pp512_b8_m8_w400.out
+[11:56:13] info logs: paper's build, 'with LCT PMI' (all-to-all) lines: 16; new build, 'with LCT PMI allgather' lines: 16
+      1 0:frontier05760:2380214:0:0.557:/ccs/proj/csc710/rrao/pads27/lci-pads27/src/bootstrap/bootstrap.cpp:alltoall:89<lci:info:bootstrap> Bootstrap round 0 with LCT PMI
+      1 0:frontier05760:2380214:0:0.571:/ccs/proj/csc710/rrao/pads27/lci-pads27/src/bootstrap/bootstrap.cpp:alltoall:121<lci:info:bootstrap> Bootstrap round 0 done
+      1 0:frontier05760:2380214:0:0.834:/ccs/proj/csc710/rrao/pads27/lci-pads27/src/bootstrap/bootstrap.cpp:alltoall:116<lci:info:bootstrap> Bootstrap round 1 with LCI alltoall
+      1 0:frontier05760:2380214:0:0.842:/ccs/proj/csc710/rrao/pads27/lci-pads27/src/bootstrap/bootstrap.cpp:alltoall:121<lci:info:bootstrap> Bootstrap round 1 done
+      1 0:frontier05760:2380214:0:0.879:/ccs/proj/csc710/rrao/pads27/lci-pads27/src/bootstrap/bootstrap.cpp:alltoall:116<lci:info:bootstrap> Bootstrap round 2 with LCI alltoall
+uniq: write error: Broken pipe
+      1 0:frontier05760:2380739:0:0.551:/ccs/proj/csc710/rrao/pads27/lci-pads27-ag/src/bootstrap/bootstrap.cpp:allgather:89<lci:info:bootstrap> Bootstrap round 0 with LCT PMI allgather
+      1 0:frontier05760:2380739:0:0.557:/ccs/proj/csc710/rrao/pads27/lci-pads27-ag/src/bootstrap/bootstrap.cpp:allgather:112<lci:info:bootstrap> Bootstrap round 0 done
+      1 0:frontier05760:2380739:0:0.831:/ccs/proj/csc710/rrao/pads27/lci-pads27-ag/src/bootstrap/bootstrap.cpp:allgather:107<lci:info:bootstrap> Bootstrap round 1 with LCI allgather
+      1 0:frontier05760:2380739:0:0.831:/ccs/proj/csc710/rrao/pads27/lci-pads27-ag/src/bootstrap/bootstrap.cpp:allgather:112<lci:info:bootstrap> Bootstrap round 1 done
+      1 0:frontier05760:2380739:0:0.877:/ccs/proj/csc710/rrao/pads27/lci-pads27-ag/src/bootstrap/bootstrap.cpp:allgather:107<lci:info:bootstrap> Bootstrap round 2 with LCI allgather
+uniq: write error: Broken pipe
+[11:56:13] per arm, medians over 3 reps (M ev/s; start = wall - run time, s):
+[11:56:13]   probe  paper's 104.61, new 103.57, new / paper's 0.990; start 3.07 / 2.03
+[11:56:13]   g2000  paper's 109.56, new 109.46, new / paper's 0.999; start 1.88 / 1.90
+[11:56:13]   uni    paper's 114.78, new 114.99, new / paper's 1.002; start 1.93 / 3.82
+[11:56:13]   g100   paper's 144.40, new 145.60, new / paper's 1.008; start 3.87 / 2.00
+[11:56:13]   l10    paper's 89.60, new 89.87, new / paper's 1.003; start 1.91 / 2.03
+[11:56:13]   df     paper's 96.59, new 96.39, new / paper's 0.998; start 1.50 / 3.02
+[11:56:13] LCIAG CHECK PASS

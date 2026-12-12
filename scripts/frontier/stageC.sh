@@ -74,7 +74,12 @@ log() { echo "[$(date +%T)] $*"; }
 source /opt/cray/pe/lmod/lmod/init/bash
 module unload darshan-runtime >/dev/null 2>&1
 module load PrgEnv-gnu gcc-native/13.2 cmake hwloc cray-python/3.10.10 >/dev/null 2>&1
-S=$R/scripts/stampede3/ctl_sweep.sh; DB=$P/deva/bin/ofi-cxi; C=$P/charades-r6
+# Charades' build: the paper's, except x256pre and x256, which run the build on LCI
+# pads27-psm2-allgather (cfa1ba3 = 82ff447 + upstream 0674802: one PMI key per
+# process at start-up, not one per pair; 2-node A/B check job 6164510, rates
+# 0.990-1.008 of the paper's build; results section 320)
+CTREE=charades-r6; case $JOB in x256pre|x256) CTREE=charades-r6-ag ;; esac
+S=$R/scripts/stampede3/ctl_sweep.sh; DB=$P/deva/bin/ofi-cxi; C=$P/$CTREE
 RE=$P/ROSS-early/build/models/phold-gauss/phold-gauss; RS=$P/ROSS/build/models/phold-gauss/phold-gauss; RD=$P/ROSS/build/models/dragonfly/dragonfly
 PEMAP=1-7,9-15,17-23,25-31,33-39,41-47,49-55,57-63
 L8="+pemap $PEMAP +lci_ndevices 7 +backend_poll_thread 1 +mempool_remote_free"
@@ -96,7 +101,12 @@ NODELIST=""; [ $DO1 = 1 ] && NODELIST="$NODELIST $(for s in $PH1; do printf '%s 
 shape() { case $1 in 1) echo 12:6 ;; 2) echo 17:6 ;; 4) echo 21:8 ;; 8) echo 24:12 ;; 16) echo 33:12 ;; 32) echo 45:14 ;; 64) echo 45:28 ;; 128) echo 56:34 ;; 256) echo 75:38 ;; esac; }
 log "job ${SLURM_JOB_ID:-dry} $JOB; $NA nodes ${SLURM_JOB_NODELIST:-}; out $OUT; workloads $WLS; node counts$NODELIST; reps $REPS (ROSS $RREPS); end / $Q"
 log "repo $(git -C $R log --oneline -1 | cut -c1-60)"
-[ "$(git -C $C rev-parse --short=7 HEAD)" = 9f7480a ] || { log "charades-r6 not at 9f7480a"; exit 1; }
+[ "$(git -C $C rev-parse --short=7 HEAD)" = 9f7480a ] || { log "$CTREE not at 9f7480a"; exit 1; }
+RTW=charm-pads; [ $CTREE = charades-r6-ag ] && RTW=charm-pads-ag
+for b in $C/models/phold/simple/phold $C/models/dragonfly/dragonfly; do
+  ldd $b 2>/dev/null | grep -q "$P/$RTW/reconverse-linux-x86_64" || { log "$b does not link $P/$RTW"; exit 1; }
+done
+log "Charades: $C, runtime $P/$RTW"
 [ "$(git -C $P/ROSS rev-parse --short=7 HEAD)" = 348e12f ] || { log "ROSS not at 348e12f"; exit 1; }
 [ "$(git -C $P/ROSS-early rev-parse --short=7 HEAD)" = 0151c04 ] || { log "ROSS-early not at 0151c04"; exit 1; }
 for b in $C/models/phold/simple/phold $C/models/dragonfly/dragonfly $RE $RS $RD; do [ -x $b ] || { log "missing $b"; exit 1; }; done
@@ -130,8 +140,8 @@ cs() { # tag nodes rel workload agg charades-workload arm end buckets
   [ $DRY = 1 ] && { echo "plan n=$N rel=$rel charades $tag agg=$agg $cw $arm end=$end buckets=$bk"; return; }
   [ $N = 1 ] && net=--network=single_node_vni
   mkdir -p $d
-  local kvs=300000; [ $N -gt 64 ] && kvs=$((2 * 64 * N * N))   # 2 x (8 N)^2 keys above 64 nodes (section 315)
-  ( export PMI_MAX_KVS_ENTRIES=$kvs ENV_SH=$F/env.sh SRUN_MPI= WORK=$P TREE=charades-r6 NODES=$N PPN=8 PEPP=7 CPT=7 LPS_PER_PE=128 LPC=16 \
+  local kvs=300000; [ $N -gt 64 ] && [ $CTREE = charades-r6 ] && kvs=$((2 * 64 * N * N))   # the paper's LCI: 2 x (8 N)^2 keys above 64 nodes (section 315)
+  ( export PMI_MAX_KVS_ENTRIES=$kvs ENV_SH=$F/env.sh SRUN_MPI= WORK=$P TREE=$CTREE NODES=$N PPN=8 PEPP=7 CPT=7 LPS_PER_PE=128 LPC=16 \
       START=15 AGG=$agg WORKLOADS=$cw ARMS=$arm END=$end BUCKETS=$bk CAP=$CDCAP RUNS=$d/$tag \
       SRUN_ARGS="--relative=$rel --ntasks-per-node=8 --cpu-bind=none -m block:block --chdir=/tmp $net" EXTRA_ARGS="$L8"
     bash $S 1 $d/$tag.csv > $d/$tag.sweep.log 2>&1 )
