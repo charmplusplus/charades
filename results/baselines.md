@@ -11,7 +11,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 317 | 2026-12-11 | current | DLS results at 1–32 nodes: in its best layout Devastator runs 1.10–1.73× faster than at 2 × 23 on the five work… |
 | 318 | 2026-12-11 | design | DLS edge windows: the 64-node job with wider windows, and a follow-up at 8–32 nodes |
 | 321 | 2026-12-12 | current | DLS edge-window results; the 64-node probe stop; Devastator loses about 30 s in some runs at 2–64 nodes (being written) |
-| 322 | 2026-12-12 | design | Devastator's 30-second stalls on Stampede3: a diagnostic job (being written) |
+| 322 | 2026-12-12 | design | Devastator's 30-second stalls on Stampede3: a diagnostic job at 32 nodes |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -519,7 +519,44 @@ So on dragonfly and uniform, where Devastator's gain is largest, a wider grid co
 
 ### §322 · Devastator's 30-second stalls on Stampede3: a diagnostic job (design, 2026-12-12; written before any runs)
 
-> **Status: being written** (stub pushed 2026-12-12 to hold the number).
+> **Status: design.** Ritvik approved the search on 2026-12-12 ("look for the stall"): first the source code, then, if that did not find it, one diagnostic job of about 20 min at 32 nodes (about 11 SUs). The source search did not find it. Job STALL: `jobs/charades-data/stall322/stall322.slurm` (md5 9519c899).
+
+**What is known (§321):**
+- Some Devastator runs take about 30 s longer than the other reps of the same arm, and a few about 60 s longer. Their counts and efficiency are normal.
+- It hit 0 of 126 runs at 1 node, 5 of 414 at 2–8 nodes, 11 of 162 at 16 and 35 of 270 at 32, and the 64-node probe of 3819461. Charades: 0 of its 128 runs in the same jobs.
+- The lost time is inside the timed simulation (`drain()` in `bench/phold-gauss.cxx`, timed after a barrier).
+- It is not tied to the clock: the slow runs (from `sacct`) started at all minutes of the hour, in bursts (3818478: 21 in 14:10–15:00, 1 in 15:00–15:36).
+
+**Source search on the Mac (2026-12-12): no 30-s timer on the data path.**
+- **GASNet 2025.8.0, ofi conduit:** exit timeouts only (`GASNETC_DEFAULT_EXITTIMEOUT_*`, and a 10-s lock wait in `gasnetc_ofi_exit`). It sets `FI_PSM2_LAZY_CONN=1` (`gasnet_ofi.c`, line 1140), so the psm2 provider connects to each peer at its first message, inside the simulation.
+- **libfabric's psm2 provider** (2.2.0 source; Stampede3's system libfabric is rpm 2.0.0): a lazy connection calls `psm2_ep_connect` with `conn_timeout`, 5 s by default, and aborts on failure (`psmx2_av.c`, lines 222–236). No run aborted.
+- **libpsm2** (opa-psm2 source): 30 s appears only as the default endpoint-open timeout (`psm_ep.c`, line 648) and as the interval between stray-packet warnings. A lost packet is resent after 160–640 ms (`PSM2_ERRCHK_TIMEOUT`).
+- **Devastator:** no timers; its threads only `sched_yield`.
+
+**Design.** 32 nodes, skx, 20 min. DLS's staging (stage_j3814182) is used unchanged, with its md5 list checked, and the same launch lines as DLS.
+- **Arm:** Devastator uniform PHOLD, 6 × 7 per node, W 2,000, full length, repeated. This is e32's arm; 1 of its 5 reps stalled in 3818478 and in 3819462.
+- **Control:** after every 4th Devastator run, Charades' uniform controller at the paper's setting (WPs 512 at 32 nodes), on the same nodes.
+- **Preflight:** a short run of each engine with the sampler going, with counts checked against e32's: Devastator 330,207,526 (full length 5,287,195,602), Charades 361,647,708 (5,790,767,104).
+- **Diagnostics; none changes either engine's code or settings:**
+  1. `deva_chitter_secs=1`: Devastator's rank 0 prints GVT and the commit rate at GVT rounds, at most once a second. The batch node timestamps each output line. No prints during a stall means GVT rounds stopped.
+  2. A sampler step (`srun --overlap`, one task per node, for the whole job). Every second it records the node's network-card error and traffic counters. For each Devastator or Charades process it records CPU ticks and thread states, with the kernel wait channel of each thread that is not running.
+  3. If a Devastator run is still going 20 s and 30 s after launch (normal: 13 s), thread states and `eu-stack` stacks of every process on every node. Also once at 8 s into the second run, as the baseline of a normal run; this also shows whether `eu-stack` can attach on compute nodes (ptrace scope 0 on the login node).
+- **Stops** at the first failed run or wrong count. A run past its 120-s cap is cancelled by `run_phold.sh` and recorded.
+- **Expected:** about 50 Devastator runs and 12 Charades runs.
+- **Checked on the Mac** with the DLS stub harness (fake `srun`, `tail`). With a 33-s stall injected into the third run, both snapshots fired and the summary flagged it. A failed run stops the job (exit 1). Steps start beside the sampler; every step is on all 32 nodes; the sampler and followers stop.
+
+**Predictions:**
+1. 3–10 of about 50 Devastator runs lose 25–35 s (§321's 32-node rate, 10–13%), and none of the Charades runs. The stalls came in bursts, so none at all is possible; then the job says nothing about the cause.
+2. During a stall, rank 0's status prints stop (GVT rounds stop), rather than going on at a lower rate.
+3. In the snapshots, most threads are in Devastator's or GASNet's polling loops. One process, or a few, has a thread blocked in a system call or spinning inside libpsm2 or libfabric, on a connection or resend path.
+4. The card counters show no dropped packets or link resends in stalled runs that normal runs lack (Charades on the same nodes is not affected).
+5. Cost: at most 20 min × 32 nodes = 10.7 SUs.
+
+**Decision rules:**
+- **A cause in a setting** (for example the lazy connections): a follow-up job tests the changed setting against the default in the same allocation, only after Ritvik agrees. If the change removes the stalls, the 64-node DLS job reruns with it, and the paper says so.
+- **Stalls tied by the counters to lost packets on particular nodes or links:** reported as a fabric problem. The ≤ 32-node medians stand (§321).
+- **No stall in the job:** reported; no automatic resubmission.
+- **Timings:** no number from this job goes into a table, because the diagnostics perturb the runs.
 
 ## Checks on the Mac
 
