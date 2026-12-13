@@ -1,0 +1,28 @@
+projected full-length runs at 256 nodes (quarter run time, 64-node ratio, projected s):
+  charades df    cctl_wps512          5.2 x  3.69 ->    23.8
+  charades df    cw20000_wps512       4.9 x  3.79 ->    23.5
+  charades g100  cctl_pp2048          1.2 x  3.82 ->    10.1
+  charades g100  cw600_pp2048         1.3 x  3.82 ->    12.0
+  charades g2000 cctl_pp512           1.5 x  3.84 ->    10.7
+  charades g2000 cw600_pp512          1.4 x  4.05 ->    13.1
+  charades l10   cctl_wps512          2.2 x  3.87 ->    13.4
+  charades l10   cw100_wps512         2.0 x  3.99 ->    14.3
+  charades uni   cctl_pp512l1p1      16.9 x  3.95 ->    71.6
+  charades uni   cw600_pp512l1p1     13.9 x  4.02 ->    60.8
+  deva     df    d10000               8.3 x  3.87 ->    34.5
+  deva     df    d20000               8.9 x  3.88 ->    35.8
+  deva     g100  d1000                1.1 x  3.92 ->     6.0
+  deva     g100  d500                 1.2 x  3.94 ->     6.2
+  deva     g2000 d2000                1.4 x  3.98 ->     7.3
+  deva     g2000 d4000                1.5 x  3.87 ->     7.1
+  deva     l10   d400                 1.7 x  3.99 ->     8.2
+  deva     l10   d800                 1.8 x  3.86 ->     8.4
+  deva     uni   d1000                9.1 x  3.92 ->    37.4
+  deva     uni   d2000                9.5 x  3.93 ->    41.0
+  ross     g100  rcons               23.0 x  9.67 ->   252.3
+  ross     g2000 ropt                36.9 x  2.31 ->   115.2
+  ross     l10   ropt                56.1 x  1.65 ->   122.5
+  ross     uni   ropt                 6.1 x  3.71 ->    52.8
+ROSS caps: g100 780 s, g2000 600 s, l10 600 s, uni 600 s
+per rep: Charades and Devastator 445 s, ROSS 543 s; job about 51 min (probes 29 s, 3 reps, 1 min cleanup), 217 node-hours
+appended 4 cap lines to scripts/frontier/stageC_caps.txt

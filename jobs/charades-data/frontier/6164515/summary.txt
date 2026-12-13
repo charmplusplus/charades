@@ -1,0 +1,17 @@
+σ 100                  n=256 reps=1 counts=14097241688
+    Charades ctl 11996.83 (cctl_pp2048)  best fixed 10602.03 (cw600_pp2048)  ctl/fixed 1.13
+    Devastator 12651.94 (d1000)  ROSS 613.29 (rcons)  C/D 0.95  C/R 19.56  htram/direct —
+σ 2,000                n=256 reps=1 counts=14097233796
+    Charades ctl 9242.06 (cctl_pp512)  best fixed 9817.26 (cw600_pp512)  ctl/fixed 0.94
+    Devastator 10377.90 (d2000)  ROSS 382.51 (ropt)  C/D 0.89  C/R 24.16  htram/direct —
+uniform                n=256 reps=1 counts=14097226156
+    Charades ctl 836.45 (cctl_pp512l1p1)  best fixed 1016.84 (cw600_pp512l1p1)  ctl/fixed 0.82
+    Devastator 1541.00 (d1000)  ROSS 2296.12 (ropt)  C/D 0.54  C/R 0.36  htram/direct —
+lookahead 10, σ 2,000  n=256 reps=1 counts=17658844483
+    Charades ctl 8139.71 (cctl_wps512)  best fixed 8617.05 (cw100_wps512)  ctl/fixed 0.94
+    Devastator 10257.49 (d400)  ROSS 314.92 (ropt)  C/D 0.79  C/R 25.85  htram/direct —
+dragonfly              n=256 reps=1 counts=31592271000
+    Charades ctl 6098.44 (cctl_wps512)  best fixed 6488.42 (cw20000_wps512)  ctl/fixed 0.94
+    Devastator 3809.03 (d10000)  ROSS — (None)  C/D 1.60  C/R —  htram/direct —
+
+per-node rate / 1-node rate (each engine at its best arm; 1.0 is perfect):
