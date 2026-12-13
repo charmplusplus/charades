@@ -30,6 +30,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 316 | 2026-12-11 | current | Stage C on Anvil, pre-test (Cpre): correctness passes, but `srun --relative` did not keep the side-by-side… |
 | 319 | 2026-12-11 | current | Stage C on Frontier at 128 nodes, pre-test (x128pre): all 25 quarter-length runs finish with one count per… |
 | 320 | 2026-12-12 | current | Frontier: a Charades build on LCI with upstream's allgather start-up, for 256 nodes. The 2-node A/B check p… |
+| 324 | 2026-12-12 | current | Stage C on Frontier at 256 nodes, pre-test (x256pre): all 24 quarter-length runs and both probes finish wit… |
 
 ## Current
 
@@ -1933,3 +1934,90 @@ htram ÷ direct sends at the same W, from 1 to 64 nodes:
   - §315's prediction 7 (90–130 s at 256 nodes) assumed the paper's LCI and is withdrawn for this build.
 
 **Node-hours:** 0.23. Frontier's total is 408.94 of 2,000.
+
+### §324 · Stage C on Frontier at 256 nodes, pre-test (x256pre): all 24 quarter-length runs and both probes finish with one count per workload; on §320's allgather build Charades starts in 4.7–7.3 s per run at 2,048 processes; x256 projects to 51 min and 217 node-hours and is queued. Charades' uniform rate falls from 2,268 M ev/s at 128 nodes to 836–1,017 at 256: its GVT round takes 3.6 ms instead of 1.0 ms with the same work per round (2026-12-12; batch job 6164515, 256 nodes)
+
+> **Status: current.** §315's x256pre.
+> - **Data:** `jobs/charades-data/frontier/6164515/`: the log, `results.txt`, `probes.txt`, `summary.txt` (`stageC_summary.py`) and `projection.txt` (`stageX_project.py`).
+> - **What ran:** `scripts/frontier/stageC.sh x256pre` at baf662b, 20:41:25–20:47:40 (6 min 15 s, 26.67 node-hours). Every §315 arm at 256 nodes ran once at quarter length. Charades used `charades-r6-ag` on `charm-pads-ag` (§320). Devastator and ROSS were unchanged.
+
+**Probes:**
+- 109.03 M ev/s on nodes 1–2 (stop below 96.4).
+- 8,156.60 M ev/s on all 256 nodes, recorded as x256's reference (x256 stops below 7,340.9). That is 1.582× the 128-node reference (5,155.41): 0.791 per node, against 0.875 from 64 to 128.
+
+**Correctness:**
+- All 24 runs ok: Charades 10, Devastator 10, ROSS 4. As §315 planned, ROSS runs no dragonfly at 1,924,425 LPs.
+- Every Charades run started once with 2,048 processes and 14,336 PEs.
+- Each workload has one count across the engines. Every count is close to twice the 128-node count, since the workloads scale with node count:
+
+| workload | count at 256 nodes (quarter length) |
+|---|---|
+| σ 2,000 | 14,097,233,796 |
+| uniform | 14,097,226,156 |
+| σ 100 | 14,097,241,688 |
+| lookahead 10 σ 2,000 | 17,658,844,483 |
+| dragonfly (75, 38) | 31,592,271,000 |
+| probe (σ 2,000, full length) | 56,396,758,529 |
+
+- No Charades per-PE file reached Lustre, and no LCI, CXI or libfabric warning appears in any log.
+- ROSS writes one LP-stats file per rank (`ross_all_lp_stats/pe_N.txt`), and each ROSS run overwrites the last run's files: 14,336 files here and 7,168 in x128pre. §319's "no per-PE file reached Lustre" meant Charades' files.
+
+**Charades' start** (wall minus run time):
+- 4.74–7.28 s per run and 5.6 s for the 256-node probe. From launch to "Simulation Starting" the median is 4.7 s (maximum 5.8 s).
+- The paper's build took 31.9–41.3 s per run at 128 nodes (§319). §315's prediction 7 (90–130 s at 256) assumed the paper's exchange and was withdrawn in §320.
+- The allgather removes almost all of the start's growth with process count.
+
+**What the pre-test projects for x256** (`stageX_project.py`, as for x128):
+- **Per rep:** Charades and Devastator 445 s, ROSS 543 s.
+- **Job:** about 51 min and 217 node-hours. §315 estimated 115 min and 500 node-hours, assuming the paper's start.
+- **ROSS caps** (appended to `scripts/frontier/stageC_caps.txt` in 9b5fab1): σ 100 780 s, 600 s for the others.
+- **Against §315's rule:** the projection is below 3 h and 650 node-hours, and the start is below 200 s. So x256 went in without asking Ritvik.
+- **Limit:** x256 is job 6166660. Its limit is 1:30, about 1.8× the projection, instead of §315's 3:00. This halves its worst case, and the time guard still ends it short of the limit. The dry run plans 72 runs (Charades 30, Devastator 30, ROSS 12).
+
+**Early signs** (quarter length, one rep; x256 decides). Each column is the controller ÷ the 64-node best fixed W / Charades ÷ Devastator (Charades' controller, Devastator's better W) / Charades ÷ ROSS:
+
+| workload | Cpre, 64 nodes | x128pre, 128 nodes | x256pre, 256 nodes |
+|---|---|---|---|
+| σ 2,000 | 0.95 / 1.12 / 28.8 | 0.91 / 1.04 / 27.2 | 0.94 / 0.89 / 24.2 |
+| uniform | 0.96 / 2.43 / 3.13 | 1.22 / 2.23 / 2.08 | 0.82 / 0.54 / 0.36 |
+| σ 100 | 0.96 / 1.32 / 25.5 | 0.96 / 1.17 / 22.2 | 1.13 / 0.95 / 19.6 |
+| lookahead 10 σ 2,000 | 0.98 / 0.97 / 29.6 | 0.95 / 0.93 / 29.0 | 0.94 / 0.79 / 25.9 |
+| dragonfly | 0.92 / 1.96 / 80.9 | 0.80 / 1.57 / 66.6 | 0.94 / 1.60 / — |
+
+Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's prediction 5 asks for this from the timing jobs):
+
+| workload | Charades | Devastator | ROSS |
+|---|---|---|---|
+| σ 2,000 | 0.82 | 0.99 | 0.96 |
+| uniform | 0.22 | 0.76 | 1.05 |
+| σ 100 | 0.81 | 1.04 | 0.96 |
+| lookahead 10 σ 2,000 | 0.87 | 1.01 | 0.97 |
+| dragonfly | 0.82 | 0.94 | — |
+
+**Charades on uniform at 256 nodes.** Charades runs uniform at 836 M ev/s (controller) and 1,017 (W 600), against 2,268 and 1,860 at 128 nodes. That is lower in total, not just per node. Devastator gains 1.52× and ROSS 2.11× on the same nodes. If x256 confirms this, Charades ÷ Devastator on uniform will be 0.54–0.66, against prediction 2's 2.4–3.0, and Charades ÷ ROSS 0.36–0.44, against prediction 4's 1.3–2.4. The logs show where the time goes. Charades' W 600 run, rounds by node count:
+
+| nodes | processes | GVT rounds | ms per round | htram messages per process per round | events per message | efficiency % |
+|---|---|---|---|---|---|---|
+| 1–8 (Cp1) | 8–64 | 30,700 | 0.16–0.18 | 10–30 | 77–29 | 98.6–99.7 |
+| 16 (Cp1) | 128 | 29,700 | 0.20 | 50 | 18.4 | 99.8 |
+| 32 (Cp1) | 256 | 17,600 | 0.35 | 146 | 10.7 | 99.5 |
+| 64 (Cp1) | 512 | 14,900 | 0.53 | 262 | 7.2 | 97.6 |
+| 128 (x128pre, ¼) | 1,024 | 3,745 | 1.01 | 386 | 4.95 | 96.0 |
+| 256 (x256pre, ¼) | 2,048 | 3,851 | 3.60 | 517 | 3.72 | 92.6 |
+
+- **The work per round does not change.** Under weak scaling, each process handles the same events per round. Each process's message rate peaks near 494,000 per second at 64 nodes, then falls to 382,000 at 128 and 144,000 at 256. All processes together send 250–390 M htram messages per second at 64, 128 and 256 nodes: the total stops growing with node count. The rounds are waiting, not working.
+- **The other four workloads do not do this.** Their W runs' rounds take 0.25, 0.30 and 0.37 ms at 64, 128 and 256 nodes (σ 2,000), 0.19, 0.26 and 0.37 (σ 100), 0.23, 0.27 and 0.34 (lookahead 10), and 0.19, 0.22 and 0.29 (dragonfly W 20,000). Each round costs 1.2–1.4× more per doubling, which accounts for Charades' 0.81–0.87 per-node rates above. Only uniform sends every event to a random LP anywhere in the machine.
+- **The build is not the cause, for three reasons:**
+  - §320's commit changes only the start-up exchange. The paper's version sent every peer the same record, so both versions hand LCI the same address table, and everything after it is the same code.
+  - §320's 2-node A/B check matched on uniform (1.002).
+  - The four other workloads change smoothly from 128 to 256 nodes, where the build changes, as they did from 64 to 128 nodes, where it does not.
+- **The allocation is not the cause on this evidence:** Devastator and ROSS scaled on uniform on the same 256 nodes. One rep on one allocation cannot rule it out, though. x256 runs uniform three more times on another allocation.
+- **Not established:** why the round grows with process count only under all-to-all traffic. Candidates are tail latency over 517 destinations per process per round, LCI's per-device receive resources, and Slingshot congestion. Telling them apart needs runs that §315 did not plan. A uniform run of the new build at 128 nodes would also test the build directly (about 10 node-hours). Neither runs without Ritvik.
+- **The controller** chose a mean window of 703, near W 600, and ran at 0.82 of it. Under §315's rule, the cell is reported as is, not widened.
+
+**Node-hours:** 26.67 (x256pre). Frontier's total is 435.61 of 2,000.
+
+**Queued:**
+- x128: 6164420, 128 nodes, limit 2:30, the paper's build. Slurm estimates its start at 2026-12-13 07:04.
+- x256: 6166660, 256 nodes, limit 1:30, §320's build.
+- If both ran to their limits, Frontier's total would be 1,139.61 node-hours.
