@@ -14,6 +14,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 322 | 2026-12-12 | design | Devastator's 30-second stalls on Stampede3: a diagnostic job at 32 nodes |
 | 323 | 2026-12-12 | results | STALL results: Devastator's lost time is a slow phase with GVT rounds of 166–173 ms instead of 5–6 ms, close to libpsm2's 160-ms resend timeout |
 | 326 | 2026-12-14 | design | Devastator's slow phases: libpsm2's resend timeout (20:80:2) against the default, 32 nodes |
+| 331 | 2026-12-14 | results | RTO results (in progress) |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -738,6 +739,10 @@ The only shifts are towards idle: more main threads yield, and more workers wait
 - **No slow phase in arm s:** inconclusive. Reported; no automatic resubmission.
 - **Arm s slower in normal phases by more than 2%:** reported as a cost of the setting, whatever the other results.
 - **Timings:** no number from this job goes into a table (status lines on, alternating arms).
+
+### §331 · RTO results: Devastator's slow phases with libpsm2's resend timeout shortened (2026-12-14; job 3829001, skx)
+
+> **Status: in progress.** Results of §326; being written.
 
 ## Checks on the Mac
 
