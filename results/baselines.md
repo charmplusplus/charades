@@ -706,7 +706,7 @@ The only shifts are towards idle: more main threads yield, and more workers wait
 
 ### §326 · Devastator's slow phases: libpsm2's resend timeout shortened against the default (design, 2026-12-14; written before any runs)
 
-> **Status: design.** Ritvik approved the test on 2026-12-14 ("yes, submit … the timeout test"), as §323 proposed: one job of about 20 min at 32 nodes (at most 10.7 SUs). Job RTO: `jobs/charades-data/rto326/rto326.slurm` (md5 b56d8f5b).
+> **Status: design.** Ritvik approved the test on 2026-12-14 ("yes, submit … the timeout test"), as §323 proposed: one job of about 20 min at 32 nodes (at most 10.7 SUs). Job RTO: `jobs/charades-data/rto326/rto326.slurm` (md5 b56d8f5b). Submitted 2026-12-14 as **3829001** (`sbatch -p skx -N 32 -n 1536 -t 00:20:00 rto326.slurm 3814182`; `check_job_script.sh --tacc` passed; md5 checked on Stampede3).
 
 **Question.** In §323's slow phases each GVT round took 166–173 ms instead of 5–6 ms. libpsm2 resends an unacknowledged packet after 160 ms at first, doubling up to 640 ms (`PSM2_ERRCHK_TIMEOUT`, default `160:640:2`). Does that timeout set the round time in a slow phase? If it does, shortening it shrinks the slow phases' cost, and the timeout is the mechanism by which they cost time (not what starts them).
 
