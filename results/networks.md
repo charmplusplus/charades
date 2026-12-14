@@ -35,6 +35,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 327 | 2026-12-13 | current | Stage C on Frontier at 128 nodes, results (x128): all 75 runs finish with one count per workload. Charades… |
 | 328 | 2026-12-14 | design; results in 329 | Why Charades' GVT round grows with process count on Frontier: §116's and §132's traces at 64 and 128 nodes,… |
 | 329 | 2026-12-14 | current | Traced runs on Frontier, results (T2, T128). At 512–1,024 processes Charades' GVT round is latency, not wor… |
+| 330 | 2026-12-14 | design | The cross-process reduction on the critical path: recursive doubling (`--gvt-wave-allreduce=1`) against the… |
 
 ## Current
 
@@ -2390,3 +2391,62 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 5. **Uniform's faster traced runs** at 128 nodes point to a feedback between urgent shipments, rollbacks and window stalls that slowing PEs relieves.
 
 **Node-hours:** 16.53 (T128) and 0.06 (T2). Frontier's total is 618.13 of 2,000.
+
+### §330 · The cross-process reduction on the critical path: recursive doubling (`--gvt-wave-allreduce=1`) against the default reduction and broadcast, at 64 and 128 nodes (design, 2026-12-14; written before any runs)
+
+> **Status: design.**
+> - **Ritvik's request (2026-12-14):** "design and queue the allreduce test", after §329.
+> - **Scripts:** `scripts/frontier/traceG.sh a2|a128`, new modes of §328's script, and `scripts/frontier/argv_wrap.sh`. `trace_summary.py` gains a reduction column and an allreduce ÷ default section.
+
+**Why:**
+- **§329 found the reduction on the critical path.** At 512–1,024 processes every PE contributes as soon as it picks up a result, so a round is the slowest process's pickup, its GVT-result step and the cross-process reduction. That reduction ("floor") is 44–62% of the round: σ 2,000 154–178 µs, uniform 268–487 µs.
+- **Stampede3 tried recursive doubling where nothing gained from it** (§52, §118): at 32 processes the floor was hidden behind the late PE's 128 events, and recursive doubling ran 0.98× the default. Here nothing hides the floor.
+- **The two paths:**
+  - **Default:** a Charm++ nodegroup reduction up a tree, then a broadcast of the result down a tree. Reconverse's trees take 4 children, so at 1,024 processes that is about 5 hops up and 5 down. Each hop waits for a PE of the receiving process to run the message (§118).
+  - **`--gvt-wave-allreduce=1`:** log2 P rounds of pairwise exchange (9 at 512 processes, 10 at 1,024). There is no fan-in at one process and no broadcast, but every round waits for the partner's sums.
+  
+  All three cells below have power-of-two process counts.
+
+**Design** (one 128-node allocation, as in §328):
+- **Cells:** 64 nodes 8 × 7 (512 processes), 128 nodes 8 × 7 (1,024) and 128 nodes 4 × 14 (512).
+- **Workloads:** σ 2,000 and uniform at stage C's quarter length, PP 512 (uniform local 1 padded), W 600, Charades on §320's allgather build. These are the same commands as §328's.
+- **Per cell, workload and reduction (default, allreduce):** 3 untraced reps, and 1 rep at `--gvt-trace=4 --pe-stats=1` for the advance split and the late PE.
+- **Order:**
+  - Workloads, layouts and reductions alternate, reversed in even reps.
+  - The level-4 runs are in rep 1.
+- **Totals:** 16 runs per cell, 48 in all.
+- **Launch check:**
+  - Every run goes through `argv_wrap.sh`, which prints task 0's command line ("ARGV:") into the run's log and then runs it unchanged. Charades prints nothing when the allreduce is on, only a message when it falls back for a process count that is not a power of two.
+  - An allreduce run must show the flag and no fallback message, and a default run must not show the flag. Otherwise the run fails.
+- **Probes** as in §328: 2 nodes, then 64 and 128 nodes against stage C's references.
+- **Smoke test a2:**
+  - Both layouts × both workloads × both reductions × untraced and level 4 at 2 nodes (16 and 8 processes): 16 runs.
+  - Then the summary on its own output.
+
+**Measures:**
+- **Rates:** allreduce ÷ default (untraced medians), per cell and workload, with rounds per run and ms per round.
+- **The advance:** from the level-4 runs. §118 showed that recursive doubling's floor is not comparable with the tree's: the slowest process finds its partners' sums already waiting. So the advance, the late PE's pickup and its pickup → contribution are the comparison, and the floor is reported with that caveat.
+
+**Predictions:**
+1. **Counts:** every run commits §328's counts for its workload and node count (2, 64 and 128 nodes).
+2. **σ 2,000:**
+   - The allreduce shortens the advance by 5–20% at 128 nodes in both layouts and by 0–15% at 64.
+   - The rate is 1.00–1.08× the default. Rounds per run rise as rounds shorten (§329), which gives back part of the gain.
+3. **Uniform:**
+   - Rounds per run are fixed by W (§329), so a shorter advance shows in full in the run time.
+   - The allreduce shortens the advance by 10–30% at 128 nodes 8 × 7, where the default floor is 487 µs, and runs 1.05–1.30× the default.
+   - At 4 × 14 and at 64 nodes it gains less (1.00–1.15×).
+4. **If the allreduce is no faster anywhere,** the hops are not the limit. The wait is then for PEs to run the messages, which recursive doubling does not change, and the next target is when PEs run GVT messages (§118's options 1–3).
+
+**Jobs, each submitted only after the one before has been read:**
+
+| job | what | nodes | limit | estimate |
+|---|---|---|---|---|
+| a2 | smoke test (`debug`) | 2 | 0:20 | 3 min, 0.1 node-hours |
+| a128 | the design above | 128 | 0:40 | 10 min, about 21 node-hours |
+
+**Decision rules:**
+- **A failed smoke test** (a failed run, a wrong count, a missing or wrong ARGV line, missing trace files, or a summary error) stops the work. I diagnose it.
+- **In a128,** a failed run stops the job.
+- **Budget:** Frontier's 618.13 node-hours plus x256's worst case (384) plus a128's (85.3) and a2's (0.7) is 1,088.1, under 2,000.
+- **Defaults:** whatever the allreduce shows does not change stage C's runs or the paper's defaults. That goes to Ritvik.
