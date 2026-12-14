@@ -31,6 +31,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 319 | 2026-12-11 | current | Stage C on Frontier at 128 nodes, pre-test (x128pre): all 25 quarter-length runs finish with one count per… |
 | 320 | 2026-12-12 | current | Frontier: a Charades build on LCI with upstream's allgather start-up, for 256 nodes. The 2-node A/B check p… |
 | 324 | 2026-12-12 | current | Stage C on Frontier at 256 nodes, pre-test (x256pre): all 24 quarter-length runs and both probes finish wit… |
+| 325 | 2026-12-13 | current | Stage C on Anvil, pre-test again (Cpre1): placement, correctness and the ROSS check pass; every ROSS cap is… |
+| 327 | 2026-12-13 | current | Stage C on Frontier at 128 nodes, results (x128): all 75 runs finish with one count per workload. Charades… |
 
 ## Current
 
@@ -2079,3 +2081,74 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 - **Time limits proposed:** Ca 3 h 45 min, Cb 1 h 45 min, about 1.25× the high projections. If a stream runs long, the time guard drops its last reps rather than letting the job hit its limit.
 - **Budget:** this work has used about 1,367 SUs of its 20,000 (MACHINES.md). Ca and Cb add 7,940–8,840, for 9,300–10,200 in all. On 2026-12-14 the shared asc050025 allocation had 42,472 SUs left (`mybalance`).
 - **Timing:** Anvil is down Jan 8–15. Cpre1 waited about 18 h in `wide`'s queue.
+
+### §327 · Stage C on Frontier at 128 nodes, results (x128): all 75 runs finish with one count per workload. Charades ÷ Devastator is 1.34 (σ 100), 1.07 (σ 2,000), 0.93 (lookahead 10), 1.79 (dragonfly) and 2.26 (uniform), each 0.03–0.26 below its 64-node value; Charades ÷ ROSS is 12.4–63.8, and 2.03 on uniform. x256 stopped at a script check before any run and is resubmitted (2026-12-13; batch job 6164420, 128 nodes; x256 6166660, 256 nodes)
+
+> **Status: current.** §315's x128, and x256's first attempt.
+> - **Data:** `jobs/charades-data/frontier/6164420/` (the log, `results.txt`, `probes.txt`, `summary.txt`) and `jobs/charades-data/frontier/6166660/` (x256's log).
+> - **What ran:** `scripts/frontier/stageC.sh x128` at 6cf2e33 on the paper's build, 07:00:31–08:18:12 (1 h 17 min 41 s, 165.72 node-hours, against x128pre's projection of 94 min and 202). Every §315 arm at 128 nodes ran three times at full length.
+
+**Probes:** 106.69 M ev/s on nodes 1–2 (stop below 96.4), and 5,177.59 M ev/s on all 128 nodes. That is 1.004× x128pre's reference (5,155.41); the job stops below 4,639.9.
+
+**Correctness:**
+- All 75 runs ok: Charades 30, Devastator 30, ROSS 15.
+- One count per workload across the three engines: σ 2,000 28,198,373,248 (the probe's count too), uniform 28,198,370,752, σ 100 28,198,377,737, lookahead 10 σ 2,000 35,319,491,328, dragonfly (56, 34) 61,101,092,010.
+- No Charades per-PE file reached Lustre. ROSS's 7,168 LP-stats files did, as in x128pre (§324).
+- **Spread** (max ÷ min of 3 reps) is at most 1.03 in 20 of 25 arms. The exceptions:
+  - Charades' dragonfly controller, 1.255: one rep ran 3,011 M ev/s, the other two 3,645 and 3,781;
+  - Charades' uniform W 600, 1.126;
+  - Devastator's uniform W 1,000, 1.081;
+  - Devastator's σ 2,000 W 4,000, 1.062;
+  - Devastator's lookahead 10 W 800, 1.033.
+  The medians below take the middle rep.
+
+**Results at 128 nodes**, medians in M ev/s. Charades ÷ Devastator uses Charades' controller against Devastator's better W, as in §314. The 64-node values come from §314:
+
+| workload | Charades controller | Charades fixed W (the 64-node best) | ctl ÷ fixed | Devastator | ROSS | C ÷ D (64 nodes) | C ÷ R (64 nodes) |
+|---|---|---|---|---|---|---|---|
+| σ 100 | 8,328.74 | 8,177.09 (W 600) | 1.02 | 6,219.13 (W 500) | 130.46 | 1.34 (1.37) | 63.8 (64.9) |
+| σ 2,000 | 5,662.36 | 6,052.89 (W 600) | 0.94 | 5,292.73 (W 2,000) | 339.26 | 1.07 (1.16) | 16.7 (17.3) |
+| uniform | 2,391.83 | 1,854.67 (W 600) | 1.29 | 1,056.60 (W 1,000) | 1,179.95 | 2.26 (2.41) | 2.03 (2.94) |
+| lookahead 10 σ 2,000 | 4,846.59 | 4,992.36 (W 100) | 0.97 | 5,184.44 (W 400) | 392.36 | 0.93 (1.00) | 12.4 (12.6) |
+| dragonfly | 3,645.38 | 3,973.42 (W 20,000) | 0.92 | 2,038.01 (W 10,000) | 94.07 | 1.79 (2.05) | 38.8 (42.8) |
+
+- At its better arm Charades ÷ Devastator is 1.14 on σ 2,000, 0.96 on lookahead 10 and 1.95 on dragonfly.
+- §319's quarter-length signs hold at full length: Charades ÷ Devastator is lower than at 64 nodes on every workload.
+
+**Per-node rate from 64 to 128 nodes**, each engine at its better arm:
+
+| workload | Charades | Devastator | ROSS |
+|---|---|---|---|
+| σ 100 | 0.89 | 0.94 | 0.94 |
+| σ 2,000 | 0.96 | 0.99 | 0.94 |
+| uniform | 0.67 | 0.73 | 0.99 |
+| lookahead 10 σ 2,000 | 0.95 | 0.99 | 0.95 |
+| dragonfly | 0.84 | 0.93 | 0.89 |
+
+**Charades' start** (wall minus run time) is 14.0–19.6 s per run (median 15.3 s). x128pre took 31.9–41.3 s with the same build and settings on another allocation. At 1,024 processes the paper's start-up exchange therefore varies about 2× between allocations. Either way it falls outside the timed run.
+
+**Uniform's GVT round** at full length takes 1.01–1.14 ms (W 600), as in x128pre (1.01 ms). Quarter-length rounds match full-length ones, so x256pre's 3.6 ms at 256 nodes (§324) is not an effect of the short runs. The uniform controller chose a mean window of 452–458 and ran 1.29× W 600. At 256 nodes it chose 703 and ran 0.82× W 600.
+
+**§315's predictions at 128 nodes** (x256 tests the 256-node half):
+1. **Holds:** one count per workload.
+2. **Partly:**
+   - σ 100, σ 2,000 and lookahead 10 hold (within ±0.15 of 64 nodes').
+   - Dragonfly is wrong: 1.79, not 1.9–2.3. Charades' fixed W 20,000 would give 1.95.
+   - Uniform is wrong: 2.26 fell from 2.41 instead of rising to 2.4–3.0.
+3. **Holds:** Charades leads in every cell except lookahead 10, which is 0.93.
+4. **Holds on all five:** σ 2,000 16.7, σ 100 63.8, lookahead 10 12.4, dragonfly 38.8, uniform 2.03.
+5. **Partly:**
+   - Charades holds on σ 2,000 (0.96), lookahead 10 (0.95) and uniform (0.67, range 0.65–0.85). It is below 0.90 on σ 100 (0.89) and dragonfly (0.84).
+   - Devastator holds on all five (0.93–0.99, uniform 0.73).
+6. **Partly:** it holds on σ 100, σ 2,000 and lookahead 10 (0.94–1.02). It is wrong on uniform (1.29, above the range) and dragonfly (0.92).
+7. **Holds for x128 but not x128pre:** x128 started in 14.0–19.6 s, inside 12–25 s; x128pre took 31.9–41.3 s.
+8. **Open until x256.** So far §315 has cost 228.89 node-hours: 0.22 (build and x2), 35.84 (x128pre), 165.72 (x128), 0.23 (§320), 26.67 (x256pre) and 0.21 (x256's first attempt).
+
+**x256's first attempt (6166660)** stopped 3 s after it started, before any run, with "no ROSS cap for df at 256 nodes". The cost was 0.21 node-hours.
+- **The check:** `stageC.sh` checks a ROSS cap for every workload, including dragonfly at 256 nodes, where §315 runs no ROSS arm. `stageX_project.py` correctly appended no cap for it.
+- **Why the dry run missed it:** the check ran only in batch jobs. In a dry run, `rcap` answers "?" for a missing cap.
+- **The fix (afc54ab):** the check skips dragonfly at 256 nodes in the headline jobs, as the arm list does, and now runs in dry runs too.
+- **Tests:** the x256 and x128 dry runs pass (72 and 75 runs). A copy of the script reading a cap file without `uni 256` stops in its dry run with the same message.
+- x256 is resubmitted as 6179121 (256 nodes, limit 1:30).
+
+**Node-hours:** 165.72 (x128) and 0.21 (x256's first attempt). Frontier's total is 601.54 of 2,000. With x256 at its limit it would be 985.54.
