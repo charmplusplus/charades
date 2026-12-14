@@ -1762,7 +1762,7 @@ htram ÷ direct sends at the same W, from 1 to 64 nodes:
 
 ### §316 · Stage C on Anvil, pre-test (Cpre): correctness passes, but `srun --relative` did not keep the side-by-side streams on their own nodes; 12 steps shared a node with another while running, so their times and the ROSS check are void (2026-12-10; batch job 22643111, 16 nodes, a[365,387,396,672,695,712,722,740,749,753,758,762-763,776,779,784])
 
-> **Status: current.** §312's Cpre. Its correctness checks pass. Its placement failed, so §312 was amended (2026-12-11, approved by Ritvik): steps name their stream's nodes with `srun --nodelist`, and `sacct` checks every step. Phase 1 and the ROSS check run again as Cpre1 before Ca and Cb: 22655261 stopped at its 2-node probe (2026-12-11; see below), resubmitted unchanged as 22675334 (2026-12-12).
+> **Status: current.** §312's Cpre. Its correctness checks pass. Its placement failed, so §312 was amended (2026-12-11, approved by Ritvik): steps name their stream's nodes with `srun --nodelist`, and `sacct` checks every step. Phase 1 and the ROSS check run again as Cpre1 before Ca and Cb: 22655261 stopped at its 2-node probe (2026-12-11; see below), resubmitted unchanged as 22675334 (2026-12-12), which passed: §325.
 > - **Data:** `jobs/charades-data/anvil/22643111/`: the log `C_22643111.out`, `results.txt` (and per stream), `probes.txt`, the count files, the stream logs, Charades' CSVs, Devastator's and ROSS's outputs, `steps_sacct.txt` (every step's nodes and times) and `placement.py` with its output `placement.txt`. Raw output: `/anvil/scratch/x-rrao/pads27/Cpre_22643111/`.
 > - **What ran:** `scripts/anvil/stageC.sh pre` at c2691966 (commit c7fbe49), after build 22643110 (2 min 52 s on a006: Devastator `p16w7`, `p64w7`, `p128w7`, `p256w7`; `p32w7` existed). Cpre ran 2026-12-10 23:42:32–23:59:46 EST (17 min 14 s): the probe, phase 1 (streams of 8, 4, 2 and 1 nodes side by side, 23:42:50–23:51:24), the 16-node probe, then phase 2 (16 nodes alone, 23:51:41–23:59:45). Quarter-length runs, one rep: per workload Charades' controller, one fixed W and direct sends, one Devastator W and one ROSS arm; plus a full-length ROSS run at 2 nodes.
 > - **SUs:** 588.2 (17 min 14 s × 2,048 cores), inside §312's 500–1,200; build 1.5.
@@ -2021,3 +2021,60 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 - x128: 6164420, 128 nodes, limit 2:30, the paper's build. Slurm estimates its start at 2026-12-13 07:04.
 - x256: 6166660, 256 nodes, limit 1:30, §320's build.
 - If both ran to their limits, Frontier's total would be 1,139.61 node-hours.
+
+### §325 · Stage C on Anvil, pre-test again (Cpre1): placement, correctness and the ROSS check pass; every ROSS cap is its floor; Ca projects to 2.7–3.0 h and Cb to 1.2–1.3 h, so dragonfly stays in Ca (2026-12-13; batch job 22675334, 16 nodes, a[424,434,501,528,534,673,714,794,799,801,822,824,832,870,883,953])
+
+> **Status: current.** §316's Cpre1, resubmitted unchanged after 22655261's slow probe. It passes every check §312 and its amendment set. With Cpre's phase 2 and 16-node probe (§316, which stand), stage C's pre-test is complete. Ca and Cb wait for Ritvik (§312: after he has read the pre-test).
+> - **Data:** `jobs/charades-data/anvil/22675334/`:
+>   - the log `C_22675334.out`, `results.txt` (and per stream), `probes.txt`, the count files, the stream logs and `longest_rep_n*`;
+>   - `steps_sacct.txt`, every step's nodes and times;
+>   - `project_C.py`, the projection below.
+>
+>   Raw output: `/anvil/scratch/x-rrao/pads27/Cpre1_22675334/`; its per-run directories (941 MB) stay there.
+> - **What ran:** `scripts/anvil/stageC.sh pre1` (4dc9a11b; `run_deva.sh` 9f558245, `env.sh` 108c9321, `ctl_sweep.sh` e808c58a) on `wide`, 2026-12-13 02:41:00–02:47:47 EST (6 min 49 s). In order:
+>   - the 2-node probe;
+>   - phase 1: streams of 8, 4, 2 and 1 nodes side by side, 02:41:12–02:47:44, quarter-length runs, one rep;
+>   - the full-length ROSS check at 2 nodes.
+> - **SUs:** 232.7 (6 min 49 s × 2,048 cores).
+
+**Checks (all pass):**
+- **Probe:** 199.74 M ev/s on nodes 1–2, committing 944,120,483. The stop line is 180.8; Cpre ran 208.20, so this is 0.96 of it.
+- **Placement:** `sacct` after the probe (1 step) and at the end (99 steps): every step ran on its stream's nodes. All 102 step records are COMPLETED.
+- **Runs:** all 97 finished with status ok (Charades 56, Devastator 20, ROSS 21).
+  - The script's checks of process counts (Charades 8 × nodes, Devastator 16 × nodes, ROSS 120 × nodes) and of ROSS's binding to Charades' 120 cores passed; any failure would have marked its run not ok.
+- **Counts:** each of the 38 count files holds one value, equal to Cpre's file of the same name.
+- **ROSS check:** the full-length σ 2,000 run, optimistic with W 2,000, at 2 nodes beside the other streams. It committed 944,120,483 at 40.54 M ev/s, 1.03 of §311's 39.39 (pass band 33.5–45.3).
+
+**Run-to-run variation (quarter length; for planning, not results).** Same runs, Cpre1's rate ÷ Cpre's (M ev/s; higher means Cpre1 was faster), leaving out the 12 steps that shared nodes in Cpre (§316):
+
+| engine | runs | median | range | outside 0.8–1.25 |
+|---|---|---|---|---|
+| Charades | 51 | 0.980 | 0.284–1.471 | 14 |
+| Devastator | 19 | 1.009 | 0.794–1.581 | 5 |
+| ROSS | 15 | 0.995 | 0.805–1.100 | 0 |
+
+- **Charades' slow runs are single runs, not stretches.** The two worst were at 2 nodes: σ 2,000 W 400 at 74.7 M ev/s against 195.8, and uniform W 300 (padded local 1) at 51.2 against 180.4. Each sits between runs at 0.95–1.19 of Cpre's, on the same nodes.
+- **They are about 3× slow,** as were 22655261's 2-node probe (§316) and 22631836's (§311). Five reps with medians should absorb single slow runs. A slow probe stops Ca or Cb with exit 0, and a second slow probe goes to Ritvik (§312).
+- Quarter-length Charades runs are short (exec 0.9–4.2 s at 2 nodes), so their rates vary more than full-length ones.
+
+**ROSS caps** (`scripts/anvil/stageC_caps.txt`, §312's rule): 3× the pre-test time scaled to full length (× 4; Anvil's own full ÷ quarter ratio is 3.67 on σ 2,000 at 2 nodes), at least 600 s on PHOLD and 900 s on dragonfly.
+- Times come from Cpre1 (1–8 nodes) and Cpre's phase 2 (16 nodes).
+- Every scaled value is below its floor. The largest is uniform at 4 nodes: 27.4 s × 12 = 329 s. So every cap is its floor: 600 s on PHOLD and 900 s on dragonfly, at 1, 2, 4, 8 and 16 nodes.
+- The dry runs of `a` and `b` read the file: each ROSS run plans cap 600 or 900.
+
+**Projected job lengths** (`project_C.py`). Per planned run, from the dry runs' plans (Ca 166 runs per node count, Cb 118):
+- **Charades:** launch overhead (wall − exec) plus quarter-length exec × k_C, by class (controller, fixed W, direct sends). k_C = 1.5–2.5; measured 1.50 at 2 nodes (the probe against the same arm's quarter-length run) and 1.63 at 16 nodes (§316).
+- **Devastator:** overhead plus exec × 4.
+- **ROSS:** an inferred launch overhead (5–18 s per run, from each stream's rep total) plus exec × 4. The conservative arm takes the optimistic arm's time; §311: 25.9 against 24.1–27.4 s on σ 2,000, 31.7 against 30.6–34.0 s on uniform.
+- **The job:** the longest phase-1 stream, plus the 16-node stream, plus 2 min for probes and checks. SUs at 2,048 per hour (16 nodes on `wide`).
+- **Checked against §311's measured full-length runs at 2 nodes:** Charades σ 2,000 W 400 projects to 11.0–14.2 s of wall time (measured 8.3–13.1 s); ROSS σ 2,000 to 25.4 s of run time before its launch overhead (measured 24.1–27.4 s).
+
+| job | streams of 8 / 4 / 2 / 1 nodes (min) | 16 nodes (min) | job (h) | SUs | §312's estimate |
+|---|---|---|---|---|---|
+| Ca (σ 2,000, uniform, dragonfly) | 61–70 / 69–76 / 46–53 / 27–31 | 89–101 | 2.66–2.98 | 5,450–6,100 | 2.1–2.9 h, 4,300–5,900 SUs |
+| Cb (σ 100, lookahead 10 σ 2,000) | 34–37 / 28–31 / 20–21 / 16–17 | 37–41 | 1.22–1.34 | 2,490–2,740 | 1.1–1.5 h, 2,300–3,100 SUs |
+
+- **Ca is under 4 h, so dragonfly stays in Ca** (§312's rule). Ca is at the top of §312's estimate, and up to 200 SUs above it.
+- **Time limits proposed:** Ca 3 h 45 min, Cb 1 h 45 min, about 1.25× the high projections. If a stream runs long, the time guard drops its last reps rather than letting the job hit its limit.
+- **Budget:** this work has used about 1,367 SUs of its 20,000 (MACHINES.md). Ca and Cb add 7,940–8,840, for 9,300–10,200 in all. On 2026-12-14 the shared asc050025 allocation had 42,472 SUs left (`mybalance`).
+- **Timing:** Anvil is down Jan 8–15. Cpre1 waited about 18 h in `wide`'s queue.

@@ -1,0 +1,153 @@
+[02:41:00] job 22675334 pre1; nodes a[424,434,501,528,534,673,714,794,799,801,822,824,832,870,883,953] (16); out /anvil/scratch/x-rrao/pads27/Cpre1_22675334; workloads g100 g2000 uni l10 df; reps 1 (ROSS 1); end / 4
+[02:41:00] charades-r6 9f7480a Merge branch 'pp-pad': PP local buffer siz; ROSS 348e12f models: Charades-matched PHOLD (Gaussian),
+[02:41:00] scripts: env.sh 108c9321; run_deva.sh 9f558245; ctl_sweep.sh e808c58a; stageC.sh 4dc9a11b; 
+[02:41:01] ROSS launcher: /apps/spack/anvil/apps/mvapich2/2.3.6-gcc-11.2.0-eyurc2c/bin/mpiexec;  Version: 3.2.1; Launchers available: ssh rsh fork slurm ll lsf sge manual persist
+engine=charades n=2 tag=probe_n2 status=ok committed=944120483 M_ev_s=199.74 exec_s=4.73 wall=10.17 mean_window=400
+[02:41:11] PROBE 2 nodes: 199.74 M ev/s (stop below 180.8)
+[02:41:12] PLACEMENT after the probe: 1 steps checked, all on their stream
+[02:41:12] PHASE 1: 8:1 4:9 2:13 1:15
+[02:47:44] PHASE 1 DONE
+[02:47:44] PHASE 2 not run: pre1 is phase 1 only
+[02:47:46] PLACEMENT at the end: 99 steps checked, all on their stream
+[02:47:46] counts per workload, node count and class (each must hold one value):
+  df_n1_all: 253025064
+  df_n2_all: 515992228
+  df_n4_all: 1098694775
+  df_n8_all: 2106156319
+  g100_n1_cr: 117997689
+  g100_n1_d: 110134826
+  g100_n2_cr: 236002383
+  g100_n2_d: 220265337
+  g100_n4_cr: 472008188
+  g100_n4_d: 440543581
+  g100_n8_cr: 944017543
+  g100_n8_d: 881087591
+  g2000_n1_cr: 117998227
+  g2000_n1_d: 110135271
+  g2000_n2_cr: 236002340
+  g2000_n2_cr_full: 944120483
+  g2000_n2_d: 220265345
+  g2000_n4_cr: 472008023
+  g2000_n4_d: 440543657
+  g2000_n8_cr: 944019352
+  g2000_n8_d: 881087788
+  l10_n1_cr: 147812101
+  l10_n1_d: 137963435
+  l10_n2_cr: 295633423
+  l10_n2_d: 275922343
+  l10_n4_cr: 591267305
+  l10_n4_d: 551853473
+  l10_n8_cr: 1182518367
+  l10_n8_d: 1103686692
+  probe_n2_cr: 944120483
+  uni_n1_cr: 117998383
+  uni_n1_d: 110135912
+  uni_n2_cr: 236003332
+  uni_n2_d: 220264089
+  uni_n4_cr: 472008467
+  uni_n4_d: 440542253
+  uni_n8_cr: 944016426
+  uni_n8_d: 881089304
+[02:47:46] median M ev/s per arm (higher is better):
+  n=8   df_cctl_wps512             235.36  median 235.36
+  n=8   df_cdir20000_off           169.33  median 169.33
+  n=8   df_cw20000_wps512          353.85  median 353.85
+  n=8   df_d40000                  250.30  median 250.30
+  n=8   df_rdw2500                 152.93  median 152.93
+  n=8   g100_cctl_pp2048           657.75  median 657.75
+  n=8   g100_cdir300_off           205.14  median 205.14
+  n=8   g100_cw300_pp2048          409.22  median 409.22
+  n=8   g100_d1000                 495.55  median 495.55
+  n=8   g100_ropt                  362.72  median 362.72
+  n=8   g2000_cctl_pp512           272.79  median 272.79
+  n=8   g2000_cdir400_off          128.32  median 128.32
+  n=8   g2000_cw400_pp512          243.09  median 243.09
+  n=8   g2000_d2000                559.10  median 559.10
+  n=8   g2000_rw2000               169.05  median 169.05
+  n=8   l10_cctl_wps512            423.95  median 423.95
+  n=8   l10_cw50_wps512            326.52  median 326.52
+  n=8   l10_d200                   754.82  median 754.82
+  n=8   l10_ropt                   185.97  median 185.97
+  n=8   uni_cctl_pp512l1p1         326.40  median 326.40
+  n=8   uni_cdir300_off            55.18  median 55.18
+  n=8   uni_cw300_pp512l1p1        292.02  median 292.02
+  n=8   uni_d4000                  302.90  median 302.90
+  n=8   uni_rw2000                 127.20  median 127.20
+  n=4   df_cctl_wps512             177.08  median 177.08
+  n=4   df_cdir20000_off           106.56  median 106.56
+  n=4   df_cw20000_wps512          204.64  median 204.64
+  n=4   df_d40000                  236.04  median 236.04
+  n=4   df_rdw2500                 56.57  median 56.57
+  n=4   g100_cctl_pp2048           370.29  median 370.29
+  n=4   g100_cdir300_off           198.92  median 198.92
+  n=4   g100_cw300_pp2048          279.44  median 279.44
+  n=4   g100_d1000                 560.80  median 560.80
+  n=4   g100_ropt                  156.80  median 156.80
+  n=4   g2000_cctl_pp512           144.72  median 144.72
+  n=4   g2000_cdir400_off          75.79  median 75.79
+  n=4   g2000_cw400_pp512          148.85  median 148.85
+  n=4   g2000_d2000                372.96  median 372.96
+  n=4   g2000_rw2000               66.53  median 66.53
+  n=4   l10_cctl_wps512            245.46  median 245.46
+  n=4   l10_cw50_wps512            201.91  median 201.91
+  n=4   l10_d200                   374.18  median 374.18
+  n=4   l10_ropt                   65.64  median 65.64
+  n=4   uni_cctl_pp512l1p1         161.16  median 161.16
+  n=4   uni_cdir300_off            49.78  median 49.78
+  n=4   uni_cw300_pp512l1p1        190.60  median 190.60
+  n=4   uni_d4000                  366.71  median 366.71
+  n=4   uni_rw2000                 17.22  median 17.22
+  n=2   df_cctl_wps512             142.31  median 142.31
+  n=2   df_cdir20000_off           111.38  median 111.38
+  n=2   df_cw20000_wps512          117.46  median 117.46
+  n=2   df_d40000                  195.05  median 195.05
+  n=2   df_rdw2500                 41.37  median 41.37
+  n=2   g100_cctl_pp2048           258.84  median 258.84
+  n=2   g100_cdir300_off           126.64  median 126.64
+  n=2   g100_cw300_pp2048          254.38  median 254.38
+  n=2   g100_d1000                 230.56  median 230.56
+  n=2   g100_ropt                  87.26  median 87.26
+  n=2   g2000_cctl_pp512           177.18  median 177.18
+  n=2   g2000_cdir400_off          56.57  median 56.57
+  n=2   g2000_cw400_pp512          74.68  median 74.68
+  n=2   g2000_d2000                209.03  median 209.03
+  n=2   g2000_rw2000               37.16 40.54  median 38.850
+  n=2   l10_cctl_wps512            150.67  median 150.67
+  n=2   l10_cw50_wps512            150.53  median 150.53
+  n=2   l10_d200                   208.10  median 208.10
+  n=2   l10_ropt                   29.75  median 29.75
+  n=2   uni_cctl_pp512l1p1         80.44  median 80.44
+  n=2   uni_cdir300_off            34.28  median 34.28
+  n=2   uni_cw300_pp512l1p1        51.24  median 51.24
+  n=2   uni_d4000                  227.02  median 227.02
+  n=2   uni_rw2000                 19.71  median 19.71
+  n=1   df_cctl_wps512             86.72  median 86.72
+  n=1   df_cdir20000_off           77.91  median 77.91
+  n=1   df_cw20000_wps512          86.64  median 86.64
+  n=1   df_d40000                  125.31  median 125.31
+  n=1   df_rdw2500                 39.24  median 39.24
+  n=1   g100_cctl_pp2048           136.85  median 136.85
+  n=1   g100_cdir300_off           71.19  median 71.19
+  n=1   g100_cw300_pp2048          138.58  median 138.58
+  n=1   g100_d1000                 116.91  median 116.91
+  n=1   g100_ropt                  54.36  median 54.36
+  n=1   g2000_cctl_pp512           103.35  median 103.35
+  n=1   g2000_cdir400_off          27.76  median 27.76
+  n=1   g2000_cw400_pp512          100.91  median 100.91
+  n=1   g2000_d2000                102.23  median 102.23
+  n=1   g2000_rw2000               17.86  median 17.86
+  n=1   l10_cctl_wps512            76.57  median 76.57
+  n=1   l10_cw50_wps512            87.84  median 87.84
+  n=1   l10_d200                   108.23  median 108.23
+  n=1   l10_ropt                   27.13  median 27.13
+  n=1   uni_cctl_pp512l1p1         90.25  median 90.25
+  n=1   uni_cdir300_off            21.96  median 21.96
+  n=1   uni_cw300_pp512l1p1        102.39  median 102.39
+  n=1   uni_d4000                  120.20  median 120.20
+  n=1   uni_rw2000                 22.23  median 22.23
+[02:47:47] longest rep per stream (s): n=8 392; n=4 365; n=2 247; n=1 157; n=16 -; 
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+22675334     a[424,434,501,528,534,673,714,794,799,801,822,824,832,870,8+   00:06:49 
+[02:47:47] PREFLIGHT runs done: check counts, bindings, the ROSS check and the times
+[02:47:47] STAGE C pre1 DONE

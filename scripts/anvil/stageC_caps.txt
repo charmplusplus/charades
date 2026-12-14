@@ -1,0 +1,32 @@
+# ROSS caps (s) for Anvil's stage C timing jobs Ca and Cb: <workload> <nodes> <cap>.
+# Section 312's rule: 3x the ROSS arm's pre-test time scaled to the full end time
+# (x4: Anvil's own full / quarter ratio is 3.67, sigma 2,000 at 2 nodes), at least
+# 600 s on PHOLD and 900 s on dragonfly. Times from Cpre1 (job 22675334, 1-8 nodes)
+# and Cpre's phase 2 (job 22643111, 16 nodes); every scaled value is below its floor
+# (largest: uniform at 4 nodes, 27.4 s x 12 = 329 s), so every cap is the floor.
+# Section 325.
+g100 1 600
+g100 2 600
+g100 4 600
+g100 8 600
+g100 16 600
+g2000 1 600
+g2000 2 600
+g2000 4 600
+g2000 8 600
+g2000 16 600
+uni 1 600
+uni 2 600
+uni 4 600
+uni 8 600
+uni 16 600
+l10 1 600
+l10 2 600
+l10 4 600
+l10 8 600
+l10 16 600
+df 1 900
+df 2 900
+df 4 900
+df 8 900
+df 16 900
