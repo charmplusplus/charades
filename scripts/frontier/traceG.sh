@@ -5,8 +5,9 @@
 #SBATCH -t 00:45:00
 #SBATCH --network=job_vni
 #SBATCH -o /lustre/orion/csc710/proj-shared/rrao/pads27/logs/T_%j.out
-# t2 and t128 ran clean (jobs 6179357 and 6179397, results section 329); a2
-# and a128 (section 330) not yet run. Why Charades' GVT round grows with process count on
+# t2 and t128 ran clean (jobs 6179357 and 6179397, results section 329), and
+# a2 and a128 (jobs 6179945 and 6179957, section 332); k2 and k128 (section
+# 333) not yet run. Why Charades' GVT round grows with process count on
 # Frontier (results section 328, design): Charades on the allgather build
 # (section 320) at 8 x 7 and 4 x 14 per node, sigma 2,000 and uniform at stage
 # C's quarter length and fixed W 600, untraced (3 reps), --gvt-trace=4 (2 reps)
@@ -25,24 +26,32 @@
 #         4 x 14 (a2: 2 nodes, both layouts), untraced (3 reps) and
 #         --gvt-trace=4 (1 rep); every run goes through argv_wrap.sh, whose
 #         "ARGV:" line in the run's log shows which reduction it ran
+#   k2    sbatch -N 2 -q debug -t 0:20:00 scripts/frontier/traceG.sh k2
+#   k128  sbatch -N 128 -t 0:45:00 scripts/frontier/traceG.sh k128
+#         section 333: a128's cells with four arms, each reduction with
+#         --gvt-ask-ahead off and at -1 (nw, ar, nwk, ark); the ARGV line
+#         must show exactly the arm's two flags
 # Dry run (login node): bash scripts/frontier/traceG.sh <job>: checks, then the
 # plan. Submit from the repository root.
 set -u
-JOB=${1:?usage: traceG.sh t2|t128|a2|a128}
+JOB=${1:?usage: traceG.sh t2|t128|a2|a128|k2|k128}
 case $JOB in
   t2) WANT=2; NLIST="2"; REPS=1 ;;
   t128) WANT=128; NLIST="64 128"; REPS=3 ;;
   a2) WANT=2; NLIST="2"; REPS=1 ;;
   a128) WANT=128; NLIST="64 128"; REPS=3 ;;
-  *) echo "usage: traceG.sh t2|t128|a2|a128"; exit 1 ;;
+  k2) WANT=2; NLIST="2"; REPS=1 ;;
+  k128) WANT=128; NLIST="64 128"; REPS=3 ;;
+  *) echo "usage: traceG.sh t2|t128|a2|a128|k2|k128"; exit 1 ;;
 esac
-MODE=${JOB:0:1}   # t: section 328's design; a: section 330's
-lays_for() { case $JOB:$1 in a128:64) echo "8x7" ;; *) echo "8x7 4x14" ;; esac; }
+MODE=${JOB:0:1}   # t: section 328's design; a: section 330's; k: section 333's
+lays_for() { case $JOB:$1 in a128:64|k128:64) echo "8x7" ;; *) echo "8x7 4x14" ;; esac; }
+reds_for() { case $MODE in a) echo "nw ar" ;; k) echo "nw ar nwk ark" ;; esac; }
 BW=""
 DRY=0; [ -z "${SLURM_JOB_ID:-}" ] && DRY=1
 NA=${SLURM_JOB_NUM_NODES:-$WANT}
 R=/autofs/nccs-svm1_home2/$USER/charades; P=/ccs/proj/csc710/$USER/pads27; F=$R/scripts/frontier
-[ $MODE = a ] && BW=$F/argv_wrap.sh
+[ $MODE = a ] || [ $MODE = k ] && BW=$F/argv_wrap.sh
 BASE=/lustre/orion/csc710/proj-shared/$USER/pads27; REF=$BASE/stageC_refs
 OUT=$BASE/T${JOB}_${SLURM_JOB_ID:-dry}; RES=$OUT/results.txt
 log() { echo "[$(date +%T)] $*"; }
@@ -97,7 +106,7 @@ tcount() { # dir -> gvt_waves gvt_rec exec_parts gvt_trace pe_stats
   cat $1/*.lst 2>/dev/null | awk '/^gvt_waves_/{w++} /^gvt_rec_/{r++} /^exec_parts_/{e++} /^gvt_trace\.csv$/{t++} /^pe_stats\.csv$/{p++} END{printf "%d %d %d %d %d", w, r, e, t, p}'; }
 
 # ---- one Charades run; prints one result line and appends it to $RES
-cs() { # tag nodes rel layout workload arm(U|T4|T5) [reduction nw|ar]
+cs() { # tag nodes rel layout workload arm(U|T4|T5) [reduction nw|ar|nwk|ark]
   local tag=$1 N=$2 rel=$3 lay=$4 wl=$5 arm=$6 red=${7:-nw} net=--network=job_vni ppn pepp cw agg w end tr=""
   case $lay in 8x7) ppn=8 pepp=7 ;; 4x14) ppn=4 pepp=14 ;; esac
   case $wl in
@@ -106,7 +115,8 @@ cs() { # tag nodes rel layout workload arm(U|T4|T5) [reduction nw|ar]
     probe) cw=gauss:100:1000:2000 agg=pp:512 w=400 end=2048000 ;;
   esac
   case $arm in T4) tr="--gvt-trace=4 --pe-stats=1" ;; T5) tr="--gvt-trace=5 --pe-stats=1" ;; esac
-  [ $red = ar ] && tr="$tr --gvt-wave-allreduce=1"
+  case $red in ar|ark) tr="$tr --gvt-wave-allreduce=1" ;; esac
+  case $red in nwk|ark) tr="$tr --gvt-ask-ahead=-1" ;; esac
   [ $DRY = 1 ] && { echo "plan n=$N rel=$rel $lay $tag $cw agg=$agg w=$w end=$end red=$red ${tr:-untraced}"; return; }
   local d=$OUT/n$N/$lay; mkdir -p $d
   ( export PMI_MAX_KVS_ENTRIES=300000 ENV_SH=$F/env.sh SRUN_MPI= WORK=$P TREE=$CTREE NODES=$N PPN=$ppn PEPP=$pepp CPT=$pepp LPS_PER_PE=128 LPC=16 \
@@ -122,11 +132,14 @@ cs() { # tag nodes rel layout workload arm(U|T4|T5) [reduction nw|ar]
   st=${st:-fail}
   [ $st = ok ] && { [ "$starts" = 1 ] && [ "$right" = 1 ] || st=wrong_procs; }
   [ $st = ok ] && [ "$co" != "$(want $wl $N)" ] && st=wrong_count
-  if [ $MODE = a ]; then   # section 330: the reduction each run used, from argv_wrap.sh
+  if [ $MODE = a ] || [ $MODE = k ]; then   # sections 330 and 333: the arm each run ran, from argv_wrap.sh
     local ag=$(grep -c '^ARGV: ' $lf 2>/dev/null) av=$(grep -c '^ARGV: .*--gvt-wave-allreduce=1' $lf 2>/dev/null) fb=$(grep -c 'is not a power of two' $lf 2>/dev/null)
+    local ak=$(grep -c '^ARGV: .*--gvt-ask-ahead=-1' $lf 2>/dev/null) wa=0 wk=0
+    case $red in ar|ark) wa=1 ;; esac; case $red in nwk|ark) wk=1 ;; esac
     [ $st = ok ] && [ "$ag" != 1 ] && st=no_argv
-    [ $st = ok ] && [ $red = ar ] && { [ "$av" = 1 ] && [ "$fb" = 0 ] || st=no_allreduce; }
-    [ $st = ok ] && [ $red = nw ] && [ "$av" != 0 ] && st=wrong_reduction
+    [ $st = ok ] && [ $wa = 1 ] && { [ "$av" = 1 ] && [ "$fb" = 0 ] || st=no_allreduce; }
+    [ $st = ok ] && [ $wa = 0 ] && [ "$av" != 0 ] && st=wrong_reduction
+    [ $st = ok ] && [ "$ak" != $wk ] && st=wrong_ask_ahead
   fi
   if [ $arm != U ]; then
     local c=($(tcount $d/$tag/trace)) we=$((ppn * N)) pe=$((56 * N)) ee=0; [ $arm = T5 ] && ee=$((56 * N))
@@ -157,13 +170,14 @@ probe() { # nodes rel
 # ---- the job
 NPLAN=0
 [ $DRY = 0 ] && { if [ $NA = 2 ]; then probe 2 0; else probe 2 1; fi; }
-if [ $MODE = a ]; then NLIST_T=""; else NLIST_T=$NLIST; fi
-[ $MODE = a ] && for N in $NLIST; do
+if [ $MODE = t ]; then NLIST_T=$NLIST; NLIST_A=""; else NLIST_T=""; NLIST_A=$NLIST; fi
+for N in $NLIST_A; do
   [ $DRY = 0 ] && [ $N != 2 ] && probe $N 0
   log "NODES $N"
   for ((r = 1; r <= REPS; r++)); do
-    wls="g2000 uni" lays="$(lays_for $N)" reds="nw ar"
-    [ $((r % 2)) = 0 ] && { wls="uni g2000"; lays=$(echo $lays | awk '{for (i = NF; i > 0; i--) printf "%s%s", $i, (i > 1 ? " " : "")}'); reds="ar nw"; }
+    wls="g2000 uni" lays="$(lays_for $N)" reds="$(reds_for)"
+    rev() { echo $1 | awk '{for (i = NF; i > 0; i--) printf "%s%s", $i, (i > 1 ? " " : "")}'; }
+    [ $((r % 2)) = 0 ] && { wls="uni g2000"; lays=$(rev "$lays"); reds=$(rev "$reds"); }
     for wl in $wls; do for lay in $lays; do for red in $reds; do
       arms="U"; [ $r = 1 ] && arms="U T4"
       for a in $arms; do
@@ -202,7 +216,7 @@ left_n=$(timeout 120 srun -N $NA --ntasks-per-node=1 --network=job_vni bash -c '
 log "Charades files left in /tmp across $NA nodes: ${left_n:-unknown}"
 inc=$(grep -c 'trace=incomplete' $RES)
 log "traced runs with incomplete files: $inc"
-if [ $JOB = t2 ] || [ $JOB = a2 ]; then
+if [ $JOB = t2 ] || [ $JOB = a2 ] || [ $JOB = k2 ]; then
   python3 -I $SUM $OUT > $OUT/summary.txt 2>&1; src=$?
   log "trace_summary.py exit $src; $OUT/summary.txt:"
   cat $OUT/summary.txt

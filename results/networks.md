@@ -2574,4 +2574,87 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 ### §333 · Count waves that ask ahead at 512–1,024 processes: `--gvt-ask-ahead=-1` with each cross-process reduction, at 64 and 128 nodes (design, 2026-12-14; written before any runs)
 
-> **Status: stub.** Design being written.
+> **Status: design.**
+> - **Ritvik's request (2026-12-14):** "design and queue the ask-ahead test", after §332.
+> - **Scripts:** `scripts/frontier/traceG.sh k2|k128`, new modes of §328's script. `trace_summary.py` gains asked, valid and completed ÷ valid in section E, and a section K (ask-ahead against off, under each reduction).
+
+**Why:**
+- **§332 found the count waves' bookkeeping on the critical path.** A wave completes exactly a third of the buckets every PE has passed (completed ÷ valid 0.333 in all 12 a128 traces). So the allreduce's 11–42% shorter advance came back as 1.12–1.74× more rounds.
+- **Where the third comes from** (`BucketGVT::wave_done`): a bucket completes at wave k only if every PE had passed it at wave k − 1, wave k − 1 reported its counts, and the counts match. In a128 the counts always matched (`completed` = `prev_valid` in nearly every wave, events in transit in 0.000–0.004 of waves). So the limit is which buckets wave k − 1 reported.
+  - With `--gvt-ask-ahead` off (the default), a wave reports only the buckets the previous wave left open: asked(k) = valid(k) − c(k). Then c(k + 1) = asked(k) − c(k), and in steady state c = valid ÷ 3.
+  - With `--gvt-ask-ahead=-1`, a wave reports every bucket up to the window (W ÷ bucket + 2 = 77 at W 600). Then c(k + 1) = valid(k) − c(k), and c = valid ÷ 2.
+- **What sets valid at 512–1,024 processes** (a128's traces): at pickup PE 0 sits at the old window's edge, so `passed0` = W_b − c (W_b = 75 buckets). For example, uniform: 58 = 75 − 17; σ 2,000 at 64 nodes: 61.6 against 62.3. The slowest PE trails that edge by δ, so valid = W_b − c − δ.
+  - Default: c = (W_b − δ) ÷ 4.
+  - Ask-ahead: c = (W_b − δ) ÷ 3, which is 4/3 of the default at the same δ, and at most 25 buckets.
+  - In a128 δ was 7–10 buckets where the slowest PE nearly kept up with the window (uniform 8 × 7, σ 2,000 at 128 nodes 8 × 7) and 23–24 elsewhere with the default; with the allreduce it was 14 (uniform at 1,024 processes) and 29–39 elsewhere.
+- **On Stampede3 (§60)** ask-ahead moved completion only from 7.5 to 8.4–8.9 buckets per wave (0.90–1.05×), because events in transit held passed buckets open. Frontier at this scale has almost none, so the 4/3 may show here.
+
+**Design** (one 128-node allocation, as in §330):
+- **Cells, workloads and commands:** a128's. That is 64 nodes 8 × 7 (512 processes), 128 nodes 8 × 7 (1,024) and 128 nodes 4 × 14 (512); σ 2,000 and uniform at stage C's quarter length, PP 512 (uniform local 1 padded), W 600; Charades on §320's allgather build.
+- **Four arms:**
+  - nw: the default reduction;
+  - ar: `--gvt-wave-allreduce=1`;
+  - nwk: `--gvt-ask-ahead=-1`;
+  - ark: both flags.
+  
+  nw and ar repeat a128 in the same allocation as the ask-ahead arms.
+- **Per cell, workload and arm:** 3 untraced reps, and 1 rep at `--gvt-trace=4 --pe-stats=1` (PE 0's buckets per wave, the advance split, the late PE).
+- **Order:**
+  - Workloads, layouts and arms alternate, reversed in even reps.
+  - The level-4 runs are in rep 1.
+- **Totals:** 32 runs per cell, 96 in all.
+- **Launch check:** every run goes through `argv_wrap.sh`. Its ARGV line must show exactly the arm's flags: `--gvt-wave-allreduce=1` on ar and ark only, `--gvt-ask-ahead=-1` on nwk and ark only, and no fallback message. Otherwise the run fails (status `no_allreduce`, `wrong_reduction` or `wrong_ask_ahead`).
+- **Probes** as in §328: 2 nodes, then 64 and 128 nodes against stage C's references.
+- **Smoke test k2:**
+  - Both layouts × both workloads × four arms × untraced and level 4 at 2 nodes (16 and 8 processes, both powers of two): 32 runs.
+  - Then the summary on its own output, which must show asked = 77 in the ask-ahead arms.
+- **Script checks before submitting:**
+  - Dry runs of t2, t128, a2 and a128 plan the same runs as before the change; k2 plans 32 runs and k128 96.
+  - The summary on a2's data is unchanged outside section E's new fields.
+  - On a synthetic job (a2's runs again as nwk and ark), section K reads every arm (ratios 1.000).
+
+**Measures:**
+- **Rates:** each ask-ahead arm ÷ the same reduction without it (nwk ÷ nw, ark ÷ ar), ark ÷ nwk, and ark ÷ nw (untraced medians), with rounds per run and ms per round.
+- **Buckets** (PE 0's `gvt_trace.csv`, level 4): asked, valid, completed per wave, completed ÷ valid, and δ = 75 − completed − valid.
+- **The advance and the late PE** as in §332.
+
+**Predictions:**
+1. **Counts:** every run commits §328's counts for its workload and node count. Asking ahead changes when buckets complete, not which events commit (§60's G4).
+2. **The bookkeeping:**
+   - In the ask-ahead arms asked is 77 except near the end of a run.
+   - completed ÷ valid is 0.45–0.50 in every cell and workload, against 0.333 without.
+3. **Buckets per wave and rounds** (nwk against nw, and ark against ar):
+   - Completed per wave rises 1.10–1.33× and never exceeds 25.
+   - Rounds per run fall to 0.75–0.92×.
+   - The rise is largest where δ is small: uniform 8 × 7 and σ 2,000 at 128 nodes 8 × 7 under the default reduction, and uniform at 1,024 processes under the allreduce.
+4. **Rates with the default reduction (nwk ÷ nw):**
+   - σ 2,000: 1.00–1.15×.
+   - Uniform: 1.05–1.20×.
+   - Each round now commits up to 4/3 the events, so the GVT-result step grows, and the PEs, already busy 75–88% of the time inside `execute_pass()` (§332), approach being busy throughout. So less than the 1.33× fewer rounds would give.
+5. **Rates with the allreduce:**
+   - ark ÷ ar is 1.00–1.10× at 512 processes, where with the allreduce the slowest PE is behind by its work (δ 29–39, late PE by count 22–64%). There the bookkeeping is not what holds it back.
+   - At uniform 1,024 processes ark ÷ ar is 1.05–1.20×.
+   - ark ÷ nwk:
+     - σ 2,000: 0.85–1.00×, still not faster;
+     - uniform at 1,024 processes: 1.20–1.50×;
+     - uniform at 512 processes: 0.95–1.05×.
+   - The fastest arm is nwk in the σ 2,000 cells and in uniform at 512 processes, and ark in uniform at 1,024 processes.
+6. **Efficiency** changes by less than 1 point with ask-ahead. The window still bounds optimism from GVT.
+
+**How to read the outcome:**
+- **completed ÷ valid stays at 0.333:** the option is not taking effect. Check asked (77) and the ARGV lines.
+- **completed ÷ valid stays below 0.45 with asked at 77:** events in transit hold passed buckets open, as on Stampede3 (§60). The transit columns will show it.
+- **completed ÷ valid near 0.5 but completed per wave not up** (δ grows by as much): the slowest PE's own progress per round sets the pace, and the bookkeeping only sets how far GVT trails it.
+
+**Jobs, each submitted only after the one before has been read:**
+
+| job | what | nodes | limit | estimate |
+|---|---|---|---|---|
+| k2 | smoke test (`debug`) | 2 | 0:20 | 5 min, 0.2 node-hours |
+| k128 | the design above | 128 | 0:45 | 16 min (a128 ran 7 s per run at 64 nodes and 9 s at 128), about 34 node-hours |
+
+**Decision rules:**
+- **A failed smoke test** stops the work, and I diagnose it. Failures: a failed run, a wrong count, a missing or wrong ARGV line, asked not 77 in an ask-ahead arm, missing trace files, or a summary error.
+- **In k128,** a failed run stops the job.
+- **Budget:** Frontier's 659.60 node-hours plus x256's worst case (384), k128's (96) and k2's (0.7) is 1,140.3, under 2,000.
+- **Defaults:** whatever ask-ahead shows does not change stage C's runs or the paper's defaults. That goes to Ritvik.

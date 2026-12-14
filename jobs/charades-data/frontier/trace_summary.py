@@ -10,10 +10,11 @@ of each run, as in sections 80 and 116. Sections:
   B. the advance split from gvt_waves_* (section 80's definitions)
   C. the late PE against the median PE of its process, from gvt_rec_* (section 116)
   D. the GVT-result step and execute() split, from exec_parts_*, recv_parts_*, pe_stats.csv (section 132)
-  E. PE 0's waves (gvt_trace.csv): µs per wave, buckets completed, events in transit
+  E. PE 0's waves (gvt_trace.csv): µs per wave, buckets asked, valid and completed, events in transit
   R. (section 330) allreduce ÷ default reduction, per cell and workload
-Cells are (nodes, layout, reduction); the reduction column (nw default, ar
---gvt-wave-allreduce=1) is shown when a job ran both. A run that cannot be read prints ERROR, a traced run without files NO TRACE.
+  K. (section 333) --gvt-ask-ahead=-1 against off, under each reduction, with the buckets per wave
+Cells are (nodes, layout, arm); the arm column (nw default, ar
+--gvt-wave-allreduce=1, nwk and ark the same with --gvt-ask-ahead=-1) is shown when a job ran more than one. A run that cannot be read prints ERROR, a traced run without files NO TRACE.
 """
 import glob, io, statistics as st, sys, tarfile
 from collections import Counter, defaultdict
@@ -37,7 +38,8 @@ def kv(line):
 R = [kv(l) for l in open(f"{D}/results.txt") if l.startswith("engine=charades")]
 for x in R:
     x.setdefault("red", "nw")
-CELLS = sorted({(int(x["n"]), x["layout"], x["red"]) for x in R}, key=lambda c: (c[0], c[1] != "8x7", c[2] != "nw"))
+ORDER = {"nw": 0, "ar": 1, "nwk": 2, "ark": 3}
+CELLS = sorted({(int(x["n"]), x["layout"], x["red"]) for x in R}, key=lambda c: (c[0], c[1] != "8x7", ORDER.get(c[2], 9)))
 REDS = sorted({x["red"] for x in R})
 
 
@@ -214,6 +216,8 @@ for x in R:
         W = rows[len(rows) // 10: len(rows) * 95 // 100]
         E[key]["us_wave"].append(1e6 * fmean([float(r["end_s"]) - float(r["start_s"]) for r in W]))
         E[key]["completed"].append(fmean([int(r["completed"]) for r in W]))
+        E[key]["asked"].append(fmean([int(r["asked"]) for r in W]))
+        E[key]["valid"].append(fmean([int(r["valid"]) for r in W]))
         E[key]["transit_share"].append(fmean([int(r["transit_total"]) > 0 for r in W]))
         E[key]["open_share"].append(fmean([int(r["prev_valid"]) - int(r["completed"]) > 0 for r in W]))
         E[key]["waves"].append(len(rows))
@@ -257,7 +261,8 @@ for wl in WL:
             continue
         print(f"  {WL[wl]:8} {lab(n, lay, red)}: waves {fmean(E[k]['waves']):.0f}, µs/wave {fmean(E[k]['us_wave']):.1f}, "
               f"completed/wave {fmean(E[k]['completed']):.2f}, waves with events in transit {fmean(E[k]['transit_share']):.3f}, "
-              f"with a passed bucket left open {fmean(E[k]['open_share']):.3f}")
+              f"with a passed bucket left open {fmean(E[k]['open_share']):.3f} | asked {fmean(E[k]['asked']):.1f}, "
+              f"valid {fmean(E[k]['valid']):.1f}, completed ÷ valid {fmean(E[k]['completed']) / max(fmean(E[k]['valid']), 1e-9):.3f}")
 
 # ---------------------------------------------------------------- D
 print("\nD. The GVT-result step and execute() split (level-5 run; µs per PE per GVT update; lower is better)")
@@ -324,3 +329,28 @@ if "ar" in REDS:
                 line += (f" | late PE pickup {fmean(CL[kn]['pick']):.0f} -> {fmean(CL[ka]['pick']):.0f}, "
                          f"pickup -> contribution {fmean(CL[kn]['after']):.0f} -> {fmean(CL[ka]['after']):.0f}")
             print(line)
+
+# ---------------------------------------------------------------- K
+if {"nwk", "ark"} & set(REDS):
+    print("\nK. --gvt-ask-ahead=-1 against off (untraced medians; level-4 rep for the advance and PE 0's buckets per wave)")
+    print("   nwk = default reduction with ask-ahead, ark = allreduce with ask-ahead. rate: higher is better for the first arm;")
+    print("   round, rounds, advance: lower is better. Buckets: asked / valid / completed per wave, completed ÷ valid")
+    PAIRS = [("nwk", "nw"), ("ark", "ar"), ("ark", "nwk"), ("ark", "nw")]
+    for wl in WL:
+        for n, lay in sorted({(c[0], c[1]) for c in CELLS}, key=lambda c: (c[0], c[1] != "8x7")):
+            print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}:")
+            for red in ("nw", "ar", "nwk", "ark"):
+                k = (wl, n, lay, red)
+                if k in E:
+                    print(f"    {red:3} buckets {fmean(E[k]['asked']):5.1f} / {fmean(E[k]['valid']):5.1f} / {fmean(E[k]['completed']):5.2f}, "
+                          f"completed ÷ valid {fmean(E[k]['completed']) / max(fmean(E[k]['valid']), 1e-9):.3f}"
+                          + (f", advance {fmean(B[k]['advance']):.0f} µs" if k in B else ""))
+            for a, b in PAIRS:
+                Ua, Ub = runs(n, lay, wl, "U", a), runs(n, lay, wl, "U", b)
+                if not Ua or not Ub:
+                    print(f"    {a} ÷ {b}: missing an arm")
+                    continue
+                m = lambda U, c: med(fl(x, c) for x in U)
+                print(f"    {a} ÷ {b}: rate {m(Ua, 'M_ev_s') / m(Ub, 'M_ev_s'):.3f} ({m(Ub, 'M_ev_s'):.1f} -> {m(Ua, 'M_ev_s'):.1f}), "
+                      f"round {m(Ua, 'ms_round') / m(Ub, 'ms_round'):.3f} ({m(Ub, 'ms_round'):.3f} -> {m(Ua, 'ms_round'):.3f} ms), "
+                      f"rounds {m(Ua, 'gvts') / m(Ub, 'gvts'):.3f}, efficiency {m(Ub, 'eff'):.2f} -> {m(Ua, 'eff'):.2f}")
