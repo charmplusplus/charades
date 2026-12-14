@@ -1,0 +1,12 @@
+# From each level-4 rep-1 run's pe_stats.csv (all PEs) and gvt_rec_* (first 4 x PEs-per-process x 8 files read, every 5th
+# recorded wave, waves 10-95%): exec share = exec_s / total_s summed over PEs; µs/ev = exec_s / executed; reasons:
+# 0 contributed at pickup while idle, 1 held then contributed when idle, 2 held then by count, 3 at pickup by count.
+# (blocked_s is 0: --blocked-time was not on.) Inline script in the session of 2026-12-14.
+n= 64 8x7  g2000 exec 0.861 | rank0 µs/ev 1.008 | others µs/ev 1.020 | reasons rank0 r0:0.92 r1:0.00 r2:0.00 r3:0.07 others r0:0.95 r1:0.00 r2:0.00 r3:0.05
+n= 64 8x7  uni   exec 0.745 | rank0 µs/ev 1.464 | others µs/ev 1.479 | reasons rank0 r0:0.95 r1:0.00 r2:0.00 r3:0.05 others r0:0.96 r1:0.00 r2:0.00 r3:0.04
+n= 64 4x14 g2000 exec 0.874 | rank0 µs/ev 1.069 | others µs/ev 1.073 | reasons rank0 r0:0.95 r1:0.00 r2:0.00 r3:0.05 others r0:0.97 r1:0.00 r2:0.00 r3:0.03
+n= 64 4x14 uni   exec 0.836 | rank0 µs/ev 1.965 | others µs/ev 1.958 | reasons rank0 r0:0.98 r1:0.00 r2:0.00 r3:0.02 others r0:0.98 r1:0.00 r2:0.00 r3:0.02
+n=128 8x7  g2000 exec 0.867 | rank0 µs/ev 1.060 | others µs/ev 1.075 | reasons rank0 r0:0.89 r1:0.00 r2:0.00 r3:0.11 others r0:0.92 r1:0.00 r2:0.00 r3:0.08
+n=128 8x7  uni   exec 0.797 | rank0 µs/ev 2.878 | others µs/ev 2.900 | reasons rank0 r0:1.00 r1:0.00 r2:0.00 r3:0.00 others r0:1.00 r1:0.00 r2:0.00 r3:0.00
+n=128 4x14 g2000 exec 0.875 | rank0 µs/ev 1.066 | others µs/ev 1.077 | reasons rank0 r0:0.88 r1:0.00 r2:0.00 r3:0.12 others r0:0.90 r1:0.00 r2:0.00 r3:0.10
+n=128 4x14 uni   exec 0.839 | rank0 µs/ev 2.504 | others µs/ev 2.496 | reasons rank0 r0:0.96 r1:0.00 r2:0.00 r3:0.04 others r0:0.95 r1:0.00 r2:0.00 r3:0.05

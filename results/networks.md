@@ -33,7 +33,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 324 | 2026-12-12 | current | Stage C on Frontier at 256 nodes, pre-test (x256pre): all 24 quarter-length runs and both probes finish wit… |
 | 325 | 2026-12-13 | current | Stage C on Anvil, pre-test again (Cpre1): placement, correctness and the ROSS check pass; every ROSS cap is… |
 | 327 | 2026-12-13 | current | Stage C on Frontier at 128 nodes, results (x128): all 75 runs finish with one count per workload. Charades… |
-| 328 | 2026-12-14 | design | Why Charades' GVT round grows with process count on Frontier: §116's and §132's traces at 64 and 128 nodes,… |
+| 328 | 2026-12-14 | design; results in 329 | Why Charades' GVT round grows with process count on Frontier: §116's and §132's traces at 64 and 128 nodes,… |
+| 329 | 2026-12-14 | current | Traced runs on Frontier, results (T2, T128). At 512–1,024 processes Charades' GVT round is latency, not wor… |
 
 ## Current
 
@@ -2154,9 +2155,9 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 **Node-hours:** 165.72 (x128) and 0.21 (x256's first attempt). Frontier's total is 601.54 of 2,000. With x256 at its limit it would be 985.54.
 
-### §328 · Why Charades' GVT round grows with process count on Frontier: §116's and §132's traces at 64 and 128 nodes, and 4 × 14 against 8 × 7 (design, 2026-12-14; written before any runs)
+### §328 · Why Charades' GVT round grows with process count on Frontier: §116's and §132's traces at 64 and 128 nodes, and 4 × 14 against 8 × 7 (design, 2026-12-14; written before any runs; results in §329)
 
-> **Status: design.**
+> **Status: design; results in §329.**
 > - **Ritvik's request (2026-12-14):** "design and then queue the traced run tests", after the survey of the existing scaling work, which is in this session's reply and summarized under **Why** below.
 > - **Scripts:**
 >   - `scripts/frontier/traceG.sh t2|t128`;
@@ -2259,3 +2260,133 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
   - A traced run with incomplete files is recorded as such and the job goes on, since its rates still count.
 - **Budget:** Frontier's total plus every unfinished job's worst case stays under 2,000 node-hours. Now: 601.54 + x256's 384 + T128's 96 + T2's 0.7 = 1,082.2.
 - **Layout:** whatever 4 × 14 shows does not change stage C's tables. A layout change at scale would need Devastator at its own best layout too (p512w14 and the like, not built), and that goes to Ritvik.
+
+### §329 · Traced runs on Frontier, results (T2, T128). At 512–1,024 processes Charades' GVT round is latency, not work: every PE contributes as soon as it picks up a result (88–100% of waves). The round is the slowest process's pickup, its GVT-result step and the cross-process reduction, which alone is 44–62% of it. On uniform, 4 × 14 runs 1.35× faster than 8 × 7 at 128 nodes (2026-12-14; T2 6179357, 2 nodes, `debug`; T128 6179397, 128 nodes)
+
+> **Status: current.** §328's two jobs.
+> - **Data:**
+>   - `jobs/charades-data/frontier/6179357/` (T2) and `6179397/` (T128): logs, `results.txt`, `probes.txt` and `summary.txt` (`trace_summary.py`, run on a login node for T128);
+>   - for T128 also `reasons_pestats.txt`: why PEs contributed, and `pe_stats` per rank;
+>   - the traces themselves (8.6 GB of per-node tarballs) stay on Lustre in `/lustre/orion/csc710/proj-shared/rrao/pads27/Tt128_6179397/`.
+> - **What ran:** `scripts/frontier/traceG.sh` on §320's allgather build.
+>   - T2 at 701192e: 12:37:16–12:39:11, 0.06 node-hours.
+>   - T128 at 342a519: 13:24:01–13:31:46 (7 min 45 s, 16.53 node-hours, against 15–20 min estimated).
+
+**Checks:**
+- **T2 passed all its checks:**
+  - 12 runs ok, with x2's counts in both layouts;
+  - every traced run's files complete, and `/tmp` empty at the end;
+  - the summary read every run.
+- **T128:**
+  - All 48 runs ok, with one count per workload and node count across both layouts and all three trace settings, exactly the predicted counts.
+  - Every traced run's files complete, and no Charades file left in any node's `/tmp`.
+  - Probes: 105.68 on 2 nodes, 2,962.28 on 64 (1.005 of stage C's reference) and 5,159.76 on 128 (1.001).
+
+**A. Rates and rounds** (untraced, median of 3 reps; M ev/s, higher is better; ms per GVT round and rounds per run, lower is better):
+
+| workload | cell | processes | M ev/s | ms per round | rounds | events per htram message | efficiency % | run s |
+|---|---|---|---|---|---|---|---|---|
+| σ 2,000 | 64 nodes, 8 × 7 | 512 | 3,123.2 | 0.250 | 4,518 | 28.1 | 99.90 | 1.13 |
+| σ 2,000 | 64 nodes, 4 × 14 | 256 | 3,034.7 | 0.213 | 5,457 | 53.7 | 99.97 | 1.16 |
+| σ 2,000 | 128 nodes, 8 × 7 | 1,024 | 6,007.3 | 0.304 | 3,863 | 24.1 | 99.93 | 1.17 |
+| σ 2,000 | 128 nodes, 4 × 14 | 512 | 5,923.7 | 0.267 | 4,452 | 41.6 | 99.98 | 1.19 |
+| uniform | 64 nodes, 8 × 7 | 512 | 1,782.4 | 0.535 | 3,705 | 7.12 | 97.64 | 1.98 |
+| uniform | 64 nodes, 4 × 14 | 256 | 1,546.8 | 0.380 | 6,004 | 17.4 | 99.97 | 2.28 |
+| uniform | 128 nodes, 8 × 7 | 1,024 | 1,808.0 | 1.046 | 3,730 | 4.96 | 95.73 | 3.90 |
+| uniform | 128 nodes, 4 × 14 | 512 | 2,440.3 | 0.629 | 4,596 | 10.70 | 99.95 | 2.89 |
+
+- **The build at 128 nodes** runs 1.008 (σ 2,000) and 0.972 (uniform) of x128pre's paper-build runs, with stage C's rounds (0.304 and 1.046 ms; stage C 0.30 and 1.01).
+- **4 × 14 ÷ 8 × 7:**
+  - σ 2,000: 0.97 at 64 nodes and 0.99 at 128;
+  - uniform: 0.87 at 64 nodes and **1.35 at 128**.
+  
+  On uniform the better layout changes between 64 and 128 nodes.
+- **Shorter rounds do not always mean a faster run.** On σ 2,000, 4 × 14's rounds are 12–15% shorter, but it runs 15–21% more of them.
+- **Uniform's rounds per run do not change with node count at 8 × 7** (3,705 and 3,730; 17.2 buckets per wave in both). Every microsecond added to the round shows in the run time, which doubles (1.98 → 3.90 s).
+- **Trace cost:**
+  - Level 4 is 0.957–0.993 of untraced.
+  - Level 5 is 0.806–0.833 on σ 2,000 and 0.898–0.906 on uniform.
+  - **The exception, uniform 8 × 7 at 128 nodes,** where tracing made the run faster: level 4 by 1.04×, and the single level-5 run by 1.37× (2.85 s against 3.83–3.94). Against the untraced runs, that run sent fewer than half as many urgent htram messages (85 M against 199–204 M), 0.23× the window-blocked batches and 0.71× the rollbacks. Slowing each PE a little relieved something. Its section-D numbers below are kept, but they come from a faster run than the untraced ones.
+
+**B. A GVT advance** (µs, waves 10–95%, 2 level-4 reps; §80's definitions; the late PE from `gvt_rec`):
+
+| workload | cell | advance | floor (reduction) | slowest process's work | median process's work | straggler | late PE: pickup / pickup → contribution | median PE of that process: pickup / → contribution | late PE is rank 0 |
+|---|---|---|---|---|---|---|---|---|---|
+| σ 2,000 | 64, 8 × 7 | 250 | 154 | 92 | 43 | 49 | 30 / 61 | 2 / 38 | 0.96 |
+| σ 2,000 | 64, 4 × 14 | 214 | 127 | 83 | 39 | 44 | 27 / 56 | 2 / 31 | 0.68 |
+| σ 2,000 | 128, 8 × 7 | 304 | 178 | 115 | 55 | 60 | 52 / 62 | 3 / 48 | 0.94 |
+| σ 2,000 | 128, 4 × 14 | 262 | 154 | 102 | 51 | 51 | 19 / 82 | 2 / 44 | 0.92 |
+| uniform | 64, 8 × 7 | 533 | 318 | 213 | 104 | 109 | 7 / 205 | 2 / 195 | 0.76 |
+| uniform | 64, 4 × 14 | 389 | 193 | 195 | 147 | 48 | 25 / 169 | 1 / 161 | 0.95 |
+| uniform | 128, 8 × 7 | 1,017 | 487 | 523 | 183 | 340 | 18 / 457 | 4 / 439 | 0.62 |
+| uniform | 128, 4 × 14 | 607 | 268 | 336 | 276 | 60 | 5 / 329 | 2 / 313 | 0.90 |
+
+**What a round is on Frontier:**
+- **PEs contribute as soon as they pick up a result.**
+  - In 88–100% of all PEs' contributions the reason is "at pickup, idle" (`reasons_pestats.txt`): the PE had nothing left to run inside the window.
+  - "By count at pickup" makes up the other 0–12%. A PE never held its contribution for its 128 events.
+  - Between pickup and contribution the late PE runs 0–4 events, and its timed drains, receives and rollbacks are near zero.
+  - So pickup → contribution is the GVT-result step itself: fossil collection, the GVT-time flush and the controller.
+- **The round is therefore three latencies in a row:**
+  - the slowest process's pickup;
+  - its GVT-result step;
+  - the cross-process reduction (the floor).
+  
+  Pickup + pickup → contribution + floor reproduces the advance within 5% in every cell (σ 2,000 at 128 nodes, 8 × 7: 52 + 62 + 178 = 292 against 304; uniform: 18 + 457 + 487 = 962 against 1,017).
+- **The floor is 59–62% of the advance on σ 2,000 and 44–60% on uniform.**
+- **This is not Stampede3's regime.** At 16 nodes (32 processes) the late PE contributed after its 128 events in 93–99% of waves, and that work hid a 70 µs floor (§116, §120). On Frontier nothing hides the reduction.
+- **No wave waits on events in transit:** 0.000–0.005 of PE 0's waves had events in flight or left a passed bucket open (section E of the summary).
+
+**What grows from 64 to 128 nodes** (8 × 7):
+- **σ 2,000: +54 µs per advance.**
+  - The floor +24 µs.
+  - Rank 0 picks the result up 23 µs later (30 → 52 µs, against 2–3 µs for the median PE). Rank 0 is the late PE in 94–96% of waves, against 14% by chance. Its time per executed event is the median's (1.06 against 1.08 µs; `pe_stats`), so the delay lies outside `execute()`, as on Stampede3 (§84).
+  - Pickup → contribution +2 µs.
+  - Rounds fall from 4,518 to 3,863 as they lengthen, so the run takes only 1.04× as long (0.97 per node).
+- **Uniform: +484 µs per advance.**
+  - The slowest process's GVT-result step grows 205 → 457 µs. The whole process is late: the spread inside it is 18–42 µs.
+  - The floor grows 318 → 487 µs, 2.7× σ 2,000's 178 µs at the same process count. The same reduction is slower under uniform's traffic.
+  - The level-5 run's GVT-time flush sends 26.6 messages per PE per update at 64 nodes and 51.7 at 128, taking 76 and 141 µs (17–18% of the round, PE average).
+  - Time in `execute()` per executed event doubles (1.48 → 2.90 µs), while σ 2,000's stays at 1.02–1.08.
+  - Efficiency falls 97.6 → 95.7%.
+
+**4 × 14 at 128 nodes against 8 × 7** (uniform):
+- **Half the processes give a smaller floor** (268 against 487 µs), a much smaller straggler (60 against 340 µs) and almost no rollbacks (99.95% against 95.7%).
+- **Its GVT-time flush** sends 16 messages per PE per update at 12.6 µs each, against 51.7 at 2.7 µs. The shared buffers are fuller (10.7 events per message against 5.0), but each flush costs more, which needs looking into.
+- **σ 2,000 barely changes:** the floor is 154 against 178 µs and rank 0's pickup 19 against 52 µs, but more rounds cancel the gain.
+
+**Why Devastator scales better past 64 nodes** (Ritvik's question, 2026-12-14):
+- **Charades pays a reduction latency per round, many times more often than Devastator.** Its fixed W (600 on these workloads, against Devastator's 1,000–2,000) advances GVT by about 17 buckets (137 time units) per round. With every PE idle at each pickup, its run time is close to rounds × (pickup + GVT-result step + reduction), and all three grow with process count.
+- **Devastator's rounds are 1.7–1.8 ms of event work on σ 2,000 from 1 to 256 nodes** (from its logs). A longer reduction hides inside them.
+- **The same mechanism appears on Stampede3 only at 128 processes or fewer**, where it was hidden. That is why Charades scaled better there.
+
+**§328's predictions:**
+1. **Right.** One count per workload and node count, exactly the predicted values.
+2. **Right.** The build: 1.008 and 0.972; rounds 0.304 and 1.046 ms, and at 64 nodes within 1% of stage C's.
+3. **Partly wrong.**
+   - Level 4 is in range (0.957–0.993) in 7 of 8 cells.
+   - Level 5 is below 0.85 on σ 2,000 (0.806–0.833).
+   - Both levels made uniform 8 × 7 at 128 nodes faster.
+4. **Right on round time, but rounds are not run time.**
+   - 4 × 14 at 128 nodes is within 15% of 8 × 7 at 64 nodes on σ 2,000 (+7%), but not on uniform (+18%).
+   - Against 8 × 7 at 128 nodes its rounds are shorter by 12% (σ 2,000) and 40% (uniform).
+   - At 64 nodes it is shorter on uniform (0.380 against 0.535 ms).
+   - The rates do not follow the rounds on σ 2,000, or on uniform at 64 nodes.
+5. **Wrong.**
+   - The late PE contributes by count in 10–17% of waves, not 90%.
+   - The floor is about 60% of the advance, not under 40%.
+   - σ 2,000's growth is the floor and rank 0's pickup, not the late PE's work.
+   - Only two parts hold: arrivals (1.15× the median at 128 nodes, 1.07× at 64) and no wave with events in transit.
+6. **Partly right.**
+   - The GVT-time flush's messages (26.6 and 51.7 per PE per update) and time (76 and 141 µs) grow as predicted, and the flush alone is a small part of the round's growth.
+   - But the rest is not in receives and drains after pickup, which are near zero. It is the slowest process's whole GVT-result step (+252 µs) and the floor (+170 µs, 487 µs at 128 nodes, above the 0.2 ms the prediction named). By the prediction's own alternative, the floor is a target.
+7. **Wrong at 128 nodes.** 4 × 14 carries 2.16× 8 × 7's events per message on uniform, not 2.5× (2.44× at 64 nodes).
+
+**What this suggests:** none of these is run or decided; each needs Ritvik.
+1. **A faster cross-process reduction.** It was hidden on Stampede3 (§118, §120) but is now on the critical path. `--gvt-wave-allreduce` (512 and 1,024 processes are powers of two) or a tree could be tried against the default at 128 nodes in a short job.
+2. **Wider windows at scale.** Uniform's rounds per run are fixed by W, so a wider W means fewer rounds, against more rollbacks. Stage C's grids stay as reported (Ritvik, 2026-12-11), so this would be a separate question.
+3. **Rank 0's late pickup on σ 2,000,** and why uniform's GVT-result step is 2.5× longer in the slowest process than the median.
+4. **4 × 14 at 128 and 256 nodes** helps uniform, but a layout change would need Devastator at its own best layout too (not built).
+5. **Uniform's faster traced runs** at 128 nodes point to a feedback between urgent shipments, rollbacks and window stalls that slowing PEs relieves.
+
+**Node-hours:** 16.53 (T128) and 0.06 (T2). Frontier's total is 618.13 of 2,000.
