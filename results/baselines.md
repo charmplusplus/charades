@@ -703,6 +703,10 @@ The only shifts are towards idle: more main threads yield, and more workers wait
   - **Power:** slow phases hit 3 of 38 runs here and 35 of 270 in §321. With about 18 runs per arm, the chance of at least one slow run in the shortened arm is about 0.75–0.9.
 - Whether the paper's Devastator numbers would use a changed timeout is Ritvik's decision. At ≤ 32 nodes it changes medians by at most 0.7% (§321); at 64 nodes it decides whether the DLS job can run.
 
+### §326 · Devastator's slow phases: libpsm2's resend timeout shortened against the default (design, 2026-12-14; written before any runs)
+
+> **Status: being written.**
+
 ## Checks on the Mac
 
 

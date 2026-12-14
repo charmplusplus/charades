@@ -2024,7 +2024,8 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 ### §325 · Stage C on Anvil, pre-test again (Cpre1): placement, correctness and the ROSS check pass; every ROSS cap is its floor; Ca projects to 2.7–3.0 h and Cb to 1.2–1.3 h, so dragonfly stays in Ca (2026-12-13; batch job 22675334, 16 nodes, a[424,434,501,528,534,673,714,794,799,801,822,824,832,870,883,953])
 
-> **Status: current.** §316's Cpre1, resubmitted unchanged after 22655261's slow probe. It passes every check §312 and its amendment set. With Cpre's phase 2 and 16-node probe (§316, which stand), stage C's pre-test is complete. Ca and Cb wait for Ritvik (§312: after he has read the pre-test).
+> **Status: current.** §316's Cpre1, resubmitted unchanged after 22655261's slow probe. It passes every check §312 and its amendment set. With Cpre's phase 2 and 16-node probe (§316, which stand), stage C's pre-test is complete.
+> - **Ca and Cb submitted** 2026-12-14 after Ritvik's go ("yes, submit Ca and Cb"): Ca **22736514** (`sbatch -p wide -t 3:45:00 stageC.sh a`), Cb **22736515** (`sbatch -p wide -t 1:45:00 stageC.sh b`). Anvil's scripts match Cpre1's (`stageC.sh` 4dc9a11b, `run_deva.sh` 9f558245, `env.sh` 108c9321, `ctl_sweep.sh` e808c58a) plus `stageC_caps.txt` 67d0a2b7; `check_job_script.sh --step-nodelist` passed on the script and both submit lines; `--test-only` projected 2026-12-14 14:34 on `wide` and 2026-12-20 on `wholenode`.
 > - **Data:** `jobs/charades-data/anvil/22675334/`:
 >   - the log `C_22675334.out`, `results.txt` (and per stream), `probes.txt`, the count files, the stream logs and `longest_rep_n*`;
 >   - `steps_sacct.txt`, every step's nodes and times;
