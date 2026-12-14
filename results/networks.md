@@ -35,7 +35,8 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 327 | 2026-12-13 | current | Stage C on Frontier at 128 nodes, results (x128): all 75 runs finish with one count per workload. Charades… |
 | 328 | 2026-12-14 | design; results in 329 | Why Charades' GVT round grows with process count on Frontier: §116's and §132's traces at 64 and 128 nodes,… |
 | 329 | 2026-12-14 | current | Traced runs on Frontier, results (T2, T128). At 512–1,024 processes Charades' GVT round is latency, not wor… |
-| 330 | 2026-12-14 | design | The cross-process reduction on the critical path: recursive doubling (`--gvt-wave-allreduce=1`) against the… |
+| 330 | 2026-12-14 | design; results in 332 | The cross-process reduction on the critical path: recursive doubling (`--gvt-wave-allreduce=1`) against the… |
+| 332 | 2026-12-14 | current | The allreduce test, results (a2, a128). Recursive doubling shortens the GVT advance by 11–42% in every cell… |
 
 ## Current
 
