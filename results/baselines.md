@@ -13,6 +13,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 321 | 2026-12-12 | current | DLS edge-window results: §317's best arms stand, Charades ÷ Devastator within 0.04 of §317; the 64-node job stopped at its probe; some Devastator runs lose about 30 s |
 | 322 | 2026-12-12 | design | Devastator's 30-second stalls on Stampede3: a diagnostic job at 32 nodes |
 | 323 | 2026-12-12 | results | STALL results: Devastator's lost time is a slow phase with GVT rounds of 166–173 ms instead of 5–6 ms, close to libpsm2's 160-ms resend timeout |
+| 326 | 2026-12-14 | design | Devastator's slow phases: libpsm2's resend timeout (20:80:2) against the default, 32 nodes |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -629,7 +630,7 @@ Charades ÷ Devastator (Devastator's best arm here), with §317's value in brack
 
 ### §323 · STALL results: Devastator's lost time is a slow phase, not a stop: each GVT round takes 166–173 ms instead of 5–6 ms, close to libpsm2's 160-ms resend timeout; no node, error counter or blocked thread stands out (2026-12-12; batch job 3821720, 32 nodes, skx)
 
-> **Status: current.** Results of §322. The job caught three slow Devastator runs out of 38. In each, the simulation does not stop: GVT rounds go on, but each takes about 170 ms instead of 5 ms, for 9–55 s, and then the run returns to full speed at once. All 32 nodes slow down together; no card error counter changes; every thread keeps running in its normal polling loop. A round time of 166–173 ms matches libpsm2's minimum resend timeout (160 ms, `PSM2_ERRCHK_TIMEOUT`) plus one normal round, which suggests that in a slow phase some message in each round is recovered only by that timeout. This is a hypothesis; the follow-up job proposed at the end of this section would test it, if Ritvik agrees. No number from this job goes into a table (§322's rule).
+> **Status: current.** Results of §322. The job caught three slow Devastator runs out of 38. In each, the simulation does not stop: GVT rounds go on, but each takes about 170 ms instead of 5 ms, for 9–55 s, and then the run returns to full speed at once. All 32 nodes slow down together; no card error counter changes; every thread keeps running in its normal polling loop. A round time of 166–173 ms matches libpsm2's minimum resend timeout (160 ms, `PSM2_ERRCHK_TIMEOUT`) plus one normal round, which suggests that in a slow phase some message in each round is recovered only by that timeout. This is a hypothesis; the follow-up job proposed at the end of this section tests it (§326, approved 2026-12-14). No number from this job goes into a table (§322's rule).
 
 **What ran.** 16 min 43 s, 8.9 SUs (§322 predicted at most 10.7).
 - **Runs:** 37 full-length Devastator runs (uniform PHOLD, 6 × 7 per node, W 2,000) and the preflight run, all with the correct count. 9 Charades controls and the Charades preflight, all correct.
@@ -705,7 +706,38 @@ The only shifts are towards idle: more main threads yield, and more workers wait
 
 ### §326 · Devastator's slow phases: libpsm2's resend timeout shortened against the default (design, 2026-12-14; written before any runs)
 
-> **Status: being written.**
+> **Status: design.** Ritvik approved the test on 2026-12-14 ("yes, submit … the timeout test"), as §323 proposed: one job of about 20 min at 32 nodes (at most 10.7 SUs). Job RTO: `jobs/charades-data/rto326/rto326.slurm` (md5 b56d8f5b).
+
+**Question.** In §323's slow phases each GVT round took 166–173 ms instead of 5–6 ms. libpsm2 resends an unacknowledged packet after 160 ms at first, doubling up to 640 ms (`PSM2_ERRCHK_TIMEOUT`, default `160:640:2`). Does that timeout set the round time in a slow phase? If it does, shortening it shrinks the slow phases' cost, and the timeout is the mechanism by which they cost time (not what starts them).
+
+**Design.** 32 nodes, skx, 20 min. DLS's staging (stage_j3814182), unchanged, with its md5 list checked; the same launch line as DLS and STALL.
+- **Arms,** alternated in ABBA order (d s s d d s …), otherwise STALL's arm (Devastator uniform PHOLD, 6 × 7 per node, W 2,000, full length):
+  - **d:** libpsm2's default (`PSM2_ERRCHK_TIMEOUT` unset in the job, so 160:640:2 ms);
+  - **s:** `PSM2_ERRCHK_TIMEOUT=20:80:2`, exported only for that run's `srun`, which passes the environment to every process (`run_phold.sh` uses no `--export`).
+- **Preflight:** one short run per arm (end 128,000; count 330,207,526) with `PSM2_VERBOSE_ENV=1`, which makes libpsm2 print each variable whose value is not its default. Arm s must print the setting (192 processes expected; none at all stops the job), and arm d must not print it.
+- **Measured:** rank 0's status lines (`deva_chitter_secs=1`), timestamped by the batch node, as in STALL. The sampler and the stack snapshots are not used, and there are no Charades runs, so all of the time goes to Devastator runs: about 50, 25 per arm.
+- **Analysis:** §323's method (`rounds_322.py`, `chitter_322.py`): per run, the slow phase (status lines under 100 M commits/s), its GVT round time and the rest of the run's.
+- **Stops** at a failed run or a wrong count (full length 5,287,195,602). A run past the 120-s cap is cancelled by `run_phold.sh` and recorded. A result followed by GASNet's exit crash counts, as in DLS. No new run starts with less than 170 s left.
+- **Checked on the Mac** with STALL's stub harness (fake `srun` printing libpsm2's lines when both variables are set):
+  - with a slow run injected into s_r2: the preflight passed, the arms alternated d s s d, s_r2 was flagged in the summary, and all 28 steps were on all 32 nodes;
+  - with libpsm2's lines withheld: the job stopped after arm s's preflight (exit 1);
+  - with a failed run (s_r3): the job stopped (exit 1).
+  - `check_job_script.sh --tacc` passed on the script and on the submit line.
+
+**Predictions:**
+1. **Preflight:** arm s prints `PSM2_ERRCHK_TIMEOUT` with 20:80:2 in all 192 processes; arm d prints no line naming it. Both counts are right.
+2. **Slow phases occur in both arms at about the same rate:** 1–5 runs per arm (8% in §323, 13% at 32 nodes in §321). The timeout is not expected to start them. They came in bursts, so a job with none is possible, and then it says nothing.
+3. **If the timeout sets the round time** (I expect this): arm s's slow phases have rounds of 20–50 ms (20 ms plus a normal round, with some doubled waits), against 150–200 ms in arm d. Commits during arm s's slow phases run at 10–30% of normal instead of under 5%, so a slow phase of the same number of rounds costs about a sixth as much time.
+   **If not:** arm s's slow-phase rounds are also 150–200 ms.
+4. **Normal phases do not change:** each arm's median simulation time is 15.8–16.6 s and within 2% of the other's, with rounds of 4.8–6.3 ms (§323). Normal acknowledgements take far less than 20 ms, so the shorter timeout should not cause extra resends.
+5. **Cost:** at most 20 min × 32 nodes = 10.7 SUs.
+
+**Decision rules:**
+- **Arm s's slow-phase rounds ≤ 50 ms while arm d's are ≥ 150 ms** (at least one slow phase in each arm): the timeout sets what a slow phase costs. Reported to Ritvik. Whether the 64-node DLS job reruns with `PSM2_ERRCHK_TIMEOUT=20:80:2`, and whether the paper's Devastator numbers use it, is his decision. If they do, the paper says so.
+- **Arm s's slow-phase rounds also ≥ 150 ms:** the timeout is not the mechanism. Reported; no further job without Ritvik.
+- **No slow phase in arm s:** inconclusive. Reported; no automatic resubmission.
+- **Arm s slower in normal phases by more than 2%:** reported as a cost of the setting, whatever the other results.
+- **Timings:** no number from this job goes into a table (status lines on, alternating arms).
 
 ## Checks on the Mac
 
