@@ -15,7 +15,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 323 | 2026-12-12 | results | STALL results: Devastator's lost time is a slow phase with GVT rounds of 166–173 ms instead of 5–6 ms, close to libpsm2's 160-ms resend timeout (not the cause: §331) |
 | 326 | 2026-12-14 | design | Devastator's slow phases: libpsm2's resend timeout (20:80:2) against the default, 32 nodes |
 | 331 | 2026-12-14 | current | RTO results: Devastator's slow phases with libpsm2's resend timeout shortened |
-| 334 | 2026-12-14 | design | DLS at 64 nodes with Devastator's slow phases detected and set aside (in progress) |
+| 334 | 2026-12-14 | design | DLS at 64 nodes with Devastator's slow phases detected and set aside |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -229,7 +229,7 @@ One stream uses both nodes, so node 0 runs the job's only stream (§261's rule).
 
 ### §309 · DLS: Devastator's layouts at 1–64 nodes on Stampede3, with Charades' controller in the same allocation (design, 2026-12-10; written before any runs)
 
-> **Status: design; results at 1–32 nodes in §317;** the 64-node job runs with wider windows under §318 (3818479 cancelled 2026-12-11). User decision 2026-12-10, after §307: option (ii), rerun Devastator's columns for the five workloads where smaller processes helped it (σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000, dragonfly) at 1–64 nodes, with Charades in the same allocation ("queue the jobs").
+> **Status: design; results at 1–32 nodes in §317;** the 64-node job runs with wider windows under §318 (3818479 cancelled 2026-12-11), and since 2026-12-14 with Devastator's slow phases set aside under §334 (not yet submitted). User decision 2026-12-10, after §307: option (ii), rerun Devastator's columns for the five workloads where smaller processes helped it (σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000, dragonfly) at 1–64 nodes, with Charades in the same allocation ("queue the jobs").
 > - **Job script:** `jobs/charades-data/dls309/dls309.slurm` (md5 10c08421), four jobs: a 2-node smoke job on `skx-dev` (at most 45 min), then 16, 32 and 64 nodes on `skx` (at most 2 h 45 min, 2 h 30 min, 2 h 45 min), each queued with `--dependency=afterok` on the smoke job. No node choice and no `--export` (`scripts/check_job_script.sh --tacc` passes).
 > - **Submitted 2026-12-10 at 11:27 CST:** smoke 3814182 (`skx-dev`, 2 nodes); 16 nodes 3814183, 32 nodes 3814184, 64 nodes 3814185 (`skx`, each `--dependency=afterok:3814182`, with the smoke job's id as the second argument).
 > - **Smoke job 3814182 PASSED** (c454-[022-023], 2026-12-10 11:27–11:36 CST, 9 min 6 s; log `/scratch/09863/rrao/charades-jobs/dls309_3814182.out`):
@@ -474,7 +474,7 @@ So on dragonfly and uniform, where Devastator's gain is largest, a wider grid co
 
 ### §318 · DLS edge windows: the 64-node job with wider windows, and a follow-up at 8–32 nodes (design, 2026-12-11; written before any runs)
 
-> **Status: design, approved by Ritvik on 2026-12-11** ("yes, widen the 64-node job and submit the follow-up"), after §317 found Devastator's best window at the grid's edge in the cells where its gain is largest.
+> **Status: design, approved by Ritvik on 2026-12-11** ("yes, widen the 64-node job and submit the follow-up"), after §317 found Devastator's best window at the grid's edge in the cells where its gain is largest. The 64-node job stopped at its probe (§321) and is redesigned in §334.
 > - **Job script:** `jobs/charades-data/dls309/dls309.slurm`, two changes; the smoke job 3814182's staging (all 56 binaries) is reused unchanged:
 >   - mode `64` gains the wider windows below;
 >   - a new mode `e32` runs the follow-up.
@@ -806,7 +806,86 @@ The only shifts are towards idle: more main threads yield, and more workers wait
 
 ### §334 · DLS at 64 nodes with Devastator's slow phases detected and set aside (design, 2026-12-14; written before any runs)
 
-> **Status: design, in progress.** Being written.
+> **Status: design, not yet submitted.** Ritvik decided on 2026-12-14, after §331 ("yes, change the DLS job and write the design"), to rerun the held 64-node DLS job with Devastator's slow phases detected and set aside. The job is submitted only after he approves this design. Job script: `jobs/charades-data/dls309/dls309.slurm`, mode `64` (md5 0421d471, was 172323fa); the other modes are unchanged. It uses the smoke job 3814182's staging, unchanged (66 files, md5 list checked by the job).
+
+**Why.** At 64 nodes Devastator's slow phases are at least as common as at 32 nodes, and they come in bursts: 5 of the 30 Devastator runs in the two 64-node attempts (17%). Four were preflight runs in 3814185, which took 12.9–36.4 s from launch to exit instead of about 1.5–2 s. The fifth was the probe in 3819461, which lost 72 s and stopped that job (§321). Their cause is unknown: §331 ruled out libpsm2's resend timeout. With 5 reps, a cell's median can itself be a slow run. This job measures Devastator at 64 nodes with each run that has a slow phase set aside by a rule fixed here, and with enough runs per cell. Setting those runs aside favours Devastator, so Charades ÷ Devastator at 64 nodes errs low; the paper says so and gives the count.
+
+**What changes** (mode `64` only; the grid is §318's: the five workloads, 54 runs per rep, Charades 5 and Devastator 49):
+1. **Status lines:** every Devastator run (preflight, probe, timing) prints rank 0's status line once a second: `CHITTER=1` through `run_phold.sh` for PHOLD, and `deva_chitter_secs=1` for dragonfly. Devastator prints them from its common drain loop, so dragonfly prints the same lines as PHOLD. They cost at most about 0.3% (§331).
+2. **The rule, fixed before any run** (`slowcls.py`, which the job writes into its folder from the script):
+   - **Slow line:** a status line under 0.15 × the run's highest status line. A run's first and last lines are ignored. The first covers start-up: in a normal run it reports about 0.7 of the run's rate. The last may be dragonfly's drain: generation stops at 300,000 ns of the 310,000-ns run.
+   - **Slow phase:** 2 or more consecutive slow lines.
+   - **Set aside:** a run with a slow phase whose simulation took more than 1.3 × its cell's fastest run, and more than 3 s longer (§321's criterion). A short dip that costs little time is kept.
+   - **Cell:** workload, layout and window; its runs are the reps and the top-up runs.
+   - **Short cell:** fewer than 3 runs not set aside, or a slow phase in every run (then its fastest run is itself slow, and the time criterion cannot work).
+   - **Basis:** in a slow phase, commits run at 0–7% of normal (§331), so 0.15 leaves a margin. On RTO's 52 runs and STALL's 37, the rule sets aside exactly the 8 slow runs that §323 and §331 identified by hand (6 + 2), and finds no slow phase in the other 81 runs.
+3. **Probe:** if Devastator's probe run is below its stop line (1,218.8 M ev/s) *and* has a slow phase, it is run once more, and the rerun decides. A probe below the line without a slow phase stops the job, as before: that is the slow allocation the probe exists to catch. Charades' probe is unchanged.
+4. **Reps and top-ups:**
+   - 5 reps as before, each starting only with 45 min left (was 35), since slow phases lengthen a rep.
+   - Then up to 4 top-up rounds. In each, every short cell runs once more (tags `_t1` to `_t4`), in name order. Each run starts only with 6 min left, which covers a run that hits its cap (200 s on PHOLD, 300 s on dragonfly) plus the end-of-job steps.
+   - Charades gets no top-ups: none of its runs stalled in §321 (0 of 133) or had a slow phase in §323 (0 of 10).
+5. **Summary:**
+   - medians over the runs not set aside, and over all runs;
+   - the counts of runs set aside, of slow phases that cost little time, and of over-time runs without a slow phase;
+   - the cells still short;
+   - per-run detail in `slow_runs.txt` and `slow_cells.txt`.
+6. **Time limit:** 4 h 30 min (was 3 h).
+
+**Checked on the Mac** with §309's stub harness. Its fake `srun` now prints status lines when `deva_chitter_secs` is set. It injects named runs that are:
+- slow, either mid-run or from launch;
+- a short dip with no time lost;
+- slow with no slow phase.
+
+It ends every dragonfly run with a low drain line. It rejects any Devastator run whose status lines don't match the mode. Every test ran with 0 rejections:
+- **Smoke:** passed, unchanged.
+- **Mode `64`, all paths at once:**
+  - every Devastator run printed status lines;
+  - all 297 steps ran on the allocation;
+  - of 250 Devastator timing runs, exactly the 11 injected slow runs were set aside (one mid-run on dragonfly, one from launch);
+  - the short dip and the over-time run without a slow phase were kept;
+  - none of the 74 dragonfly runs with a low last line was flagged.
+- **Top-ups:**
+  - a cell with 2 of 5 runs left gained a top-up run and reached 3;
+  - a cell slow in all 5 reps and in its first top-up run reached 3 after the 4th round.
+- **Medians over the runs not set aside:** 1,920 against 363 over all runs, in the fake's units.
+- **Probe:**
+  - slow once: rerun, pass;
+  - slow twice: stop (exit 0);
+  - below the line without a slow phase: stop, no rerun.
+- **Top-ups with no time left** (guard set to 999 min): no run started, and the cell was reported short. **A failed top-up run** stopped the job (exit 1).
+- **Mode `e32`, with status lines forbidden:** ran as before (225 steps, each on its series).
+- **The classifier as embedded in the script** (md5 334cbfc6) gives the same results on RTO's and STALL's data.
+- **Python:** `/usr/bin/python3` on Stampede3 is Python 3.9; the job stops before its preflight if `python3` is missing, and logs its version.
+- **`check_job_script.sh --tacc`** passes on the script and on the submit line.
+
+**Predictions** (written before any run):
+1. **Preflight** passes, with P64's counts, and on dragonfly one count across the layouts and Charades (as in 3814185 and 3819461).
+2. **Probe:** Devastator passes directly or after one rerun. A stop is still possible: two slow probe runs in a row (0.03–0.16 if 17–40% of runs are slow, more in a burst), or a slow allocation (Charades' probe stopped 3814185 at 0.895 of P64).
+3. **Slow phases** in 10–40% of Devastator's timing runs. The comparisons: 12–13% at 32 nodes (§321, §331), and 5 of 30 in the 64-node attempts, most of them 1–3-s runs, which a slow phase hits less often than full-length ones. Each run set aside loses 8–75 s.
+4. **The rule:**
+   - fewer than 2% of runs have a slow phase that costs little time (RTO and STALL: none of 89);
+   - dragonfly's last line flags nothing.
+5. **Top-ups:** 5–20 cells are short after the 5 reps. After the top-ups every cell has at least 3 runs not set aside.
+6. **Controls,** as §309's prediction 3: Devastator at 2 × 23 and Charades' controller are within 0.93–1.07 of the paper's 64-node medians (P64, A64). Devastator's σ 2,000 at 2 × 23 W 1,000 is within that range of P64's 1,354.2 M ev/s; for Devastator the comparison uses the runs not set aside.
+7. **64-node values:** §318's prediction 6, unchanged. Devastator's best layout ÷ 2 × 23: about 1.19 (σ 2,000), 1.40 (σ 4,000), 1.21 (lookahead 10 σ 2,000), 1.3–1.5 (uniform), 1.7–2.0 (dragonfly). Charades ÷ Devastator at its best: σ 2,000 1.35–1.50, σ 4,000 1.30–1.45, lookahead 10 σ 2,000 1.20–1.35, uniform 1.9–2.4, dragonfly 1.35–1.75. Charades leads in every cell.
+8. **Time and cost:**
+   - preflight and probe about 5 min;
+   - each rep 25–40 min (§318's 24 min without slow phases, plus 49 runs × the slow share × about 40 s);
+   - top-ups 10–30 min;
+   - in all about 2.7–3.9 h, 175–250 SUs, at most 288 at the 4 h 30 min limit. TG-ASC050039N has 1,401 SUs (2026-12-14).
+
+**Decision rules** (after the results):
+- **Devastator's 64-node value** per workload is its best (layout, W) by the median over the runs not set aside, among cells with at least 3 such runs. Charades ÷ Devastator at 64 nodes comes from this allocation.
+- **The paper** says that at 64 nodes Devastator's runs with a slow phase were set aside, how many, and that this favours Devastator; the wording is Ritvik's. 1–32 nodes stay as they are (§321: at most 0.7%).
+- **A cell still short** of 3 runs is reported, and becomes a best only if Ritvik decides.
+- **More than half of Devastator's runs set aside:** reported to Ritvik before any number is used.
+- **A best at a grid's edge** is reported, not widened (§318).
+- **A probe stop** is reported; I resubmit only after Ritvik agrees. **A failed run** stops the job (§309).
+
+**Submission, after approval:**
+- copy the script to `/scratch/09863/rrao/charades-jobs/` and check its md5 there;
+- run `check_job_script.sh --tacc --cmd` on the submit line;
+- submit: `sbatch -p skx -N 64 -n 3072 -t 04:30:00 dls309.slurm 64 3814182`.
 
 ## Checks on the Mac
 

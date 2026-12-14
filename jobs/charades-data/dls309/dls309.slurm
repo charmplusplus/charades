@@ -36,7 +36,23 @@
 #   64 <smoke job id>  64 nodes: preflight, probe, 5 reps; since 2026-12-11
 #          (section 318) with wider windows: dragonfly W 10,000 also in 4 x 11,
 #          6 x 7 and 8 x 5; uniform W 4,000 also in 4 x 11, 6 x 7 and 8 x 5;
-#          sigma 4,000 W 4,000 also in 6 x 7
+#          sigma 4,000 W 4,000 also in 6 x 7.
+#          Since 2026-12-14 (section 334; Ritvik: "yes, change the DLS job"),
+#          Devastator's slow phases (sections 321-331) are detected and set aside:
+#          - every Devastator run prints rank 0's status line once a second
+#            (deva_chitter_secs=1; section 331: no measurable cost);
+#          - slowcls.py (written below into the job's folder) classifies each
+#            timing run. Slow line: under 0.15 x the run's highest status line,
+#            its first and last lines ignored. Slow phase: 2 or more consecutive
+#            slow lines. Set aside: a slow phase and a simulation more than 1.3 x
+#            and more than 3 s longer than its cell's fastest run;
+#          - probe: if Devastator's run is below its stop line and has a slow
+#            phase, it is run once more and the rerun decides;
+#          - a rep starts only with 45 min left (was 35); after the 5 reps, up
+#            to 4 top-up rounds: each cell with fewer than 3 runs not set aside
+#            (or a slow phase in every run) runs once more per round, each run
+#            only with 6 min left;
+#          - the summary gives medians over the runs not set aside, and over all.
 #   e32 <smoke job id>  32 nodes (section 318): the windows at section 317's
 #          grid edges at 8-32 nodes, with each cell's best from section 317 and
 #          Charades' controller: sigma 4,000 6 x 7 W 1,000 / 2,000 / 4,000;
@@ -75,6 +91,8 @@
 # Section 318 (after the smoke job 3814182 passed):
 #   sbatch -p skx -N 64 -n 3072 -t 03:00:00 dls309.slurm 64 3814182
 #   sbatch -p skx -N 32 -n 1536 -t 01:45:00 dls309.slurm e32 3814182
+# Section 334 (64 nodes with slow phases set aside):
+#   sbatch -p skx -N 64 -n 3072 -t 04:30:00 dls309.slurm 64 3814182
 set -u
 MODE=${1:-}
 case $MODE in
@@ -113,7 +131,7 @@ limit_s() {
   echo $(( ((10#$d * 24 + 10#$h) * 60 + 10#$m) * 60 + 10#$s )); }
 LIMIT=$(limit_s)
 if [ $LIMIT -lt 1200 ]; then
-  case $MODE in smoke) LIMIT=2700 ;; 32) LIMIT=9000 ;; e32) LIMIT=6300 ;; 64) LIMIT=10800 ;; *) LIMIT=9900 ;; esac
+  case $MODE in smoke) LIMIT=2700 ;; 32) LIMIT=9000 ;; e32) LIMIT=6300 ;; 64) LIMIT=16200 ;; *) LIMIT=9900 ;; esac
   log "time limit unreadable from squeue; using the planned $((LIMIT / 60)) min"
 fi
 left_min() { echo $(( (LIMIT - ($(date +%s) - T0)) / 60 )); }
@@ -124,6 +142,8 @@ NS_ALL="1 2 4 8 16 32 64"
 LAYS_ALL="2:23 4:11 6:7 8:5"         # processes:workers per node
 BENCHES="phold-gauss dragonfly"
 WLS="g2000 g4000 uni l10g2000 df"; [ $MODE = e32 ] && WLS="g4000 uni df"
+CHIT=0; [ $MODE = 64 ] && CHIT=1     # section 334: Devastator's status lines; slow phases set aside
+TOPUP_MIN=6                          # section 334: a top-up run starts only with this many minutes left
 # e32's own arms apply to its timing runs only; preflight (PF=1) runs the usual layouts
 lays() { # workload -> Devastator layouts
   if [ $MODE = e32 ] && [ "${PF:-0}" = 0 ]; then case $1 in uni|df) echo "4:11 6:7 8:5" ;; g4000) echo "6:7" ;; esac; return; fi
@@ -206,6 +226,7 @@ dph() { # tag workload ppn workers window end nodes rel [affinity]: Devastator P
   [ "$REM" != 0 ] && extra=(--remote=$REM)
   ( export WINDOW=$5 RUNS=$OUT/n$N/deva LPS_PER_RANK=128 START=15 LOOKAHEAD=$LA MEAN=$MEAN SIGMA=$SIG END=$6 CAP=200 \
       AFFINITY=${9:-0} LABEL=$1 SRUN_EXTRA="--relative=$8"
+    [ $CHIT = 1 ] && export CHITTER=1   # run_phold.sh sets deva_chitter_secs
     bash $ST/run_phold.sh $SB/phold-gauss-p$(($3 * N))w$4 $N --rng=clcg4 ${extra[@]+"${extra[@]}"} | awk 'NR == 1' | cut -c1-110 | sed "s/^/n$N /" )
   l=$(grep "label=$1 " $OUT/n$N/deva/results.txt 2>/dev/null | tail -1); st=$(field "$l" status)
   if [[ $st == ok_rc* ]] && exit_crash $OUT/n$N/deva/$1.out "$(field "$l" rc)"; then
@@ -223,6 +244,7 @@ dap() { # tag ppn workers window end nodes rel: Devastator dragonfly
   mkdir -p $d
   ( f=$d/$1.out
     export GASNET_BACKTRACE=1 GASNET_OFI_SPAWNER=pmi FI_PROVIDER=psm2 deva_static_look_dt=$4; unset FI_PROVIDER_PATH
+    [ $CHIT = 1 ] && export deva_chitter_secs=1
     t0=$(date +%s.%N)
     timeout -s TERM 300 srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J dv_$1 --relative=$7 -N $N -n $(($2 * N)) \
       --ntasks-per-node=$2 -c $(($3 + 1)) --cpu-bind=cores -m block:block \
@@ -261,9 +283,9 @@ c_cell() { # workload nodes rel rep
     spec $wl; cs $t $N $rel $a $CW $END 8 150
   fi
   handle $? $N c_$wl "Charades $t"; }
-d_cell() { # workload procs workers window nodes rel rep
+d_cell() { # workload procs workers window nodes rel rep [tag letter: r rep (default), t top-up round]
   local wl=$1 p=$2 k=$3 w=$4 N=$5 rel=$6 rep=$7 key t
-  key=d_${wl}_${p}x${k}_w$w; t=${wl}_${p}x${k}_w${w}_r$rep
+  key=d_${wl}_${p}x${k}_w$w; t=${wl}_${p}x${k}_w${w}_${8:-r}$rep
   skipped $N $key && return 0
   if [ $wl = df ]; then dap $t $p $k $w $DF_END $N $rel
   else spec $wl; dph $t $wl $p $k $w $END $N $rel; fi
@@ -297,7 +319,7 @@ preflight() { # nodes rel [affinity]
 
 # ---- probe: sigma 2,000 at full length in both engines; 0 pass, 3 slow, 1 failed
 probe() { # nodes
-  local N=$1 cnt dmin cmin dr dc cr cc
+  local N=$1 cnt dmin cmin dr dc cr cc pd=probe_d sr
   case $N in
     2)  cnt=361891283;   dmin=45.1;   cmin=69.7 ;;    # F1 2-node medians 50.1 / 77.4
     16) cnt=2895361550;  dmin=327.9;  cmin=535.2 ;;   # F1 16-node 364.3 / 594.7
@@ -305,10 +327,21 @@ probe() { # nodes
     64) cnt=11581451841; dmin=1218.8; cmin=2076.7 ;;  # P64 1,354.2 / 2,307.4
   esac
   dph probe_d g2000 2 23 1000 2048000 $N 0 || { log "PROBE: Devastator run failed"; return 1; }
+  if [ $CHIT = 1 ]; then   # section 334: a probe below its line with a slow phase is run once more
+    dr=$(awk -v r="$(field "$(dlast $N probe_d)" committed_per_s)" 'BEGIN {printf "%.2f", r / 1e6}')
+    sr=$(python3 $OUT/slowcls.py --one $OUT/n$N/deva/probe_d.out) || { log "PROBE: slow-phase check failed"; return 1; }
+    log "PROBE n$N: Devastator $dr M ev/s (stop below $dmin); longest run of slow status lines: $sr"
+    if awk -v d=$dr -v dm=$dmin 'BEGIN {exit !(d < dm)}' && [ $sr -ge 2 ]; then
+      log "PROBE: Devastator below its stop line with a slow phase; one rerun decides (section 334)"
+      dph probe_d2 g2000 2 23 1000 2048000 $N 0 || { log "PROBE: Devastator rerun failed"; return 1; }
+      pd=probe_d2
+      log "PROBE n$N: rerun's longest run of slow status lines: $(python3 $OUT/slowcls.py --one $OUT/n$N/deva/probe_d2.out)"
+    fi
+  fi
   cs probe_c $N 0 pp:512 gauss:100:1000:2000 2048000 8 150 || { log "PROBE: Charades run failed"; return 1; }
-  dr=$(awk -v r="$(field "$(dlast $N probe_d)" committed_per_s)" 'BEGIN {printf "%.2f", r / 1e6}')
-  dc=$(field "$(dlast $N probe_d)" committed); cr=$(crate $N probe_c); cc=$(ccount $N probe_c)
-  log "PROBE n$N: Devastator $dr M ev/s (stop below $dmin), committed $dc; Charades $cr M ev/s (stop below $cmin), committed $cc; F1's count $cnt"
+  dr=$(awk -v r="$(field "$(dlast $N $pd)" committed_per_s)" 'BEGIN {printf "%.2f", r / 1e6}')
+  dc=$(field "$(dlast $N $pd)" committed); cr=$(crate $N probe_c); cc=$(ccount $N probe_c)
+  log "PROBE n$N: Devastator ($pd) $dr M ev/s (stop below $dmin), committed $dc; Charades $cr M ev/s (stop below $cmin), committed $cc; F1's count $cnt"
   [ "$dc" = $cnt ] && [ "$cc" = $cnt ] || { log "PROBE: a count differs from F1's"; return 1; }
   awk -v d=$dr -v dm=$dmin -v c=$cr -v cm=$cmin 'BEGIN {exit !(d >= dm && c >= cm)}' || return 3
   return 0; }
@@ -342,25 +375,53 @@ summary() {
   { for f in $OUT/n*/deva/results.txt; do
       [ -e $f ] || continue
       grep -v -E "label=(pf_|probe)" $f | awk '{for (i = 1; i <= NF; i++) {split($i, a, "="); v[a[1]] = a[2]}
-        n = split(v["label"], t, "_"); print v["nodes"], "D", t[1], t[2], t[3], v["status"], v["committed"], v["committed_per_s"] / 1e6}'
+        n = split(v["label"], t, "_"); print v["nodes"], "D", t[1], t[2], t[3], v["status"], v["committed"], v["committed_per_s"] / 1e6, v["label"]}'
     done
     for f in $OUT/n*/apps/results.txt; do
       [ -e $f ] || continue
       grep -v "label=pf_" $f | awk '{for (i = 1; i <= NF; i++) {split($i, a, "="); v[a[1]] = a[2]}
-        split(v["label"], t, "_"); print v["nodes"], "D", t[1], t[2], t[3], v["status"], v["committed"], v["M_ev_s"]}'
+        split(v["label"], t, "_"); print v["nodes"], "D", t[1], t[2], t[3], v["status"], v["committed"], v["M_ev_s"], v["label"]}'
     done
     for f in $OUT/n*/charades/*_r[0-9]*.csv; do
       [ -e $f ] || continue
-      b=$(basename $f .csv); awk -F, -v b=$b 'NR == 2 {split(b, t, "_"); print $2, "C", t[1], t[2], "ctl", $11, $14, $17 / 1e6}' $f
+      b=$(basename $f .csv); awk -F, -v b=$b 'NR == 2 {split(b, t, "_"); print $2, "C", t[1], t[2], "ctl", $11, $14, $17 / 1e6, b}' $f
     done; } > $OUT/runs.txt
   log "runs: $(wc -l < $OUT/runs.txt); not ok: $(awk '$6 != "ok"' $OUT/runs.txt | wc -l)"
   log "Devastator exit crashes after a result (counted, flagged): $(cat $OUT/exit_crash.txt 2>/dev/null | wc -l)$([ -e $OUT/exit_crash.txt ] && echo ": $(paste -sd';' $OUT/exit_crash.txt)")"
   log "committed counts per node count, workload and layout (one value each):"
   awk '$6 == "ok" {k = $1 " " $3 " " ($2 == "C" ? "charades" : $4); if (!((k, $7) in s)) {s[k, $7] = 1; c[k] = c[k] " " $7}}
     END {for (k in c) print "  n" k ":" c[k]}' $OUT/runs.txt | sort -V
-  log "median per node count, engine, workload, layout and window (reps in order):"
-  sort -k1,1n -k2,2 -k3,3 -k4,4 -k5,5 -k8,8g $OUT/runs.txt | awk '$6 == "ok" {k = sprintf("n%-3s %s %-9s %-7s %-7s", $1, $2, $3, $4, $5); r[k] = r[k] " " $8; n[k]++}
+  log "median per node count, engine, workload, layout and window ($([ $CHIT = 1 ] && echo 'all runs' || echo 'reps in order')):"
+  medians $OUT/runs.txt
+  [ $CHIT = 1 ] || return 0
+  # section 334: the medians over the runs not set aside
+  python3 $OUT/slowcls.py $OUT $NN || { log "slow-phase classifier failed"; return 0; }
+  awk 'NR == FNR {if ($9 == 1) a[$1] = 1; next} !($9 in a)' $OUT/slow_runs.txt $OUT/runs.txt > $OUT/runs_normal.txt
+  log "Devastator timing runs: $(grep -vc '^#' $OUT/slow_runs.txt); set aside (a slow phase and over time): $(awk '!/^#/ && $9 == 1' $OUT/slow_runs.txt | wc -l); a slow phase but not over time: $(awk '!/^#/ && $7 == 1 && $8 == 0' $OUT/slow_runs.txt | wc -l); over time without a slow phase: $(awk '!/^#/ && $7 == 0 && $8 == 1' $OUT/slow_runs.txt | wc -l)"
+  log "cells short of 3 runs not set aside (or a slow phase in every run): $(awk '!/^#/ && $7 == 1' $OUT/slow_cells.txt | wc -l)$(awk '!/^#/ && $7 == 1 {printf " %s(%d of %d)", $1, $3, $2}' $OUT/slow_cells.txt)"
+  log "median per node count, engine, workload, layout and window, runs not set aside (section 334):"
+  medians $OUT/runs_normal.txt; }
+medians() { # runs file -> median of M ev/s per key, ok runs only
+  sort -k1,1n -k2,2 -k3,3 -k4,4 -k5,5 -k8,8g $1 | awk '$6 == "ok" {k = sprintf("n%-3s %s %-9s %-7s %-7s", $1, $2, $3, $4, $5); r[k] = r[k] " " $8; n[k]++}
     END {for (k in r) {m = split(substr(r[k], 2), a, " "); printf "  %s median %8.2f  (%d reps)\n", k, a[int((m + 1) / 2)], m}}' | sort -V; }
+
+# ---- section 334: top-up rounds for cells short of 3 runs not set aside
+topup() {
+  local r c wl lay p k w n
+  for r in 1 2 3 4; do
+    [ -e $OUT/STOP ] && return 1
+    python3 $OUT/slowcls.py $OUT $NN || { stop "slow-phase classifier failed"; return 1; }
+    n=$(awk '!/^#/ && $7 == 1' $OUT/slow_cells.txt | wc -l)
+    log "TOPUP round $r: $n cells short$(awk '!/^#/ && $7 == 1 {printf " %s(%d of %d)", $1, $3, $2}' $OUT/slow_cells.txt)"
+    [ $n = 0 ] && return 0
+    for c in $(awk '!/^#/ && $7 == 1 {print $1}' $OUT/slow_cells.txt); do
+      [ $(left_min) -ge $TOPUP_MIN ] || { log "TOPUP: $(left_min) min left; no more runs"; return 0; }
+      wl=${c%%_*} lay=${c#*_}; lay=${lay%%_*}; p=${lay%x*} k=${lay#*x} w=${c##*_w}
+      d_cell $wl $p $k $w $NN 0 $r t || return 1
+    done
+  done
+  python3 $OUT/slowcls.py $OUT $NN || { stop "slow-phase classifier failed"; return 1; }
+  log "TOPUP: after 4 rounds, $(awk '!/^#/ && $7 == 1' $OUT/slow_cells.txt | wc -l) cells still short"; }
 
 # every step on the nodes of a series of its size (sacct); logs each one that is not
 place_check() {
@@ -484,6 +545,91 @@ fi
 [ -e $ST/SMOKE_PASS ] || { log "no $ST/SMOKE_PASS: the smoke job $SMOKE did not pass"; exit 1; }
 ( cd $ST && md5sum -c --quiet md5.txt ) || { log "staged files differ from the smoke job's list"; exit 1; }
 log "staging of job $SMOKE: $(cat $ST/SMOKE_PASS); $(wc -l < $ST/md5.txt) files unchanged"
+if [ $CHIT = 1 ]; then   # section 334: the slow-phase classifier, part of this script
+  command -v python3 > /dev/null || { log "no python3 for the slow-phase classifier"; exit 1; }
+  cat > $OUT/slowcls.py <<'PYEOF'
+#!/usr/bin/env python3
+"""Devastator slow phases (charades results/baselines.md section 334).
+Usage: slowcls.py <out dir> <nodes>  -> <out>/slow_runs.txt and <out>/slow_cells.txt
+       slowcls.py --one <run .out>   -> the run's longest run of consecutive slow lines
+A run's status lines are rank 0's 'commits/sec = x' lines (deva_chitter_secs=1).
+  slow line:  under 0.15 x the run's highest line; the first and the last line are
+              ignored (start-up; dragonfly's drain after generation stops)
+  slow phase: 2 or more consecutive slow lines
+  set aside:  a slow phase, and a simulation more than 1.3 x and more than 3 s longer
+              than the fastest run of its cell (section 321's criterion)
+  cell:       label without its _r<rep> or _t<round> suffix (workload, layout, window)
+  short cell: fewer than 3 runs not set aside, or a slow phase in every run
+Only runs with status ok count; preflight (pf_) and probe runs are not classified."""
+import sys, os, re
+FRAC, NEED = 0.15, 3
+
+def fields(line):
+    return dict(x.split('=', 1) for x in line.split() if '=' in x)
+
+def rates(path):
+    r = []
+    try:
+        for ln in open(path, errors='replace'):
+            m = re.match(r'\s*commits/sec = (\S+)', ln)
+            if m:
+                try: r.append(float(m.group(1)))
+                except ValueError: pass
+    except OSError: pass
+    return r
+
+def slow_run(path):   # -> (longest run of consecutive slow lines, lines used)
+    r = rates(path)[1:-1]
+    if len(r) < 2: return 0, len(r)
+    lim = FRAC * max(r); best = cur = 0
+    for x in r:
+        cur = cur + 1 if x < lim else 0
+        best = max(best, cur)
+    return best, len(r)
+
+if sys.argv[1] == '--one':
+    print(slow_run(sys.argv[2])[0]); sys.exit(0)
+out, N = sys.argv[1], sys.argv[2]
+runs = []
+for sub, simkey in (('deva', 'wall_s'), ('apps', 'run_s')):
+    res = os.path.join(out, 'n' + N, sub, 'results.txt')
+    if not os.path.exists(res): continue
+    last = {}
+    for ln in open(res):
+        f = fields(ln)
+        lab = f.get('label', '')
+        if not lab or lab.startswith('pf_') or lab.startswith('probe'): continue
+        last[lab] = f            # a label's last line counts
+    for lab, f in last.items():
+        if f.get('status') != 'ok': continue
+        try: sim = float(f[simkey])
+        except (KeyError, ValueError): continue
+        cell = re.sub(r'_[rt]\d+$', '', lab)
+        mr, nl = slow_run(os.path.join(out, 'n' + N, sub, lab + '.out'))
+        runs.append(dict(label=lab, cell=cell, sim=sim, run=mr, lines=nl))
+
+cells = {}
+for r in runs: cells.setdefault(r['cell'], []).append(r)
+with open(os.path.join(out, 'slow_runs.txt'), 'w') as fo:
+    fo.write('# label cell simulation_s fastest_s status_lines_used longest_slow_run slow_phase over_time set_aside\n')
+    for c, rs in sorted(cells.items()):
+        fast = min(r['sim'] for r in rs)
+        for r in sorted(rs, key=lambda r: r['label']):
+            r['sp'] = int(r['run'] >= 2)
+            r['ot'] = int(r['sim'] > 1.3 * fast and r['sim'] > fast + 3)
+            r['aside'] = int(r['sp'] and r['ot'])
+            fo.write('%s %s %.3f %.3f %d %d %d %d %d\n' % (r['label'], c, r['sim'], fast, r['lines'], r['run'], r['sp'], r['ot'], r['aside']))
+with open(os.path.join(out, 'slow_cells.txt'), 'w') as fo:
+    fo.write('# cell runs normal set_aside slow_phase_runs over_time_only short\n')
+    for c, rs in sorted(cells.items()):
+        normal = sum(1 for r in rs if not r['aside'])
+        sp = sum(r['sp'] for r in rs)
+        oto = sum(1 for r in rs if r['ot'] and not r['sp'])
+        short = int(normal < NEED or sp == len(rs))
+        fo.write('%s %d %d %d %d %d %d\n' % (c, len(rs), normal, len(rs) - normal, sp, oto, short))
+PYEOF
+  log "slow-phase classifier: $OUT/slowcls.py ($(md5sum < $OUT/slowcls.py | cut -c1-8)), $(python3 --version 2>&1)"
+fi
 preflight $NN 0 || { stop "preflight at $NN nodes"; finish 1; }
 probe $NN; rc=$?
 case $rc in
@@ -512,7 +658,11 @@ elif [ $MODE = e32 ]; then
   [ -e $OUT/STOP ] || stream 32 0 5 12 0 > $OUT/stream_n32.log 2>&1
   grep -h -E "REP|STOP|stall" $OUT/stream_n32.log
 else
-  stream $NN 0 5 $([ $MODE = 64 ] && echo 35 || echo 25) 0 > $OUT/stream_n$NN.log 2>&1
+  stream $NN 0 5 $([ $MODE = 64 ] && echo 45 || echo 25) 0 > $OUT/stream_n$NN.log 2>&1
   grep -h -E "REP|STOP|stall" $OUT/stream_n$NN.log
+  if [ $CHIT = 1 ] && [ ! -e $OUT/STOP ]; then   # section 334
+    topup > $OUT/topup.log 2>&1
+    grep -h -E "TOPUP|STOP|stall" $OUT/topup.log
+  fi
 fi
 if [ -e $OUT/STOP ]; then finish 1; else finish 0; fi
