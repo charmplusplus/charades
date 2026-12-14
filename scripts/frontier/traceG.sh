@@ -5,7 +5,7 @@
 #SBATCH -t 00:45:00
 #SBATCH --network=job_vni
 #SBATCH -o /lustre/orion/csc710/proj-shared/rrao/pads27/logs/T_%j.out
-# Not yet verified. Why Charades' GVT round grows with process count on
+# Smoke test t2 passed (job 6179357); t128 not yet run. Why Charades' GVT round grows with process count on
 # Frontier (results section 328, design): Charades on the allgather build
 # (section 320) at 8 x 7 and 4 x 14 per node, sigma 2,000 and uniform at stage
 # C's quarter length and fixed W 600, untraced (3 reps), --gvt-trace=4 (2 reps)
@@ -15,7 +15,8 @@
 #   t2    sbatch -N 2 -q debug -t 0:20:00 scripts/frontier/traceG.sh t2
 #         smoke test: every arm once at 2 nodes, then the summary on it
 #   t128  sbatch -N 128 -t 0:45:00 scripts/frontier/traceG.sh t128
-#         64 nodes (nodes 0-63, the rest idle), then 128 nodes
+#         64 nodes (nodes 0-63, the rest idle), then 128 nodes; the summary
+#         is run afterwards on a login node, not on the job's 128 nodes
 # Dry run (login node): bash scripts/frontier/traceG.sh <job>: checks, then the
 # plan. Submit from the repository root.
 set -u
@@ -161,10 +162,10 @@ left_n=$(timeout 120 srun -N $NA --ntasks-per-node=1 --network=job_vni bash -c '
 log "Charades files left in /tmp across $NA nodes: ${left_n:-unknown}"
 inc=$(grep -c 'trace=incomplete' $RES)
 log "traced runs with incomplete files: $inc"
-python3 -I $SUM $OUT > $OUT/summary.txt 2>&1; src=$?
-log "trace_summary.py exit $src; $OUT/summary.txt:"
-cat $OUT/summary.txt
 if [ $JOB = t2 ]; then
+  python3 -I $SUM $OUT > $OUT/summary.txt 2>&1; src=$?
+  log "trace_summary.py exit $src; $OUT/summary.txt:"
+  cat $OUT/summary.txt
   [ "${left_n:-1}" = 0 ] && [ $inc = 0 ] && [ $src = 0 ] && ! grep -q 'NO TRACE\|ERROR' $OUT/summary.txt && log "SMOKE PASS" || { log "SMOKE FAIL"; exit 1; }
 fi
 log "TRACE $JOB DONE"
