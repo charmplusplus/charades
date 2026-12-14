@@ -1,0 +1,327 @@
+# 2026-12-14 11:14:55 job 3829001 on c479-092; conduit ofi-psm2; 192 procs x 7 workers = 1344 ranks; 32 nodes x 6 procs, -c 8
+# FI_PROVIDER=psm2 LD_LIBRARY_PATH=/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release:/opt/apps/gcc/13.2.0/lib64:/opt/apps/gcc/13.2.0/lib:/opt/apps/python/3.12.11/lib:/usr/lib64 deva_static_look_dt=2000
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J pg_s_r8 -N 32 -n 192 --ntasks-per-node=6 -c 8 --cpu-bind=cores -m block:block --relative=0  /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=0 --end-time=2048000 --rng=clcg4 --remote=1.0
+========================================
+Devastator Gaussian PHOLD (Charades-compatible)
+   World..................gasnet, 192 process(es) x 7 worker(s) = 1344 ranks
+   Total LPs..............172032 (128 per rank)
+   Start events...........15
+   Lookahead..............100
+   Mean (total)...........1000
+   Remote.................1
+   End time...............2048000
+   RNG....................clcg4 (Charades/ROSS streams)
+   Window.................static deva_static_look_dt=2000
+========================================
+pdes::drain() status:
+  gvt = 128714
+  lookahead = 2000
+  commits/sec = 3.06943e+08
+  efficiency = 0.67148
+
+pdes::drain() status:
+  gvt = 137068
+  lookahead = 2000
+  commits/sec = 2.23102e+07
+  efficiency = 0.84758
+
+pdes::drain() status:
+  gvt = 142841
+  lookahead = 2000
+  commits/sec = 1.22607e+07
+  efficiency = 0.572842
+
+pdes::drain() status:
+  gvt = 148924
+  lookahead = 2000
+  commits/sec = 1.55506e+07
+  efficiency = 0.706598
+
+pdes::drain() status:
+  gvt = 153315
+  lookahead = 2000
+  commits/sec = 1.01374e+07
+  efficiency = 0.703747
+
+pdes::drain() status:
+  gvt = 158683
+  lookahead = 2000
+  commits/sec = 1.44629e+07
+  efficiency = 0.927928
+
+pdes::drain() status:
+  gvt = 164113
+  lookahead = 2000
+  commits/sec = 1.43009e+07
+  efficiency = 0.59497
+
+pdes::drain() status:
+  gvt = 169039
+  lookahead = 2000
+  commits/sec = 1.19987e+07
+  efficiency = 0.602238
+
+pdes::drain() status:
+  gvt = 174244
+  lookahead = 2000
+  commits/sec = 1.13132e+07
+  efficiency = 0.811061
+
+pdes::drain() status:
+  gvt = 181637
+  lookahead = 2000
+  commits/sec = 1.78728e+07
+  efficiency = 0.647248
+
+pdes::drain() status:
+  gvt = 188998
+  lookahead = 2000
+  commits/sec = 1.67087e+07
+  efficiency = 0.756783
+
+pdes::drain() status:
+  gvt = 193608
+  lookahead = 2000
+  commits/sec = 1.28785e+07
+  efficiency = 0.876737
+
+pdes::drain() status:
+  gvt = 200378
+  lookahead = 2000
+  commits/sec = 1.40944e+07
+  efficiency = 0.647801
+
+pdes::drain() status:
+  gvt = 207608
+  lookahead = 2000
+  commits/sec = 2.00204e+07
+  efficiency = 0.661028
+
+pdes::drain() status:
+  gvt = 214260
+  lookahead = 2000
+  commits/sec = 1.50234e+07
+  efficiency = 0.663678
+
+pdes::drain() status:
+  gvt = 218571
+  lookahead = 2000
+  commits/sec = 1.16988e+07
+  efficiency = 0.69448
+
+pdes::drain() status:
+  gvt = 224229
+  lookahead = 2000
+  commits/sec = 1.37229e+07
+  efficiency = 0.707155
+
+pdes::drain() status:
+  gvt = 230530
+  lookahead = 2000
+  commits/sec = 1.37855e+07
+  efficiency = 0.749298
+
+pdes::drain() status:
+  gvt = 237714
+  lookahead = 2000
+  commits/sec = 1.7575e+07
+  efficiency = 0.727569
+
+pdes::drain() status:
+  gvt = 244681
+  lookahead = 2000
+  commits/sec = 1.72265e+07
+  efficiency = 0.719765
+
+pdes::drain() status:
+  gvt = 248702
+  lookahead = 2000
+  commits/sec = 9.96095e+06
+  efficiency = 0.64011
+
+pdes::drain() status:
+  gvt = 260451
+  lookahead = 2000
+  commits/sec = 2.88003e+07
+  efficiency = 0.664174
+
+pdes::drain() status:
+  gvt = 265781
+  lookahead = 2000
+  commits/sec = 1.30504e+07
+  efficiency = 0.765371
+
+pdes::drain() status:
+  gvt = 272752
+  lookahead = 2000
+  commits/sec = 1.69796e+07
+  efficiency = 0.699687
+
+pdes::drain() status:
+  gvt = 280696
+  lookahead = 2000
+  commits/sec = 1.809e+07
+  efficiency = 0.7122
+
+pdes::drain() status:
+  gvt = 285917
+  lookahead = 2000
+  commits/sec = 1.05122e+07
+  efficiency = 0.761791
+
+pdes::drain() status:
+  gvt = 292098
+  lookahead = 2000
+  commits/sec = 1.55909e+07
+  efficiency = 0.648994
+
+pdes::drain() status:
+  gvt = 298590
+  lookahead = 2000
+  commits/sec = 1.27305e+07
+  efficiency = 0.777493
+
+pdes::drain() status:
+  gvt = 303473
+  lookahead = 2000
+  commits/sec = 1.49183e+07
+  efficiency = 0.671404
+
+pdes::drain() status:
+  gvt = 445308
+  lookahead = 2000
+  commits/sec = 3.6385e+08
+  efficiency = 0.709885
+
+pdes::drain() status:
+  gvt = 618137
+  lookahead = 2000
+  commits/sec = 4.46143e+08
+  efficiency = 0.754308
+
+pdes::drain() status:
+  gvt = 791030
+  lookahead = 2000
+  commits/sec = 4.46494e+08
+  efficiency = 0.750834
+
+pdes::drain() status:
+  gvt = 964344
+  lookahead = 2000
+  commits/sec = 4.47081e+08
+  efficiency = 0.756318
+
+pdes::drain() status:
+  gvt = 1.1281e+06
+  lookahead = 2000
+  commits/sec = 4.2244e+08
+  efficiency = 0.741144
+
+pdes::drain() status:
+  gvt = 1.29466e+06
+  lookahead = 2000
+  commits/sec = 4.26953e+08
+  efficiency = 0.735313
+
+pdes::drain() status:
+  gvt = 1.45894e+06
+  lookahead = 2000
+  commits/sec = 4.23745e+08
+  efficiency = 0.739624
+
+pdes::drain() status:
+  gvt = 1.62663e+06
+  lookahead = 2000
+  commits/sec = 4.32612e+08
+  efficiency = 0.7486
+
+pdes::drain() status:
+  gvt = 1.79015e+06
+  lookahead = 2000
+  commits/sec = 4.19965e+08
+  efficiency = 0.747336
+
+pdes::drain() status:
+  gvt = 1.95872e+06
+  lookahead = 2000
+  commits/sec = 4.34198e+08
+  efficiency = 0.751355
+
+Committed events.........5287195602
+Executed events..........7180181768
+Rolled-back events.......1892986166
+Efficiency...............0.736360 (committed / executed)
+Remote sends.............5280681247 (99.93% of committed events' sends; other rank)
+Dropped at end time......2580480
+Wall time................41.712039 s (max over ranks, drain only)
+Committed events/s.......1.267547e+08
+Deterministic............0 (engine's subtime-tie flag)
+Window (look_dt).........last 2000, mean 2000, geo-mean 2000, min 2000, max 2000, updates 3048
+PHOLD_GAUSS_RESULT world=gasnet procs=192 workers=7 ranks=1344 num_lps=172032 start_events=15 lookahead=100 mean=1000 sigma=0 remote=1 end_time=2048000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=100 alt_mean=1000 alt_remote=1 window=2000 committed=5287195602 executed=7180181768 rolled_back=1892986166 efficiency=0.736360 remote_sends=5280681247 remote_pct=99.926 dropped=2580480 wall_s=41.712039 committed_per_s=1.267547e+08 window_last=2000 window_mean=2000 window_geomean=2000 window_min=2000 window_max=2000 window_updates=3048 deterministic=0
+gasnet_exit(): ERROR: signal 11 received during exit... goodbye.  [in gasnetc_ofi_exit()]
+[2026-12-14T11:15:40.143] error: *** STEP 3829001.16 ON c479-092 CANCELLED AT 2026-12-14T11:15:40 DUE TO TASK FAILURE ***
+*** Caught a signal (proc 24): SIGTERM(15)
+*** Caught a signal (proc 29): SIGTERM(15)
+*** Caught a signal (proc 42): SIGTERM(15)
+*** Caught a signal (proc 60): SIGTERM(15)
+*** Caught a signal (proc 66): SIGTERM(15)
+*** Caught a signal (proc 48): SIGTERM(15)
+*** Caught a signal (proc 6): SIGTERM(15)
+*** Caught a signal (proc 18): SIGTERM(15)
+*** Caught a signal (proc 49): SIGTERM(15)
+*** Caught a signal (proc 9): SIGTERM(15)
+*** Caught a signal (proc 0): SIGTERM(15)
+*** Caught a signal (proc 11): SIGTERM(15)
+*** Caught a signal (proc 84): SIGTERM(15)
+*** Caught a signal (proc 102): SIGTERM(15)
+*** Caught a signal (proc 78): SIGTERM(15)
+*** Caught a signal (proc 90): SIGTERM(15)
+*** Caught a signal (proc 30): SIGTERM(15)
+*** Caught a signal (proc 138): SIGTERM(15)
+*** Caught a signal (proc 108): SIGTERM(15)
+*** Caught a signal (proc 120): SIGTERM(15)
+*** Caught a signal (proc 72): SIGTERM(15)
+*** Caught a signal (proc 114): SIGTERM(15)
+*** Caught a signal (proc 75): SIGTERM(15)
+*** Caught a signal (proc 144): SIGTERM(15)
+*** Caught a signal (proc 71): SIGTERM(15)
+*** Caught a signal (proc 73): SIGTERM(15)
+*** Caught a signal (proc 132): SIGTERM(15)
+*** Caught a signal (proc 77): SIGTERM(15)
+*** Caught a signal (proc 168): SIGTERM(15)
+*** Caught a signal (proc 150): SIGTERM(15)
+*** Caught a signal (proc 180): SIGTERM(15)
+*** Caught a signal (proc 156): SIGTERM(15)
+gasnet_exit(): ERROR: signal 11 received during exit... goodbye.  [in gasnetc_ofi_exit()]
+*** Caught a signal (proc 69): SIGTERM(15)
+*** Caught a signal (proc 187): SIGTERM(15)
+*** Caught a signal (proc 189): SIGTERM(15)
+*** Caught a signal (proc 190): SIGTERM(15)
+*** Caught a signal (proc 162): SIGTERM(15)
+*** Caught a signal (proc 164): SIGTERM(15)
+*** Caught a signal (proc 186): SIGTERM(15)
+*** Caught a signal (proc 166): SIGTERM(15)
+*** Caught a signal (proc 96): SIGTERM(15)
+*** Caught a signal (proc 97): SIGTERM(15)
+*** Caught a signal (proc 54): SIGTERM(15)
+*** Caught a signal (proc 55): SIGTERM(15)
+*** Caught a signal (proc 58): SIGTERM(15)
+*** Caught a signal (proc 59): SIGTERM(15)
+*** Caught a signal (proc 39): SIGTERM(15)
+*** Caught a signal (proc 41): SIGTERM(15)
+*** Caught a signal (proc 37): SIGTERM(15)
+*** Caught a signal (proc 40): SIGTERM(15)
+*** Caught a signal (proc 36): SIGTERM(15)
+*** Caught a signal (proc 38): SIGTERM(15)
+*** Caught a signal (proc 139): SIGTERM(15)
+*** Caught a signal (proc 140): SIGTERM(15)
+*** Caught a signal (proc 142): SIGTERM(15)
+*** Caught a signal (proc 19): SIGTERM(15)
+*** Caught a signal (proc 20): SIGTERM(15)
+*** Caught a signal (proc 21): SIGTERM(15)
+*** Caught a signal (proc 126): SIGTERM(15)
+*** Caught a signal (proc 127): SIGTERM(15)
+*** Caught a signal (proc 129): SIGTERM(15)
+srun: error: c506-101: task 186: Exited with exit code 1
+srun: Terminating StepId=3829001.16
+srun: error: c506-093: task 174: Exited with exit code 1

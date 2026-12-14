@@ -1,0 +1,2 @@
+s_r9: ok, rc 0, 13.19s incl. launch; committed events/s = 4.364490e+08
+committed=5287195602 executed=7129199265 rolled_back=1842003663 efficiency=0.741625 remote_pct=99.926 wall_s=12.114119 window_last=2000 window_geomean=2000 window_updates=3003

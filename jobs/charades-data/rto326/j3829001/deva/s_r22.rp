@@ -1,0 +1,28 @@
+s_r22: ok_rc1, rc 1, 32.52s incl. launch; committed events/s = 4.377939e+08
+committed=5287195602 executed=7109258186 rolled_back=1822062584 efficiency=0.743706 remote_pct=99.926 wall_s=12.076906 window_last=2000 window_geomean=2000 window_updates=2998
+--- tail of /scratch/09863/rrao/charades-runs/rto326/j3829001/deva/s_r22.out
+*** Caught a signal (proc 189): SIGTERM(15)
+*** Caught a signal (proc 36): SIGTERM(15)
+*** Caught a signal (proc 40): SIGTERM(15)
+*** Caught a signal (proc 30): SIGTERM(15)
+*** Caught a signal (proc 175): SIGTERM(15)
+*** Caught a signal (proc 176): SIGTERM(15)
+*** Caught a signal (proc 177): SIGTERM(15)
+*** Caught a signal (proc 178): SIGTERM(15)
+*** Caught a signal (proc 4): SIGTERM(15)
+*** Caught a signal (proc 126): SIGTERM(15)
+*** Caught a signal (proc 85): SIGTERM(15)
+*** Caught a signal (proc 111): SIGTERM(15)
+*** Caught a signal (proc 173): SIGTERM(15)
+*** Caught a signal (proc 3): SIGTERM(15)
+*** Caught a signal (proc 127): SIGTERM(15)
+*** Caught a signal (proc 89): SIGTERM(15)
+*** Caught a signal (proc 113): SIGTERM(15)
+*** Caught a signal (proc 2): SIGTERM(15)
+*** Caught a signal (proc 128): SIGTERM(15)
+*** Caught a signal (proc 87): SIGTERM(15)
+*** Caught a signal (proc 1): SIGTERM(15)
+*** Caught a signal (proc 0): SIGTERM(15)
+*** Caught a signal (proc 5): SIGTERM(15)
+srun: error: c498-071: task 54: Exited with exit code 1
+srun: Terminating StepId=3829001.44

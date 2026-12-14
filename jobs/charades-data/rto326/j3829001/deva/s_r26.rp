@@ -1,0 +1,28 @@
+s_r26: ok_rc1, rc 1, 33.33s incl. launch; committed events/s = 4.447613e+08
+committed=5287195602 executed=7116563181 rolled_back=1829367579 efficiency=0.742942 remote_pct=99.926 wall_s=11.887714 window_last=2000 window_geomean=2000 window_updates=2993
+--- tail of /scratch/09863/rrao/charades-runs/rto326/j3829001/deva/s_r26.out
+*** Caught a signal (proc 175): SIGTERM(15)
+*** Caught a signal (proc 177): SIGTERM(15)
+*** Caught a signal (proc 178): SIGTERM(15)
+*** Caught a signal (proc 179): SIGTERM(15)
+*** Caught a signal (proc 24): SIGTERM(15)
+*** Caught a signal (proc 39): SIGTERM(15)
+*** Caught a signal (proc 67): SIGTERM(15)
+*** Caught a signal (proc 157): SIGTERM(15)
+*** Caught a signal (proc 158): SIGTERM(15)
+*** Caught a signal (proc 188): SIGTERM(15)
+*** Caught a signal (proc 159): SIGTERM(15)
+*** Caught a signal (proc 163): SIGTERM(15)
+*** Caught a signal (proc 167): SIGTERM(15)
+*** Caught a signal (proc 165): SIGTERM(15)
+*** Caught a signal (proc 58): SIGTERM(15)
+*** Caught a signal (proc 189): SIGTERM(15)
+*** Caught a signal (proc 93): SIGTERM(15)
+*** Caught a signal (proc 95): SIGTERM(15)
+gasnet_exit(): ERROR: signal 11 received during exit... goodbye.  [in gasnetc_ofi_exit()]
+srun: error: c506-072: task 138: Exited with exit code 1
+srun: Terminating StepId=3829001.52
+srun: error: c506-082: task 162: Exited with exit code 1
+srun: error: c506-101: task 186: Exited with exit code 1
+srun: error: c504-023: task 78: Exited with exit code 1
+srun: error: c506-074: task 150: Exited with exit code 1

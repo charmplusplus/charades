@@ -1,0 +1,104 @@
+1797268797.850471386 # 2026-12-14 11:19:56 job 3829001 on c479-092; conduit ofi-psm2; 192 procs x 7 workers = 1344 ranks; 32 nodes x 6 procs, -c 8
+1797268797.859371601 # FI_PROVIDER=psm2 LD_LIBRARY_PATH=/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release:/opt/apps/gcc/13.2.0/lib64:/opt/apps/gcc/13.2.0/lib:/opt/apps/python/3.12.11/lib:/usr/lib64 deva_static_look_dt=2000
+1797268797.867417090 # cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J pg_s_r16 -N 32 -n 192 --ntasks-per-node=6 -c 8 --cpu-bind=cores -m block:block --relative=0  /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p192w7 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=0 --end-time=2048000 --rng=clcg4 --remote=1.0
+1797268797.875386478 ========================================
+1797268797.880746865 Devastator Gaussian PHOLD (Charades-compatible)
+1797268797.886633464    World..................gasnet, 192 process(es) x 7 worker(s) = 1344 ranks
+1797268797.891502341    Total LPs..............172032 (128 per rank)
+1797268797.897591620    Start events...........15
+1797268797.902798977    Lookahead..............100
+1797268797.907889795    Mean (total)...........1000
+1797268797.912083843    Remote.................1
+1797268797.917627212    End time...............2048000
+1797268797.925725956    RNG....................clcg4 (Charades/ROSS streams)
+1797268797.933905879    Window.................static deva_static_look_dt=2000
+1797268797.939908973 ========================================
+1797268798.866962123 pdes::drain() status:
+1797268798.878950347   gvt = 92323
+1797268798.890918312   lookahead = 2000
+1797268798.898891280   commits/sec = 2.35177e+08
+1797268798.906878535   efficiency = 0.638779
+1797268798.912918048 
+1797268799.868927923 pdes::drain() status:
+1797268799.884811067   gvt = 252068
+1797268799.891636017   lookahead = 2000
+1797268799.898740101   commits/sec = 4.10995e+08
+1797268799.904664601   efficiency = 0.713638
+1797268799.910640123 
+1797268800.871148573 pdes::drain() status:
+1797268800.877899645   gvt = 309474
+1797268800.886869369   lookahead = 2000
+1797268800.891683512   commits/sec = 1.47431e+08
+1797268800.899671117   efficiency = 0.73815
+1797268800.904667710 
+1797268801.883059463 pdes::drain() status:
+1797268801.891963992   gvt = 376193
+1797268801.902012432   lookahead = 2000
+1797268801.910944866   commits/sec = 1.72667e+08
+1797268801.922985876   efficiency = 0.723501
+1797268801.934948802 
+1797268802.880962219 pdes::drain() status:
+1797268802.892987075   gvt = 537461
+1797268802.906987482   lookahead = 2000
+1797268802.918942989   commits/sec = 4.15967e+08
+1797268802.930695405   efficiency = 0.742336
+1797268802.938853253 
+1797268803.879980548 pdes::drain() status:
+1797268803.891996036   gvt = 712255
+1797268803.903975392   lookahead = 2000
+1797268803.915989238   commits/sec = 4.50692e+08
+1797268803.925921230   efficiency = 0.748459
+1797268803.940969422 
+1797268804.883957663 pdes::drain() status:
+1797268804.896010871   gvt = 886986
+1797268804.903954497   lookahead = 2000
+1797268804.916017838   commits/sec = 4.49746e+08
+1797268804.924953199   efficiency = 0.749698
+1797268804.936992411 
+1797268805.884954050 pdes::drain() status:
+1797268805.897012821   gvt = 1.0604e+06
+1797268805.905964669   lookahead = 2000
+1797268805.917967280   commits/sec = 4.46261e+08
+1797268805.929965504   efficiency = 0.748017
+1797268805.943006413 
+1797268806.891992355 pdes::drain() status:
+1797268806.903983012   gvt = 1.23523e+06
+1797268806.914970918   lookahead = 2000
+1797268806.926957232   commits/sec = 4.50334e+08
+1797268806.940989797   efficiency = 0.751991
+1797268806.950019254 
+1797268807.894985155 pdes::drain() status:
+1797268807.905979860   gvt = 1.40736e+06
+1797268807.918045544   lookahead = 2000
+1797268807.926970189   commits/sec = 4.42497e+08
+1797268807.940063631   efficiency = 0.743058
+1797268807.948926172 
+1797268808.898982527 pdes::drain() status:
+1797268808.909985285   gvt = 1.57363e+06
+1797268808.921931132   lookahead = 2000
+1797268808.933946879   commits/sec = 4.2918e+08
+1797268808.945999723   efficiency = 0.740775
+1797268808.958002667 
+1797268809.903967384 pdes::drain() status:
+1797268809.918455053   gvt = 1.74183e+06
+1797268809.927042449   lookahead = 2000
+1797268809.936709971   commits/sec = 4.32968e+08
+1797268809.944963934   efficiency = 0.743642
+1797268809.957041513 
+1797268810.906032205 pdes::drain() status:
+1797268810.915019609   gvt = 1.90902e+06
+1797268810.923991691   lookahead = 2000
+1797268810.936014419   commits/sec = 4.30971e+08
+1797268810.954036718   efficiency = 0.747636
+1797268810.965934537 
+1797268811.901975749 Committed events.........5287195602
+1797268811.906707447 Executed events..........7165816315
+1797268811.911627202 Rolled-back events.......1878620713
+1797268811.916421081 Efficiency...............0.737836 (committed / executed)
+1797268811.921500911 Remote sends.............5280681247 (99.93% of committed events' sends; other rank)
+1797268811.926649955 Dropped at end time......2580480
+1797268811.931437829 Wall time................13.840247 s (max over ranks, drain only)
+1797268811.935762261 Committed events/s.......3.820160e+08
+1797268811.940348329 Deterministic............0 (engine's subtime-tie flag)
+1797268811.944760330 Window (look_dt).........last 2000, mean 2000, geo-mean 2000, min 2000, max 2000, updates 3018
+1797268811.949418216 PHOLD_GAUSS_RESULT world=gasnet procs=192 workers=7 ranks=1344 num_lps=172032 start_events=15 lookahead=100 mean=1000 sigma=0 remote=1 end_time=2048000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=100 alt_mean=1000 alt_remote=1 window=2000 committed=5287195602 executed=7165816315 rolled_back=1878620713 efficiency=0.737836 remote_sends=5280681247 remote_pct=99.926 dropped=2580480 wall_s=13.840247 committed_per_s=3.820160e+08 window_last=2000 window_mean=2000 window_geomean=2000 window_min=2000 window_max=2000 window_updates=3018 deterministic=0

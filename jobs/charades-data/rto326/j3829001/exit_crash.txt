@@ -1,0 +1,6 @@
+s_r5 rc=1
+s_r8 rc=1
+d_r12 rc=1
+s_r22 rc=1
+d_r24 rc=1
+s_r26 rc=1

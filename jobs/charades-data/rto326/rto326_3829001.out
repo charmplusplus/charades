@@ -1,0 +1,83 @@
+[11:10:26] job 3829001; 32 nodes: c479-092 c494-083 c494-084 c496-004 c496-011 c496-103 c496-104 c498-043 c498-044 c498-071 c498-072 c504-021 c504-022 c504-023 c504-024 c504-114 c505-001 c505-002 c505-003 c505-012 c505-013 c505-014 c505-021 c506-072 c506-073 c506-074 c506-081 c506-082 c506-083 c506-093 c506-094 c506-101; out /scratch/09863/rrao/charades-runs/rto326/j3829001
+[11:10:26] time limit 20 min; arm s: PSM2_ERRCHK_TIMEOUT=20:80:2; arm d: unset (160:640:2)
+[11:10:27] staging of job 3814182: smoke job 3814182 passed 2026-12-10 11:36:22; 66 files unchanged
+[11:10:40] pf_d (arm d): 34.44 M ev/s, simulation 9.587342 s, launch to exit 12.08 s, status lines under 100 M commits/s: 6
+[11:10:41] pf_d: libpsm2 printed PSM2_ERRCHK_TIMEOUT=20:80:2 in 0 of 192 processes; lines naming PSM2_ERRCHK_TIMEOUT: 0; distinct PSM2 env lines: 8
+[11:10:44] pf_s (arm s): 260.62 M ev/s, simulation 1.267000 s, launch to exit 2.55 s, status lines under 100 M commits/s: 0
+[11:10:45] pf_s: libpsm2 printed PSM2_ERRCHK_TIMEOUT=20:80:2 in 576 of 192 processes; lines naming PSM2_ERRCHK_TIMEOUT: 576; distinct PSM2 env lines: 8
+[11:10:45] WARNING: the setting printed by 576 processes, not 192
+[11:10:45] PREFLIGHT PASS
+[11:11:00] d_r1 (arm d): 418.66 M ev/s, simulation 12.628730 s, launch to exit 13.70 s, status lines under 100 M commits/s: 0
+[11:11:14] s_r1 (arm s): 431.80 M ev/s, simulation 12.244514 s, launch to exit 13.23 s, status lines under 100 M commits/s: 0
+[11:11:28] s_r2 (arm s): 448.80 M ev/s, simulation 11.780672 s, launch to exit 12.98 s, status lines under 100 M commits/s: 0
+[11:11:43] d_r2 (arm d): 433.96 M ev/s, simulation 12.183569 s, launch to exit 13.25 s, status lines under 100 M commits/s: 0
+[11:11:57] d_r3 (arm d): 430.36 M ev/s, simulation 12.285438 s, launch to exit 13.24 s, status lines under 100 M commits/s: 0
+[11:12:11] s_r3 (arm s): 440.48 M ev/s, simulation 12.003222 s, launch to exit 12.98 s, status lines under 100 M commits/s: 0
+[11:12:25] s_r4 (arm s): 440.53 M ev/s, simulation 12.001811 s, launch to exit 13.00 s, status lines under 100 M commits/s: 0
+[11:12:39] d_r4 (arm d): 442.25 M ev/s, simulation 11.955104 s, launch to exit 13.17 s, status lines under 100 M commits/s: 0
+[11:13:23] d_r5 (arm d): 126.29 M ev/s, simulation 41.864740 s, launch to exit 42.88 s, status lines under 100 M commits/s: 27
+[11:13:58] s_r5: result printed, then a crash in GASNet's exit (rc 1); flagged exit=crash
+[11:13:58] s_r5 (arm s): 411.86 M ev/s, simulation 12.837403 s, launch to exit 33.36 s, status lines under 100 M commits/s: 0
+[11:14:13] s_r6 (arm s): 413.17 M ev/s, simulation 12.796563 s, launch to exit 14.07 s, status lines under 100 M commits/s: 0
+[11:14:27] d_r6 (arm d): 450.11 M ev/s, simulation 11.746464 s, launch to exit 12.77 s, status lines under 100 M commits/s: 0
+[11:14:41] d_r7 (arm d): 445.87 M ev/s, simulation 11.858171 s, launch to exit 12.81 s, status lines under 100 M commits/s: 0
+[11:14:55] s_r7 (arm s): 440.12 M ev/s, simulation 12.012955 s, launch to exit 13.05 s, status lines under 100 M commits/s: 0
+[11:15:59] s_r8: result printed, then a crash in GASNet's exit (rc 1); flagged exit=crash
+[11:15:59] s_r8 (arm s): 126.75 M ev/s, simulation 41.712039 s, launch to exit 63.05 s, status lines under 100 M commits/s: 28
+[11:16:14] d_r8 (arm d): 446.20 M ev/s, simulation 11.849448 s, launch to exit 13.12 s, status lines under 100 M commits/s: 0
+[11:16:28] d_r9 (arm d): 439.93 M ev/s, simulation 12.018260 s, launch to exit 12.98 s, status lines under 100 M commits/s: 0
+[11:16:42] s_r9 (arm s): 436.45 M ev/s, simulation 12.114119 s, launch to exit 13.19 s, status lines under 100 M commits/s: 0
+[11:16:56] s_r10 (arm s): 446.80 M ev/s, simulation 11.833505 s, launch to exit 12.79 s, status lines under 100 M commits/s: 0
+[11:17:10] d_r10 (arm d): 431.67 M ev/s, simulation 12.248159 s, launch to exit 13.22 s, status lines under 100 M commits/s: 0
+[11:17:24] d_r11 (arm d): 438.94 M ev/s, simulation 12.045296 s, launch to exit 13.00 s, status lines under 100 M commits/s: 0
+[11:17:39] s_r11 (arm s): 430.79 M ev/s, simulation 12.273116 s, launch to exit 13.19 s, status lines under 100 M commits/s: 0
+[11:17:53] s_r12 (arm s): 420.70 M ev/s, simulation 12.567524 s, launch to exit 13.44 s, status lines under 100 M commits/s: 0
+[11:18:27] d_r12: result printed, then a crash in GASNet's exit (rc 1); flagged exit=crash
+[11:18:27] d_r12 (arm d): 439.51 M ev/s, simulation 12.029643 s, launch to exit 32.34 s, status lines under 100 M commits/s: 0
+[11:18:41] d_r13 (arm d): 438.29 M ev/s, simulation 12.063332 s, launch to exit 13.35 s, status lines under 100 M commits/s: 0
+[11:18:58] s_r13 (arm s): 363.98 M ev/s, simulation 14.526236 s, launch to exit 15.59 s, status lines under 100 M commits/s: 0
+[11:19:13] s_r14 (arm s): 407.30 M ev/s, simulation 12.981071 s, launch to exit 14.08 s, status lines under 100 M commits/s: 0
+[11:19:27] d_r14 (arm d): 446.56 M ev/s, simulation 11.839925 s, launch to exit 12.77 s, status lines under 100 M commits/s: 0
+[11:19:42] d_r15 (arm d): 417.87 M ev/s, simulation 12.652671 s, launch to exit 13.88 s, status lines under 100 M commits/s: 0
+[11:19:56] s_r15 (arm s): 433.14 M ev/s, simulation 12.206579 s, launch to exit 13.24 s, status lines under 100 M commits/s: 0
+[11:20:12] s_r16 (arm s): 382.02 M ev/s, simulation 13.840247 s, launch to exit 14.98 s, status lines under 100 M commits/s: 0
+[11:20:39] d_r16 (arm d): 218.50 M ev/s, simulation 24.197773 s, launch to exit 25.29 s, status lines under 100 M commits/s: 5
+[11:20:53] d_r17 (arm d): 425.81 M ev/s, simulation 12.416722 s, launch to exit 13.45 s, status lines under 100 M commits/s: 0
+[11:21:08] s_r17 (arm s): 434.47 M ev/s, simulation 12.169414 s, launch to exit 13.21 s, status lines under 100 M commits/s: 0
+[11:21:22] s_r18 (arm s): 431.28 M ev/s, simulation 12.259317 s, launch to exit 13.23 s, status lines under 100 M commits/s: 0
+[11:21:37] d_r18 (arm d): 425.97 M ev/s, simulation 12.412186 s, launch to exit 13.44 s, status lines under 100 M commits/s: 0
+[11:21:51] d_r19 (arm d): 434.77 M ev/s, simulation 12.160905 s, launch to exit 13.24 s, status lines under 100 M commits/s: 0
+[11:22:06] s_r19 (arm s): 428.09 M ev/s, simulation 12.350604 s, launch to exit 13.38 s, status lines under 100 M commits/s: 0
+[11:22:20] s_r20 (arm s): 421.31 M ev/s, simulation 12.549378 s, launch to exit 13.64 s, status lines under 100 M commits/s: 0
+[11:22:35] d_r20 (arm d): 444.12 M ev/s, simulation 11.904800 s, launch to exit 13.20 s, status lines under 100 M commits/s: 0
+[11:22:49] d_r21 (arm d): 427.20 M ev/s, simulation 12.376490 s, launch to exit 13.43 s, status lines under 100 M commits/s: 0
+[11:23:03] s_r21 (arm s): 445.39 M ev/s, simulation 11.871026 s, launch to exit 12.81 s, status lines under 100 M commits/s: 0
+[11:23:37] s_r22: result printed, then a crash in GASNet's exit (rc 1); flagged exit=crash
+[11:23:37] s_r22 (arm s): 437.79 M ev/s, simulation 12.076906 s, launch to exit 32.52 s, status lines under 100 M commits/s: 0
+[11:24:07] d_r22 (arm d): 190.67 M ev/s, simulation 27.730075 s, launch to exit 28.91 s, status lines under 100 M commits/s: 15
+[11:24:21] d_r23 (arm d): 438.53 M ev/s, simulation 12.056531 s, launch to exit 12.98 s, status lines under 100 M commits/s: 0
+[11:25:06] s_r23 (arm s): 123.29 M ev/s, simulation 42.885203 s, launch to exit 43.81 s, status lines under 100 M commits/s: 26
+[11:25:20] s_r24 (arm s): 428.65 M ev/s, simulation 12.334494 s, launch to exit 13.44 s, status lines under 100 M commits/s: 0
+[11:25:55] d_r24: result printed, then a crash in GASNet's exit (rc 1); flagged exit=crash
+[11:25:55] d_r24 (arm d): 437.38 M ev/s, simulation 12.088311 s, launch to exit 33.57 s, status lines under 100 M commits/s: 0
+[11:26:09] d_r25 (arm d): 439.76 M ev/s, simulation 12.022848 s, launch to exit 13.23 s, status lines under 100 M commits/s: 0
+[11:26:24] s_r25 (arm s): 437.35 M ev/s, simulation 12.089243 s, launch to exit 13.02 s, status lines under 100 M commits/s: 0
+[11:26:58] s_r26: result printed, then a crash in GASNet's exit (rc 1); flagged exit=crash
+[11:26:58] s_r26 (arm s): 444.76 M ev/s, simulation 11.887714 s, launch to exit 33.33 s, status lines under 100 M commits/s: 0
+[11:27:36] d_r26 (arm d): 151.13 M ev/s, simulation 34.983964 s, launch to exit 36.45 s, status lines under 100 M commits/s: 17
+[11:27:36] runs ended: 54 runs incl. preflight; 169 s left
+[11:27:36] PLACEMENT: 54 steps checked, each on all 32 nodes
+[11:27:36] Devastator runs by arm (higher simulation time is worse):
+  arm d: 26 runs; simulation (s) median 12.12, min 11.75, max 41.86
+    d_r16: 5 status lines under 100 M commits/s; simulation 24.197773 s
+    d_r22: 15 status lines under 100 M commits/s; simulation 27.730075 s
+    d_r26: 17 status lines under 100 M commits/s; simulation 34.983964 s
+    d_r5: 27 status lines under 100 M commits/s; simulation 41.864740 s
+  arm s: 26 runs; simulation (s) median 12.25, min 11.78, max 42.89
+    s_r23: 26 status lines under 100 M commits/s; simulation 42.885203 s
+    s_r8: 28 status lines under 100 M commits/s; simulation 41.712039 s
+[11:27:37] capped runs: 0; exit crashes: 6
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+3829001      c479-092,c494-[083-084],c496-[004,011,103-104],c498-[043-04+   00:17:13 
+[11:27:37] RTO326 DONE (exit 0)

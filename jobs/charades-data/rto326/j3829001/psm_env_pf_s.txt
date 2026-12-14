@@ -1,0 +1,8 @@
+  35872 env  PSM2_CONNECT_WARN_INTERVAL Period in seconds to warn if connections are not completed.Default is 300 seconds, 0 to disable => 300
+  35872 env  PSM2_CONNECT_TIMEOUT      End-point connection timeout over-ride. 0 for no time-out. => 0
+    768 env  PSM2_DEVICES              Ordered list of PSM-level devices        => self,shm,hfi
+    576 env  PSM2_TID                  Tid proto flags (0 disables protocol)    =>0x1
+    576 env  PSM2_SEND_IMMEDIATE_SIZE  Immediate data send size not requiring a buffer [128] => 128
+    576 env  PSM2_SDMA                 hfi send dma flags (0 disables send dma, 2 disables send pio, 1 for both sdma/spio, default 1) =>0x1
+    576 env  PSM2_RTS_CTS_INTERLEAVE   Interleave the handling of RTS to provide a fair distribution between multiple senders =>0x0
+    576 env  PSM2_PKEY                 HFI PKey to use for endpoint             => 32769
