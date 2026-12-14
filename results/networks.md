@@ -2571,3 +2571,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 3. **Why the default slows uniform at 1,024 processes:** the slowest process's GVT-result step is 2.1× the average PE's, and every PE's `execute_pass()` takes 1.5× as long per event as with the allreduce. A level-5 run of that cell under each reduction would split `execute_pass()`.
 
 **Node-hours:** 41.39 (a128) and 0.08 (a2). Frontier's total is 659.60 of 2,000.
+
+### §333 · Count waves that ask ahead at 512–1,024 processes: `--gvt-ask-ahead=-1` with each cross-process reduction, at 64 and 128 nodes (design, 2026-12-14; written before any runs)
+
+> **Status: stub.** Design being written.
