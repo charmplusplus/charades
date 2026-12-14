@@ -1,0 +1,32 @@
+# a128 level-4 runs: pe_stats.csv (all PEs) and gvt_rec_* (first 8 node tarballs per run, every 5th recorded wave, waves 10-95%)
+# exec = sum exec_s / sum total_s; us/ev = exec_s / executed (rank 0 vs others); reasons: 0 at pickup idle, 1 held then idle,
+# 2 held then by count, 3 at pickup by count; pick and pick->contrib in us after the previous result, means over PEs and waves.
+# exec_s brackets all of execute_pass(): poll() (the GVT-result step at pickup), drains, events, idle flushes, cancel queue.
+# Script: pe_buckets.py (this directory).
+n=64   8x7  g2000 nw exec 0.864 | rank0 us/ev 1.043 others 1.055 | r0:0.96 r1:0.00 r2:0.00 r3:0.04 | pick 1.5 pick->contrib 32.9 | 96320 PE-waves
+n=64   8x7  g2000 ar exec 0.854 | rank0 us/ev 1.178 others 1.196 | r0:0.99 r1:0.00 r2:0.00 r3:0.01 | pick 1.7 pick->contrib 24.3 | 137536 PE-waves
+n=64   8x7  uni   nw exec 0.746 | rank0 us/ev 1.467 others 1.482 | r0:0.95 r1:0.00 r2:0.00 r3:0.05 | pick 1.5 pick->contrib 167.2 | 72576 PE-waves
+n=64   8x7  uni   ar exec 0.760 | rank0 us/ev 1.561 others 1.577 | r0:0.98 r1:0.00 r2:0.00 r3:0.02 | pick 3.6 pick->contrib 91.4 | 126784 PE-waves
+n=128  8x7  g2000 nw exec 0.865 | rank0 us/ev 1.033 others 1.049 | r0:0.90 r1:0.00 r2:0.00 r3:0.10 | pick 2.6 pick->contrib 45.4 | 74816 PE-waves
+n=128  8x7  g2000 ar exec 0.863 | rank0 us/ev 1.128 others 1.154 | r0:0.98 r1:0.00 r2:0.00 r3:0.02 | pick 2.7 pick->contrib 33.1 | 107520 PE-waves
+n=128  8x7  uni   nw exec 0.797 | rank0 us/ev 2.893 others 2.913 | r0:1.00 r1:0.00 r2:0.00 r3:0.00 | pick 2.2 pick->contrib 224.8 | 71680 PE-waves
+n=128  8x7  uni   ar exec 0.754 | rank0 us/ev 1.917 others 1.936 | r0:0.97 r1:0.00 r2:0.00 r3:0.03 | pick 14.6 pick->contrib 225.5 | 81536 PE-waves
+n=128  4x14 g2000 nw exec 0.884 | rank0 us/ev 1.122 others 1.132 | r0:0.97 r1:0.00 r2:0.00 r3:0.03 | pick 1.9 pick->contrib 35.7 | 94528 PE-waves
+n=128  4x14 g2000 ar exec 0.878 | rank0 us/ev 1.111 others 1.124 | r0:0.95 r1:0.00 r2:0.00 r3:0.05 | pick 2.5 pick->contrib 32.0 | 106624 PE-waves
+n=128  4x14 uni   nw exec 0.838 | rank0 us/ev 2.533 others 2.525 | r0:0.96 r1:0.00 r2:0.00 r3:0.04 | pick 1.9 pick->contrib 267.3 | 93632 PE-waves
+n=128  4x14 uni   ar exec 0.832 | rank0 us/ev 2.535 others 2.530 | r0:0.99 r1:0.00 r2:0.00 r3:0.01 | pick 6.1 pick->contrib 193.5 | 124096 PE-waves
+
+# PE 0's waves (gvt_trace.csv, waves 10-95%): asked = buckets this wave reports counts for (those the last wave left open;
+# --gvt-ask-ahead is off), passed0 = buckets PE 0 had passed, valid = buckets every PE had passed, completed = buckets this wave completed
+n=64   8x7  g2000 nw waves  5037 asked  25.5 passed0  61.6 valid  38.2 completed 12.72 completed/valid 0.333
+n=64   8x7  g2000 ar waves  7224 asked  17.8 passed0  66.0 valid  26.8 completed  8.92 completed/valid 0.333
+n=64   8x7  uni   nw waves  3794 asked  34.0 passed0  57.4 valid  50.9 completed 16.98 completed/valid 0.333
+n=64   8x7  uni   ar waves  6662 asked  18.9 passed0  65.4 valid  28.4 completed  9.47 completed/valid 0.333
+n=128  8x7  g2000 nw waves  3923 asked  32.8 passed0  57.8 valid  49.1 completed 16.33 completed/valid 0.333
+n=128  8x7  g2000 ar waves  5630 asked  22.7 passed0  63.6 valid  34.1 completed 11.36 completed/valid 0.333
+n=128  8x7  uni   nw waves  3763 asked  34.1 passed0  58.0 valid  51.1 completed 16.99 completed/valid 0.333
+n=128  8x7  uni   ar waves  4267 asked  30.4 passed0  59.1 valid  45.6 completed 15.21 completed/valid 0.333
+n=128  4x14 g2000 nw waves  4967 asked  25.6 passed0  61.7 valid  38.3 completed 12.73 completed/valid 0.332
+n=128  4x14 g2000 ar waves  5597 asked  22.9 passed0  63.3 valid  34.3 completed 11.38 completed/valid 0.332
+n=128  4x14 uni   nw waves  4923 asked  26.0 passed0  61.4 valid  39.0 completed 12.99 completed/valid 0.333
+n=128  4x14 uni   ar waves  6517 asked  19.7 passed0  65.1 valid  29.5 completed  9.84 completed/valid 0.333

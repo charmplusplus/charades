@@ -2394,7 +2394,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 ### §330 · The cross-process reduction on the critical path: recursive doubling (`--gvt-wave-allreduce=1`) against the default reduction and broadcast, at 64 and 128 nodes (design, 2026-12-14; written before any runs)
 
-> **Status: design.**
+> **Status: design; results in §332.**
 > - **Ritvik's request (2026-12-14):** "design and queue the allreduce test", after §329.
 > - **Scripts:** `scripts/frontier/traceG.sh a2|a128`, new modes of §328's script, and `scripts/frontier/argv_wrap.sh`. `trace_summary.py` gains a reduction column and an allreduce ÷ default section.
 
@@ -2450,3 +2450,123 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 - **In a128,** a failed run stops the job.
 - **Budget:** Frontier's 618.13 node-hours plus x256's worst case (384) plus a128's (85.3) and a2's (0.7) is 1,088.1, under 2,000.
 - **Defaults:** whatever the allreduce shows does not change stage C's runs or the paper's defaults. That goes to Ritvik.
+
+### §332 · The allreduce test, results (a2, a128). Recursive doubling shortens the GVT advance by 11–42% in every cell, but each wave then completes fewer buckets (a wave completes exactly a third of the buckets every PE has passed), so every run takes more rounds. The rate falls on σ 2,000 (0.84–0.95×) and holds on uniform at 512 processes (0.98–1.00×); only uniform at 1,024 processes gains, 1.50× (2026-12-14; a2 6179945, 2 nodes, `debug`; a128 6179957, 128 nodes)
+
+> **Status: current.** §330's two jobs.
+> - **Data:**
+>   - `jobs/charades-data/frontier/6179945/` (a2) and `6179957/` (a128): logs, `results.txt`, `probes.txt` and `summary.txt` (`trace_summary.py`, run on a login node for a128);
+>   - for a128 also `pe_buckets.txt` and the script that wrote it, `pe_buckets.py`: per-PE time and contribution reasons from `pe_stats` and `gvt_rec`, and PE 0's buckets per wave from `gvt_trace.csv`;
+>   - the a128 traces (5.1 GB of per-node tarballs) stay on Lustre in `/lustre/orion/csc710/proj-shared/rrao/pads27/Ta128_6179957/`.
+> - **What ran:** `scripts/frontier/traceG.sh` on §320's allgather build.
+>   - a2 at 36d166b: 14:05:56–14:08:15, 0.08 node-hours.
+>   - a128 at e490bb9: 15:54:14–16:13:38 (19 min 24 s, 41.39 node-hours, against 10 min and 21 node-hours estimated; 12 minutes of it were one stall, below).
+
+**Checks:**
+- **a2 passed all its checks:**
+  - 16 runs ok, with x2's counts;
+  - each run's ARGV line showed its reduction, and no run printed the fallback message;
+  - traces complete, `/tmp` empty, and the summary read every run.
+  
+  At 2 nodes the allreduce ran 0.993–1.019 of the default.
+- **a128:**
+  - All 48 runs ok, with exactly §328's counts for each workload and node count.
+  - The ARGV lines show the flag on every allreduce run and on no default run, and no run printed the fallback message. The status check requires all of this.
+  - Every traced run's files complete, and no Charades file left in any node's `/tmp`.
+  - Probes: 106.36 on 2 nodes, 2,976.03 on 64 (1.010 of stage C's reference) and 5,218.48 on 128 (1.012).
+  - The default runs repeat §329's T128 to within 3% (0.973–1.013). At 128 nodes they run 1.009 (σ 2,000) and 0.984 (uniform) of x128pre's paper-build runs, with stage C's rounds (1.01).
+  - Level 4 runs at 0.941–1.031 of untraced.
+- **A 12-minute stall:**
+  - The 128-node probe ended at 15:56:41, and `ctl_sweep.sh` wrote its CSV row at 15:56:42. Its next line, to its log on Lustre, is stamped 16:08:34, and no Slurm step ran in between (steps 37 and 38). The most likely cause is a Lustre write stall.
+  - It cost 25.4 node-hours of idle allocation and touched no run: the probe had finished, and every later run is in range.
+  - It appears in no other job of this campaign: T128 and x128 have no gap over a minute between steps.
+
+**A. Rates and rounds** (untraced, median of 3 reps; M ev/s and allreduce ÷ default, higher is better; ms per round and rounds per run, default → allreduce, lower is better):
+
+| workload | cell | processes | default | allreduce | allreduce ÷ default | ms per round | rounds | efficiency % |
+|---|---|---|---|---|---|---|---|---|
+| σ 2,000 | 64 nodes, 8 × 7 | 512 | 3,038.4 | 2,541.2 | **0.836** | 0.242 → 0.184 | 4,790 → 7,506 | 99.90 → 99.91 |
+| σ 2,000 | 128 nodes, 8 × 7 | 1,024 | 6,011.6 | 5,256.6 | **0.874** | 0.302 → 0.220 | 3,873 → 6,084 | 99.93 → 99.92 |
+| σ 2,000 | 128 nodes, 4 × 14 | 512 | 5,953.3 | 5,663.7 | 0.951 | 0.265 → 0.216 | 4,457 → 5,728 | 99.98 → 99.97 |
+| uniform | 64 nodes, 8 × 7 | 512 | 1,794.1 | 1,787.9 | 0.997 | 0.523 → 0.302 | 3,744 → 6,499 | 97.76 → 99.54 |
+| uniform | 128 nodes, 8 × 7 | 1,024 | 1,831.1 | 2,740.5 | **1.497** | 1.024 → 0.607 | 3,760 → 4,220 | 95.81 → 97.37 |
+| uniform | 128 nodes, 4 × 14 | 512 | 2,431.5 | 2,385.3 | 0.981 | 0.603 → 0.466 | 4,811 → 6,353 | 99.95 → 99.92 |
+
+- **The reps do not overlap between the reductions** in the three bold cells:
+  - σ 2,000 at 64 nodes: 2,495–2,806 against 3,000–3,080;
+  - σ 2,000 at 128 nodes, 8 × 7: 5,058–5,414 against 6,010–6,036;
+  - uniform at 128 nodes, 8 × 7: 2,729–2,750 against 1,800–1,845.
+  
+  σ 2,000 at 4 × 14 and uniform at 64 nodes overlap. Uniform at 4 × 14 just misses (2,368–2,420 against 2,423–2,441).
+- **Every round is shorter with the allreduce (0.58–0.82×), and every run takes more of them (1.12–1.74×).** The run is faster only where rounds rise least: uniform at 1,024 processes.
+- **Uniform 8 × 7 at 128 nodes with the allreduce (2,740.5) is the fastest Charades uniform run at 128 nodes so far.** Before it: x128's controller 2,391.83 (§327, full length) and T128's 4 × 14 2,440.3 (§329). Per node it runs 0.76 of 64 nodes' rate, against 0.51 with the default.
+
+**B. A GVT advance** (µs, waves 10–95%, the level-4 rep; §80's definitions. The late PE and the median PE of its process come from `gvt_rec`; "by count" is the share of waves in which the late PE contributed after its 128 events. Buckets come from PE 0's `gvt_trace.csv` (`pe_buckets.txt`): valid = buckets every PE had passed, completed = buckets the wave completed):
+
+| workload | cell | reduction | advance | floor | late PE: pickup / → contribution | median PE: → contribution | late PE by count | valid | completed per wave |
+|---|---|---|---|---|---|---|---|---|---|
+| σ 2,000 | 64, 8 × 7 | default | 236 | 147 | 26 / 59 | 35 | 0.07 | 38.2 | 12.7 |
+| | | allreduce | 189 | 73 | 20 / 87 | 24 | 0.64 | 26.8 | 8.9 |
+| σ 2,000 | 128, 8 × 7 | default | 301 | 173 | 58 / 61 | 49 | 0.13 | 49.1 | 16.3 |
+| | | allreduce | 231 | 101 | 66 / 30 | 37 | 0.03 | 34.1 | 11.4 |
+| σ 2,000 | 128, 4 × 14 | default | 249 | 149 | 16 / 79 | 41 | 0.05 | 38.3 | 12.7 |
+| | | allreduce | 222 | 106 | 37 / 59 | 35 | 0.22 | 34.3 | 11.4 |
+| uniform | 64, 8 × 7 | default | 525 | 308 | 10 / 204 | 196 | 0.07 | 50.9 | 17.0 |
+| | | allreduce | 303 | 114 | 57 / 114 | 97 | 0.47 | 28.4 | 9.5 |
+| uniform | 128, 8 × 7 | default | 1,005 | 468 | 19 / 483 | 470 | 0.02 | 51.1 | 17.0 |
+| | | allreduce | 612 | 272 | 52 / 236 | 241 | 0.25 | 45.6 | 15.2 |
+| uniform | 128, 4 × 14 | default | 599 | 265 | 5 / 323 | 308 | 0.02 | 39.0 | 13.0 |
+| | | allreduce | 458 | 170 | 60 / 212 | 212 | 0.22 | 29.5 | 9.8 |
+
+**What the allreduce changes:**
+- **The advance is shorter in every cell:**
+  - σ 2,000: by 20% at 64 nodes, 23% at 128 nodes 8 × 7 and 11% at 4 × 14;
+  - uniform: by 42%, 39% and 24%.
+  
+  The floor falls 29–63%. §118's caveat holds: under recursive doubling the slowest process finds its partners' sums already waiting, so its floor is not the tree's.
+- **The late PE is busier.** In five of six cells it contributes by count in 22–64% of waves, against 2–7% with the default. That is a step back toward Stampede3's regime, where the late PE's work hid the reduction (§116, §120). The exception is σ 2,000 8 × 7 at 128 nodes (0.03), where rank 0's late pickup (66 µs) still sets the round.
+
+**Why shorter rounds do not give faster runs:**
+- **A wave completes exactly a third of the buckets every PE has passed:** completed ÷ valid is 0.332–0.333 in all 12 traced runs. This is the bookkeeping §59–60 found on Stampede3. With `--gvt-ask-ahead` off (the default), a wave reports counts only for the buckets the previous wave left open, so a bucket completes about three waves after every PE has passed it.
+- **So a round advances GVT by valid ÷ 3 buckets, and valid falls when rounds shorten:** the slowest PE has got less far when it contributes.
+  - On σ 2,000 valid falls 38 → 27, 49 → 34 and 38 → 34 buckets.
+  - On uniform at 512 processes it falls 51 → 28 and 39 → 30.
+  
+  Rounds per run rise roughly in proportion (1.29–1.74×), which cancels the shorter round or more.
+- **Uniform at 1,024 processes is the exception:** valid stays near the default's (51 → 46), so the 41% shorter round shows almost in full (rounds 1.12×, rate 1.50×). The default's 1.02 ms round there was much longer than the slowest PE needed to reach about 50 buckets.
+- **§329's "uniform's rounds per run are fixed by W" needs a condition.** The window holds 75 buckets at W 600. The rounds stay fixed only while rounds are long enough for the slowest PE to get as far as it did with the default: valid 51 at both 64 and 128 nodes, so 17 buckets (136 time units) per wave and about 512,000 ÷ 136 ≈ 3,765 rounds. With the allreduce's shorter rounds at 512 processes it reaches 28–30 buckets.
+
+**Time per executed event** (`pe_stats`, all PEs except rank 0; `exec_s` brackets the whole of `execute_pass()`, including the GVT-result step in `poll()`):
+- **σ 2,000 at 8 × 7:** +13% (1.055 → 1.196 µs) at 64 nodes and +10% (1.049 → 1.154) at 128, about the rate loss.
+  - The average PE's GVT-result step gets shorter (33 → 24 and 45 → 33 µs) but runs more often. That accounts for under a tenth of the extra time per PE at 64 nodes (+0.01 of +0.14 s).
+  - Level 4 does not split the rest.
+  - At 4 × 14 the time per event is unchanged (1.132 → 1.124).
+- **Uniform 8 × 7 at 128 nodes: −34%** (2.913 → 1.936 µs), back toward 64 nodes' 1.48–1.58.
+  - The slowest process's GVT-result step halves (late PE 483 → 236 µs, the median PE of that process 470 → 241). The average PE's (the PEs of the first 8 nodes) stays at 225 µs.
+  - With the default, the slowest process's step was 2.1× the average PE's. With the allreduce it is about the average. The straggler falls 350 → 136 µs.
+  - Where inside `execute_pass()` the rest of the saving lies, level 4 does not say.
+
+**§330's predictions:**
+1. **Right.** All 48 runs commit exactly §328's counts.
+2. **Wrong.**
+   - The advance shortened more than predicted: 20% at 64 nodes against 0–15%, and 23% at 128 nodes 8 × 7 against 5–20%. 4 × 14's 11% is in range.
+   - But the rate fell to 0.84–0.95× instead of 1.00–1.08×. Rounds rose 1.29–1.57× and gave back all of the gain and more, not part of it.
+3. **Partly right.**
+   - Uniform 8 × 7 at 128 nodes gains, and by more than predicted: the advance is 39% shorter (predicted 10–30%) and the rate 1.50× (predicted 1.05–1.30×).
+   - 4 × 14 and 64 nodes run 0.98× and 1.00×: at the bottom of 1.00–1.15× or just below it.
+   - "Rounds per run are fixed by W" is wrong for the allreduce: they rise 1.12–1.74×.
+4. **Not met as stated,** since the allreduce is faster in one cell. The hops are a real part of the round, since the advance falls 11–42%. But in five of six cells a shorter round does not make a faster run, because each wave completes only a third of the buckets every PE has passed.
+
+**What this suggests** (none of these is run or decided; each needs Ritvik):
+1. **Ask ahead at scale.**
+   - `--gvt-ask-ahead=-1` lets a bucket complete one wave after every PE has passed it, instead of about three.
+   - On Stampede3 it gained little (§60: 0.90–1.05×), because passed buckets still had events in transit.
+   - On Frontier at 512–1,024 processes, only 0.000–0.004 of PE 0's waves had events in transit or left a passed bucket open (summary, section E), so the three-wave limit may bind here.
+   - A short job like a128, with ask-ahead off and on under each reduction, would test it.
+2. **The allreduce for uniform at 1,024 processes and above.**
+   - It runs 1.50× the default at 128 nodes.
+   - 256 nodes at 8 × 7 is 2,048 processes, a power of two, and it is where uniform collapses (§324).
+   - Using the allreduce in the reported runs would change a default. Stage C's runs and the paper's defaults are unchanged (§330's decision rules).
+3. **Why the default slows uniform at 1,024 processes:** the slowest process's GVT-result step is 2.1× the average PE's, and every PE's `execute_pass()` takes 1.5× as long per event as with the allreduce. A level-5 run of that cell under each reduction would split `execute_pass()`.
+
+**Node-hours:** 41.39 (a128) and 0.08 (a2). Frontier's total is 659.60 of 2,000.
