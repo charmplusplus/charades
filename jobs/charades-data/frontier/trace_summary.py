@@ -11,7 +11,9 @@ of each run, as in sections 80 and 116. Sections:
   C. the late PE against the median PE of its process, from gvt_rec_* (section 116)
   D. the GVT-result step and execute() split, from exec_parts_*, recv_parts_*, pe_stats.csv (section 132)
   E. PE 0's waves (gvt_trace.csv): µs per wave, buckets completed, events in transit
-A run that cannot be read prints ERROR, a traced run without files NO TRACE.
+  R. (section 330) allreduce ÷ default reduction, per cell and workload
+Cells are (nodes, layout, reduction); the reduction column (nw default, ar
+--gvt-wave-allreduce=1) is shown when a job ran both. A run that cannot be read prints ERROR, a traced run without files NO TRACE.
 """
 import glob, io, statistics as st, sys, tarfile
 from collections import Counter, defaultdict
@@ -33,12 +35,19 @@ def kv(line):
 
 
 R = [kv(l) for l in open(f"{D}/results.txt") if l.startswith("engine=charades")]
-CELLS = sorted({(int(x["n"]), x["layout"]) for x in R}, key=lambda c: (c[0], c[1] != "8x7"))
+for x in R:
+    x.setdefault("red", "nw")
+CELLS = sorted({(int(x["n"]), x["layout"], x["red"]) for x in R}, key=lambda c: (c[0], c[1] != "8x7", c[2] != "nw"))
+REDS = sorted({x["red"] for x in R})
 
 
-def runs(n, lay, wl, arm):
+def lab(n, lay, red):
+    return f"{n:>3} nodes {lay:4}" + (f" {red}" if len(REDS) > 1 else "")
+
+
+def runs(n, lay, wl, arm, red="nw"):
     return [x for x in R if int(x["n"]) == n and x["layout"] == lay and x["wl"] == wl
-            and x["arm"] == arm and x["status"] == "ok"]
+            and x["arm"] == arm and x["red"] == red and x["status"] == "ok"]
 
 
 def fl(x, k):
@@ -71,24 +80,24 @@ def num(name):
 # ---------------------------------------------------------------- A
 print("A. Rates (untraced, median of reps; M committed ev/s, higher is better; ms per GVT round, lower is better)")
 for wl in WL:
-    for n, lay in CELLS:
-        U = runs(n, lay, wl, "U")
+    for n, lay, red in CELLS:
+        U = runs(n, lay, wl, "U", red)
         if not U:
-            print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: no untraced run")
+            print(f"  {WL[wl]:8} {lab(n, lay, red)}: no untraced run")
             continue
         r = [fl(x, "M_ev_s") for x in U]; m = med(r)
         ms = med(fl(x, "ms_round") for x in U)
         em = med(fl(x, "ev_msg") for x in U); ef = med(fl(x, "eff") for x in U)
         tr = []
         for arm in ("T4", "T5"):
-            T = runs(n, lay, wl, arm)
+            T = runs(n, lay, wl, arm, red)
             tr.append(f"{arm}/U {med(fl(x, 'M_ev_s') for x in T) / m:.3f}" if T else f"{arm}/U -")
         ref = ""
-        if (wl, n) in BUILD_REF and lay == "8x7":
+        if (wl, n) in BUILD_REF and lay == "8x7" and red == "nw":
             ref += f" | ÷ x128pre (paper's build) {m / BUILD_REF[wl, n]:.3f}"
-        if (wl, n) in ROUND_REF and lay == "8x7":
+        if (wl, n) in ROUND_REF and lay == "8x7" and red == "nw":
             ref += f" | round ÷ stage C's {ms / ROUND_REF[wl, n]:.2f}"
-        print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: {m:9.2f} ({', '.join(f'{v:.1f}' for v in r)}) "
+        print(f"  {WL[wl]:8} {lab(n, lay, red)}: {m:9.2f} ({', '.join(f'{v:.1f}' for v in r)}) "
               f"ms/round {ms:.3f} ev/msg {em:.2f} eff {ef:.2f} | {', '.join(tr)}{ref}")
 print("  probes: " + "; ".join(l.split("tag=")[1].split()[0] + " " + kv(l).get("M_ev_s", "?")
                                for l in open(f"{D}/probes.txt") if "engine=" in l)
@@ -154,7 +163,7 @@ E = defaultdict(lambda: defaultdict(list))
 for x in R:
     if x["arm"] != "T4" or x["status"] != "ok" or x["wl"] not in WL:
         continue
-    key = (x["wl"], int(x["n"]), x["layout"]); ppn, pepp = LAY[x["layout"]]
+    key = (x["wl"], int(x["n"]), x["layout"], x["red"]); ppn, pepp = LAY[x["layout"]]
     try:
         A = load_waves(x, ppn)
         first, last, result, lrank = A
@@ -213,27 +222,27 @@ for x in R:
 
 print("\nB. A GVT advance, split (µs, waves 10-95%, mean of the level-4 reps; lower is better; section 80's definitions)")
 for wl in WL:
-    for n, lay in CELLS:
-        k = (wl, n, lay)
+    for n, lay, red in CELLS:
+        k = (wl, n, lay, red)
         if k not in B:
-            print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: NO TRACE")
+            print(f"  {WL[wl]:8} {lab(n, lay, red)}: NO TRACE")
             continue
         tot = sum(Bn[k].values()); top = Bn[k].most_common(1)[0]
-        print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: " + ", ".join(f"{s} {fmean(B[k][s]):.1f}" for s in SPLIT)
+        print(f"  {WL[wl]:8} {lab(n, lay, red)}: " + ", ".join(f"{s} {fmean(B[k][s]):.1f}" for s in SPLIT)
               + f" | slowest process on node {top[0]} in {top[1] / tot:.2f} of waves; its last PE is rank 0 in {fmean(Br0[k]):.2f}")
 
 print("\nC. The late PE (the slowest process's last PE) against the median PE of that process (gvt_rec, waves 10-95%, level-4 reps)")
 print("   delay, pick, after = µs after the previous result (after = pickup -> contribution); exec..node_gvt = µs between pickup")
 print("   and contribution; events and arrivals since the previous contribution; count = share contributed by count")
 for wl in WL:
-    for n, lay in CELLS:
-        k = (wl, n, lay)
+    for n, lay, red in CELLS:
+        k = (wl, n, lay, red)
         if k not in CL:
-            print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: NO TRACE")
+            print(f"  {WL[wl]:8} {lab(n, lay, red)}: NO TRACE")
             continue
         f = lambda X: " ".join(f"{c} {fmean(X[k][c]):.2f}" if c == "count" else f"{c} {fmean(X[k][c]):.1f}" for c in LATE)
         nw = sum(Cr[k].values())
-        print(f"  {WL[wl]:8} {n:>3} nodes {lay:4} ({nw} waves):")
+        print(f"  {WL[wl]:8} {lab(n, lay, red)} ({nw} waves):")
         print(f"    late  : {f(CL)}")
         print(f"    median: {f(CM)}")
         print(f"    late ÷ median arrivals {fmean(CL[k]['arrivals']) / max(fmean(CM[k]['arrivals']), 1e-9):.2f} | late PE's rank: "
@@ -241,22 +250,24 @@ for wl in WL:
 
 print("\nE. PE 0's waves (gvt_trace.csv, waves 10-95%, level-4 reps)")
 for wl in WL:
-    for n, lay in CELLS:
-        k = (wl, n, lay)
+    for n, lay, red in CELLS:
+        k = (wl, n, lay, red)
         if k not in E:
-            print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: NO TRACE")
+            print(f"  {WL[wl]:8} {lab(n, lay, red)}: NO TRACE")
             continue
-        print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: waves {fmean(E[k]['waves']):.0f}, µs/wave {fmean(E[k]['us_wave']):.1f}, "
+        print(f"  {WL[wl]:8} {lab(n, lay, red)}: waves {fmean(E[k]['waves']):.0f}, µs/wave {fmean(E[k]['us_wave']):.1f}, "
               f"completed/wave {fmean(E[k]['completed']):.2f}, waves with events in transit {fmean(E[k]['transit_share']):.3f}, "
               f"with a passed bucket left open {fmean(E[k]['open_share']):.3f}")
 
 # ---------------------------------------------------------------- D
 print("\nD. The GVT-result step and execute() split (level-5 run; µs per PE per GVT update; lower is better)")
-for wl in WL:
-    for n, lay in CELLS:
-        T = runs(n, lay, wl, "T5")
+if not any(x["arm"] == "T5" for x in R):
+    print("  (no level-5 runs in this job)")
+for wl in (WL if any(x["arm"] == "T5" for x in R) else ()):
+    for n, lay, red in CELLS:
+        T = runs(n, lay, wl, "T5", red)
         if not T:
-            print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: NO TRACE")
+            print(f"  {WL[wl]:8} {lab(n, lay, red)}: NO TRACE")
             continue
         x = T[0]
         try:
@@ -281,10 +292,35 @@ for wl in WL:
             for r in ps:
                 pt[int(float(r["process"]))][0] += float(r["exec_s"]); pt[int(float(r["process"]))][1] += float(r["executed"])
             upe = sorted(1e6 * a / max(b, 1) for a, b in pt.values())
-            print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: round {rnd:.0f} µs | GVT-result step {poll:.1f} = fossil {fos:.1f} + "
+            print(f"  {WL[wl]:8} {lab(n, lay, red)}: round {rnd:.0f} µs | GVT-result step {poll:.1f} = fossil {fos:.1f} + "
                   f"GVT-time flush {fl_:.1f} ({msgs:.2f} messages, {fl_ / rnd:.0%} of the round) + controller {ctl:.1f} + other {poll - fos - fl_ - ctl:.1f}")
             print(f"    per update: execute loop {u('loop_s'):.1f}, sends {u('send_total_s'):.1f}, drains {u('drain_s'):.1f}, "
                   f"rollbacks {u('rollback_s'):.1f}, idle flush {u('flush_idle_s'):.1f}; {recv}; "
                   f"committed per PE per update {com / upd:.1f}; µs per executed event by process: median {med(upe):.3f}, max {upe[-1]:.3f}")
         except Exception as e:
             print(f"ERROR D {x['tag']} n={n}: {e}")
+
+# ---------------------------------------------------------------- R
+if "ar" in REDS:
+    print("\nR. Allreduce (--gvt-wave-allreduce=1) ÷ the default reduction (untraced medians; level-4 rep for the advance)")
+    print("   rate: higher is better for the allreduce; round, rounds, advance: lower is better. The floor is not comparable")
+    print("   between the two (section 118): the advance, the late PE's pickup and pickup -> contribution are the comparison")
+    for wl in WL:
+        for n, lay in sorted({(c[0], c[1]) for c in CELLS}, key=lambda c: (c[0], c[1] != "8x7")):
+            Un, Ua = runs(n, lay, wl, "U", "nw"), runs(n, lay, wl, "U", "ar")
+            if not Un or not Ua:
+                print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}: missing a reduction")
+                continue
+            m = lambda U, k: med(fl(x, k) for x in U)
+            line = (f"  {WL[wl]:8} {n:>3} nodes {lay:4}: rate {m(Ua, 'M_ev_s') / m(Un, 'M_ev_s'):.3f} "
+                    f"({m(Un, 'M_ev_s'):.1f} -> {m(Ua, 'M_ev_s'):.1f}), round {m(Ua, 'ms_round') / m(Un, 'ms_round'):.3f} "
+                    f"({m(Un, 'ms_round'):.3f} -> {m(Ua, 'ms_round'):.3f} ms), rounds {m(Ua, 'gvts') / m(Un, 'gvts'):.3f}, "
+                    f"efficiency {m(Un, 'eff'):.2f} -> {m(Ua, 'eff'):.2f}")
+            kn, ka = (wl, n, lay, "nw"), (wl, n, lay, "ar")
+            if kn in B and ka in B:
+                line += (f" | advance {fmean(B[kn]['advance']):.0f} -> {fmean(B[ka]['advance']):.0f} µs, "
+                         f"floor {fmean(B[kn]['floor']):.0f} -> {fmean(B[ka]['floor']):.0f}")
+            if kn in CL and ka in CL:
+                line += (f" | late PE pickup {fmean(CL[kn]['pick']):.0f} -> {fmean(CL[ka]['pick']):.0f}, "
+                         f"pickup -> contribution {fmean(CL[kn]['after']):.0f} -> {fmean(CL[ka]['after']):.0f}")
+            print(line)
