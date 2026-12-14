@@ -1,0 +1,87 @@
+[14:06:03] job 6179945 a2; 2 nodes frontier[07143,07147]; out /lustre/orion/csc710/proj-shared/rrao/pads27/Ta2_6179945; node counts 2; reps 1
+[14:06:04] repo 36d166b §330: traceG.sh a2/a128 modes and trace_summary.py reduction c
+[14:06:04] Charades: /ccs/proj/csc710/rrao/pads27/charades-r6-ag, runtime /ccs/proj/csc710/rrao/pads27/charm-pads-ag
+[14:06:12] PROBE 2 nodes: 104.44 M ev/s (stop below 96.4)
+[14:06:12] NODES 2
+[14:07:41] Charades files left in /tmp across 2 nodes: 0
+[14:07:41] traced runs with incomplete files: 0
+[14:08:15] trace_summary.py exit 0; /lustre/orion/csc710/proj-shared/rrao/pads27/Ta2_6179945/summary.txt:
+A. Rates (untraced, median of reps; M committed ev/s, higher is better; ms per GVT round, lower is better)
+  σ 2,000    2 nodes 8x7  nw:     87.69 (87.7) ms/round 0.164 ev/msg 32.99 eff 99.26 | T4/U 1.003, T5/U -
+  σ 2,000    2 nodes 8x7  ar:     89.15 (89.2) ms/round 0.162 ev/msg 32.97 eff 99.24 | T4/U 0.976, T5/U -
+  σ 2,000    2 nodes 4x14 nw:     88.64 (88.6) ms/round 0.162 ev/msg 56.36 eff 99.28 | T4/U 0.994, T5/U -
+  σ 2,000    2 nodes 4x14 ar:     88.01 (88.0) ms/round 0.163 ev/msg 56.94 eff 99.28 | T4/U 0.981, T5/U -
+  uniform    2 nodes 8x7  nw:     87.98 (88.0) ms/round 0.163 ev/msg 65.71 eff 99.25 | T4/U 0.986, T5/U -
+  uniform    2 nodes 8x7  ar:     87.57 (87.6) ms/round 0.164 ev/msg 65.81 eff 99.22 | T4/U 0.975, T5/U -
+  uniform    2 nodes 4x14 nw:     74.56 (74.6) ms/round 0.193 ev/msg 133.39 eff 99.26 | T4/U 1.043, T5/U -
+  uniform    2 nodes 4x14 ar:     76.01 (76.0) ms/round 0.188 ev/msg 133.67 eff 99.24 | T4/U 1.003, T5/U -
+  probes: probe_n2 104.44
+
+B. A GVT advance, split (µs, waves 10-95%, mean of the level-4 reps; lower is better; section 80's definitions)
+  σ 2,000    2 nodes 8x7  nw: advance 162.2, floor 21.5, median_work 23.9, slowest_work 140.7, straggler 116.8, spread 123.3 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.11
+  σ 2,000    2 nodes 8x7  ar: advance 164.1, floor 9.0, median_work 23.8, slowest_work 155.0, straggler 131.1, spread 137.4 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 4x14 nw: advance 162.0, floor 24.6, median_work 30.6, slowest_work 137.4, straggler 106.9, spread 122.6 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 4x14 ar: advance 166.0, floor 10.5, median_work 31.2, slowest_work 155.3, straggler 124.1, spread 140.4 | slowest process on node 0 in 0.56 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 8x7  nw: advance 163.9, floor 36.0, median_work 20.2, slowest_work 127.9, straggler 107.7, spread 115.4 | slowest process on node 1 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 8x7  ar: advance 167.3, floor 8.7, median_work 20.1, slowest_work 158.6, straggler 138.6, spread 146.1 | slowest process on node 1 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 4x14 nw: advance 183.1, floor 38.8, median_work 24.4, slowest_work 144.2, straggler 119.9, spread 131.5 | slowest process on node 1 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 4x14 ar: advance 186.8, floor 9.2, median_work 24.0, slowest_work 177.6, straggler 153.6, spread 165.1 | slowest process on node 1 in 1.00 of waves; its last PE is rank 0 in 0.00
+
+C. The late PE (the slowest process's last PE) against the median PE of that process (gvt_rec, waves 10-95%, level-4 reps)
+   delay, pick, after = µs after the previous result (after = pickup -> contribution); exec..node_gvt = µs between pickup
+   and contribution; events and arrivals since the previous contribution; count = share contributed by count
+  σ 2,000    2 nodes 8x7  nw (408 waves):
+    late  : delay 140.6 pick 10.4 after 130.2 events 98.4 arrivals 131.7 near 0.0 exec 120.5 drain 16.1 recv 2.3 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 18.6 pick 0.7 after 17.9 events 0.0 arrivals 132.3 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.01
+    late ÷ median arrivals 1.00 | late PE's rank: r2 0.88, r0 0.11, r5 0.01
+  σ 2,000    2 nodes 8x7  ar (408 waves):
+    late  : delay 154.6 pick 9.2 after 145.4 events 112.2 arrivals 131.9 near 0.0 exec 133.8 drain 16.1 recv 2.5 rollback 0.0 node_gvt 0.1 count 1.00
+    median: delay 18.5 pick 0.8 after 17.8 events 0.0 arrivals 131.5 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.01
+    late ÷ median arrivals 1.00 | late PE's rank: r1 0.98, r4 0.01, r0 0.00
+  σ 2,000    2 nodes 4x14 nw (408 waves):
+    late  : delay 138.0 pick 9.1 after 128.9 events 98.1 arrivals 131.1 near 0.0 exec 118.6 drain 20.0 recv 2.6 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 19.5 pick 1.0 after 18.5 events 0.0 arrivals 129.1 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.03
+    late ÷ median arrivals 1.02 | late PE's rank: r6 0.96, r10 0.02, r3 0.01
+  σ 2,000    2 nodes 4x14 ar (406 waves):
+    late  : delay 155.2 pick 10.3 after 145.0 events 112.1 arrivals 130.6 near 0.0 exec 132.7 drain 20.5 recv 2.3 rollback 0.0 node_gvt 0.1 count 1.00
+    median: delay 19.4 pick 1.0 after 18.5 events 0.0 arrivals 131.3 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.03
+    late ÷ median arrivals 0.99 | late PE's rank: r13 0.98, r2 0.01, r3 0.00
+  uniform    2 nodes 8x7  nw (408 waves):
+    late  : delay 127.0 pick 9.0 after 118.0 events 85.7 arrivals 129.1 near 0.0 exec 111.5 drain 14.7 recv 1.4 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 13.9 pick 0.6 after 13.3 events 0.0 arrivals 130.2 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 0.99 | late PE's rank: r3 1.00
+  uniform    2 nodes 8x7  ar (408 waves):
+    late  : delay 158.3 pick 11.1 after 147.2 events 112.1 arrivals 129.8 near 0.0 exec 138.5 drain 15.2 recv 1.7 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 14.1 pick 0.7 after 13.4 events 0.0 arrivals 130.6 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 0.99 | late PE's rank: r5 1.00, r0 0.00
+  uniform    2 nodes 4x14 nw (408 waves):
+    late  : delay 143.8 pick 8.8 after 134.9 events 89.4 arrivals 129.9 near 0.0 exec 128.9 drain 16.0 recv 1.0 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 13.8 pick 0.7 after 13.1 events 0.0 arrivals 129.1 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 1.01 | late PE's rank: r9 1.00
+  uniform    2 nodes 4x14 ar (408 waves):
+    late  : delay 177.7 pick 13.7 after 164.0 events 112.0 arrivals 129.2 near 0.0 exec 155.6 drain 16.6 recv 1.6 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 13.8 pick 0.7 after 13.1 events 0.0 arrivals 131.2 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 0.99 | late PE's rank: r12 1.00
+
+E. PE 0's waves (gvt_trace.csv, waves 10-95%, level-4 reps)
+  σ 2,000    2 nodes 8x7  nw: waves 7666, µs/wave 129.1, completed/wave 8.35, waves with events in transit 0.000, with a passed bucket left open 0.000
+  σ 2,000    2 nodes 8x7  ar: waves 7670, µs/wave 145.1, completed/wave 8.34, waves with events in transit 0.000, with a passed bucket left open 0.000
+  σ 2,000    2 nodes 4x14 nw: waves 7667, µs/wave 143.7, completed/wave 8.35, waves with events in transit 0.000, with a passed bucket left open 0.000
+  σ 2,000    2 nodes 4x14 ar: waves 7646, µs/wave 146.9, completed/wave 8.37, waves with events in transit 0.000, with a passed bucket left open 0.000
+  uniform    2 nodes 8x7  nw: waves 7696, µs/wave 147.7, completed/wave 8.32, waves with events in transit 0.000, with a passed bucket left open 0.000
+  uniform    2 nodes 8x7  ar: waves 7674, µs/wave 150.6, completed/wave 8.34, waves with events in transit 0.000, with a passed bucket left open 0.000
+  uniform    2 nodes 4x14 nw: waves 7676, µs/wave 168.1, completed/wave 8.34, waves with events in transit 0.000, with a passed bucket left open 0.000
+  uniform    2 nodes 4x14 ar: waves 7687, µs/wave 172.1, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000
+
+D. The GVT-result step and execute() split (level-5 run; µs per PE per GVT update; lower is better)
+  (no level-5 runs in this job)
+
+R. Allreduce (--gvt-wave-allreduce=1) ÷ the default reduction (untraced medians; level-4 rep for the advance)
+   rate: higher is better for the allreduce; round, rounds, advance: lower is better. The floor is not comparable
+   between the two (section 118): the advance, the late PE's pickup and pickup -> contribution are the comparison
+  σ 2,000    2 nodes 8x7 : rate 1.017 (87.7 -> 89.2), round 0.984 (0.164 -> 0.162 ms), rounds 1.001, efficiency 99.26 -> 99.24 | advance 162 -> 164 µs, floor 22 -> 9 | late PE pickup 10 -> 9, pickup -> contribution 130 -> 145
+  σ 2,000    2 nodes 4x14: rate 0.993 (88.6 -> 88.0), round 1.006 (0.162 -> 0.163 ms), rounds 1.002, efficiency 99.28 -> 99.28 | advance 162 -> 166 µs, floor 25 -> 11 | late PE pickup 9 -> 10, pickup -> contribution 129 -> 145
+  uniform    2 nodes 8x7 : rate 0.995 (88.0 -> 87.6), round 1.007 (0.163 -> 0.164 ms), rounds 1.001, efficiency 99.25 -> 99.22 | advance 164 -> 167 µs, floor 36 -> 9 | late PE pickup 9 -> 11, pickup -> contribution 118 -> 147
+  uniform    2 nodes 4x14: rate 1.019 (74.6 -> 76.0), round 0.978 (0.193 -> 0.188 ms), rounds 1.002, efficiency 99.26 -> 99.24 | advance 183 -> 187 µs, floor 39 -> 9 | late PE pickup 9 -> 14, pickup -> contribution 135 -> 164
+[14:08:15] SMOKE PASS
+[14:08:15] TRACE a2 DONE

@@ -1,0 +1,16 @@
+engine=charades n=2 layout=8x7 wl=g2000 arm=U red=nw tag=g2000_8x7_nw_U_r1 status=ok committed=110135271 M_ev_s=87.69 exec_s=1.26 wall=2.79 gvts=7672 ms_round=0.1642 ev_msg=32.99 eff=99.26 trace=-
+engine=charades n=2 layout=8x7 wl=g2000 arm=T4 red=nw tag=g2000_8x7_nw_T4_r1 status=ok committed=110135271 M_ev_s=87.94 exec_s=1.25 wall=2.68 gvts=7665 ms_round=0.1631 ev_msg=33.33 eff=99.26 trace=ok
+engine=charades n=2 layout=8x7 wl=g2000 arm=U red=ar tag=g2000_8x7_ar_U_r1 status=ok committed=110135271 M_ev_s=89.15 exec_s=1.24 wall=3.19 gvts=7677 ms_round=0.1615 ev_msg=32.97 eff=99.24 trace=-
+engine=charades n=2 layout=8x7 wl=g2000 arm=T4 red=ar tag=g2000_8x7_ar_T4_r1 status=ok committed=110135271 M_ev_s=87.04 exec_s=1.27 wall=2.79 gvts=7669 ms_round=0.1656 ev_msg=32.96 eff=99.26 trace=ok
+engine=charades n=2 layout=4x14 wl=g2000 arm=U red=nw tag=g2000_4x14_nw_U_r1 status=ok committed=110135271 M_ev_s=88.64 exec_s=1.24 wall=3.72 gvts=7668 ms_round=0.1617 ev_msg=56.36 eff=99.28 trace=-
+engine=charades n=2 layout=4x14 wl=g2000 arm=T4 red=nw tag=g2000_4x14_nw_T4_r1 status=ok committed=110135271 M_ev_s=88.12 exec_s=1.25 wall=3.92 gvts=7666 ms_round=0.1631 ev_msg=58.04 eff=99.31 trace=ok
+engine=charades n=2 layout=4x14 wl=g2000 arm=U red=ar tag=g2000_4x14_ar_U_r1 status=ok committed=110135271 M_ev_s=88.01 exec_s=1.25 wall=3.41 gvts=7685 ms_round=0.1627 ev_msg=56.94 eff=99.28 trace=-
+engine=charades n=2 layout=4x14 wl=g2000 arm=T4 red=ar tag=g2000_4x14_ar_T4_r1 status=ok committed=110135271 M_ev_s=86.31 exec_s=1.28 wall=3.71 gvts=7645 ms_round=0.1674 ev_msg=57.03 eff=99.29 trace=ok
+engine=charades n=2 layout=8x7 wl=uni arm=U red=nw tag=uni_8x7_nw_U_r1 status=ok committed=110135912 M_ev_s=87.98 exec_s=1.25 wall=2.78 gvts=7679 ms_round=0.1628 ev_msg=65.71 eff=99.25 trace=-
+engine=charades n=2 layout=8x7 wl=uni arm=T4 red=nw tag=uni_8x7_nw_T4_r1 status=ok committed=110135912 M_ev_s=86.78 exec_s=1.27 wall=3.29 gvts=7695 ms_round=0.1650 ev_msg=65.93 eff=99.26 trace=ok
+engine=charades n=2 layout=8x7 wl=uni arm=U red=ar tag=uni_8x7_ar_U_r1 status=ok committed=110135912 M_ev_s=87.57 exec_s=1.26 wall=3.30 gvts=7683 ms_round=0.1640 ev_msg=65.81 eff=99.22 trace=-
+engine=charades n=2 layout=8x7 wl=uni arm=T4 red=ar tag=uni_8x7_ar_T4_r1 status=ok committed=110135912 M_ev_s=85.38 exec_s=1.29 wall=2.78 gvts=7673 ms_round=0.1681 ev_msg=66.43 eff=99.24 trace=ok
+engine=charades n=2 layout=4x14 wl=uni arm=U red=nw tag=uni_4x14_nw_U_r1 status=ok committed=110135912 M_ev_s=74.56 exec_s=1.48 wall=5.72 gvts=7679 ms_round=0.1927 ev_msg=133.39 eff=99.26 trace=-
+engine=charades n=2 layout=4x14 wl=uni arm=T4 red=nw tag=uni_4x14_nw_T4_r1 status=ok committed=110135912 M_ev_s=77.77 exec_s=1.42 wall=5.33 gvts=7675 ms_round=0.1850 ev_msg=134.50 eff=99.29 trace=ok
+engine=charades n=2 layout=4x14 wl=uni arm=U red=ar tag=uni_4x14_ar_U_r1 status=ok committed=110135912 M_ev_s=76.01 exec_s=1.45 wall=3.40 gvts=7695 ms_round=0.1884 ev_msg=133.67 eff=99.24 trace=-
+engine=charades n=2 layout=4x14 wl=uni arm=T4 red=ar tag=uni_4x14_ar_T4_r1 status=ok committed=110135912 M_ev_s=76.26 exec_s=1.44 wall=3.94 gvts=7686 ms_round=0.1874 ev_msg=135.30 eff=99.25 trace=ok
