@@ -15,6 +15,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 323 | 2026-12-12 | results | STALL results: Devastator's lost time is a slow phase with GVT rounds of 166–173 ms instead of 5–6 ms, close to libpsm2's 160-ms resend timeout (not the cause: §331) |
 | 326 | 2026-12-14 | design | Devastator's slow phases: libpsm2's resend timeout (20:80:2) against the default, 32 nodes |
 | 331 | 2026-12-14 | current | RTO results: Devastator's slow phases with libpsm2's resend timeout shortened |
+| 334 | 2026-12-14 | design | DLS at 64 nodes with Devastator's slow phases detected and set aside (in progress) |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -802,6 +803,10 @@ The only shifts are towards idle: more main threads yield, and more workers wait
 - **§323's other findings stand:** all nodes slow down together, no card error counter changes, and every thread keeps polling.
 - **The cause of slow phases is unknown.** What is known: they occur only in Devastator (Charades none in §321–§323), start at launch or mid-run, cut commits to under about 7% for 8–30 s in this job (up to 55 s in §323), and end within a second or two. They hit about 12% of 32-node runs.
 - **For the paper,** nothing changes at ≤ 32 nodes: medians absorb the slow runs (at most 0.7%, §321). What to do at 64 nodes (the DLS job, held) is Ritvik's decision. One option is to run it with more reps per cell and report medians, with a note on the slow phases. Another is to report Devastator at 64 nodes with the slow phases as a stated limitation. A third is to look further for the cause (for example libpsm2's receive thread, or another libfabric provider), which is open-ended.
+
+### §334 · DLS at 64 nodes with Devastator's slow phases detected and set aside (design, 2026-12-14; written before any runs)
+
+> **Status: design, in progress.** Being written.
 
 ## Checks on the Mac
 
