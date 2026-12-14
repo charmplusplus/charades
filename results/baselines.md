@@ -783,7 +783,7 @@ The only shifts are towards idle: more main threads yield, and more workers wait
 | s (20:80:2) | 24 | 12.23 [11.78–14.53] | 432.5 | 3.9–4.8 |
 
 - Arm s's median is 1.4% above arm d's, inside the 2% rule. Two arm-s runs without slow lines were slower (13.84 and 14.53 s).
-- Arm d's 438.4 M ev/s is 0.997 of §321's 32-node median for the same arm (439.73). STALL's normal runs (§323, median 16.15 s, rounds 4.8 ms) ran at about 0.75 of this rate. Probably the cause is STALL's sampler, which read every node's counters each second; it is the main difference in how Devastator ran. That may also have lengthened STALL's slow-phase rounds.
+- Arm d's 438.4 M ev/s is 0.997 of §321's 32-node median for the same arm (439.73). DLS ran without status lines (`dls309.slurm` sets no `deva_chitter_secs`) and RTO with one a second, so the status lines cost at most about 0.3%. A later job can keep them on to detect slow phases. STALL's normal runs (§323, median 16.15 s, rounds 4.8 ms) ran at about 0.75 of this rate. Probably the cause is STALL's sampler, which read every node's counters each second; it is the main difference in how Devastator ran. That may also have lengthened STALL's slow-phase rounds.
 
 **Predictions (§326):**
 1. **Preflight counts: right,** except the number of lines: 576, three per process (one per libpsm2 endpoint), not 192. Every process printed the setting; arm d printed none.
