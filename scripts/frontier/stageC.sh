@@ -122,8 +122,11 @@ CAPS=$F/stageC_caps.txt
 rcap() { # workload nodes
   if [ $Q != 1 ]; then [ $1 = df ] && echo 900 || echo 600; return; fi
   awk -v w=$1 -v n=$2 '$1 == w && $2 == n {print $3; f=1} END {exit !f}' $CAPS 2>/dev/null || { [ $DRY = 1 ] && echo "?"; }; }
-if [ $Q = 1 ] && [ $DRY = 0 ]; then for w in $WLS; do for n in $NODELIST; do
-  rcap $w $n >/dev/null || { log "no ROSS cap for $w at $n nodes in $CAPS"; exit 1; }
+# every timing job, dry runs included (x256 6166660 stopped here on df at 256
+# nodes, which a dry run did not check; section 315: ROSS runs no dragonfly there)
+if [ $Q = 1 ]; then for w in $WLS; do for n in $NODELIST; do
+  [ $XA = 1 ] && [ $w = df ] && [ $n -ge 256 ] && continue
+  awk -v w=$w -v n=$n '$1 == w && $2 == n {f=1} END {exit !f}' $CAPS 2>/dev/null || { log "no ROSS cap for $w at $n nodes in $CAPS"; exit 1; }
 done; done; fi
 [ $DRY = 1 ] && log "dry run: checks passed; the runs:"
 mkdir -p $OUT $REF
