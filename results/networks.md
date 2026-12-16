@@ -2899,6 +2899,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 > - **What ran:** `scripts/frontier/traceG.sh` at ce33979's script on §320's allgather build.
 >   - k2: 2026-12-16 13:58:59–14:03:10, 0.14 node-hours.
 >   - k128: 14:24:05–14:37:05 (13 min, 27.73 node-hours, against 16 min and 34 estimated).
+> - **Data note:** in k2's and k128's `results.txt` the `wall=` field holds 0 or 1, a flag that reused the wall-time variable (fixed for §340). The wall times are in each run's CSV (`wall_s`); no number here uses the field.
 
 **Checks:**
 - **k2 passed** (§333's status): 32 runs ok, asked 77 and completed ÷ valid 0.500 in the ask-ahead arms.
@@ -2987,4 +2988,96 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 
 ### §340 · Wider optimism windows at 1,024 processes: W 600 to 4,800 and the controller with longer periods on σ 2,000 and uniform, and a level-5 pair for §339's per-event cost (design, 2026-12-16; written before any runs)
 
-> **Status: stub.** Design being written.
+> **Status: design.**
+> - **Ritvik's request (2026-12-16):** "design and queue the wider-window test", after §338 (x256) and §339 (ask-ahead), in answer to his question of how to fix the scaling problem.
+> - **Scripts:** `scripts/frontier/traceG.sh w2|w128`, new modes of §328's script. `trace_summary.py` gains section W.
+> - **A diagnostic only.** Stage C's grids stay as reported (Ritvik, 2026-12-11), and nothing here changes the paper's runs or defaults.
+
+**Why:**
+- **Past 64 nodes Charades' run time is rounds × round** (§338). From 128 to 256 nodes on σ 2,000 at W 600:
+  - rounds per run are 15,443–15,970 and 15,551–15,572;
+  - the round grows from 0.30 to 0.365 ms;
+  - so the run takes 1.21× as long and the per-node rate is 0.82.
+  
+  On uniform the rounds are again unchanged (about 15,000) while the round triples.
+- **The rounds per run are set by W.** At W 600 a wave completes about 17 buckets at 1,024 processes, and 2,048,000 ÷ (17 × 8) ≈ 15,000. At pickup PE 0 sits at the window's edge in every a128 cell (`passed0` = W ÷ 8 − completed, §333), and PEs contribute idle in 88–100% of waves (§329).
+- **Charades' fixed-W grid in stage C stops at 600** on σ 100, σ 2,000 and uniform (200–600). Devastator's goes to 4,000, and its best is 2,000 on σ 2,000 and 1,000 on uniform. On σ 2,000 Charades runs at 99.9% efficiency at W 600, so the window is not buying fewer rollbacks.
+- **The controller (`--ctl=3 --ctl-bracket=1`) could go to about 4,264** (the delay histogram's 0.99 quantile in x256's log) but held 598–629 on σ 2,000 at 128 and 256 nodes. It compares periods of 8 rounds after 2 settling rounds, about 3 ms at these round lengths.
+  - In the one cell where it went wider, σ 100 at 256 nodes (852–868), it ran 1.15× W 600.
+  - On uniform at 256 nodes it went narrower (506–559) and ran 1.55× W 600.
+- **The caveat from §339:** the model behind "doubling W doubles the buckets per wave" assumed the slowest PE's lag behind the window's edge stays put, and it did not under ask-ahead. There, events also cost 8–30% more when GVT followed the PEs more closely. So the test measures buckets, rounds and µs per event directly. It also adds a level-5 pair to find where §339's extra time per event goes.
+
+**Design** (one 128-node allocation; 128 nodes 8 × 7 only, 1,024 processes):
+- **Workloads:** σ 2,000 and uniform at stage C's quarter length, PP 512 (uniform local 1 padded), as in §328–§339. Charades on §320's allgather build, default reduction, ask-ahead off.
+- **Six arms per workload:**
+  - fixed W 600, 1,200, 2,400 and 4,800;
+  - ctl: stage C's controller, `--ctl=3 --ctl-bracket=1`;
+  - ctlL: the same with `--ctl-period=32 --ctl-settle=8`, four times as long a measurement.
+- **Per workload and arm:** 3 untraced reps and 1 rep at `--gvt-trace=4 --pe-stats=1` (buckets, the advance, the late PE, µs per event).
+- **The level-5 pair:** σ 2,000 at W 600 with `--gvt-trace=5 --pe-stats=1`, without and with `--gvt-ask-ahead=-1`, in reps 1 and 2, order swapped in rep 2. That is 4 runs.
+- **Order:**
+  - Workloads and arms alternate, reversed in even reps.
+  - The level-4 runs are in rep 1; the pair follows reps 1 and 2.
+- **Totals:** 48 + 4 = 52 runs.
+- **Launch check** (`argv_wrap.sh`):
+  - A fixed-W arm's ARGV line must show its `--optimism-window` and no controller.
+  - ctl must show `--ctl=3 --ctl-bracket=1` without `--ctl-period=32`; ctlL must show both.
+  - The allreduce must be absent everywhere, and ask-ahead present only in the pair's second arm.
+  - Otherwise the run fails (`wrong_window`, `wrong_ask_ahead`, ...).
+- **Result lines** now also carry `mean_W` (the run's time-weighted mean window).
+- **Fixes in this change:** k2's and k128's result lines recorded `wall=` as a 0/1 flag, because a shell variable was reused. Wall times are in each run's CSV, and no §339 number used the field.
+- **Probes:** 2 nodes, then 128 nodes against stage C's reference.
+- **Smoke test w2:** all six arms × both workloads × untraced and level 4 at 2 nodes, plus the pair once: 26 runs. Then the summary on its own output.
+- **Script checks before submitting:**
+  - Dry runs of t2, t128, a2, a128, k2 and k128 plan the same runs as before.
+  - The summary on t2's, a2's and k2's data is unchanged.
+  - On a synthetic job (t2's 8 × 7 runs again as the six arms and the pair), section W reads every arm.
+
+**Measures** (section W of the summary):
+- **Per arm:** rate (untraced medians) and ÷ W 600, rounds per run, ms per round, efficiency, events per message and mean window.
+- **From the level-4 rep:**
+  - valid and completed per wave, and δ = W ÷ 8 − completed − valid for the fixed W arms;
+  - the advance and the floor;
+  - the late PE's share of contributions by count;
+  - µs per executed event and the share of time inside `execute_pass()`.
+- **For the pair:** `execute_pass()` per executed event split into the event loop (and its sends), drains, rollbacks, idle flush, cancel queue and the GVT-result step (fossil collection, GVT-time flush, controller).
+
+**Predictions:**
+1. **Counts:** every run commits §328's count for its workload. The window changes what rolls back, not what commits.
+2. **σ 2,000, buckets and rounds:**
+   - Completed per wave rises with W: at least 1.3× W 600's at W 1,200 and 1.6× at W 2,400.
+   - Rounds per run fall to at most 0.77× and 0.62×.
+   - completed ÷ valid stays 0.333.
+3. **σ 2,000, rates:**
+   - The best fixed W is 1,200 or 2,400, at 1.05–1.25× W 600. W 4,800 is below the best.
+   - Efficiency stays at or above 99.5% through W 2,400.
+   - At the best W the late PE contributes by count in at least 30% of waves (against 0.13 at W 600, §339): rounds become work-bound.
+4. **Uniform:**
+   - Wider windows do not help: W 1,200 runs 0.85–1.05× W 600, and W 2,400 and 4,800 below 0.90×.
+   - Efficiency falls with W, below 90% at W 4,800 (95.8% at W 600).
+5. **The controllers:**
+   - On σ 2,000, ctl's mean window is 550–700 and it runs 0.95–1.03× W 600, as in stage C at 128 and 256 nodes.
+   - ctlL ends wider (mean window at least 1.3× ctl's) and runs within 5% of the best fixed W.
+   - On uniform both run 0.95–1.35× W 600.
+6. **Per-event cost on σ 2,000** (level 4): µs per executed event changes by less than 10% from W 600 to the best W.
+7. **The level-5 pair:**
+   - Ask-ahead raises `execute_pass()` per executed event by at least 8% (§339: +14%).
+   - At least half of the rise is in the event loop's sends and the idle flush, and under a quarter is in the GVT-result step.
+
+**How to read the outcome:**
+- **σ 2,000 runs faster at a wider W, with fewer rounds:** the window is the scaling lever at 1,024 processes, and the 256-node gap (§338) is worth a follow-up at 256 nodes and for the controller.
+- **Rounds fall but the rate does not rise:** the PEs are already busy enough that the work per round, not the round count, sets the time. Then µs per event and the late PE's count share say why.
+- **Rounds do not fall** (valid shrinks as W grows): the slowest PE's own progress sets the pace, as under ask-ahead (§339).
+
+**Jobs, each submitted only after the one before has been read:**
+
+| job | what | nodes | limit | estimate |
+|---|---|---|---|---|
+| w2 | smoke test (`debug`) | 2 | 0:20 | 4 min, 0.15 node-hours |
+| w128 | the design above | 128 | 0:40 | 12 min (a128 and k128 ran 9–10 s per run at 128 nodes), about 26 node-hours |
+
+**Decision rules:**
+- **A failed smoke test** stops the work, and I diagnose it. Failures: a failed run, a wrong count, a missing or wrong ARGV line, missing trace files, or a summary error.
+- **In w128,** a failed run stops the job.
+- **Budget:** Frontier's 882.27 node-hours plus w128's worst case (85.3) and w2's (0.7) is 968.3, under 2,000.
+- **Defaults:** whatever wider windows show does not change stage C's runs or the paper's defaults. That goes to Ritvik.

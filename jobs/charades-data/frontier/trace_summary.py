@@ -13,8 +13,11 @@ of each run, as in sections 80 and 116. Sections:
   E. PE 0's waves (gvt_trace.csv): µs per wave, buckets asked, valid and completed, events in transit
   R. (section 330) allreduce ÷ default reduction, per cell and workload
   K. (section 333) --gvt-ask-ahead=-1 against off, under each reduction, with the buckets per wave
+  W. (section 340) fixed W and controller arms against W 600, and the level-5 split per executed event
 Cells are (nodes, layout, arm); the arm column (nw default, ar
---gvt-wave-allreduce=1, nwk and ark the same with --gvt-ask-ahead=-1) is shown when a job ran more than one. A run that cannot be read prints ERROR, a traced run without files NO TRACE.
+--gvt-wave-allreduce=1, nwk and ark the same with --gvt-ask-ahead=-1; w<W> a fixed window,
+w<W>k with ask-ahead, ctl and ctlL the controller) is shown when a job ran more than one.
+A workload and arm with no runs of a section's level is left out of that section. A run that cannot be read prints ERROR, a traced run without files NO TRACE.
 """
 import glob, io, statistics as st, sys, tarfile
 from collections import Counter, defaultdict
@@ -38,8 +41,23 @@ def kv(line):
 R = [kv(l) for l in open(f"{D}/results.txt") if l.startswith("engine=charades")]
 for x in R:
     x.setdefault("red", "nw")
-ORDER = {"nw": 0, "ar": 1, "nwk": 2, "ark": 3}
-CELLS = sorted({(int(x["n"]), x["layout"], x["red"]) for x in R}, key=lambda c: (c[0], c[1] != "8x7", ORDER.get(c[2], 9)))
+ORDER = {"nw": 0, "ar": 1, "nwk": 2, "ark": 3, "ctl": 2e6, "ctlL": 3e6}
+
+
+def order(v):
+    if v in ORDER:
+        return ORDER[v]
+    if v[:1] == "w" and v[1:].rstrip("k").isdigit():
+        return 10 + int(v[1:].rstrip("k")) + (0.5 if v.endswith("k") else 0)
+    return 9e6
+
+
+CELLS = sorted({(int(x["n"]), x["layout"], x["red"]) for x in R}, key=lambda c: (c[0], c[1] != "8x7", order(c[2])))
+HAS = {(x["wl"], int(x["n"]), x["layout"], x["red"], x["arm"]) for x in R}
+
+
+def has(wl, n, lay, red, arm=None):
+    return any(h[:4] == (wl, n, lay, red) and (arm is None or h[4] == arm) for h in HAS)
 REDS = sorted({x["red"] for x in R})
 
 
@@ -75,6 +93,15 @@ def members(run, prefixes):
                     yield m.name, tf.extractfile(m).read().decode()
 
 
+def member_one(run, name):
+    """Text of one member, found through the per-node .lst files."""
+    for l in sorted(glob.glob(f"{run}/trace/*.lst")):
+        if name in open(l).read().split():
+            with tarfile.open(l[:-4] + ".tgz", "r:gz") as tf:
+                return tf.extractfile(name).read().decode()
+    raise FileNotFoundError(f"NO TRACE {name}")
+
+
 def num(name):
     return int(name.rsplit("_", 1)[1].split(".")[0])
 
@@ -83,6 +110,8 @@ def num(name):
 print("A. Rates (untraced, median of reps; M committed ev/s, higher is better; ms per GVT round, lower is better)")
 for wl in WL:
     for n, lay, red in CELLS:
+        if not has(wl, n, lay, red):
+            continue
         U = runs(n, lay, wl, "U", red)
         if not U:
             print(f"  {WL[wl]:8} {lab(n, lay, red)}: no untraced run")
@@ -227,6 +256,8 @@ for x in R:
 print("\nB. A GVT advance, split (µs, waves 10-95%, mean of the level-4 reps; lower is better; section 80's definitions)")
 for wl in WL:
     for n, lay, red in CELLS:
+        if not has(wl, n, lay, red, "T4"):
+            continue
         k = (wl, n, lay, red)
         if k not in B:
             print(f"  {WL[wl]:8} {lab(n, lay, red)}: NO TRACE")
@@ -240,6 +271,8 @@ print("   delay, pick, after = µs after the previous result (after = pickup -> 
 print("   and contribution; events and arrivals since the previous contribution; count = share contributed by count")
 for wl in WL:
     for n, lay, red in CELLS:
+        if not has(wl, n, lay, red, "T4"):
+            continue
         k = (wl, n, lay, red)
         if k not in CL:
             print(f"  {WL[wl]:8} {lab(n, lay, red)}: NO TRACE")
@@ -255,6 +288,8 @@ for wl in WL:
 print("\nE. PE 0's waves (gvt_trace.csv, waves 10-95%, level-4 reps)")
 for wl in WL:
     for n, lay, red in CELLS:
+        if not has(wl, n, lay, red, "T4"):
+            continue
         k = (wl, n, lay, red)
         if k not in E:
             print(f"  {WL[wl]:8} {lab(n, lay, red)}: NO TRACE")
@@ -270,6 +305,8 @@ if not any(x["arm"] == "T5" for x in R):
     print("  (no level-5 runs in this job)")
 for wl in (WL if any(x["arm"] == "T5" for x in R) else ()):
     for n, lay, red in CELLS:
+        if not has(wl, n, lay, red, "T5"):
+            continue
         T = runs(n, lay, wl, "T5", red)
         if not T:
             print(f"  {WL[wl]:8} {lab(n, lay, red)}: NO TRACE")
@@ -354,3 +391,87 @@ if {"nwk", "ark"} & set(REDS):
                 print(f"    {a} ÷ {b}: rate {m(Ua, 'M_ev_s') / m(Ub, 'M_ev_s'):.3f} ({m(Ub, 'M_ev_s'):.1f} -> {m(Ua, 'M_ev_s'):.1f}), "
                       f"round {m(Ua, 'ms_round') / m(Ub, 'ms_round'):.3f} ({m(Ub, 'ms_round'):.3f} -> {m(Ua, 'ms_round'):.3f} ms), "
                       f"rounds {m(Ua, 'gvts') / m(Ub, 'gvts'):.3f}, efficiency {m(Ub, 'eff'):.2f} -> {m(Ua, 'eff'):.2f}")
+
+# ---------------------------------------------------------------- W
+WV = [r for r in sorted(REDS, key=order) if (r[:1] == "w" and r[1:].isdigit()) or r in ("ctl", "ctlL")]
+if WV:
+    print("\nW. Window and controller arms (section 340): untraced medians; level-4 rep for buckets, advance, late PE and µs per event")
+    print("   rate and ÷ W 600: higher is better; rounds, ms per round, advance: lower is better. delta = W / 8 - completed - valid")
+    print("   (fixed W only); µs/event = exec_s / executed over all PEs but rank 0 (pe_stats), in execute = exec_s / total_s")
+    PS = {}
+    for x in R:
+        if x["arm"] != "T4" or x["status"] != "ok" or x["red"] not in WV:
+            continue
+        try:
+            t = member_one(rundir(x), "pe_stats.csv").split("\n"); h = t[0].split(",")
+            rows = [dict(zip(h, l.split(","))) for l in t[1:] if l]
+            o = [r for r in rows if r["rank"] != "0"]
+            PS[(x["wl"], int(x["n"]), x["layout"], x["red"])] = (
+                1e6 * sum(float(r["exec_s"]) for r in o) / max(sum(float(r["executed"]) for r in o), 1),
+                sum(float(r["exec_s"]) for r in rows) / max(sum(float(r["total_s"]) for r in rows), 1e-9))
+        except Exception as e:
+            print(f"ERROR W {x['tag']} n={x['n']}: {e}")
+    for wl in WL:
+        for n, lay in sorted({(c[0], c[1]) for c in CELLS}, key=lambda c: (c[0], c[1] != "8x7")):
+            if not any(has(wl, n, lay, v) for v in WV):
+                continue
+            print(f"  {WL[wl]:8} {n:>3} nodes {lay:4}:")
+            base = runs(n, lay, wl, "U", "w600")
+            b = med(fl(x, "M_ev_s") for x in base) if base else float("nan")
+            for v in WV:
+                U = runs(n, lay, wl, "U", v)
+                if not U:
+                    print(f"    {v:5}: no untraced run")
+                    continue
+                m = lambda c: med(fl(x, c) for x in U)
+                reps = ", ".join("%.0f" % fl(x, "M_ev_s") for x in U)
+                line = (f"    {v:5}: {m('M_ev_s'):8.1f} ({reps}) ÷ W 600 {m('M_ev_s') / b:.3f}, rounds {m('gvts'):.0f}, "
+                        f"ms/round {m('ms_round'):.3f}, eff {m('eff'):.2f}, ev/msg {m('ev_msg'):.2f}, mean W {m('mean_W'):.0f}")
+                k = (wl, n, lay, v)
+                if k in E:
+                    c_, v_ = fmean(E[k]["completed"]), fmean(E[k]["valid"])
+                    line += f" | valid {v_:.1f}, completed {c_:.2f}"
+                    if v[1:].isdigit():
+                        line += f", delta {int(v[1:]) / 8 - c_ - v_:.1f}"
+                if k in B:
+                    line += f", advance {fmean(B[k]['advance']):.0f} µs, floor {fmean(B[k]['floor']):.0f}"
+                if k in CL:
+                    line += f", late PE by count {fmean(CL[k]['count']):.2f}"
+                if k in PS:
+                    line += f" | µs/event {PS[k][0]:.3f}, in execute {PS[k][1]:.3f}"
+                print(line)
+    T5v = sorted({x["red"] for x in R if x["arm"] == "T5"}, key=order)
+    if T5v:
+        print("   Level-5 split of execute_pass() per executed event (µs; all PEs, summed over the level-5 reps; the parts")
+        print("   are separate timers, not a sum: rollbacks may fall inside the loop or the drains)")
+    PARTS = ["loop_s", "send_total_s", "drain_s", "rollback_s", "flush_idle_s", "cancel_q_s", "iter_end_s",
+             "poll_s", "fossil_s", "flush_gvt_s", "ctl_gvt_s"]
+    for wl in WL:
+        for n, lay in sorted({(c[0], c[1]) for c in CELLS}, key=lambda c: (c[0], c[1] != "8x7")):
+            for v in T5v:
+                T = runs(n, lay, wl, "T5", v)
+                if not T:
+                    continue
+                try:
+                    tot = defaultdict(float); ex_ = 0.0; exs = 0.0; npe = 0
+                    for x in T:
+                        for nm, t in members(rundir(x), ("exec_parts_", "pe_stats.csv")):
+                            L = t.split("\n"); h = L[0].split(",")
+                            rows = [dict(zip(h, l.split(","))) for l in L[1:] if l]
+                            if nm.startswith("exec_parts_"):
+                                npe += len(rows)
+                                for r in rows:
+                                    for c in PARTS:
+                                        tot[c] += float(r[c])
+                            else:
+                                ex_ += sum(float(r["executed"]) for r in rows); exs += sum(float(r["exec_s"]) for r in rows)
+                    if npe != 56 * n * len(T):
+                        raise ValueError(f"exec_parts for {npe} of {56 * n * len(T)} PEs")
+                    u = lambda c: 1e6 * tot[c] / max(ex_, 1)
+                    print(f"    {WL[wl]:8} {n:>3} nodes {lay:4} {v:6} ({len(T)} reps): execute {1e6 * exs / max(ex_, 1):.3f} | parts: event loop {u('loop_s'):.3f} "
+                          f"(sends {u('send_total_s'):.3f}), drains {u('drain_s'):.3f}, rollbacks {u('rollback_s'):.3f}, idle flush {u('flush_idle_s'):.3f}, "
+                          f"cancel queue {u('cancel_q_s'):.3f}, GVT-result step {u('poll_s'):.3f} "
+                          f"(fossil {u('fossil_s'):.3f}, GVT-time flush {u('flush_gvt_s'):.3f}, controller {u('ctl_gvt_s'):.3f}); "
+                          f"outside execute: iteration end {u('iter_end_s'):.3f}")
+                except Exception as e:
+                    print(f"ERROR W5 {T[0]['tag']} n={n}: {e}")
