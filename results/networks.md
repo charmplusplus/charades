@@ -2709,7 +2709,101 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 ### §337 · Charades' 3× slow 2-node runs on Anvil: a diagnostic job (design, 2026-12-16; written before any runs)
 
-> **Status: design, in progress.** Being written.
+> **Status: design, not yet submitted.** Ritvik asked for it on 2026-12-16, after §336 ("yes, resubmit Ca and Cb and write the diagnostic design"). The job is submitted only after he approves this design. Job SD: `scripts/anvil/slowdiag.sh` (md5 79d398dc, copied to `$P/scripts/` on Anvil, md5 checked there). Its partition is `wide`: `sbatch --test-only` projected `wholenode` to start on 2026-12-26 and `wide` on 2026-12-16 at 18:40.
+
+**Question.** Six times, a 2-node Charades run on Anvil has run about 3× slow (§336): the same work in 8–11% fewer GVT rounds, each 3.1–3.9× longer, with about 50 events per htram message instead of 58–60. What changes during such a run?
+- **Is it slow throughout, or in a phase?**
+- **Which process is late in each round?**
+- **Does the network show retries, or a receiver without buffers?**
+- **Is anything else using the nodes' cores?**
+- **Is Devastator slow on the same nodes at the same time?**
+
+**Design.** 9 nodes (`wide`, 35 min). Node 0 is idle: it runs the batch script, and steps start from it. The other eight form four pairs from the job's own node list: P1 = nodes 1–2, P2 = 3–4, P3 = 5–6 and P4 = 7–8.
+- **Phase A:** each pair alone in turn runs one Charades run. These are the job's first runs on those nodes. Four of the seven stage-B/C 2-node probes, each the first run of its job, were slow; Cpre1's later 2-node runs had only two.
+- **Phase B:** the four pairs side by side, as stage C's streams run. Each pair repeats a Charades run, then a Devastator run, until 10 min are left.
+- **Phase C:** each pair alone again runs one Charades run, as a comparison with phase A.
+- **The Charades run** is stage C's 2-node probe exactly: σ 2,000, PP 512, W 400, full length, which commits 944,120,483. Its launch is stage C's: 8 × 15 per node, `+pemap 1-15,17-31,…,113-127 +lci_ndevices 15 +mempool_remote_free`, `srun --mpi=pmi2 --chdir=/tmp`. It adds `--gvt-trace=2 --pe-stats=1`, which record:
+  - PE 0's time for each count wave (`gvt_trace.csv`);
+  - each process's times for each wave (`gvt_waves_<process>.csv`: its first and last contribution, its last PE, when the result arrived);
+  - per-PE totals (`pe_stats.csv`).
+
+  At level 2 the trace cost nothing measurable on Stampede3 (traced ÷ untraced 0.92–1.06, median 1.00; §80). After each run, both nodes' trace files are tarred from `/tmp` into the run's folder, and Charades' files in `/tmp` are deleted.
+- **The Devastator run:** σ 2,000, 16 × 7 per node (stage C's layout), W 2,000, full length, through `run_deva.sh`. It prints rank 0's status line every second (`deva_chitter_secs=1`; §331: no measurable cost).
+- **A sampler on every node:** `srun --overlap`, one task per node, a script the job writes. Every second it appends one line with:
+  - every file in the InfiniBand port's `counters/` and `hw_counters/`, including `port_xmit_wait`, the error counters, `out_of_buffer` (a packet arrived with no receive buffer posted), `rnr_nak_retry_err`, `local_ack_timeout_err`, `out_of_sequence`, `packet_seq_err` and `duplicate_request`;
+  - `/proc/stat`'s cpu line;
+  - the load average.
+
+  Every 5 s it also writes the five busiest processes that are not this user's. Each line is written as it is taken, so stopping the sampler (`scancel --signal=TERM` on its step) loses nothing. STALL's sampler lost its end-of-job dumps (§323); this one has none to lose.
+
+  The counters cover all of a node's InfiniBand traffic, including the file system's. Slow and normal runs are compared on the same nodes.
+- **Placement:** steps name their pair's nodes with `--nodelist`, from this job's own node list (Anvil only, approved by Ritvik 2026-12-11; `check_job_script.sh --step-nodelist`). The job itself never requests nodes. At the end, `sacct` checks that every 2-node step ran on a pair and the rest on all 9 nodes.
+- **Stops (exit 1):**
+  - a failed run;
+  - a wrong count (Charades must commit 944,120,483, and Devastator one count);
+  - a Charades run without its 1 + 16 trace files;
+  - a sampler that has written nothing on some node after 20 s;
+  - a full-node step (8 tasks × 16 cores per node) that cannot start beside the sampler within 90 s.
+
+  Every stop still runs the end steps: stop the sampler, empty `/tmp`, check placement, summarize.
+- **Timing guards:** a phase-B cycle starts only with 10 min left; a phase-C run only with 5 min left.
+- **The job's own summary:**
+  - Charades runs under 0.5 × the job's median rate are flagged slow;
+  - Devastator runs are flagged slow under 0.5 × its median, or with 2 or more consecutive status lines under 0.15 of the run's highest (§334's rule).
+
+**Analysis, after the job** (on the Mac, from the copied folder), for each slow Charades run against the normal runs on the same pair:
+1. Wave times over the run (`gvt_trace.csv`): slow from start to end, or a slow phase?
+2. Per process (`gvt_waves_*.csv`): how often each process is the last to contribute; and where the extra time goes: in each process's own work (last contribution minus the previous result), or in waiting for the result.
+3. The pair's InfiniBand counters, summed over the run's start-to-end window (per second of run), against normal runs.
+4. Busy processes that are not ours, and `/proc/stat`'s irq, softirq and steal, during the run.
+5. Devastator on the same pair just before and after, and the other pairs' runs at the same time.
+
+**What each cause would look like:**
+- **H1, network retries or a receiver without buffers:** `out_of_buffer`, `rnr_nak_retry_err`, `local_ack_timeout_err` or `out_of_sequence` rise on the pair during slow runs and not during normal ones. Every process waits longer for the round's result.
+- **H2, a node or link problem on the pair:** Devastator on the same pair is slow too, or has a slow phase, at the same time. `port_xmit_wait` or the link error counters rise.
+- **H3, CPU interference:** a process that is not ours is busy on one of the pair's nodes (or irq, softirq or steal rises there). That node's processes are the last to contribute in most rounds.
+- **H4, inside Charades, Reconverse or LCI:** none of the above shows. The trace then says whether one process is late (its own work grows) or all of them wait (delivery).
+
+**Mac checks** (a stub harness: fake `srun`, `ctl_sweep.sh`, Slurm commands, `hostname` and `ps`; each fake node has its own `/tmp`; trace files are written by the fake Charades run; Devastator status lines come from the fake `srun`):
+- **The dry run** prints the plan: P1–P4 on nodes 1–8, phases A, B and C.
+- **A full run:**
+  - the sampler wrote 9 files and a line per second each, then stopped through `scancel --signal=TERM`;
+  - a full-node step ran beside it;
+  - phase A ran 4 runs, phase B 54–55 cycles per pair, and phase C 4 runs;
+  - each Charades run's 1 + 16 trace files were tarred per node;
+  - every fake `/tmp` was empty at the end;
+  - all 676 steps were on a pair or on all nodes.
+
+  The summary flagged exactly the injected slow runs: 2 Charades runs (phase A on P2, and phase B) and 1 Devastator run with 3 slow status lines.
+- **Each stop path** stopped the job with exit 1 and still ran the end steps, leaving no sampler running:
+  - a Charades run without trace files (phase A);
+  - a failed run in phase B (the other pairs stopped at their next check);
+  - a sampler that wrote nothing;
+  - a step refused beside the sampler.
+- **`check_job_script.sh --step-nodelist`** passes (4 step lines with `--nodelist`), as does `--cmd` on the submit line.
+
+**Predictions** (written before any run):
+1. **The checks pass,** and every run commits its count:
+   - Charades commits 944,120,483, and Devastator one count;
+   - every Charades run has 1 + 16 trace files;
+   - the sampler writes about one line a second on all 9 nodes;
+   - every step is on its pair, and `/tmp` is empty at the end.
+2. **Normal traced Charades runs** run at 190–215 M ev/s, like the untraced probes of Cpre (208.20) and Cpre1 (199.74), so the trace costs nothing measurable.
+3. **At least one Charades run is slow** (likely, not certain).
+   - About 180 Charades runs are expected (8 in phases A and C, about 44 cycles × 4 pairs in phase B). Slow runs have appeared in about 15% of 2-node runs after a job's first one, and in 4 of 7 first runs.
+   - If none is slow, the job is inconclusive.
+   - If slow runs come only in phase A, the cause is tied to a job's start.
+4. **A slow run is slow from start to end,** with no slow phase: Ca's and Cb's probes on the same pair, 4 min apart, were both slow.
+5. **The cause:** I expect H1 or H4, a delivery problem rather than a computing one. The slow probes carried fewer events per message, which points to messages arriving late rather than PEs computing slowly. Devastator has not been seen 3× slow on Anvil (§325: 0.79–1.58 of Cpre), which argues against H2, though the two have rarely run on the same pair at the same time.
+6. **Cost:** about 27 min of the 35-min limit (the job runs until its guard). That is about 520 SUs, at most 672 (9 nodes × 128 cores × 35 min).
+
+**Decision rules:**
+- **A clear signal** (one of H1–H4 in every slow run and in no normal run): reported to Ritvik, with a proposed test of a fix. The test is a separate design; for H1, for example, LCI's receive buffers. No fix enters stage C without his decision.
+- **Slow runs only in phase A:** reported. A warm-up run before stage C's probe is the obvious change; it is Ritvik's decision.
+- **No slow run:** inconclusive; reported; no resubmission without Ritvik.
+- **No number from this job goes into a table.**
+
+**Submission, after approval:** `sbatch /anvil/scratch/x-rrao/pads27/scripts/slowdiag.sh` (the script's own lines: `wide`, 9 nodes, 35 min).
 
 ### §338 · Stage C on Frontier at 256 nodes, results (x256), and §315's predictions at 128 and 256 nodes: all 72 runs finish with one count per workload. Charades ÷ Devastator falls again on every workload, to 1.16 (σ 100), 0.92 (σ 2,000), 0.83 (lookahead 10), 1.70 (dragonfly) and 1.19 (uniform); on uniform ROSS overtakes Charades (Charades ÷ ROSS 0.79) (2026-12-16; batch job 6179121, 256 nodes, ran 2026-12-15)
 
