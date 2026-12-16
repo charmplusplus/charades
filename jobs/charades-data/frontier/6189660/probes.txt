@@ -1,0 +1,3 @@
+engine=charades n=2 layout=8x7 wl=probe arm=U red=nw tag=probe_n2 status=ok committed=440561386 M_ev_s=105.39 exec_s=4.18 wall=0 gvts=30711 ms_round=0.1361 ev_msg=35.88 eff=99.85 trace=-
+engine=charades n=64 layout=8x7 wl=probe arm=U red=nw tag=probe_n64 status=ok committed=14099202974 M_ev_s=2970.15 exec_s=4.75 wall=0 gvts=20834 ms_round=0.2280 ev_msg=32.61 eff=99.89 trace=-
+engine=charades n=128 layout=8x7 wl=probe arm=U red=nw tag=probe_n128 status=ok committed=28198373248 M_ev_s=5194.93 exec_s=5.43 wall=0 gvts=20508 ms_round=0.2648 ev_msg=32.69 eff=99.91 trace=-

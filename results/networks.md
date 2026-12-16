@@ -2578,7 +2578,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 ### §333 · Count waves that ask ahead at 512–1,024 processes: `--gvt-ask-ahead=-1` with each cross-process reduction, at 64 and 128 nodes (design, 2026-12-14; written before any runs)
 
-> **Status: design; smoke test passed, k128 queued.**
+> **Status: design; results in §339.**
 > - **Ritvik's request (2026-12-14):** "design and queue the ask-ahead test", after §332.
 > - **k2:** the first attempt (6181264, 2026-12-14) failed before any run: Slurm's primary controller was down, and the probe's `srun` got "Unable to confirm allocation ... Socket timed out" (`jobs/charades-data/frontier/6181264/`). Paused by Ritvik for the OLCF system issue and resubmitted unchanged on 2026-12-16.
 > - **k2 6189644 passed** (`jobs/charades-data/frontier/6189644/`):
@@ -2887,3 +2887,99 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 - **The scaling cause is traced** (§329, §332): Charades' per-round cross-process reduction and the count waves' valid ÷ 3 bookkeeping. §333's ask-ahead test, which addresses the second, is designed and paused (OLCF system issue, 2026-12-14).
 
 **Node-hours:** 194.70. Frontier's total is 854.40 of 2,000.
+
+### §339 · The ask-ahead test, results (k2, k128). `--gvt-ask-ahead=-1` does what the code says (completed ÷ valid 0.333 → 0.500) but slows Charades almost everywhere: 0.88–0.95× on σ 2,000 and 0.77–0.99× on uniform with the default reduction. Valid falls further than the bookkeeping gains, and every PE's time per event rises 8–30%. It stays off (2026-12-16; k2 6189644, 2 nodes, `debug`; k128 6189660, 128 nodes)
+
+> **Status: current.** §333's two jobs (k2's first attempt, 6181264, failed in the Slurm outage before any run; §333's status).
+> - **Data:**
+>   - `jobs/charades-data/frontier/6189644/` (k2) and `6189660/` (k128): logs, `results.txt`, `probes.txt` and `summary.txt` (`trace_summary.py`, run on a login node for k128);
+>   - for k128 also `pe_buckets.txt` and `pe_buckets.py` (§332's script, run on all four arms);
+>   - the k128 traces stay on Lustre in `/lustre/orion/csc710/proj-shared/rrao/pads27/Tk128_6189660/`.
+> - **What ran:** `scripts/frontier/traceG.sh` at ce33979's script on §320's allgather build.
+>   - k2: 2026-12-16 13:58:59–14:03:10, 0.14 node-hours.
+>   - k128: 14:24:05–14:37:05 (13 min, 27.73 node-hours, against 16 min and 34 estimated).
+
+**Checks:**
+- **k2 passed** (§333's status): 32 runs ok, asked 77 and completed ÷ valid 0.500 in the ask-ahead arms.
+- **k128:**
+  - All 96 runs ok, with exactly §328's counts.
+  - The ARGV checks passed on every run (the status requires them).
+  - Every traced run's files complete, and `/tmp` empty at the end.
+  - Probes: 105.39 on 2 nodes, 2,970.15 on 64 (1.008 of stage C's reference) and 5,194.93 on 128 (1.008).
+  - The nw and ar arms repeat a128 (§332) within 2% in 10 of 12 cells. The exceptions are σ 2,000's allreduce at 64 nodes (1.108; a128's reps spread 2,495–2,806) and uniform's default at 1,024 processes (0.982).
+- **Two single reps collapsed,** both in rep 3 at 128 nodes. Each kept its rounds, but its round was 1.5–2× as long:
+  - uniform 8 × 7 default: 1,183 M ev/s against 1,799–1,875, round 1.59 ms against 1.01–1.05;
+  - uniform 4 × 14 ask-ahead: 1,146 against 2,330–2,378, round 1.15 ms against 0.57–0.60.
+  
+  This is the signature of uniform's collapse at 256 nodes (§338). The medians take the middle rep.
+
+**A. Rates** (untraced, median of 3 reps, M ev/s; ratios higher is better for the first arm; rounds per run in brackets):
+
+| workload | cell | nw | ar | nwk | ark | nwk ÷ nw | ark ÷ ar | ark ÷ nwk |
+|---|---|---|---|---|---|---|---|---|
+| σ 2,000 | 64 nodes, 8 × 7 | **3,090.6** (4,632) | 2,815.1 (6,852) | 2,716.6 (5,715) | 2,394.9 (7,678) | 0.879 | 0.851 | 0.882 |
+| σ 2,000 | 128 nodes, 8 × 7 | **6,010.2** (3,860) | 5,266.6 (6,083) | 5,290.7 (4,678) | 4,543.0 (7,307) | 0.880 | 0.863 | 0.859 |
+| σ 2,000 | 128 nodes, 4 × 14 | **5,901.7** (4,473) | 5,579.8 (6,080) | 5,610.9 (4,842) | 5,235.1 (6,497) | 0.951 | 0.938 | 0.933 |
+| uniform | 64 nodes, 8 × 7 | **1,787.4** (3,719) | 1,770.5 (6,831) | 1,773.0 (3,381) | 1,718.7 (7,039) | 0.992 | 0.971 | 0.969 |
+| uniform | 128 nodes, 8 × 7 | 1,798.6 (3,743) | 2,719.1 (4,143) | 1,383.8 (3,065) | **2,750.8** (5,491) | **0.769** | 1.012 | 1.988 |
+| uniform | 128 nodes, 4 × 14 | **2,432.2** (4,692) | 2,375.5 (6,742) | 2,330.4 (5,303) | 2,351.7 (6,745) | 0.958 | 0.990 | 1.009 |
+
+The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024 processes, the allreduce with ask-ahead runs 1.01× the allreduce alone.
+
+**B. Buckets per wave** (PE 0's `gvt_trace.csv`, level 4: asked / valid / completed per wave; µs per advance from section B of the summary):
+
+| workload | cell | nw | nwk | ar | ark |
+|---|---|---|---|---|---|
+| σ 2,000 | 64, 8 × 7 | 27 / 40.9 / 13.6, 247 µs | 77 / 22.1 / 11.1, 229 | 17 / 25.8 / 8.6, 186 | 77 / 16.7 / 8.4, 197 |
+| σ 2,000 | 128, 8 × 7 | 33 / 49.0 / 16.3, 303 | 77 / 27.3 / 13.7, 287 | 22 / 32.7 / 10.9, 229 | 77 / 17.4 / 8.7, 217 |
+| σ 2,000 | 128, 4 × 14 | 29 / 42.7 / 14.2, 266 | 77 / 25.9 / 12.9, 260 | 21 / 31.1 / 10.3, 209 | 77 / 19.8 / 9.9, 208 |
+| uniform | 64, 8 × 7 | 34 / 51.4 / 17.1, 531 | 77 / 36.2 / 18.1, 569 | 20 / 29.3 / 9.8, 308 | 77 / 17.7 / 8.9, 293 |
+| uniform | 128, 8 × 7 | 34 / 51.1 / 17.0, 1,002 | 77 / 42.9 / 20.8, 1,567 | 30 / 44.8 / 15.0, 601 | 77 / 23.8 / 11.9, 477 |
+| uniform | 128, 4 × 14 | 28 / 41.8 / 13.9, 631 | 77 / 25.1 / 12.5, 591 | 21 / 31.4 / 10.5, 480 | 77 / 18.5 / 9.2, 440 |
+
+- **The bookkeeping changes exactly as the code says:** completed ÷ valid is 0.332–0.333 without ask-ahead and 0.486–0.500 with it.
+- **But valid falls further:** by 16–46% with the default reduction and 21–47% with the allreduce. So completed per wave falls in nine of twelve comparisons. It rises only for uniform under the default reduction at 64 nodes (1.06×) and at 1,024 processes (1.22×).
+- **§333's model assumed the slowest PE's lag behind the window's edge (δ) stays put when GVT trails less.** It does not:
+  - σ 2,000 at 64 nodes: δ = 75 − completed − valid goes from 20.5 to 41.8.
+  - σ 2,000 at 128 nodes, 8 × 7: δ goes from 9.7 to 34.0.
+  
+  With GVT closer, the slowest PE simply gets less far per round. That is §333's third reading: its own progress sets the pace.
+
+**C. Why the PEs get less far: time per event rises** (`pe_stats`, all PEs except rank 0, µs per executed event inside `execute_pass()`, level-4 rep):
+
+| workload | cell | nw | nwk | ar | ark |
+|---|---|---|---|---|---|
+| σ 2,000 | 64, 8 × 7 | 1.022 | 1.177 (+15%) | 1.219 | 1.315 (+8%) |
+| σ 2,000 | 128, 8 × 7 | 1.064 | 1.210 (+14%) | 1.188 | 1.436 (+21%) |
+| σ 2,000 | 128, 4 × 14 | 1.084 | 1.166 (+8%) | 1.175 | 1.217 (+4%) |
+| uniform | 64, 8 × 7 | 1.483 | 1.501 (+1%) | 1.559 | 1.646 (+6%) |
+| uniform | 128, 8 × 7 | 2.898 | 3.771 (+30%) | 1.931 | 1.963 (+2%) |
+| uniform | 128, 4 × 14 | 2.470 | 2.574 (+4%) | 2.490 | 2.598 (+4%) |
+
+- **The rise tracks the rate loss:** σ 2,000 +8–15% for 0.88–0.95×; uniform at 1,024 processes +30% for 0.77×.
+- **The share of time inside `execute_pass()` hardly moves** (0.861 → 0.869, 0.866 → 0.882). The PEs are not idler; each event costs more.
+- **The allreduce did the same in §332** (+10–13% on σ 2,000 at 8 × 7, reproduced here: +19% and +12%).
+- So both changes that make GVT follow the PEs more closely (results more often, or less lag) make every event dearer. Where inside `execute_pass()` the time goes (event loop, drains, idle flushes, cancel queue, the GVT-result step) needs a level-5 pair; level 4 does not split it.
+- **Events per htram message rise with ask-ahead on σ 2,000** (28.1 → 33.6, 23.7 → 29.7, 41.6 → 46.9; uniform within ±4%). Fewer, fuller messages, so the extra time is not more urgent flushes of small messages.
+
+**§333's predictions:**
+1. **Right.** All 96 runs (and k2's 32) commit §328's counts.
+2. **Right.** asked is 77.0, and completed ÷ valid is 0.486–0.500.
+3. **Wrong.**
+   - Completed per wave falls (0.80–0.98×) in nine of twelve comparisons, instead of rising 1.10–1.33×.
+   - Rounds per run rise (1.03–1.33×) in nine. They fall only for uniform 8 × 7 under the default reduction (0.82× at 1,024 processes, 0.91× at 64 nodes).
+   - Only uniform at 1,024 processes with the default reduction rises as predicted (17.0 → 20.8, under 25).
+4. **Wrong.** nwk ÷ nw is 0.88–0.95 on σ 2,000 (predicted 1.00–1.15) and 0.77–0.99 on uniform (predicted 1.05–1.20).
+5. **Mostly wrong.**
+   - ark ÷ ar is 0.85–0.99 at 512 processes (predicted 1.00–1.10) and 1.01 at uniform 1,024 (predicted 1.05–1.20).
+   - ark ÷ nwk is in range on σ 2,000 (0.86–0.93) and uniform at 512 processes (0.97–1.01), and above it at uniform 1,024 (1.99, predicted 1.20–1.50).
+   - The fastest arm is the default in five cells, not nwk. ark at uniform 1,024 is right, by 1%.
+6. **Right except one cell:** efficiency moves at most 0.25 points, except uniform 8 × 7 at 1,024 processes with ask-ahead (95.75 → 93.99).
+
+**What it means:**
+- **`--gvt-ask-ahead` stays off,** as after §60. On Frontier no events in transit block it; it fails because the PEs then progress less per round.
+- **The count waves' bookkeeping is not what limits Charades at scale.** Lifting it lets GVT follow the slowest PE more closely, and the slowest PE then gets less far.
+- **The new open question:** why every event costs more when GVT follows the PEs more closely. It is now the common factor of §332 and this test. A level-5 pair (nw against nwk, σ 2,000 at 128 nodes 8 × 7) would split `execute_pass()`.
+- **For §338's scaling problem:** this removes ask-ahead from the list. It also weakens the fixed-δ model behind the estimate for wider windows. That test (W above 600 at scale) is still the direct check, and the per-event cost should be measured in it too.
+
+**Node-hours:** 27.73 (k128) and 0.14 (k2). Frontier's total is 882.27 of 2,000.
