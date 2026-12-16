@@ -1,0 +1,7 @@
+[18:47:52] job 22736515 b; nodes a[373,381-383,405,417,419,482-483,495,499,516,523,919,926,957] (16); out /anvil/scratch/x-rrao/pads27/Cb_22736515; workloads g100 l10; reps 5 (ROSS 3); end / 1
+[18:47:52] charades-r6 9f7480a Merge branch 'pp-pad': PP local buffer siz; ROSS 348e12f models: Charades-matched PHOLD (Gaussian),
+[18:47:52] scripts: env.sh 108c9321; run_deva.sh 9f558245; ctl_sweep.sh e808c58a; stageC.sh 4dc9a11b; 
+[18:47:53] ROSS launcher: /apps/spack/anvil/apps/mvapich2/2.3.6-gcc-11.2.0-eyurc2c/bin/mpiexec;  Version: 3.2.1; Launchers available: ssh rsh fork slurm ll lsf sge manual persist
+engine=charades n=2 tag=probe_n2 status=ok committed=944120483 M_ev_s=59.16 exec_s=15.96 wall=27.51 mean_window=400
+[18:48:22] PROBE 2 nodes: 59.16 M ev/s (stop below 180.8)
+[18:48:22] PROBE below 180.8: slow allocation, stopping

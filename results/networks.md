@@ -2662,4 +2662,42 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 ### §336 · Stage C on Anvil, Ca and Cb: both stopped at their 2-node probe (2026-12-16; jobs 22736514 and 22736515, wide)
 
-> **Status: in progress.** Being written.
+> **Status: current.** Results of Ca and Cb (§312's design; caps and projections in §325). Both jobs stopped at their 2-node probe, as the stop rule says, before any timing run. Charades ran at 63.24 and 59.16 M ev/s against a stop line of 180.8. Both probes ran on the same two nodes, a[381-382], 4 min apart. They are the fifth and sixth 2-node Charades runs on Anvil to run about 3× slow (§306/§311, §316, §325). §312's rule sends a second slow probe to Ritvik, so neither job was resubmitted; the next step is his decision.
+
+**Jobs** (`wide`, 16 nodes a[373,381-383,405,417,419,482-483,495,499,516,523,919,926,957], the same set for both):
+- **Ca 22736514:** 2026-12-14 18:43:48–18:44:20 (32 s), 18.2 SUs.
+- **Cb 22736515:** 18:47:48–18:48:22 (34 s), 19.3 SUs.
+- Each ran only its probe, `probe_n2` (step .0 on a[381-382]), committed the right count (944,120,483), and stopped with exit 0 ("slow allocation").
+- **Data:** `jobs/charades-data/anvil/22736514/` and `22736515/` (log, `probes.txt`, the probe's CSV and sweep log).
+
+**The slow probes against the normal ones** (Charades, 2 nodes, σ 2,000, PP 512, W 400; same build and settings in every job; rates in M committed ev/s, higher is better):
+
+| job | probe nodes | rate (M ev/s) | execution (s) | GVT rounds | ms per round | rolled back | events per htram message |
+|---|---|---|---|---|---|---|---|
+| Cpre 22643111 (§316) | a[740,749] | 208.20 | 4.53 | 26,304 | 0.17 | 781,659 | 60.16 |
+| Cpre1 22675334 (§325) | a[434,501] | 199.74 | 4.73 | 25,932 | 0.18 | 743,509 | 58.35 |
+| Cpre1 22655261 (§316), slow | a[484,486] | 69.06 | 13.67 | 23,933 | 0.57 | 1,371,158 | 49.96 |
+| Ca 22736514, slow | a[381-382] | 63.24 | 14.93 | 23,760 | 0.63 | 1,727,980 | 50.49 |
+| Cb 22736515, slow | a[381-382] | 59.16 | 15.96 | 23,540 | 0.68 | 2,138,199 | 50.78 |
+
+- **The signature repeats.** The three slow probes ran 0.28–0.35 of the normal rate and committed the same events in 8–11% fewer GVT rounds. Each round took 3.1–3.9× longer.
+- **Not rollbacks:** there were 1.8–2.9× as many rolled-back events, but efficiency is still 99.8%.
+- **Aggregation filled less:** each htram message carried about 50 events instead of 58–60.
+- **Not one node:** the three slow probes and §306's slow runs (a[716,875]) share no node, and the normal probes ran on other nodes again.
+- **Unknown:** whether a slow probe is slow from start to end or has a slow phase. Charades prints no per-second status, so the CSV gives only whole-run totals.
+- **Like Devastator's slow phases on Stampede3** (§323, §335): the same work in about the same number of rounds, each much longer. Here the factor is about 3.5, not 20–40. Whether the two share a cause is not known: different machines, networks and runtimes.
+- **Two slow probes on the same pair 4 min apart** suggest a condition that lasts minutes on those nodes. A rerun-once rule, like §334's, would probably not have rescued Ca.
+
+**What is known about Charades' 3× slow runs on Anvil, all at 2 nodes:**
+- §306, §311: 22631836, stage B part 2's first attempt, stopped at its 2-node probe (3.3× slow on a[716,875]).
+- §316: 22655261, Cpre1's first attempt, stopped at its 2-node probe (above).
+- §325: two single runs in Cpre1's 2-node stream (σ 2,000 at 74.7 M ev/s against 195.8; uniform at 51.2 against 180.4), each between normal runs on the same nodes.
+- Here: both probes, on one pair.
+- Larger runs: no 4–16-node Charades run on Anvil has been seen 3× slow. Cpre1's other variation was within 0.8–1.25 except at 2 nodes. But 2 nodes is also where most short runs and every probe have run.
+
+**Cost:** 37.5 SUs for both. This work has used about 1,405 of its 20,000 SUs; asc050025's balance was 42,397.6 on 2026-12-16.
+
+**Decision (Ritvik's):**
+- (a) Resubmit Ca and Cb unchanged. They will probably get other nodes, and a probe stop costs about 19 SUs. If the slow mode is common, the 2-node stream's 5 reps may include slow runs, which the medians absorb if they are single runs.
+- (b) First, a short 2-node diagnostic job on Anvil to find what changes in a slow Charades run (per-second GVT and network counters, as STALL did for Devastator), then Ca and Cb.
+- (c) Both: resubmit Ca and Cb now, and run the diagnostic alongside.
