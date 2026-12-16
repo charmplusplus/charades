@@ -37,6 +37,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 329 | 2026-12-14 | current | Traced runs on Frontier, results (T2, T128). At 512–1,024 processes Charades' GVT round is latency, not wor… |
 | 330 | 2026-12-14 | design; results in 332 | The cross-process reduction on the critical path: recursive doubling (`--gvt-wave-allreduce=1`) against the… |
 | 332 | 2026-12-14 | current | The allreduce test, results (a2, a128). Recursive doubling shortens the GVT advance by 11–42% in every cell… |
+| 336 | 2026-12-16 | current | Stage C on Anvil, Ca and Cb: both stopped at their 2-node probe |
 
 ## Current
 
@@ -2658,3 +2659,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 - **In k128,** a failed run stops the job.
 - **Budget:** Frontier's 659.60 node-hours plus x256's worst case (384), k128's (96) and k2's (0.7) is 1,140.3, under 2,000.
 - **Defaults:** whatever ask-ahead shows does not change stage C's runs or the paper's defaults. That goes to Ritvik.
+
+### §336 · Stage C on Anvil, Ca and Cb: both stopped at their 2-node probe (2026-12-16; jobs 22736514 and 22736515, wide)
+
+> **Status: in progress.** Being written.

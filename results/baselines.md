@@ -16,6 +16,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 326 | 2026-12-14 | design | Devastator's slow phases: libpsm2's resend timeout (20:80:2) against the default, 32 nodes |
 | 331 | 2026-12-14 | current | RTO results: Devastator's slow phases with libpsm2's resend timeout shortened |
 | 334 | 2026-12-14 | design | DLS at 64 nodes with Devastator's slow phases detected and set aside |
+| 335 | 2026-12-16 | current | DLS results at 64 nodes with slow runs set aside (in progress) |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -886,6 +887,10 @@ It ends every dragonfly run with a low drain line. It rejects any Devastator run
 - copy the script to `/scratch/09863/rrao/charades-jobs/` and check its md5 there;
 - run `check_job_script.sh --tacc --cmd` on the submit line;
 - submit: `sbatch -p skx -N 64 -n 3072 -t 04:30:00 dls309.slurm 64 3814182`.
+
+### §335 · DLS results at 64 nodes with Devastator's slow runs set aside (2026-12-16; job 3830658, skx)
+
+> **Status: in progress.** Results of §334; being written.
 
 ## Checks on the Mac
 
