@@ -1,0 +1,4 @@
+[17:24:01] job 6181264 k2; 2 nodes frontier[02705,02794]; out /lustre/orion/csc710/proj-shared/rrao/pads27/Tk2_6181264; node counts 2; reps 1
+[17:24:02] repo bf98993 MACHINES: k2 6181264 queued
+[17:24:02] Charades: /ccs/proj/csc710/rrao/pads27/charades-r6-ag, runtime /ccs/proj/csc710/rrao/pads27/charm-pads-ag
+[17:25:17] PROBE at 2 nodes failed or miscounted: stopping

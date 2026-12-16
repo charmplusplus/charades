@@ -2578,8 +2578,15 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 ### §333 · Count waves that ask ahead at 512–1,024 processes: `--gvt-ask-ahead=-1` with each cross-process reduction, at 64 and 128 nodes (design, 2026-12-14; written before any runs)
 
-> **Status: design.**
+> **Status: design; smoke test passed, k128 queued.**
 > - **Ritvik's request (2026-12-14):** "design and queue the ask-ahead test", after §332.
+> - **k2:** the first attempt (6181264, 2026-12-14) failed before any run: Slurm's primary controller was down, and the probe's `srun` got "Unable to confirm allocation ... Socket timed out" (`jobs/charades-data/frontier/6181264/`). Paused by Ritvik for the OLCF system issue and resubmitted unchanged on 2026-12-16.
+> - **k2 6189644 passed** (`jobs/charades-data/frontier/6189644/`):
+>   - 32 runs ok with x2's counts in all four arms; the ARGV checks passed; traces complete; `/tmp` empty; the summary read every run.
+>   - The ask-ahead arms ask about 77 buckets, and completed ÷ valid is exactly 0.500 (0.333 without), as the code gives.
+>   - At 2 nodes, though, completed per wave is unchanged (8.31–8.35), because valid fell from 25.0 to 16.6–16.7. That is the progress-bound reading below.
+>   - There ask-ahead ran 0.947–0.952 of the same reduction without it (one rep each): rounds 5% longer, efficiency 0.3–0.4 points lower.
+> - **k128 6189660** queued (128 nodes, limit 0:45).
 > - **Scripts:** `scripts/frontier/traceG.sh k2|k128`, new modes of §328's script. `trace_summary.py` gains asked, valid and completed ÷ valid in section E, and a section K (ask-ahead against off, under each reduction).
 
 **Why:**

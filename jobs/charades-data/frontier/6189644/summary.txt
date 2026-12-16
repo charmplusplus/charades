@@ -1,0 +1,173 @@
+A. Rates (untraced, median of reps; M committed ev/s, higher is better; ms per GVT round, lower is better)
+  σ 2,000    2 nodes 8x7  nw:     87.86 (87.9) ms/round 0.163 ev/msg 32.97 eff 99.24 | T4/U 0.974, T5/U -
+  σ 2,000    2 nodes 8x7  ar:     87.33 (87.3) ms/round 0.164 ev/msg 33.19 eff 99.25 | T4/U 0.981, T5/U -
+  σ 2,000    2 nodes 8x7  nwk:     83.22 (83.2) ms/round 0.172 ev/msg 32.39 eff 98.86 | T4/U 0.967, T5/U -
+  σ 2,000    2 nodes 8x7  ark:     82.91 (82.9) ms/round 0.173 ev/msg 31.88 eff 98.84 | T4/U 0.987, T5/U -
+  σ 2,000    2 nodes 4x14 nw:     87.16 (87.2) ms/round 0.164 ev/msg 56.59 eff 99.30 | T4/U 0.967, T5/U -
+  σ 2,000    2 nodes 4x14 ar:     87.51 (87.5) ms/round 0.164 ev/msg 56.39 eff 99.28 | T4/U 0.982, T5/U -
+  σ 2,000    2 nodes 4x14 nwk:     82.51 (82.5) ms/round 0.173 ev/msg 54.60 eff 98.96 | T4/U 0.976, T5/U -
+  σ 2,000    2 nodes 4x14 ark:     83.31 (83.3) ms/round 0.172 ev/msg 54.35 eff 98.89 | T4/U 1.003, T5/U -
+  uniform    2 nodes 8x7  nw:     84.90 (84.9) ms/round 0.169 ev/msg 66.06 eff 99.20 | T4/U 1.002, T5/U -
+  uniform    2 nodes 8x7  ar:     84.86 (84.9) ms/round 0.169 ev/msg 65.85 eff 99.23 | T4/U 0.997, T5/U -
+  uniform    2 nodes 8x7  nwk:     78.45 (78.5) ms/round 0.182 ev/msg 62.47 eff 98.80 | T4/U 1.010, T5/U -
+  uniform    2 nodes 8x7  ark:     79.26 (79.3) ms/round 0.181 ev/msg 63.33 eff 98.83 | T4/U 0.989, T5/U -
+  uniform    2 nodes 4x14 nw:     73.88 (73.9) ms/round 0.194 ev/msg 135.43 eff 99.29 | T4/U 1.010, T5/U -
+  uniform    2 nodes 4x14 ar:     73.49 (73.5) ms/round 0.195 ev/msg 131.53 eff 99.24 | T4/U 1.005, T5/U -
+  uniform    2 nodes 4x14 nwk:     68.04 (68.0) ms/round 0.211 ev/msg 122.09 eff 98.89 | T4/U 1.006, T5/U -
+  uniform    2 nodes 4x14 ark:     67.33 (67.3) ms/round 0.214 ev/msg 118.32 eff 98.83 | T4/U 1.026, T5/U -
+  probes: probe_n2 105.97
+
+B. A GVT advance, split (µs, waves 10-95%, mean of the level-4 reps; lower is better; section 80's definitions)
+  σ 2,000    2 nodes 8x7  nw: advance 166.4, floor 19.3, median_work 24.0, slowest_work 147.2, straggler 123.1, spread 129.6 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 8x7  ar: advance 166.0, floor 9.1, median_work 24.2, slowest_work 156.8, straggler 132.6, spread 139.1 | slowest process on node 0 in 0.57 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 8x7  nwk: advance 176.8, floor 35.3, median_work 24.4, slowest_work 141.5, straggler 117.1, spread 123.2 | slowest process on node 1 in 1.00 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 8x7  ark: advance 174.4, floor 9.9, median_work 24.8, slowest_work 164.5, straggler 139.7, spread 146.5 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 4x14 nw: advance 169.3, floor 28.2, median_work 30.1, slowest_work 141.1, straggler 111.0, spread 125.6 | slowest process on node 1 in 0.99 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 4x14 ar: advance 165.9, floor 10.5, median_work 30.6, slowest_work 155.3, straggler 124.8, spread 140.4 | slowest process on node 0 in 0.82 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 4x14 nwk: advance 175.9, floor 43.5, median_work 30.1, slowest_work 132.4, straggler 102.3, spread 116.7 | slowest process on node 1 in 0.99 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 4x14 ark: advance 170.7, floor 12.1, median_work 31.6, slowest_work 158.5, straggler 126.9, spread 143.0 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 8x7  nw: advance 167.3, floor 27.6, median_work 20.4, slowest_work 139.7, straggler 119.3, spread 127.1 | slowest process on node 1 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 8x7  ar: advance 168.6, floor 8.7, median_work 20.2, slowest_work 159.9, straggler 139.7, spread 147.5 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 8x7  nwk: advance 179.6, floor 37.1, median_work 20.8, slowest_work 142.5, straggler 121.7, spread 129.4 | slowest process on node 1 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 8x7  ark: advance 181.2, floor 9.4, median_work 20.6, slowest_work 171.8, straggler 151.1, spread 158.9 | slowest process on node 1 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 4x14 nw: advance 190.7, floor 22.7, median_work 24.6, slowest_work 168.0, straggler 143.4, spread 155.5 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 4x14 ar: advance 192.8, floor 9.3, median_work 24.1, slowest_work 183.5, straggler 159.5, spread 171.0 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 4x14 nwk: advance 207.7, floor 14.1, median_work 24.2, slowest_work 193.6, straggler 169.4, spread 180.4 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 4x14 ark: advance 206.2, floor 11.0, median_work 24.2, slowest_work 195.2, straggler 171.0, spread 182.0 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+
+C. The late PE (the slowest process's last PE) against the median PE of that process (gvt_rec, waves 10-95%, level-4 reps)
+   delay, pick, after = µs after the previous result (after = pickup -> contribution); exec..node_gvt = µs between pickup
+   and contribution; events and arrivals since the previous contribution; count = share contributed by count
+  σ 2,000    2 nodes 8x7  nw (408 waves):
+    late  : delay 147.9 pick 11.5 after 136.4 events 101.4 arrivals 131.9 near 0.0 exec 126.5 drain 15.9 recv 2.1 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 18.6 pick 0.8 after 17.9 events 0.0 arrivals 131.2 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.01
+    late ÷ median arrivals 1.00 | late PE's rank: r6 1.00
+  σ 2,000    2 nodes 8x7  ar (408 waves):
+    late  : delay 156.6 pick 9.7 after 146.9 events 112.0 arrivals 130.8 near 0.0 exec 135.1 drain 16.4 recv 2.6 rollback 0.0 node_gvt 0.1 count 1.00
+    median: delay 18.8 pick 0.8 after 18.0 events 0.0 arrivals 130.6 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.02
+    late ÷ median arrivals 1.00 | late PE's rank: r5 0.99, r0 0.01, r3 0.00
+  σ 2,000    2 nodes 8x7  nwk (408 waves):
+    late  : delay 140.9 pick 8.9 after 132.0 events 90.2 arrivals 130.8 near 0.0 exec 123.5 drain 16.3 recv 2.0 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 19.2 pick 0.7 after 18.5 events 0.0 arrivals 134.6 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 0.97 | late PE's rank: r6 1.00, r4 0.00
+  σ 2,000    2 nodes 8x7  ark (408 waves):
+    late  : delay 165.3 pick 10.8 after 154.5 events 112.1 arrivals 135.4 near 0.0 exec 142.3 drain 16.7 recv 2.6 rollback 0.0 node_gvt 0.1 count 1.00
+    median: delay 19.0 pick 0.8 after 18.2 events 0.0 arrivals 132.6 near 0.0 exec 0.1 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.01
+    late ÷ median arrivals 1.02 | late PE's rank: r3 1.00, r5 0.00
+  σ 2,000    2 nodes 4x14 nw (408 waves):
+    late  : delay 141.5 pick 10.1 after 131.5 events 95.6 arrivals 131.6 near 0.0 exec 121.8 drain 20.9 recv 2.2 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 19.8 pick 1.1 after 18.7 events 0.0 arrivals 133.7 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.02
+    late ÷ median arrivals 0.98 | late PE's rank: r6 1.00, r12 0.00, r1 0.00
+  σ 2,000    2 nodes 4x14 ar (408 waves):
+    late  : delay 154.9 pick 10.0 after 144.9 events 112.1 arrivals 132.3 near 0.0 exec 132.6 drain 21.2 recv 2.5 rollback 0.0 node_gvt 0.1 count 1.00
+    median: delay 19.4 pick 0.9 after 18.5 events 0.0 arrivals 129.8 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.03
+    late ÷ median arrivals 1.02 | late PE's rank: r7 0.99, r4 0.01
+  σ 2,000    2 nodes 4x14 nwk (408 waves):
+    late  : delay 131.9 pick 10.9 after 121.1 events 83.1 arrivals 130.9 near 0.0 exec 112.7 drain 19.5 recv 1.8 rollback 0.1 node_gvt 0.0 count 1.00
+    median: delay 20.1 pick 1.0 after 19.2 events 0.0 arrivals 131.9 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 0.99 | late PE's rank: r13 0.99, r1 0.01
+  σ 2,000    2 nodes 4x14 ark (408 waves):
+    late  : delay 158.1 pick 10.7 after 147.5 events 112.2 arrivals 132.7 near 0.0 exec 135.0 drain 19.6 recv 2.5 rollback 0.1 node_gvt 0.1 count 1.00
+    median: delay 19.8 pick 1.2 after 18.6 events 0.0 arrivals 132.8 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.02
+    late ÷ median arrivals 1.00 | late PE's rank: r1 0.99, r12 0.00, r2 0.00
+  uniform    2 nodes 8x7  nw (408 waves):
+    late  : delay 140.1 pick 9.6 after 130.5 events 95.5 arrivals 129.7 near 0.0 exec 123.2 drain 15.0 recv 1.3 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 14.0 pick 0.6 after 13.4 events 0.0 arrivals 129.5 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 1.00 | late PE's rank: r5 1.00
+  uniform    2 nodes 8x7  ar (408 waves):
+    late  : delay 160.0 pick 10.9 after 149.1 events 112.2 arrivals 131.4 near 0.0 exec 140.2 drain 15.9 recv 1.6 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 13.9 pick 0.7 after 13.2 events 0.0 arrivals 130.2 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 1.01 | late PE's rank: r4 1.00
+  uniform    2 nodes 8x7  nwk (408 waves):
+    late  : delay 141.9 pick 9.2 after 132.7 events 89.6 arrivals 132.6 near 0.0 exec 125.7 drain 15.7 recv 1.4 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 14.2 pick 0.6 after 13.5 events 0.0 arrivals 128.3 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 1.03 | late PE's rank: r3 1.00
+  uniform    2 nodes 8x7  ark (408 waves):
+    late  : delay 171.8 pick 12.4 after 159.4 events 112.3 arrivals 131.4 near 0.0 exec 150.4 drain 16.1 recv 1.5 rollback 0.0 node_gvt 0.1 count 1.00
+    median: delay 13.9 pick 0.7 after 13.1 events 0.0 arrivals 129.4 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 1.02 | late PE's rank: r5 1.00
+  uniform    2 nodes 4x14 nw (408 waves):
+    late  : delay 168.1 pick 9.7 after 158.4 events 104.2 arrivals 130.1 near 0.0 exec 151.0 drain 16.8 recv 1.2 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 13.7 pick 0.8 after 12.8 events 0.0 arrivals 130.4 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 1.00 | late PE's rank: r1 1.00
+  uniform    2 nodes 4x14 ar (408 waves):
+    late  : delay 182.3 pick 14.6 after 167.7 events 112.1 arrivals 129.0 near 0.0 exec 158.8 drain 16.7 recv 1.7 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 13.7 pick 0.8 after 12.9 events 0.0 arrivals 130.8 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.01
+    late ÷ median arrivals 0.99 | late PE's rank: r4 1.00
+  uniform    2 nodes 4x14 nwk (408 waves):
+    late  : delay 194.1 pick 13.5 after 180.7 events 112.0 arrivals 131.9 near 0.0 exec 171.8 drain 17.0 recv 1.2 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 14.2 pick 0.8 after 13.3 events 0.0 arrivals 129.3 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 1.02 | late PE's rank: r11 1.00
+  uniform    2 nodes 4x14 ark (408 waves):
+    late  : delay 195.0 pick 16.1 after 178.9 events 112.2 arrivals 130.0 near 0.0 exec 169.7 drain 16.5 recv 1.6 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 14.2 pick 0.8 after 13.4 events 0.0 arrivals 133.3 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 0.98 | late PE's rank: r4 1.00
+
+E. PE 0's waves (gvt_trace.csv, waves 10-95%, level-4 reps)
+  σ 2,000    2 nodes 8x7  nw: waves 7687, µs/wave 148.2, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.7, valid 25.0, completed ÷ valid 0.333
+  σ 2,000    2 nodes 8x7  ar: waves 7680, µs/wave 145.5, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.7, valid 25.0, completed ÷ valid 0.333
+  σ 2,000    2 nodes 8x7  nwk: waves 7684, µs/wave 158.5, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 77.0, valid 16.7, completed ÷ valid 0.500
+  σ 2,000    2 nodes 8x7  ark: waves 7668, µs/wave 155.0, completed/wave 8.34, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 77.0, valid 16.7, completed ÷ valid 0.500
+  σ 2,000    2 nodes 4x14 nw: waves 7673, µs/wave 150.7, completed/wave 8.34, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.7, valid 25.0, completed ÷ valid 0.333
+  σ 2,000    2 nodes 4x14 ar: waves 7674, µs/wave 147.1, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.7, valid 25.0, completed ÷ valid 0.333
+  σ 2,000    2 nodes 4x14 nwk: waves 7680, µs/wave 155.7, completed/wave 8.32, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 77.0, valid 16.6, completed ÷ valid 0.500
+  σ 2,000    2 nodes 4x14 ark: waves 7669, µs/wave 151.3, completed/wave 8.35, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 77.0, valid 16.7, completed ÷ valid 0.500
+  uniform    2 nodes 8x7  nw: waves 7675, µs/wave 151.3, completed/wave 8.34, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.7, valid 25.0, completed ÷ valid 0.333
+  uniform    2 nodes 8x7  ar: waves 7677, µs/wave 151.9, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.7, valid 25.0, completed ÷ valid 0.333
+  uniform    2 nodes 8x7  nwk: waves 7683, µs/wave 163.9, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 77.0, valid 16.7, completed ÷ valid 0.500
+  uniform    2 nodes 8x7  ark: waves 7683, µs/wave 164.1, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 77.0, valid 16.7, completed ÷ valid 0.500
+  uniform    2 nodes 4x14 nw: waves 7692, µs/wave 175.6, completed/wave 8.32, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.6, valid 25.0, completed ÷ valid 0.333
+  uniform    2 nodes 4x14 ar: waves 7690, µs/wave 177.7, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.7, valid 25.0, completed ÷ valid 0.333
+  uniform    2 nodes 4x14 nwk: waves 7698, µs/wave 194.7, completed/wave 8.31, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 77.0, valid 16.6, completed ÷ valid 0.500
+  uniform    2 nodes 4x14 ark: waves 7686, µs/wave 192.9, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 77.0, valid 16.7, completed ÷ valid 0.500
+
+D. The GVT-result step and execute() split (level-5 run; µs per PE per GVT update; lower is better)
+  (no level-5 runs in this job)
+
+R. Allreduce (--gvt-wave-allreduce=1) ÷ the default reduction (untraced medians; level-4 rep for the advance)
+   rate: higher is better for the allreduce; round, rounds, advance: lower is better. The floor is not comparable
+   between the two (section 118): the advance, the late PE's pickup and pickup -> contribution are the comparison
+  σ 2,000    2 nodes 8x7 : rate 0.994 (87.9 -> 87.3), round 1.006 (0.163 -> 0.164 ms), rounds 1.002, efficiency 99.24 -> 99.25 | advance 166 -> 166 µs, floor 19 -> 9 | late PE pickup 12 -> 10, pickup -> contribution 136 -> 147
+  σ 2,000    2 nodes 4x14: rate 1.004 (87.2 -> 87.5), round 1.000 (0.164 -> 0.164 ms), rounds 1.000, efficiency 99.30 -> 99.28 | advance 169 -> 166 µs, floor 28 -> 10 | late PE pickup 10 -> 10, pickup -> contribution 131 -> 145
+  uniform    2 nodes 8x7 : rate 1.000 (84.9 -> 84.9), round 1.001 (0.169 -> 0.169 ms), rounds 0.999, efficiency 99.20 -> 99.23 | advance 167 -> 169 µs, floor 28 -> 9 | late PE pickup 10 -> 11, pickup -> contribution 130 -> 149
+  uniform    2 nodes 4x14: rate 0.995 (73.9 -> 73.5), round 1.005 (0.194 -> 0.195 ms), rounds 1.002, efficiency 99.29 -> 99.24 | advance 191 -> 193 µs, floor 23 -> 9 | late PE pickup 10 -> 15, pickup -> contribution 158 -> 168
+
+K. --gvt-ask-ahead=-1 against off (untraced medians; level-4 rep for the advance and PE 0's buckets per wave)
+   nwk = default reduction with ask-ahead, ark = allreduce with ask-ahead. rate: higher is better for the first arm;
+   round, rounds, advance: lower is better. Buckets: asked / valid / completed per wave, completed ÷ valid
+  σ 2,000    2 nodes 8x7 :
+    nw  buckets  16.7 /  25.0 /  8.33, completed ÷ valid 0.333, advance 166 µs
+    ar  buckets  16.7 /  25.0 /  8.33, completed ÷ valid 0.333, advance 166 µs
+    nwk buckets  77.0 /  16.7 /  8.33, completed ÷ valid 0.500, advance 177 µs
+    ark buckets  77.0 /  16.7 /  8.34, completed ÷ valid 0.500, advance 174 µs
+    nwk ÷ nw: rate 0.947 (87.9 -> 83.2), round 1.057 (0.163 -> 0.172 ms), rounds 0.999, efficiency 99.24 -> 98.86
+    ark ÷ ar: rate 0.949 (87.3 -> 82.9), round 1.057 (0.164 -> 0.173 ms), rounds 0.999, efficiency 99.25 -> 98.84
+    ark ÷ nwk: rate 0.996 (83.2 -> 82.9), round 1.006 (0.172 -> 0.173 ms), rounds 1.001, efficiency 98.86 -> 98.84
+    ark ÷ nw: rate 0.944 (87.9 -> 82.9), round 1.064 (0.163 -> 0.173 ms), rounds 1.000, efficiency 99.24 -> 98.84
+  σ 2,000    2 nodes 4x14:
+    nw  buckets  16.7 /  25.0 /  8.34, completed ÷ valid 0.333, advance 169 µs
+    ar  buckets  16.7 /  25.0 /  8.33, completed ÷ valid 0.333, advance 166 µs
+    nwk buckets  77.0 /  16.6 /  8.32, completed ÷ valid 0.500, advance 176 µs
+    ark buckets  77.0 /  16.7 /  8.35, completed ÷ valid 0.500, advance 171 µs
+    nwk ÷ nw: rate 0.947 (87.2 -> 82.5), round 1.055 (0.164 -> 0.173 ms), rounds 1.001, efficiency 99.30 -> 98.96
+    ark ÷ ar: rate 0.952 (87.5 -> 83.3), round 1.045 (0.164 -> 0.172 ms), rounds 1.003, efficiency 99.28 -> 98.89
+    ark ÷ nwk: rate 1.010 (82.5 -> 83.3), round 0.990 (0.173 -> 0.172 ms), rounds 1.002, efficiency 98.96 -> 98.89
+    ark ÷ nw: rate 0.956 (87.2 -> 83.3), round 1.045 (0.164 -> 0.172 ms), rounds 1.003, efficiency 99.30 -> 98.89
+  uniform    2 nodes 8x7 :
+    nw  buckets  16.7 /  25.0 /  8.34, completed ÷ valid 0.333, advance 167 µs
+    ar  buckets  16.7 /  25.0 /  8.33, completed ÷ valid 0.333, advance 169 µs
+    nwk buckets  77.0 /  16.7 /  8.33, completed ÷ valid 0.500, advance 180 µs
+    ark buckets  77.0 /  16.7 /  8.33, completed ÷ valid 0.500, advance 181 µs
+    nwk ÷ nw: rate 0.924 (84.9 -> 78.5), round 1.077 (0.169 -> 0.182 ms), rounds 1.000, efficiency 99.20 -> 98.80
+    ark ÷ ar: rate 0.934 (84.9 -> 79.3), round 1.071 (0.169 -> 0.181 ms), rounds 0.999, efficiency 99.23 -> 98.83
+    ark ÷ nwk: rate 1.010 (78.5 -> 79.3), round 0.995 (0.182 -> 0.181 ms), rounds 0.998, efficiency 98.80 -> 98.83
+    ark ÷ nw: rate 0.934 (84.9 -> 79.3), round 1.072 (0.169 -> 0.181 ms), rounds 0.998, efficiency 99.20 -> 98.83
+  uniform    2 nodes 4x14:
+    nw  buckets  16.6 /  25.0 /  8.32, completed ÷ valid 0.333, advance 191 µs
+    ar  buckets  16.7 /  25.0 /  8.33, completed ÷ valid 0.333, advance 193 µs
+    nwk buckets  77.0 /  16.6 /  8.31, completed ÷ valid 0.500, advance 208 µs
+    ark buckets  77.0 /  16.7 /  8.33, completed ÷ valid 0.500, advance 206 µs
+    nwk ÷ nw: rate 0.921 (73.9 -> 68.0), round 1.087 (0.194 -> 0.211 ms), rounds 1.001, efficiency 99.29 -> 98.89
+    ark ÷ ar: rate 0.916 (73.5 -> 67.3), round 1.095 (0.195 -> 0.214 ms), rounds 0.998, efficiency 99.24 -> 98.83
+    ark ÷ nwk: rate 0.990 (68.0 -> 67.3), round 1.012 (0.211 -> 0.214 ms), rounds 1.000, efficiency 98.89 -> 98.83
+    ark ÷ nw: rate 0.911 (73.9 -> 67.3), round 1.100 (0.194 -> 0.214 ms), rounds 1.000, efficiency 99.29 -> 98.83
