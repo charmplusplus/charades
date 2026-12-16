@@ -2938,7 +2938,7 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 | uniform | 128, 4 × 14 | 28 / 41.8 / 13.9, 631 | 77 / 25.1 / 12.5, 591 | 21 / 31.4 / 10.5, 480 | 77 / 18.5 / 9.2, 440 |
 
 - **The bookkeeping changes exactly as the code says:** completed ÷ valid is 0.332–0.333 without ask-ahead and 0.486–0.500 with it.
-- **But valid falls further:** by 16–46% with the default reduction and 21–47% with the allreduce. So completed per wave falls in nine of twelve comparisons. It rises only for uniform under the default reduction at 64 nodes (1.06×) and at 1,024 processes (1.22×).
+- **But valid falls further:** by 16–46% with the default reduction and 35–47% with the allreduce. So completed per wave falls in ten of twelve comparisons. It rises only for uniform under the default reduction at 64 nodes (1.06×) and at 1,024 processes (1.22×).
 - **§333's model assumed the slowest PE's lag behind the window's edge (δ) stays put when GVT trails less.** It does not:
   - σ 2,000 at 64 nodes: δ = 75 − completed − valid goes from 20.5 to 41.8.
   - σ 2,000 at 128 nodes, 8 × 7: δ goes from 9.7 to 34.0.
@@ -2966,15 +2966,15 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 1. **Right.** All 96 runs (and k2's 32) commit §328's counts.
 2. **Right.** asked is 77.0, and completed ÷ valid is 0.486–0.500.
 3. **Wrong.**
-   - Completed per wave falls (0.80–0.98×) in nine of twelve comparisons, instead of rising 1.10–1.33×.
-   - Rounds per run rise (1.03–1.33×) in nine. They fall only for uniform 8 × 7 under the default reduction (0.82× at 1,024 processes, 0.91× at 64 nodes).
+   - Completed per wave falls (0.80–0.98×) in ten of twelve comparisons, instead of rising 1.10–1.33×.
+   - Rounds per run rise (1.03–1.33×) in nine, and are level in one (uniform 4 × 14 with the allreduce). They fall only for uniform 8 × 7 under the default reduction (0.82× at 1,024 processes, 0.91× at 64 nodes).
    - Only uniform at 1,024 processes with the default reduction rises as predicted (17.0 → 20.8, under 25).
 4. **Wrong.** nwk ÷ nw is 0.88–0.95 on σ 2,000 (predicted 1.00–1.15) and 0.77–0.99 on uniform (predicted 1.05–1.20).
 5. **Mostly wrong.**
    - ark ÷ ar is 0.85–0.99 at 512 processes (predicted 1.00–1.10) and 1.01 at uniform 1,024 (predicted 1.05–1.20).
    - ark ÷ nwk is in range on σ 2,000 (0.86–0.93) and uniform at 512 processes (0.97–1.01), and above it at uniform 1,024 (1.99, predicted 1.20–1.50).
    - The fastest arm is the default in five cells, not nwk. ark at uniform 1,024 is right, by 1%.
-6. **Right except one cell:** efficiency moves at most 0.25 points, except uniform 8 × 7 at 1,024 processes with ask-ahead (95.75 → 93.99).
+6. **Right except one cell:** efficiency moves at most 0.21 points, except uniform 8 × 7 at 1,024 processes: 95.75 → 93.99 with the default reduction and 97.24 → 98.50 with the allreduce.
 
 **What it means:**
 - **`--gvt-ask-ahead` stays off,** as after §60. On Frontier no events in transit block it; it fails because the PEs then progress less per round.
