@@ -2854,7 +2854,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 | dragonfly | 0.82 (0.84) | 0.94 (0.93) | — (0.89) |
 
 - **Devastator keeps 0.94–1.02 per doubling** on four workloads, as before (0.93–0.99 from 64 to 128).
-- **Charades loses more with each doubling:** 0.82–0.89 on those four, against 0.84–0.96 from 64 to 128. §329 and §332 trace why at 512–1,024 processes: the round is the cross-process reduction, pickup and GVT-result step in a row, nothing hides it, and a wave completes only a third of the buckets every PE has passed. σ 2,000's round grows from 0.30 ms at 128 nodes (§327) to 0.364–0.367 ms here (exec time ÷ GVT computations, both arms).
+- **Charades loses more with each doubling:** 0.82–0.89 on those four, against 0.84–0.96 from 64 to 128. §329 and §332 trace why at 512–1,024 processes. The PEs run out of work inside the window before each GVT result arrives (88–100% of contributions are made idle at pickup), so the run waits once per round on GVT's latency: the slowest process's pickup, its GVT-result step and the cross-process reduction, in a row. Each round then moves GVT only about 17 buckets, because a wave completes a third of the buckets every PE has passed. σ 2,000's round grows from 0.30 ms at 128 nodes (§327) to 0.364–0.367 ms here (exec time ÷ GVT computations, both arms).
 
 **Uniform at 256 nodes:**
 - **W 600's round is 2.98–3.11 ms,** against 1.01–1.14 at 128 nodes (§327), as x256pre's quarter-length runs showed (3.6 ms, §324).
@@ -2885,7 +2885,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 **What this means for the paper's Frontier table** (for Ritvik; PAPER.md item 8):
 - **Through 128 nodes** Charades leads Devastator on every workload except lookahead 10, which is level (0.93).
 - **At 256 nodes (2,048 processes)** Devastator leads on σ 2,000 and lookahead 10. Charades leads on σ 100, dragonfly and uniform, though by much less on uniform. On uniform ROSS leads both.
-- **The scaling cause is traced** (§329, §332): Charades' per-round cross-process reduction and the count waves' valid ÷ 3 bookkeeping. §333's ask-ahead test, which addresses the second, is designed and paused (OLCF system issue, 2026-12-14).
+- **The scaling cause is traced** (§329, §332): the PEs run out of work inside the window before each GVT result arrives. Each round therefore costs the cross-process reduction, the slowest process's pickup and its GVT-result step, and moves GVT only a third of the buckets every PE has passed (the count waves' valid ÷ 3 bookkeeping). §339's ask-ahead test lifted the bookkeeping and slowed Charades, so ask-ahead stays off.
 
 **Node-hours:** 194.70. Frontier's total is 854.40 of 2,000.
 
@@ -2994,9 +2994,9 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 > - **A diagnostic only.** Stage C's grids stay as reported (Ritvik, 2026-12-11), and nothing here changes the paper's runs or defaults.
 
 **Why:**
-- **Past 64 nodes Charades' run time is rounds × round** (§338). From 128 to 256 nodes on σ 2,000 at W 600:
-  - rounds per run are 15,443–15,970 and 15,551–15,572;
-  - the round grows from 0.30 to 0.365 ms;
+- **Past 64 nodes the PEs run out of work inside the window before each GVT result arrives** (§329: 88–100% of contributions are made idle at pickup), so a run waits once per round on GVT's latency (§338). From 128 to 256 nodes on σ 2,000 at W 600:
+  - rounds per run are 15,443–15,970 and 15,551–15,572: the same W gives the same rounds;
+  - each round's latency grows from 0.30 to 0.365 ms;
   - so the run takes 1.21× as long and the per-node rate is 0.82.
   
   On uniform the rounds are again unchanged (about 15,000) while the round triples.
@@ -3005,7 +3005,7 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 - **The controller (`--ctl=3 --ctl-bracket=1`) could go to about 4,264** (the delay histogram's 0.99 quantile in x256's log) but held 598–629 on σ 2,000 at 128 and 256 nodes. It compares periods of 8 rounds after 2 settling rounds, about 3 ms at these round lengths.
   - In the one cell where it went wider, σ 100 at 256 nodes (852–868), it ran 1.15× W 600.
   - On uniform at 256 nodes it went narrower (506–559) and ran 1.55× W 600.
-- **The caveat from §339:** the model behind "doubling W doubles the buckets per wave" assumed the slowest PE's lag behind the window's edge stays put, and it did not under ask-ahead. There, events also cost 8–30% more when GVT followed the PEs more closely. So the test measures buckets, rounds and µs per event directly. It also adds a level-5 pair to find where §339's extra time per event goes.
+- **The caveat from §339:** the model behind "doubling W doubles the buckets per wave" assumed the slowest PE's lag behind the window's edge stays put, and it did not under ask-ahead. There, the time inside `execute_pass()` per executed event also rose 8–30% when GVT followed the PEs more closely. That time includes passes spent blocked at the window's edge (`--sched-park` is off), so it does not separate costlier events from longer waits. So the test measures buckets, rounds and µs per event directly. It also adds a level-5 pair to find where §339's extra time per event goes.
 
 **Design** (one 128-node allocation; 128 nodes 8 × 7 only, 1,024 processes):
 - **Workloads:** σ 2,000 and uniform at stage C's quarter length, PP 512 (uniform local 1 padded), as in §328–§339. Charades on §320's allgather build, default reduction, ask-ahead off.
