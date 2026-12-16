@@ -1,0 +1,188 @@
+# 2026-12-15 10:14:51 job 3830658 on c476-021; conduit ofi-psm2; 128 procs x 23 workers = 2944 ranks; 64 nodes x 2 procs, -c 24
+# FI_PROVIDER=psm2 LD_LIBRARY_PATH=/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release:/opt/apps/gcc/13.2.0/lib64:/opt/apps/gcc/13.2.0/lib:/opt/apps/python/3.12.11/lib:/usr/lib64 deva_static_look_dt=1000
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J pg_uni_2x23_w1000_r3 -N 64 -n 128 --ntasks-per-node=2 -c 24 --cpu-bind=cores -m block:block --relative=0  /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p128w23 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=0 --end-time=2048000 --rng=clcg4 --remote=1.0
+========================================
+Devastator Gaussian PHOLD (Charades-compatible)
+   World..................gasnet, 128 process(es) x 23 worker(s) = 2944 ranks
+   Total LPs..............376832 (128 per rank)
+   Start events...........15
+   Lookahead..............100
+   Mean (total)...........1000
+   Remote.................1
+   End time...............2048000
+   RNG....................clcg4 (Charades/ROSS streams)
+   Window.................static deva_static_look_dt=1000
+========================================
+pdes::drain() status:
+  gvt = 87344
+  lookahead = 1000
+  commits/sec = 4.91045e+08
+  efficiency = 0.853708
+
+pdes::drain() status:
+  gvt = 173833
+  lookahead = 1000
+  commits/sec = 4.88124e+08
+  efficiency = 0.884069
+
+pdes::drain() status:
+  gvt = 262757
+  lookahead = 1000
+  commits/sec = 5.00861e+08
+  efficiency = 0.913314
+
+pdes::drain() status:
+  gvt = 350479
+  lookahead = 1000
+  commits/sec = 4.95599e+08
+  efficiency = 0.912532
+
+pdes::drain() status:
+  gvt = 437959
+  lookahead = 1000
+  commits/sec = 4.9397e+08
+  efficiency = 0.911777
+
+pdes::drain() status:
+  gvt = 521272
+  lookahead = 1000
+  commits/sec = 4.69801e+08
+  efficiency = 0.878875
+
+pdes::drain() status:
+  gvt = 609324
+  lookahead = 1000
+  commits/sec = 4.96952e+08
+  efficiency = 0.911469
+
+pdes::drain() status:
+  gvt = 695520
+  lookahead = 1000
+  commits/sec = 4.86038e+08
+  efficiency = 0.907167
+
+pdes::drain() status:
+  gvt = 778876
+  lookahead = 1000
+  commits/sec = 4.68352e+08
+  efficiency = 0.91073
+
+pdes::drain() status:
+  gvt = 797718
+  lookahead = 1000
+  commits/sec = 1.03224e+08
+  efficiency = 0.850886
+
+pdes::drain() status:
+  gvt = 816011
+  lookahead = 1000
+  commits/sec = 9.89645e+07
+  efficiency = 0.836291
+
+pdes::drain() status:
+  gvt = 836724
+  lookahead = 1000
+  commits/sec = 1.15991e+08
+  efficiency = 0.853525
+
+pdes::drain() status:
+  gvt = 879424
+  lookahead = 1000
+  commits/sec = 2.42389e+08
+  efficiency = 0.803215
+
+pdes::drain() status:
+  gvt = 940983
+  lookahead = 1000
+  commits/sec = 3.46368e+08
+  efficiency = 0.871852
+
+pdes::drain() status:
+  gvt = 1.02842e+06
+  lookahead = 1000
+  commits/sec = 4.94155e+08
+  efficiency = 0.912214
+
+pdes::drain() status:
+  gvt = 1.11596e+06
+  lookahead = 1000
+  commits/sec = 4.94618e+08
+  efficiency = 0.912699
+
+pdes::drain() status:
+  gvt = 1.17709e+06
+  lookahead = 1000
+  commits/sec = 3.44787e+08
+  efficiency = 0.879524
+
+pdes::drain() status:
+  gvt = 1.25458e+06
+  lookahead = 1000
+  commits/sec = 4.36313e+08
+  efficiency = 0.885347
+
+pdes::drain() status:
+  gvt = 1.33325e+06
+  lookahead = 1000
+  commits/sec = 4.44321e+08
+  efficiency = 0.889376
+
+pdes::drain() status:
+  gvt = 1.41406e+06
+  lookahead = 1000
+  commits/sec = 4.53479e+08
+  efficiency = 0.884053
+
+pdes::drain() status:
+  gvt = 1.48746e+06
+  lookahead = 1000
+  commits/sec = 4.14023e+08
+  efficiency = 0.872913
+
+pdes::drain() status:
+  gvt = 1.56341e+06
+  lookahead = 1000
+  commits/sec = 4.26548e+08
+  efficiency = 0.868564
+
+pdes::drain() status:
+  gvt = 1.64482e+06
+  lookahead = 1000
+  commits/sec = 4.59403e+08
+  efficiency = 0.89882
+
+pdes::drain() status:
+  gvt = 1.72954e+06
+  lookahead = 1000
+  commits/sec = 4.7772e+08
+  efficiency = 0.903515
+
+pdes::drain() status:
+  gvt = 1.81659e+06
+  lookahead = 1000
+  commits/sec = 4.91743e+08
+  efficiency = 0.915667
+
+pdes::drain() status:
+  gvt = 1.9018e+06
+  lookahead = 1000
+  commits/sec = 4.79955e+08
+  efficiency = 0.910581
+
+pdes::drain() status:
+  gvt = 1.98632e+06
+  lookahead = 1000
+  commits/sec = 4.76859e+08
+  efficiency = 0.907701
+
+Committed events.........11581457663
+Executed events..........12963858077
+Rolled-back events.......1382400414
+Efficiency...............0.893365 (committed / executed)
+Remote sends.............11571874833 (99.97% of committed events' sends; other rank)
+Dropped at end time......5652480
+Wall time................27.858048 s (max over ranks, drain only)
+Committed events/s.......4.157311e+08
+Deterministic............0 (engine's subtime-tie flag)
+Window (look_dt).........last 1000, mean 1000, geo-mean 1000, min 1000, max 1000, updates 5632
+PHOLD_GAUSS_RESULT world=gasnet procs=128 workers=23 ranks=2944 num_lps=376832 start_events=15 lookahead=100 mean=1000 sigma=0 remote=1 end_time=2048000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=100 alt_mean=1000 alt_remote=1 window=1000 committed=11581457663 executed=12963858077 rolled_back=1382400414 efficiency=0.893365 remote_sends=11571874833 remote_pct=99.966 dropped=5652480 wall_s=27.858048 committed_per_s=4.157311e+08 window_last=1000 window_mean=1000 window_geomean=1000 window_min=1000 window_max=1000 window_updates=5632 deterministic=0

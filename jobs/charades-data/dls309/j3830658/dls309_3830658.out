@@ -1,0 +1,177 @@
+[09:02:43] job 3830658 mode 64 (staging of job 3814182); 64 nodes: c476-021 c476-042 c476-043 c476-093 c476-111 c477-032 c477-072 c477-083 c478-084 c478-114 c479-013 c479-083 c479-112 c479-114 c480-002 c480-041 c480-073 c480-081 c480-102 c481-012 c481-021 c481-033 c481-043 c481-113 c482-014 c482-041 c482-042 c482-072 c482-112 c483-014 c483-034 c483-084 c483-113 c484-021 c485-021 c485-041 c486-012 c486-103 c486-114 c489-013 c489-031 c489-044 c493-001 c497-033 c497-034 c497-041 c497-042 c497-043 c500-011 c500-012 c500-013 c500-014 c500-021 c500-022 c500-094 c500-101 c502-032 c502-033 c505-023 c505-024 c506-024 c506-031 c506-032 c506-033; out /scratch/09863/rrao/charades-runs/dls309/64_j3830658
+[09:02:43] time limit 270 min
+[09:02:44] staging of job 3814182: smoke job 3814182 passed 2026-12-10 11:36:22; 66 files unchanged
+[09:02:44] slow-phase classifier: /scratch/09863/rrao/charades-runs/dls309/64_j3830658/slowcls.py (334cbfc6), Python 3.12.11
+n64 pf_g2000_2x23: ok, rc 0, 18.71s incl. launch; committed events/s = 4.254611e+07
+n64 pf_g2000_6x7: ok, rc 0, 2.55s incl. launch; committed events/s = 4.488345e+08
+n64 pf_g2000_pp512 r1_n64_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       4.26s
+n64 pf_g4000_2x23: ok, rc 0, 1.69s incl. launch; committed events/s = 1.082115e+09
+n64 pf_g4000_6x7: ok, rc 0, 1.46s incl. launch; committed events/s = 1.526601e+09
+n64 pf_g4000_pp512 r1_n64_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       3.74s
+n64 pf_uni_2x23: ok, rc 0, 2.36s incl. launch; committed events/s = 4.944290e+08
+n64 pf_uni_4x11: ok, rc 0, 2.13s incl. launch; committed events/s = 6.505757e+08
+n64 pf_uni_6x7: ok, rc 0, 20.59s incl. launch; committed events/s = 3.370346e+07
+n64 pf_uni_8x5: ok, rc 0, 12.00s incl. launch; committed events/s = 7.337797e+07
+n64 pf_uni_pp512l1p1 r1_n64_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok       3.84s
+n64 pf_l10g2000_2x23: ok, rc 0, 2.13s incl. launch; committed events/s = 7.021576e+08
+n64 pf_l10g2000_6x7: ok, rc 0, 1.69s incl. launch; committed events/s = 1.224147e+09
+n64 pf_l10g2000_wps512 r1_n64_gauss_10_200_2000_wps512_b8_m8_mb0                    ok       3.84s
+[09:04:06] n64 preflight sigma 2,000 committed: Devastator 2 x 23 723333296, Charades 723333296 (the same LPs; equal expected)
+n64 label=pf_df_2x23 app=dragonfly nodes=64 layout=2x23 window=20000 status=ok rc=0 wall=6.0 committed=2726229508 executed=4072712343 rolled_back=13464828
+n64 label=pf_df_4x11 app=dragonfly nodes=64 layout=4x11 window=20000 status=ok rc=0 wall=7.4 committed=2726229508 executed=4020723771 rolled_back=12944942
+n64 label=pf_df_6x7 app=dragonfly nodes=64 layout=6x7 window=20000 status=ok rc=0 wall=4.0 committed=2726229508 executed=3635268230 rolled_back=909038722 
+n64 label=pf_df_8x5 app=dragonfly nodes=64 layout=8x5 window=20000 status=ok rc=0 wall=3.8 committed=2726229508 executed=3374236453 rolled_back=648006945 
+n64 pf_df_wps512 r1_n64_dragonfly_46_22_4_1_500_300000_wps512_b1000_m8_mb0    ok       5.65s
+[09:04:34] n64 preflight dragonfly committed: Devastator  committed=2726229508, Charades 2726229508
+[09:04:34] n64 PREFLIGHT PASS
+n64 probe_d: ok, rc 0, 9.52s incl. launch; committed events/s = 1.349717e+09
+[09:04:44] PROBE n64: Devastator 1349.72 M ev/s (stop below 1218.8); longest run of slow status lines: 0
+n64 probe_c r1_n64_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       8.68s
+[09:04:53] PROBE n64: Devastator (probe_d) 1349.72 M ev/s (stop below 1218.8), committed 11581451841; Charades 2134.60 M ev/s (stop below 2076.7), committed 11581451841; F1's count 11581451841
+[09:04:53] PROBE PASS
+[09:41:44] n64 REP 1 DONE
+[10:11:43] n64 REP 2 DONE
+[10:34:34] n64 REP 3 DONE
+[10:57:10] n64 REP 4 DONE
+[11:20:12] n64 REP 5 DONE
+[11:20:12] TOPUP round 1: 0 cells short
+[11:20:12] per-PE files removed from /tmp (node:count): c476-021:46 c476-042:46 c476-043:46 c476-093:46 c476-111:46 c477-032:46 c477-072:46 c477-083:46 c478-084:46 c478-114:46 c479-013:46 c479-083:46 c479-112:46 c479-114:46 c480-002:46 c480-041:46 c480-073:46 c480-081:46 c480-102:46 c481-012:46 c481-021:46 c481-033:46 c481-043:46 c481-113:46 c482-014:46 
+[11:20:18] PLACEMENT: 292 steps checked, each on its series
+[11:20:18] runs: 270; not ok: 0
+[11:20:18] Devastator exit crashes after a result (counted, flagged): 0
+[11:20:18] committed counts per node count, workload and layout (one value each):
+  n64 df 2x23: 26643052208
+  n64 df 4x11: 26643052208
+  n64 df 6x7: 26643052208
+  n64 df 8x5: 26643052208
+  n64 df charades: 26643052208
+  n64 g2000 2x23: 11581451841
+  n64 g2000 6x7: 10574390171
+  n64 g2000 charades: 11581451841
+  n64 g4000 2x23: 11581445389
+  n64 g4000 6x7: 10574391343
+  n64 g4000 charades: 11581445389
+  n64 l10g2000 2x23: 14506156424
+  n64 l10g2000 6x7: 13244778965
+  n64 l10g2000 charades: 14506156424
+  n64 uni 2x23: 11581457663
+  n64 uni 4x11: 11077916311
+  n64 uni 6x7: 10574394053
+  n64 uni 8x5: 10070883902
+  n64 uni charades: 11581457663
+[11:20:18] median per node count, engine, workload, layout and window (all runs):
+  n64  C df        wps512  ctl     median  1556.27  (5 reps)
+  n64  C g2000     pp512   ctl     median  2185.50  (5 reps)
+  n64  C g4000     pp512   ctl     median  1976.83  (5 reps)
+  n64  C l10g2000  wps512  ctl     median  1906.93  (5 reps)
+  n64  C uni       pp512l1p1 ctl     median  1425.71  (5 reps)
+  n64  D df        2x23    w10000  median   493.75  (5 reps)
+  n64  D df        2x23    w20000  median   551.38  (5 reps)
+  n64  D df        2x23    w40000  median   501.58  (5 reps)
+  n64  D df        4x11    w10000  median   637.77  (5 reps)
+  n64  D df        4x11    w20000  median   682.42  (5 reps)
+  n64  D df        4x11    w40000  median   529.35  (5 reps)
+  n64  D df        4x11    w80000  median   264.91  (5 reps)
+  n64  D df        6x7     w10000  median   840.91  (5 reps)
+  n64  D df        6x7     w20000  median   824.08  (5 reps)
+  n64  D df        6x7     w40000  median   728.82  (5 reps)
+  n64  D df        6x7     w80000  median   274.14  (5 reps)
+  n64  D df        8x5     w10000  median   967.45  (5 reps)
+  n64  D df        8x5     w20000  median  1026.44  (5 reps)
+  n64  D df        8x5     w40000  median   836.09  (5 reps)
+  n64  D df        8x5     w80000  median   372.97  (5 reps)
+  n64  D g2000     2x23    w500    median  1157.03  (5 reps)
+  n64  D g2000     2x23    w1000   median  1344.09  (5 reps)
+  n64  D g2000     2x23    w2000   median  1266.51  (5 reps)
+  n64  D g2000     6x7     w500    median  1339.08  (5 reps)
+  n64  D g2000     6x7     w1000   median  1593.09  (5 reps)
+  n64  D g2000     6x7     w2000   median  1581.08  (5 reps)
+  n64  D g4000     2x23    w500    median   978.05  (5 reps)
+  n64  D g4000     2x23    w1000   median  1074.71  (5 reps)
+  n64  D g4000     2x23    w2000   median   813.66  (5 reps)
+  n64  D g4000     6x7     w500    median  1234.92  (5 reps)
+  n64  D g4000     6x7     w1000   median  1473.02  (5 reps)
+  n64  D g4000     6x7     w2000   median  1515.50  (5 reps)
+  n64  D g4000     6x7     w4000   median  1328.83  (5 reps)
+  n64  D l10g2000  2x23    w100    median  1105.13  (5 reps)
+  n64  D l10g2000  2x23    w200    median  1277.51  (5 reps)
+  n64  D l10g2000  2x23    w400    median  1137.09  (5 reps)
+  n64  D l10g2000  6x7     w100    median  1293.45  (5 reps)
+  n64  D l10g2000  6x7     w200    median  1552.33  (5 reps)
+  n64  D l10g2000  6x7     w400    median  1568.29  (5 reps)
+  n64  D uni       2x23    w500    median   448.20  (5 reps)
+  n64  D uni       2x23    w1000   median   490.96  (5 reps)
+  n64  D uni       2x23    w2000   median   385.71  (5 reps)
+  n64  D uni       4x11    w500    median   525.95  (5 reps)
+  n64  D uni       4x11    w1000   median   613.90  (5 reps)
+  n64  D uni       4x11    w2000   median   578.27  (5 reps)
+  n64  D uni       4x11    w4000   median   233.41  (5 reps)
+  n64  D uni       6x7     w500    median   493.90  (5 reps)
+  n64  D uni       6x7     w1000   median   591.34  (5 reps)
+  n64  D uni       6x7     w2000   median   574.52  (5 reps)
+  n64  D uni       6x7     w4000   median   404.26  (5 reps)
+  n64  D uni       8x5     w500    median   465.48  (5 reps)
+  n64  D uni       8x5     w1000   median   584.77  (5 reps)
+  n64  D uni       8x5     w2000   median   593.07  (5 reps)
+  n64  D uni       8x5     w4000   median   455.13  (5 reps)
+[11:20:19] Devastator timing runs: 245; set aside (a slow phase and over time): 28; a slow phase but not over time: 6; over time without a slow phase: 3
+[11:20:19] cells short of 3 runs not set aside (or a slow phase in every run): 0
+[11:20:19] median per node count, engine, workload, layout and window, runs not set aside (section 334):
+  n64  C df        wps512  ctl     median  1556.27  (5 reps)
+  n64  C g2000     pp512   ctl     median  2185.50  (5 reps)
+  n64  C g4000     pp512   ctl     median  1976.83  (5 reps)
+  n64  C l10g2000  wps512  ctl     median  1906.93  (5 reps)
+  n64  C uni       pp512l1p1 ctl     median  1425.71  (5 reps)
+  n64  D df        2x23    w10000  median   500.34  (3 reps)
+  n64  D df        2x23    w20000  median   551.38  (5 reps)
+  n64  D df        2x23    w40000  median   501.58  (4 reps)
+  n64  D df        4x11    w10000  median   637.77  (4 reps)
+  n64  D df        4x11    w20000  median   682.42  (4 reps)
+  n64  D df        4x11    w40000  median   529.35  (5 reps)
+  n64  D df        4x11    w80000  median   298.04  (3 reps)
+  n64  D df        6x7     w10000  median   840.91  (5 reps)
+  n64  D df        6x7     w20000  median   824.08  (5 reps)
+  n64  D df        6x7     w40000  median   728.82  (4 reps)
+  n64  D df        6x7     w80000  median   280.58  (3 reps)
+  n64  D df        8x5     w10000  median   967.45  (4 reps)
+  n64  D df        8x5     w20000  median  1034.65  (3 reps)
+  n64  D df        8x5     w40000  median   836.09  (4 reps)
+  n64  D df        8x5     w80000  median   405.17  (3 reps)
+  n64  D g2000     2x23    w500    median  1157.03  (5 reps)
+  n64  D g2000     2x23    w1000   median  1344.09  (4 reps)
+  n64  D g2000     2x23    w2000   median  1266.51  (5 reps)
+  n64  D g2000     6x7     w500    median  1339.08  (5 reps)
+  n64  D g2000     6x7     w1000   median  1593.09  (5 reps)
+  n64  D g2000     6x7     w2000   median  1581.08  (4 reps)
+  n64  D g4000     2x23    w500    median   978.05  (4 reps)
+  n64  D g4000     2x23    w1000   median  1074.71  (5 reps)
+  n64  D g4000     2x23    w2000   median   813.66  (5 reps)
+  n64  D g4000     6x7     w500    median  1234.92  (5 reps)
+  n64  D g4000     6x7     w1000   median  1473.02  (4 reps)
+  n64  D g4000     6x7     w2000   median  1515.50  (4 reps)
+  n64  D g4000     6x7     w4000   median  1328.83  (5 reps)
+  n64  D l10g2000  2x23    w100    median  1105.13  (5 reps)
+  n64  D l10g2000  2x23    w200    median  1277.51  (5 reps)
+  n64  D l10g2000  2x23    w400    median  1137.09  (4 reps)
+  n64  D l10g2000  6x7     w100    median  1293.45  (5 reps)
+  n64  D l10g2000  6x7     w200    median  1552.33  (5 reps)
+  n64  D l10g2000  6x7     w400    median  1568.29  (4 reps)
+  n64  D uni       2x23    w500    median   448.20  (5 reps)
+  n64  D uni       2x23    w1000   median   490.96  (5 reps)
+  n64  D uni       2x23    w2000   median   385.71  (5 reps)
+  n64  D uni       4x11    w500    median   525.95  (5 reps)
+  n64  D uni       4x11    w1000   median   613.90  (5 reps)
+  n64  D uni       4x11    w2000   median   578.27  (4 reps)
+  n64  D uni       4x11    w4000   median   233.41  (4 reps)
+  n64  D uni       6x7     w500    median   494.95  (3 reps)
+  n64  D uni       6x7     w1000   median   591.34  (4 reps)
+  n64  D uni       6x7     w2000   median   574.52  (5 reps)
+  n64  D uni       6x7     w4000   median   404.26  (5 reps)
+  n64  D uni       8x5     w500    median   465.48  (5 reps)
+  n64  D uni       8x5     w1000   median   584.77  (5 reps)
+  n64  D uni       8x5     w2000   median   593.07  (5 reps)
+  n64  D uni       8x5     w4000   median   455.13  (5 reps)
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+3830658      c476-[021,042-043,093,111],c477-[032,072,083],c478-[084,114+   02:17:38 
+[11:20:19] DLS309 64 DONE (exit 0)

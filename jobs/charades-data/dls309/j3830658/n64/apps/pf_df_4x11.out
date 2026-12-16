@@ -1,0 +1,60 @@
+========================================
+Devastator dragonfly (Charades-compatible)
+   World..................gasnet, 256 process(es) x 11 worker(s) = 2816 ranks
+   Groups / routers.......1013 / 46598 (46 per group), 22 global channels per router
+   Terminals..............186392 (4 per router); 16-17 routers per rank
+   Routing / traffic......0 / 1; arrive rate 500 ns (generation window)
+   End time...............31000000 ps
+   Window.................static deva_static_look_dt=20000
+========================================
+pdes::drain() status:
+  gvt = 6.70561e+06
+  lookahead = 20000
+  commits/sec = 5.64765e+08
+  efficiency = 0.688852
+
+pdes::drain() status:
+  gvt = 1.28071e+07
+  lookahead = 20000
+  commits/sec = 5.43036e+08
+  efficiency = 0.694553
+
+pdes::drain() status:
+  gvt = 1.64671e+07
+  lookahead = 20000
+  commits/sec = 3.27355e+08
+  efficiency = 0.675551
+
+pdes::drain() status:
+  gvt = 1.8514e+07
+  lookahead = 20000
+  commits/sec = 1.81595e+08
+  efficiency = 0.627244
+
+pdes::drain() status:
+  gvt = 2.13981e+07
+  lookahead = 20000
+  commits/sec = 2.54981e+08
+  efficiency = 0.637762
+
+pdes::drain() status:
+  gvt = 2.75906e+07
+  lookahead = 20000
+  commits/sec = 5.51465e+08
+  efficiency = 0.679208
+
+Committed events.........2726229508
+Executed events..........4020723771
+Rolled-back events.......1294494263
+Wall time................6.428413 s
+Deterministic............1 (engine's subtime-tie flag)
+   MPI messages sent......11357060
+   Packets injected.......11347780
+   Packets finished.......11276885
+   Total latency..........2031190337965 ps
+   Total hops.............44594469
+   Average latency........180.119806 ns
+   Maximum latency........782.915000 ns
+   Chunks dropped.........0
+   Chunks that waited.....0
+DRAGONFLY_RESULT world=gasnet ranks=2816 routers=46598 terminals=186392 traffic=1 routing=0 gen_time=300000 end_time=31000000 committed=2726229508 executed=4020723771 rolled_back=1294494263 wall_s=6.428413 committed_per_s=4.240906e+08 deterministic=1

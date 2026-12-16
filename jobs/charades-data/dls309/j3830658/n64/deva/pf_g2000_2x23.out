@@ -1,0 +1,116 @@
+# 2026-12-15 09:02:44 job 3830658 on c476-021; conduit ofi-psm2; 128 procs x 23 workers = 2944 ranks; 64 nodes x 2 procs, -c 24
+# FI_PROVIDER=psm2 LD_LIBRARY_PATH=/scratch/projects/compilers/intel23.1/ccl/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib:/scratch/projects/compilers/intel23.1/mpi/2021.9.0/lib/release:/opt/apps/gcc/13.2.0/lib64:/opt/apps/gcc/13.2.0/lib:/opt/apps/python/3.12.11/lib:/usr/lib64 deva_static_look_dt=1000
+# cmd: srun --mpi=pmi2 --kill-on-bad-exit=1 --wait=30 -J pg_pf_g2000_2x23 -N 64 -n 128 --ntasks-per-node=2 -c 24 --cpu-bind=cores -m block:block --relative=0  /scratch/09863/rrao/charades-runs/dls309/stage_j3814182/bin/ofi-psm2/phold-gauss-p128w23 --lp-per-rank=128 --start-events=15 --lookahead=100 --mean=1000 --sigma=2000 --end-time=128000 --rng=clcg4
+========================================
+Devastator Gaussian PHOLD (Charades-compatible)
+   World..................gasnet, 128 process(es) x 23 worker(s) = 2944 ranks
+   Total LPs..............376832 (128 per rank)
+   Start events...........15
+   Lookahead..............100
+   Mean (total)...........1000
+   Sigma..................2000 LP ids (Gaussian destinations)
+   End time...............128000
+   RNG....................clcg4 (Charades/ROSS streams)
+   Window.................static deva_static_look_dt=1000
+========================================
+pdes::drain() status:
+  gvt = 1153
+  lookahead = 1000
+  commits/sec = 3.38311e+06
+  efficiency = 0.373794
+
+pdes::drain() status:
+  gvt = 4044
+  lookahead = 1000
+  commits/sec = 1.59867e+07
+  efficiency = 0.996727
+
+pdes::drain() status:
+  gvt = 7139
+  lookahead = 1000
+  commits/sec = 1.69051e+07
+  efficiency = 0.992925
+
+pdes::drain() status:
+  gvt = 10300
+  lookahead = 1000
+  commits/sec = 1.59236e+07
+  efficiency = 0.99301
+
+pdes::drain() status:
+  gvt = 12202
+  lookahead = 1000
+  commits/sec = 1.11913e+07
+  efficiency = 0.994864
+
+pdes::drain() status:
+  gvt = 14326
+  lookahead = 1000
+  commits/sec = 1.13261e+07
+  efficiency = 0.998317
+
+pdes::drain() status:
+  gvt = 18338
+  lookahead = 1000
+  commits/sec = 1.8472e+07
+  efficiency = 0.997104
+
+pdes::drain() status:
+  gvt = 27019
+  lookahead = 1000
+  commits/sec = 4.24298e+07
+  efficiency = 0.995879
+
+pdes::drain() status:
+  gvt = 35542
+  lookahead = 1000
+  commits/sec = 4.25003e+07
+  efficiency = 0.995562
+
+pdes::drain() status:
+  gvt = 44783
+  lookahead = 1000
+  commits/sec = 4.53132e+07
+  efficiency = 0.996231
+
+pdes::drain() status:
+  gvt = 52816
+  lookahead = 1000
+  commits/sec = 4.02061e+07
+  efficiency = 0.996484
+
+pdes::drain() status:
+  gvt = 62144
+  lookahead = 1000
+  commits/sec = 4.34917e+07
+  efficiency = 0.994784
+
+pdes::drain() status:
+  gvt = 71025
+  lookahead = 1000
+  commits/sec = 4.57852e+07
+  efficiency = 0.996914
+
+pdes::drain() status:
+  gvt = 78179
+  lookahead = 1000
+  commits/sec = 3.53708e+07
+  efficiency = 0.99403
+
+pdes::drain() status:
+  gvt = 85109
+  lookahead = 1000
+  commits/sec = 3.34477e+07
+  efficiency = 1.01154
+
+Committed events.........723333296
+Executed events..........727871146
+Rolled-back events.......4537850
+Efficiency...............0.993766 (committed / executed)
+Remote sends.............699366648 (97.45% of committed events' sends; other rank)
+Dropped at end time......5652480
+Wall time................17.001164 s (max over ranks, drain only)
+Committed events/s.......4.254611e+07
+Deterministic............0 (engine's subtime-tie flag)
+Window (look_dt).........last 1000, mean 1000, geo-mean 1000, min 1000, max 1000, updates 399
+PHOLD_GAUSS_RESULT world=gasnet procs=128 workers=23 ranks=2944 num_lps=376832 start_events=15 lookahead=100 mean=1000 sigma=2000 remote=0.1 end_time=128000 rng=clcg4 seed=0 phase_length=0 alt_lookahead=100 alt_mean=1000 alt_remote=0.1 window=1000 committed=723333296 executed=727871146 rolled_back=4537850 efficiency=0.993766 remote_sends=699366648 remote_pct=97.448 dropped=5652480 wall_s=17.001164 committed_per_s=4.254611e+07 window_last=1000 window_mean=1000 window_geomean=1000 window_min=1000 window_max=1000 window_updates=399 deterministic=0

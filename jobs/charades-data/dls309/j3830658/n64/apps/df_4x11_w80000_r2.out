@@ -1,0 +1,756 @@
+========================================
+Devastator dragonfly (Charades-compatible)
+   World..................gasnet, 256 process(es) x 11 worker(s) = 2816 ranks
+   Groups / routers.......1013 / 46598 (46 per group), 22 global channels per router
+   Terminals..............186392 (4 per router); 16-17 routers per rank
+   Routing / traffic......0 / 1; arrive rate 500 ns (generation window)
+   End time...............310000000 ps
+   Window.................static deva_static_look_dt=80000
+========================================
+pdes::drain() status:
+  gvt = 3.94652e+06
+  lookahead = 80000
+  commits/sec = 3.19757e+08
+  efficiency = 0.161299
+
+pdes::drain() status:
+  gvt = 7.53279e+06
+  lookahead = 80000
+  commits/sec = 3.16676e+08
+  efficiency = 0.156795
+
+pdes::drain() status:
+  gvt = 1.09007e+07
+  lookahead = 80000
+  commits/sec = 3.0063e+08
+  efficiency = 0.153526
+
+pdes::drain() status:
+  gvt = 1.42299e+07
+  lookahead = 80000
+  commits/sec = 2.89545e+08
+  efficiency = 0.155629
+
+pdes::drain() status:
+  gvt = 1.75821e+07
+  lookahead = 80000
+  commits/sec = 3.00361e+08
+  efficiency = 0.158505
+
+pdes::drain() status:
+  gvt = 2.08581e+07
+  lookahead = 80000
+  commits/sec = 2.89996e+08
+  efficiency = 0.150959
+
+pdes::drain() status:
+  gvt = 2.40782e+07
+  lookahead = 80000
+  commits/sec = 2.8653e+08
+  efficiency = 0.148939
+
+pdes::drain() status:
+  gvt = 2.7404e+07
+  lookahead = 80000
+  commits/sec = 2.92726e+08
+  efficiency = 0.16018
+
+pdes::drain() status:
+  gvt = 3.05769e+07
+  lookahead = 80000
+  commits/sec = 2.83958e+08
+  efficiency = 0.151499
+
+pdes::drain() status:
+  gvt = 3.3906e+07
+  lookahead = 80000
+  commits/sec = 2.91145e+08
+  efficiency = 0.156887
+
+pdes::drain() status:
+  gvt = 3.71638e+07
+  lookahead = 80000
+  commits/sec = 2.91115e+08
+  efficiency = 0.15424
+
+pdes::drain() status:
+  gvt = 4.04298e+07
+  lookahead = 80000
+  commits/sec = 2.87769e+08
+  efficiency = 0.156995
+
+pdes::drain() status:
+  gvt = 4.37007e+07
+  lookahead = 80000
+  commits/sec = 2.89857e+08
+  efficiency = 0.148386
+
+pdes::drain() status:
+  gvt = 4.70938e+07
+  lookahead = 80000
+  commits/sec = 2.94915e+08
+  efficiency = 0.153254
+
+pdes::drain() status:
+  gvt = 5.04817e+07
+  lookahead = 80000
+  commits/sec = 3.00696e+08
+  efficiency = 0.157281
+
+pdes::drain() status:
+  gvt = 5.38835e+07
+  lookahead = 80000
+  commits/sec = 3.01437e+08
+  efficiency = 0.157329
+
+pdes::drain() status:
+  gvt = 5.72846e+07
+  lookahead = 80000
+  commits/sec = 2.95945e+08
+  efficiency = 0.152561
+
+pdes::drain() status:
+  gvt = 6.06251e+07
+  lookahead = 80000
+  commits/sec = 2.96217e+08
+  efficiency = 0.152067
+
+pdes::drain() status:
+  gvt = 6.37977e+07
+  lookahead = 80000
+  commits/sec = 2.81634e+08
+  efficiency = 0.148212
+
+pdes::drain() status:
+  gvt = 6.71247e+07
+  lookahead = 80000
+  commits/sec = 2.9232e+08
+  efficiency = 0.154457
+
+pdes::drain() status:
+  gvt = 7.03332e+07
+  lookahead = 80000
+  commits/sec = 2.8318e+08
+  efficiency = 0.144163
+
+pdes::drain() status:
+  gvt = 7.36032e+07
+  lookahead = 80000
+  commits/sec = 2.91e+08
+  efficiency = 0.153072
+
+pdes::drain() status:
+  gvt = 7.69517e+07
+  lookahead = 80000
+  commits/sec = 2.96074e+08
+  efficiency = 0.157705
+
+pdes::drain() status:
+  gvt = 8.03951e+07
+  lookahead = 80000
+  commits/sec = 3.01912e+08
+  efficiency = 0.158571
+
+pdes::drain() status:
+  gvt = 8.36226e+07
+  lookahead = 80000
+  commits/sec = 2.89854e+08
+  efficiency = 0.146361
+
+pdes::drain() status:
+  gvt = 8.69752e+07
+  lookahead = 80000
+  commits/sec = 2.93778e+08
+  efficiency = 0.153069
+
+pdes::drain() status:
+  gvt = 9.03091e+07
+  lookahead = 80000
+  commits/sec = 2.98087e+08
+  efficiency = 0.154625
+
+pdes::drain() status:
+  gvt = 9.36189e+07
+  lookahead = 80000
+  commits/sec = 2.91387e+08
+  efficiency = 0.151942
+
+pdes::drain() status:
+  gvt = 9.69403e+07
+  lookahead = 80000
+  commits/sec = 2.95476e+08
+  efficiency = 0.158385
+
+pdes::drain() status:
+  gvt = 1.00208e+08
+  lookahead = 80000
+  commits/sec = 2.91335e+08
+  efficiency = 0.156499
+
+pdes::drain() status:
+  gvt = 1.03505e+08
+  lookahead = 80000
+  commits/sec = 2.93284e+08
+  efficiency = 0.160023
+
+pdes::drain() status:
+  gvt = 1.06353e+08
+  lookahead = 80000
+  commits/sec = 2.46722e+08
+  efficiency = 0.143318
+
+pdes::drain() status:
+  gvt = 1.09381e+08
+  lookahead = 80000
+  commits/sec = 2.68304e+08
+  efficiency = 0.141782
+
+pdes::drain() status:
+  gvt = 1.12559e+08
+  lookahead = 80000
+  commits/sec = 2.82979e+08
+  efficiency = 0.15522
+
+pdes::drain() status:
+  gvt = 1.15708e+08
+  lookahead = 80000
+  commits/sec = 2.74375e+08
+  efficiency = 0.142964
+
+pdes::drain() status:
+  gvt = 1.18788e+08
+  lookahead = 80000
+  commits/sec = 2.73988e+08
+  efficiency = 0.140483
+
+pdes::drain() status:
+  gvt = 1.22003e+08
+  lookahead = 80000
+  commits/sec = 2.85206e+08
+  efficiency = 0.152248
+
+pdes::drain() status:
+  gvt = 1.25097e+08
+  lookahead = 80000
+  commits/sec = 2.7489e+08
+  efficiency = 0.148505
+
+pdes::drain() status:
+  gvt = 1.28188e+08
+  lookahead = 80000
+  commits/sec = 2.72147e+08
+  efficiency = 0.14995
+
+pdes::drain() status:
+  gvt = 1.31411e+08
+  lookahead = 80000
+  commits/sec = 2.80503e+08
+  efficiency = 0.148552
+
+pdes::drain() status:
+  gvt = 1.34541e+08
+  lookahead = 80000
+  commits/sec = 2.75883e+08
+  efficiency = 0.143921
+
+pdes::drain() status:
+  gvt = 1.37758e+08
+  lookahead = 80000
+  commits/sec = 2.85579e+08
+  efficiency = 0.158226
+
+pdes::drain() status:
+  gvt = 1.40844e+08
+  lookahead = 80000
+  commits/sec = 2.74759e+08
+  efficiency = 0.146863
+
+pdes::drain() status:
+  gvt = 1.44034e+08
+  lookahead = 80000
+  commits/sec = 2.78238e+08
+  efficiency = 0.148673
+
+pdes::drain() status:
+  gvt = 1.47072e+08
+  lookahead = 80000
+  commits/sec = 2.72491e+08
+  efficiency = 0.14319
+
+pdes::drain() status:
+  gvt = 1.50243e+08
+  lookahead = 80000
+  commits/sec = 2.78465e+08
+  efficiency = 0.145572
+
+pdes::drain() status:
+  gvt = 1.53452e+08
+  lookahead = 80000
+  commits/sec = 2.79839e+08
+  efficiency = 0.146165
+
+pdes::drain() status:
+  gvt = 1.566e+08
+  lookahead = 80000
+  commits/sec = 2.7902e+08
+  efficiency = 0.145793
+
+pdes::drain() status:
+  gvt = 1.59749e+08
+  lookahead = 80000
+  commits/sec = 2.79403e+08
+  efficiency = 0.147321
+
+pdes::drain() status:
+  gvt = 1.6295e+08
+  lookahead = 80000
+  commits/sec = 2.81995e+08
+  efficiency = 0.151859
+
+pdes::drain() status:
+  gvt = 1.66192e+08
+  lookahead = 80000
+  commits/sec = 2.8249e+08
+  efficiency = 0.151402
+
+pdes::drain() status:
+  gvt = 1.69271e+08
+  lookahead = 80000
+  commits/sec = 2.73089e+08
+  efficiency = 0.14301
+
+pdes::drain() status:
+  gvt = 1.72477e+08
+  lookahead = 80000
+  commits/sec = 2.85174e+08
+  efficiency = 0.153722
+
+pdes::drain() status:
+  gvt = 1.7555e+08
+  lookahead = 80000
+  commits/sec = 2.72572e+08
+  efficiency = 0.14627
+
+pdes::drain() status:
+  gvt = 1.7878e+08
+  lookahead = 80000
+  commits/sec = 2.84668e+08
+  efficiency = 0.15157
+
+pdes::drain() status:
+  gvt = 1.81929e+08
+  lookahead = 80000
+  commits/sec = 2.79753e+08
+  efficiency = 0.146942
+
+pdes::drain() status:
+  gvt = 1.85112e+08
+  lookahead = 80000
+  commits/sec = 2.80375e+08
+  efficiency = 0.148482
+
+pdes::drain() status:
+  gvt = 1.88213e+08
+  lookahead = 80000
+  commits/sec = 2.7347e+08
+  efficiency = 0.14717
+
+pdes::drain() status:
+  gvt = 1.9138e+08
+  lookahead = 80000
+  commits/sec = 2.81102e+08
+  efficiency = 0.150404
+
+pdes::drain() status:
+  gvt = 1.94577e+08
+  lookahead = 80000
+  commits/sec = 2.80698e+08
+  efficiency = 0.148347
+
+pdes::drain() status:
+  gvt = 1.97712e+08
+  lookahead = 80000
+  commits/sec = 2.76265e+08
+  efficiency = 0.145471
+
+pdes::drain() status:
+  gvt = 2.0092e+08
+  lookahead = 80000
+  commits/sec = 2.8278e+08
+  efficiency = 0.149454
+
+pdes::drain() status:
+  gvt = 2.04219e+08
+  lookahead = 80000
+  commits/sec = 2.8784e+08
+  efficiency = 0.153456
+
+pdes::drain() status:
+  gvt = 2.07349e+08
+  lookahead = 80000
+  commits/sec = 2.80854e+08
+  efficiency = 0.146591
+
+pdes::drain() status:
+  gvt = 2.10507e+08
+  lookahead = 80000
+  commits/sec = 2.79987e+08
+  efficiency = 0.146978
+
+pdes::drain() status:
+  gvt = 2.13729e+08
+  lookahead = 80000
+  commits/sec = 2.82e+08
+  efficiency = 0.150021
+
+pdes::drain() status:
+  gvt = 2.16811e+08
+  lookahead = 80000
+  commits/sec = 2.7156e+08
+  efficiency = 0.145208
+
+pdes::drain() status:
+  gvt = 2.19871e+08
+  lookahead = 80000
+  commits/sec = 2.74141e+08
+  efficiency = 0.145181
+
+pdes::drain() status:
+  gvt = 2.22945e+08
+  lookahead = 80000
+  commits/sec = 2.7336e+08
+  efficiency = 0.145519
+
+pdes::drain() status:
+  gvt = 2.25789e+08
+  lookahead = 80000
+  commits/sec = 2.49217e+08
+  efficiency = 0.137778
+
+pdes::drain() status:
+  gvt = 2.28762e+08
+  lookahead = 80000
+  commits/sec = 2.64671e+08
+  efficiency = 0.138414
+
+pdes::drain() status:
+  gvt = 2.31895e+08
+  lookahead = 80000
+  commits/sec = 2.75265e+08
+  efficiency = 0.145636
+
+pdes::drain() status:
+  gvt = 2.34918e+08
+  lookahead = 80000
+  commits/sec = 2.67824e+08
+  efficiency = 0.142729
+
+pdes::drain() status:
+  gvt = 2.36955e+08
+  lookahead = 80000
+  commits/sec = 1.81512e+08
+  efficiency = 0.103982
+
+pdes::drain() status:
+  gvt = 2.39571e+08
+  lookahead = 80000
+  commits/sec = 2.29042e+08
+  efficiency = 0.125991
+
+pdes::drain() status:
+  gvt = 2.42118e+08
+  lookahead = 80000
+  commits/sec = 2.22146e+08
+  efficiency = 0.126977
+
+pdes::drain() status:
+  gvt = 2.4461e+08
+  lookahead = 80000
+  commits/sec = 2.22882e+08
+  efficiency = 0.121657
+
+pdes::drain() status:
+  gvt = 2.47242e+08
+  lookahead = 80000
+  commits/sec = 2.33663e+08
+  efficiency = 0.128521
+
+pdes::drain() status:
+  gvt = 2.49881e+08
+  lookahead = 80000
+  commits/sec = 2.30317e+08
+  efficiency = 0.127549
+
+pdes::drain() status:
+  gvt = 2.52015e+08
+  lookahead = 80000
+  commits/sec = 1.75848e+08
+  efficiency = 0.121178
+
+pdes::drain() status:
+  gvt = 2.52096e+08
+  lookahead = 80000
+  commits/sec = 2.44969e+06
+  efficiency = 0.0322369
+
+pdes::drain() status:
+  gvt = 2.52108e+08
+  lookahead = 80000
+  commits/sec = 414054
+  efficiency = 0.000969828
+
+pdes::drain() status:
+  gvt = 2.5218e+08
+  lookahead = 80000
+  commits/sec = 6.1212e+06
+  efficiency = 0.0566496
+
+pdes::drain() status:
+  gvt = 2.52397e+08
+  lookahead = 80000
+  commits/sec = 1.77729e+07
+  efficiency = 0.24847
+
+pdes::drain() status:
+  gvt = 2.52576e+08
+  lookahead = 80000
+  commits/sec = 1.41079e+07
+  efficiency = 0.113527
+
+pdes::drain() status:
+  gvt = 2.52689e+08
+  lookahead = 80000
+  commits/sec = 7.93839e+06
+  efficiency = 0.135015
+
+pdes::drain() status:
+  gvt = 2.52784e+08
+  lookahead = 80000
+  commits/sec = 6.0135e+06
+  efficiency = 0.0617321
+
+pdes::drain() status:
+  gvt = 2.52935e+08
+  lookahead = 80000
+  commits/sec = 1.14531e+07
+  efficiency = 0.128247
+
+pdes::drain() status:
+  gvt = 2.5311e+08
+  lookahead = 80000
+  commits/sec = 1.46815e+07
+  efficiency = 0.161414
+
+pdes::drain() status:
+  gvt = 2.53278e+08
+  lookahead = 80000
+  commits/sec = 1.53253e+07
+  efficiency = 0.128589
+
+pdes::drain() status:
+  gvt = 2.5345e+08
+  lookahead = 80000
+  commits/sec = 1.16759e+07
+  efficiency = 0.12609
+
+pdes::drain() status:
+  gvt = 2.53633e+08
+  lookahead = 80000
+  commits/sec = 1.36974e+07
+  efficiency = 0.147161
+
+pdes::drain() status:
+  gvt = 2.53781e+08
+  lookahead = 80000
+  commits/sec = 1.39929e+07
+  efficiency = 0.159247
+
+pdes::drain() status:
+  gvt = 2.53962e+08
+  lookahead = 80000
+  commits/sec = 1.29884e+07
+  efficiency = 0.117036
+
+pdes::drain() status:
+  gvt = 2.54134e+08
+  lookahead = 80000
+  commits/sec = 1.06858e+07
+  efficiency = 0.182359
+
+pdes::drain() status:
+  gvt = 2.5422e+08
+  lookahead = 80000
+  commits/sec = 8.2035e+06
+  efficiency = 0.138469
+
+pdes::drain() status:
+  gvt = 2.54377e+08
+  lookahead = 80000
+  commits/sec = 1.18821e+07
+  efficiency = 0.106018
+
+pdes::drain() status:
+  gvt = 2.54527e+08
+  lookahead = 80000
+  commits/sec = 9.06404e+06
+  efficiency = 0.11524
+
+pdes::drain() status:
+  gvt = 2.54636e+08
+  lookahead = 80000
+  commits/sec = 8.34091e+06
+  efficiency = 0.0260422
+
+pdes::drain() status:
+  gvt = 2.54731e+08
+  lookahead = 80000
+  commits/sec = 7.40584e+06
+  efficiency = 0.0292925
+
+pdes::drain() status:
+  gvt = 2.54848e+08
+  lookahead = 80000
+  commits/sec = 9.27712e+06
+  efficiency = 0.116657
+
+pdes::drain() status:
+  gvt = 2.54995e+08
+  lookahead = 80000
+  commits/sec = 1.14907e+07
+  efficiency = 0.130748
+
+pdes::drain() status:
+  gvt = 2.55155e+08
+  lookahead = 80000
+  commits/sec = 9.42517e+06
+  efficiency = 0.163682
+
+pdes::drain() status:
+  gvt = 2.55965e+08
+  lookahead = 80000
+  commits/sec = 7.30214e+07
+  efficiency = 0.156473
+
+pdes::drain() status:
+  gvt = 2.59043e+08
+  lookahead = 80000
+  commits/sec = 2.72694e+08
+  efficiency = 0.143815
+
+pdes::drain() status:
+  gvt = 2.61518e+08
+  lookahead = 80000
+  commits/sec = 2.18234e+08
+  efficiency = 0.115062
+
+pdes::drain() status:
+  gvt = 2.6377e+08
+  lookahead = 80000
+  commits/sec = 1.97746e+08
+  efficiency = 0.106414
+
+pdes::drain() status:
+  gvt = 2.66442e+08
+  lookahead = 80000
+  commits/sec = 2.39324e+08
+  efficiency = 0.128017
+
+pdes::drain() status:
+  gvt = 2.6893e+08
+  lookahead = 80000
+  commits/sec = 2.22239e+08
+  efficiency = 0.119463
+
+pdes::drain() status:
+  gvt = 2.71586e+08
+  lookahead = 80000
+  commits/sec = 2.32983e+08
+  efficiency = 0.125259
+
+pdes::drain() status:
+  gvt = 2.73754e+08
+  lookahead = 80000
+  commits/sec = 1.90151e+08
+  efficiency = 0.105591
+
+pdes::drain() status:
+  gvt = 2.75959e+08
+  lookahead = 80000
+  commits/sec = 1.94779e+08
+  efficiency = 0.108057
+
+pdes::drain() status:
+  gvt = 2.78338e+08
+  lookahead = 80000
+  commits/sec = 2.06393e+08
+  efficiency = 0.112327
+
+pdes::drain() status:
+  gvt = 2.80816e+08
+  lookahead = 80000
+  commits/sec = 2.10141e+08
+  efficiency = 0.122971
+
+pdes::drain() status:
+  gvt = 2.83005e+08
+  lookahead = 80000
+  commits/sec = 1.93534e+08
+  efficiency = 0.111784
+
+pdes::drain() status:
+  gvt = 2.85088e+08
+  lookahead = 80000
+  commits/sec = 1.82628e+08
+  efficiency = 0.0997574
+
+pdes::drain() status:
+  gvt = 2.87487e+08
+  lookahead = 80000
+  commits/sec = 2.11961e+08
+  efficiency = 0.118048
+
+pdes::drain() status:
+  gvt = 2.89595e+08
+  lookahead = 80000
+  commits/sec = 1.86543e+08
+  efficiency = 0.101541
+
+pdes::drain() status:
+  gvt = 2.91858e+08
+  lookahead = 80000
+  commits/sec = 2.00176e+08
+  efficiency = 0.109108
+
+pdes::drain() status:
+  gvt = 2.94055e+08
+  lookahead = 80000
+  commits/sec = 1.93645e+08
+  efficiency = 0.105905
+
+pdes::drain() status:
+  gvt = 2.96253e+08
+  lookahead = 80000
+  commits/sec = 1.91178e+08
+  efficiency = 0.104175
+
+pdes::drain() status:
+  gvt = 2.98378e+08
+  lookahead = 80000
+  commits/sec = 1.85511e+08
+  efficiency = 0.102745
+
+Committed events.........26643052208
+Executed events..........190222233285
+Rolled-back events.......163579181077
+Wall time................130.068067 s
+Deterministic............1 (engine's subtime-tie flag)
+   MPI messages sent......110634056
+   Packets injected.......110634056
+   Packets finished.......110634056
+   Total latency..........19889017473790 ps
+   Total hops.............437511020
+   Average latency........179.773012 ns
+   Maximum latency........912.013000 ns
+   Chunks dropped.........0
+   Chunks that waited.....0
+DRAGONFLY_RESULT world=gasnet ranks=2816 routers=46598 terminals=186392 traffic=1 routing=0 gen_time=300000 end_time=310000000 committed=26643052208 executed=190222233285 rolled_back=163579181077 wall_s=130.068067 committed_per_s=2.048393e+08 deterministic=1

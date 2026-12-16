@@ -1,0 +1,204 @@
+========================================
+Devastator dragonfly (Charades-compatible)
+   World..................gasnet, 512 process(es) x 5 worker(s) = 2560 ranks
+   Groups / routers.......1013 / 46598 (46 per group), 22 global channels per router
+   Terminals..............186392 (4 per router); 18-19 routers per rank
+   Routing / traffic......0 / 1; arrive rate 500 ns (generation window)
+   End time...............310000000 ps
+   Window.................static deva_static_look_dt=40000
+========================================
+pdes::drain() status:
+  gvt = 1.06576e+07
+  lookahead = 40000
+  commits/sec = 9.1439e+08
+  efficiency = 0.523726
+
+pdes::drain() status:
+  gvt = 2.07541e+07
+  lookahead = 40000
+  commits/sec = 8.97826e+08
+  efficiency = 0.514956
+
+pdes::drain() status:
+  gvt = 3.08065e+07
+  lookahead = 40000
+  commits/sec = 8.93346e+08
+  efficiency = 0.528422
+
+pdes::drain() status:
+  gvt = 4.02954e+07
+  lookahead = 40000
+  commits/sec = 8.45408e+08
+  efficiency = 0.519781
+
+pdes::drain() status:
+  gvt = 5.01984e+07
+  lookahead = 40000
+  commits/sec = 8.78365e+08
+  efficiency = 0.524924
+
+pdes::drain() status:
+  gvt = 5.9796e+07
+  lookahead = 40000
+  commits/sec = 8.51167e+08
+  efficiency = 0.519348
+
+pdes::drain() status:
+  gvt = 6.96974e+07
+  lookahead = 40000
+  commits/sec = 8.78579e+08
+  efficiency = 0.520457
+
+pdes::drain() status:
+  gvt = 7.907e+07
+  lookahead = 40000
+  commits/sec = 8.34303e+08
+  efficiency = 0.530868
+
+pdes::drain() status:
+  gvt = 8.8985e+07
+  lookahead = 40000
+  commits/sec = 8.77703e+08
+  efficiency = 0.520765
+
+pdes::drain() status:
+  gvt = 9.89931e+07
+  lookahead = 40000
+  commits/sec = 8.90051e+08
+  efficiency = 0.533369
+
+pdes::drain() status:
+  gvt = 1.09018e+08
+  lookahead = 40000
+  commits/sec = 8.91104e+08
+  efficiency = 0.52382
+
+pdes::drain() status:
+  gvt = 1.19111e+08
+  lookahead = 40000
+  commits/sec = 8.96413e+08
+  efficiency = 0.532416
+
+pdes::drain() status:
+  gvt = 1.28736e+08
+  lookahead = 40000
+  commits/sec = 8.55336e+08
+  efficiency = 0.522492
+
+pdes::drain() status:
+  gvt = 1.38662e+08
+  lookahead = 40000
+  commits/sec = 8.82429e+08
+  efficiency = 0.529213
+
+pdes::drain() status:
+  gvt = 1.47714e+08
+  lookahead = 40000
+  commits/sec = 8.02845e+08
+  efficiency = 0.529151
+
+pdes::drain() status:
+  gvt = 1.57187e+08
+  lookahead = 40000
+  commits/sec = 8.40206e+08
+  efficiency = 0.51283
+
+pdes::drain() status:
+  gvt = 1.67043e+08
+  lookahead = 40000
+  commits/sec = 8.7634e+08
+  efficiency = 0.519465
+
+pdes::drain() status:
+  gvt = 1.76852e+08
+  lookahead = 40000
+  commits/sec = 8.70189e+08
+  efficiency = 0.511564
+
+pdes::drain() status:
+  gvt = 1.86495e+08
+  lookahead = 40000
+  commits/sec = 8.56876e+08
+  efficiency = 0.52459
+
+pdes::drain() status:
+  gvt = 1.95959e+08
+  lookahead = 40000
+  commits/sec = 8.40804e+08
+  efficiency = 0.521321
+
+pdes::drain() status:
+  gvt = 2.05822e+08
+  lookahead = 40000
+  commits/sec = 8.77222e+08
+  efficiency = 0.51663
+
+pdes::drain() status:
+  gvt = 2.15702e+08
+  lookahead = 40000
+  commits/sec = 8.76321e+08
+  efficiency = 0.519128
+
+pdes::drain() status:
+  gvt = 2.25475e+08
+  lookahead = 40000
+  commits/sec = 8.6905e+08
+  efficiency = 0.537989
+
+pdes::drain() status:
+  gvt = 2.35447e+08
+  lookahead = 40000
+  commits/sec = 8.85642e+08
+  efficiency = 0.525556
+
+pdes::drain() status:
+  gvt = 2.45315e+08
+  lookahead = 40000
+  commits/sec = 8.76837e+08
+  efficiency = 0.518818
+
+pdes::drain() status:
+  gvt = 2.54859e+08
+  lookahead = 40000
+  commits/sec = 8.48385e+08
+  efficiency = 0.52182
+
+pdes::drain() status:
+  gvt = 2.64764e+08
+  lookahead = 40000
+  commits/sec = 8.77445e+08
+  efficiency = 0.523985
+
+pdes::drain() status:
+  gvt = 2.73667e+08
+  lookahead = 40000
+  commits/sec = 7.92141e+08
+  efficiency = 0.518788
+
+pdes::drain() status:
+  gvt = 2.82964e+08
+  lookahead = 40000
+  commits/sec = 8.25848e+08
+  efficiency = 0.52801
+
+pdes::drain() status:
+  gvt = 2.92897e+08
+  lookahead = 40000
+  commits/sec = 8.81926e+08
+  efficiency = 0.524375
+
+Committed events.........26643052208
+Executed events..........50995231085
+Rolled-back events.......24352178877
+Wall time................30.781497 s
+Deterministic............1 (engine's subtime-tie flag)
+   MPI messages sent......110634056
+   Packets injected.......110634056
+   Packets finished.......110634056
+   Total latency..........19889017473790 ps
+   Total hops.............437511020
+   Average latency........179.773012 ns
+   Maximum latency........912.013000 ns
+   Chunks dropped.........0
+   Chunks that waited.....0
+DRAGONFLY_RESULT world=gasnet ranks=2560 routers=46598 terminals=186392 traffic=1 routing=0 gen_time=300000 end_time=310000000 committed=26643052208 executed=50995231085 rolled_back=24352178877 wall_s=30.781497 committed_per_s=8.655541e+08 deterministic=1

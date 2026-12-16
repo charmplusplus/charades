@@ -16,7 +16,7 @@ First runs and feasibility, ROSS's optimism window on PHOLD, and the Mac checks 
 | 326 | 2026-12-14 | design | Devastator's slow phases: libpsm2's resend timeout (20:80:2) against the default, 32 nodes |
 | 331 | 2026-12-14 | current | RTO results: Devastator's slow phases with libpsm2's resend timeout shortened |
 | 334 | 2026-12-14 | design | DLS at 64 nodes with Devastator's slow phases detected and set aside |
-| 335 | 2026-12-16 | current | DLS results at 64 nodes with slow runs set aside (in progress) |
+| 335 | 2026-12-16 | current | DLS results at 64 nodes with Devastator's slow runs set aside |
 | 14 | 2026-10-21 | historical | External baselines, Mac feasibility |
 | 16 | 2026-10-21 | historical | ROSS on Stampede3, first runs (same job) |
 
@@ -807,7 +807,7 @@ The only shifts are towards idle: more main threads yield, and more workers wait
 
 ### §334 · DLS at 64 nodes with Devastator's slow phases detected and set aside (design, 2026-12-14; written before any runs)
 
-> **Status: design, submitted.** Ritvik decided on 2026-12-14, after §331 ("yes, change the DLS job and write the design"), to rerun the held 64-node DLS job with Devastator's slow phases detected and set aside, and approved this design the same day ("yes, submit the 64-node DLS job"). Submitted 2026-12-14 as **3830658** (`sbatch -p skx -N 64 -n 3072 -t 04:30:00 dls309.slurm 64 3814182`; `check_job_script.sh --tacc` passed on the script and the submit line; md5 0421d471 checked on Stampede3; staging folder's pass mark and 66-file list present). Job script: `jobs/charades-data/dls309/dls309.slurm`, mode `64` (md5 0421d471, was 172323fa); the other modes are unchanged. It uses the smoke job 3814182's staging, unchanged (66 files, md5 list checked by the job).
+> **Status: design, submitted.** Ritvik decided on 2026-12-14, after §331 ("yes, change the DLS job and write the design"), to rerun the held 64-node DLS job with Devastator's slow phases detected and set aside, and approved this design the same day ("yes, submit the 64-node DLS job"). Submitted 2026-12-14 as **3830658** (`sbatch -p skx -N 64 -n 3072 -t 04:30:00 dls309.slurm 64 3814182`; `check_job_script.sh --tacc` passed on the script and the submit line; md5 0421d471 checked on Stampede3; staging folder's pass mark and 66-file list present). Results: §335 (ran to the end; 28 of 245 Devastator runs set aside). Job script: `jobs/charades-data/dls309/dls309.slurm`, mode `64` (md5 0421d471, was 172323fa); the other modes are unchanged. It uses the smoke job 3814182's staging, unchanged (66 files, md5 list checked by the job).
 
 **Why.** At 64 nodes Devastator's slow phases are at least as common as at 32 nodes, and they come in bursts: 5 of the 30 Devastator runs in the two 64-node attempts (17%). Four were preflight runs in 3814185, which took 12.9–36.4 s from launch to exit instead of about 1.5–2 s. The fifth was the probe in 3819461, which lost 72 s and stopped that job (§321). Their cause is unknown: §331 ruled out libpsm2's resend timeout. With 5 reps, a cell's median can itself be a slow run. This job measures Devastator at 64 nodes with each run that has a slow phase set aside by a rule fixed here, and with enough runs per cell. Setting those runs aside favours Devastator, so Charades ÷ Devastator at 64 nodes errs low; the paper says so and gives the count.
 
@@ -890,7 +890,104 @@ It ends every dragonfly run with a low drain line. It rejects any Devastator run
 
 ### §335 · DLS results at 64 nodes with Devastator's slow runs set aside (2026-12-16; job 3830658, skx)
 
-> **Status: in progress.** Results of §334; being written.
+> **Status: current.** Results of §334. The 64-node job ran to the end: the probe passed directly, and all 270 runs finished with the right counts. 28 of Devastator's 245 timing runs (11%) had a slow phase and were set aside, 16 of them on dragonfly; 27 of the 28 fell in reps 1–2. Every cell kept at least 3 runs, so no top-up ran. Setting the slow runs aside moves each workload's best Devastator cell by at most 1.0%. Charades ÷ Devastator at its best (layout and W, 64 nodes): σ 2,000 1.37, σ 4,000 1.29, uniform 2.32, lookahead 10 σ 2,000 1.22, dragonfly 1.50. Charades leads in every cell. The controls are within 0.947–1.015 of P64's and A64's medians.
+
+**Job.** 3830658, 2026-12-15 09:02–11:20 CST (2 h 17 min 38 s), 64 skx nodes:
+c476-[021,042-043,093,111], c477-[032,072,083], c478-[084,114], c479-[013,083,112,114], c480-[002,041,073,081,102], c481-[012,021,033,043,113], c482-[014,041-042,072,112], c483-[014,034,084,113], c484-021, c485-[021,041], c486-[012,103,114], c489-[013,031,044], c493-001, c497-[033-034,041-043], c500-[011-014,021-022,094,101], c502-[032-033], c505-[023-024], c506-[024,031-033].
+
+About 147 SUs (64 nodes × 2.29 h).
+- **Data:** `jobs/charades-data/dls309/j3830658/`: the log, `runs.txt`, `runs_normal.txt`, `slow_runs.txt`, `slow_cells.txt` and the run outputs.
+- **Analysis:** `jobs/charades-data/dls309/dls_334.py`; its output is `j3830658/dls_334.txt`.
+
+**Checks.**
+- **Staging:** 66 files unchanged. The classifier is `slowcls.py` 334cbfc6, run by Python 3.12.11 (the login environment's python module, ahead of the system's 3.9).
+- **Preflight:** passed. σ 2,000: 723,333,296 in both engines; dragonfly: 2,726,229,508 in all four layouts and Charades.
+- **Probe:** passed without a rerun.
+  - Devastator ran 1,349.72 M ev/s (0.997 of P64's 1,354.2), with no slow status lines.
+  - Charades ran 2,134.60 (0.925 of P64's 2,307.4; stop line 2,076.7).
+  - Both committed P64's 11,581,451,841.
+- **Runs:** 270, all ok (Devastator 245, Charades 25), with one count per workload and layout; dragonfly has one count across the four layouts and Charades. No GASNet exit crash and no run at its cap.
+- **Placement:** all 292 steps on the job's 64 nodes.
+- **Rep durations:** 36.9, 30.0, 22.9, 22.6 and 23.0 min.
+
+**Slow phases (§334's rule).** 34 of the 245 Devastator timing runs had a slow phase:
+
+| | runs |
+|---|---|
+| set aside (a slow phase and over time) | 28 |
+| a slow phase but not over time (kept) | 6 |
+| over time without a slow phase (kept) | 3 |
+
+By rep, runs with a slow phase / set aside (49 runs per rep):
+
+| rep 1 | rep 2 | rep 3 | rep 4 | rep 5 |
+|---|---|---|---|---|
+| 16 / 16 | 12 / 11 | 1 / 0 | 4 / 1 | 1 / 0 |
+
+By workload, runs with a slow phase / set aside:
+
+| dragonfly | uniform | σ 4,000 | σ 2,000 | lookahead 10 σ 2,000 |
+|---|---|---|---|---|
+| 21 / 16 of 75 | 6 / 5 of 75 | 3 / 3 of 35 | 2 / 2 of 30 | 2 / 2 of 30 |
+
+- **When:** they came in a burst. 27 of the 28 runs set aside ran in reps 1–2 (09:05–10:12 CST); reps 3–5 set aside one.
+- **Time lost per run set aside:** median 33.0 s, range 3.9–147.5 s, 1,278 s in all. The three longest losses (104, 129 and 147 s) were dragonfly runs, whose simulations are 26–89 s even without a slow phase.
+- **The six kept despite a slow phase** each had exactly 2 consecutive slow lines and lost 2.5–13.5 s. Five were dragonfly runs; one was uniform 6 × 7 W 4,000.
+- **The three over time without a slow phase** were 1.37–1.40 × their cell's fastest run, with at most one slow line.
+- **Dragonfly's last line:** none of the 75 dragonfly timing runs ended on a line under 0.15 of its highest, so ignoring the last line changed nothing here.
+- **Charades in the same burst:** some of its reps in reps 1–2 are also low, but mildly. σ 2,000 rep 1 ran at 0.84 of its median, σ 4,000 rep 1 at 0.91, and dragonfly rep 2 at 0.75; its other reps are within 0.95–1.03. Devastator's runs set aside ran at 0.16–0.70 of their cells' fastest. Charades has no status lines, so whether it had a short slow phase of its own is not known.
+
+**The 64-node values** (medians in M committed ev/s, higher is better; Devastator over the runs kept):
+
+| workload | Devastator best: layout, W | median (runs kept) | best by all runs | kept ÷ all, best cell | Devastator 2 × 23 best | best ÷ 2 × 23 | Charades controller (5 reps) | Charades ÷ Devastator best |
+|---|---|---|---|---|---|---|---|---|
+| σ 2,000 | 6 × 7, W 2,000 | 1,596.34 (4) | 6 × 7 W 1,000, 1,593.09 | 1.010 | W 1,000, 1,344.24 | 1.19 | 2,185.50 | **1.37** |
+| σ 4,000 | 6 × 7, W 2,000 | 1,528.53 (4) | the same, 1,515.50 | 1.009 | W 1,000, 1,074.71 | 1.42 | 1,976.83 | **1.29** |
+| uniform | 4 × 11, W 1,000 | 613.90 (5) | the same | 1.000 | W 1,000, 490.96 | 1.25 | 1,425.71 | **2.32** |
+| lookahead 10, σ 2,000 | 6 × 7, W 400 | 1,568.37 (4) | the same, 1,568.29 | 1.000 | W 200, 1,277.51 | 1.23 | 1,906.93 | **1.22** |
+| dragonfly | 8 × 5, W 20,000 | 1,034.65 (3) | the same, 1,026.44 | 1.008 | W 20,000, 551.38 | 1.88 | 1,556.27 | **1.50** |
+
+- **Charades ÷ Devastator against the paper's 64-node values** (Devastator at 2 × 23, RESULTS.md): 1.70, 1.94, 3.00, 1.55 and 2.82. Devastator's best layout cuts the lead to 1.22–2.32, but Charades still leads in every cell. At 32 nodes §317's values were 1.40, 1.32, 1.38, 1.23 and 1.32.
+- **Setting slow runs aside** moves only 4 of the 49 cells' medians by more than 2%, all dragonfly cells at W 10,000 or W 80,000, none of them a best (1.023–1.125). Each best moves by at most 1.0%. The slow runs mostly fell in reps 1–2, so the medians of 5 absorbed them.
+- **Close seconds:**
+  - σ 2,000: 6 × 7 W 1,000 is 0.998 of W 2,000.
+  - lookahead 10: 6 × 7 W 200 is 0.990 of W 400.
+  - uniform: 8 × 5 W 2,000 is 0.966 of 4 × 11 W 1,000, and 6 × 7 W 1,000 is 0.964. At 32 nodes the best was 8 × 5 W 2,000.
+- **Spread between reps in the best cells** (max ÷ min of the runs kept):
+  - uniform 4 × 11 W 1,000: 1.226 (rep 2 at 503 against 606–616 in the other four);
+  - σ 4,000 6 × 7 W 2,000: 1.113 (rep 3 at 1,400 against 1,516–1,559);
+  - the other three: 1.008–1.026.
+
+  Neither of the two wide cells had a slow phase in its low rep, and the medians do not depend on it.
+- **Charades' spread** is 1.04–1.36. Its wide cells are dragonfly (1.356, rep 2) and σ 2,000 (1.214, rep 1), both in the burst.
+
+**Controls** (the arms the paper's 64-node jobs ran; within 0.93–1.07 expected):
+- Devastator 2 × 23 at P64's or A64's W, runs kept, against those jobs' medians: σ 2,000 0.993, σ 4,000 1.015, uniform 1.003, lookahead 10 σ 2,000 0.987, dragonfly 1.001.
+- Charades' controller against P64 and A64: 0.947, 0.961, 0.971, 0.951 and 1.000.
+
+**Grid edges** (reported, not widened: §318's rule):
+- σ 2,000's best is W 2,000, the top of its grid (500–2,000), and lookahead 10's is W 400, the top of its grid (100–400). Both are level with the next W (0.998 and 0.990). At 32 nodes the next W up lost on σ 4,000 (W 4,000: 0.88 of W 2,000, §321), as it does here (6 × 7 W 4,000: 0.87 of W 2,000).
+- The Gaussian bests are in 6 × 7, and dragonfly's in 8 × 5: the smallest processes run for those workloads, as at 1–32 nodes (§317).
+- Uniform's best is inside its grid.
+
+**Predictions (§334):**
+1. **Preflight: right.**
+2. **Probe: right.** It passed without a rerun.
+3. **Slow phases in 10–40% of runs: right,** at the low end (11% set aside, 14% with a slow phase). **Loss of 8–75 s per run: partly wrong.** The median was 33 s, but one PHOLD run lost 3.9 s and three dragonfly runs lost 104–147 s.
+4. **Under 2% with a slow phase but kept: wrong,** just over (6 of 245, 2.4%). **Dragonfly's last line flags nothing: right**; none was low.
+5. **Top-ups: wrong** on the count. No cell was short, against the 5–20 predicted: the burst hit at most 2 of a cell's 5 reps. Every cell has at least 3 runs kept: right.
+6. **Controls: right** (0.947–1.015).
+7. **64-node values (§318's prediction 6):**
+   - Devastator best ÷ 2 × 23: σ 2,000 1.19 (about 1.19), σ 4,000 1.42 (about 1.40), lookahead 10 1.23 (about 1.21) and dragonfly 1.88 (1.7–2.0) are right. Uniform 1.25 is just below 1.3–1.5.
+   - Charades ÷ Devastator: σ 2,000 1.37 (1.35–1.50), lookahead 10 1.22 (1.20–1.35), uniform 2.32 (1.9–2.4) and dragonfly 1.50 (1.35–1.75) are right. σ 4,000 1.29 is just below 1.30–1.45.
+   - Charades leads in every cell: right.
+8. **Time and cost: wrong,** lower than predicted: 2.29 h and about 147 SUs, against 2.7–3.9 h and 175–250. The reps took 22.6–36.9 min (25–40 predicted), but no top-up ran.
+
+**Decision rules (§334):**
+- **Devastator's 64-node values** for these five workloads are the bests above. Every cell has at least 3 runs kept, and fewer than half the runs were set aside.
+- **The paper** should say that at 64 nodes Devastator's runs with a slow phase were set aside: 28 of 245, by a fixed rule, which favours Devastator. Here this changes no best by more than 1.0%. The wording is Ritvik's.
+- **The grid edges** above are reported, not widened, unless Ritvik decides.
+- **RESULTS.md's pending change** (§317, 1–32 nodes) now has a 64-node column for these five workloads. Which allocation the paper's Charades numbers come from is still Ritvik's decision (§309).
 
 ## Checks on the Mac
 

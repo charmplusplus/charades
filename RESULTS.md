@@ -41,7 +41,7 @@ Split on 2026-11-07 from one file of 11,400 lines and 249 sections; the text mov
 
 ## Current numbers
 
-> **Pending change (§317, 2026-12-11):** with Devastator at its best process layout (DLS), Charades ÷ Devastator on σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000 and dragonfly is 1.05–1.42 at 1–32 nodes, not the 1.08–2.36 in the tables below. Charades still leads in every cell. The tables change after the 64-node job (3818479) and Ritvik's choice of allocation.
+> **Pending change (§317, 2026-12-11):** with Devastator at its best process layout (DLS), Charades ÷ Devastator on σ 2,000, σ 4,000, uniform, lookahead 10 σ 2,000 and dragonfly is 1.05–1.42 at 1–32 nodes, not the 1.08–2.36 in the tables below. Charades still leads in every cell. At 64 nodes (§335, job 3830658, Devastator's runs with a slow phase set aside) it is 1.22–2.32, not 1.55–3.00, and Charades again leads in every cell. The tables change after Ritvik's choice of allocation.
 
 **Robustness of the window policies** (job F4b, section 251, with Charades' grid refined by job GC, section 259; F4's seven workloads at 4 and 16 nodes, current tree, no diagnostics; each policy ÷ the best fixed W of the same engine and rep, median of 3 reps (GC: 5); higher is better):
 

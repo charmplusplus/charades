@@ -1,0 +1,14 @@
+workload | D best (kept): cell, median, reps kept, spread | D best (all runs): cell, median | kept/all median of the kept best | D 2x23 best (kept) | best / 2x23 | C ctl median (reps) | C / D best | controls: D 2x23 at P64/A64 W (kept) / ref; C / ref | edge
+g2000 | 6x7 w2000 1596.34 (4) spread 1.026 | 6x7 w1000 1593.09 | 1.010 | w1000 1344.24 | 1.19 | 2185.50 (5) | 1.37 | 1344.24/1354.2 = 0.993; 2185.50/2307.4 = 0.947 | W 2000 at the grid end (500-2000); layout 6x7 is the smallest run
+g4000 | 6x7 w2000 1528.53 (4) spread 1.113 | 6x7 w2000 1515.50 | 1.009 | w1000 1074.71 | 1.42 | 1976.83 (5) | 1.29 | 1074.71/1058.8 = 1.015; 1976.83/2056.1 = 0.961 | layout 6x7 is the smallest run
+uni | 4x11 w1000 613.90 (5) spread 1.226 | 4x11 w1000 613.90 | 1.000 | w1000 490.96 | 1.25 | 1425.71 (5) | 2.32 | 490.96/489.3 = 1.003; 1425.71/1467.8 = 0.971 | inside
+l10g2000 | 6x7 w400 1568.37 (4) spread 1.025 | 6x7 w400 1568.29 | 1.000 | w200 1277.51 | 1.23 | 1906.93 (5) | 1.22 | 1277.51/1294.9 = 0.987; 1906.93/2006.0 = 0.951 | W 400 at the grid end (100-400); layout 6x7 is the smallest run
+df | 8x5 w20000 1034.65 (3) spread 1.008 | 8x5 w20000 1026.44 | 1.008 | w20000 551.38 | 1.88 | 1556.27 (5) | 1.50 | 551.38/551.1 = 1.001; 1556.27/1556.1 = 1.000 | layout 8x5 is the smallest run
+
+cells whose median moved by more than 2% when slow runs are set aside: 4 of 49
+  df 6x7 w80000: kept / all = 1.023
+  df 4x11 w10000: kept / all = 1.026
+  df 8x5 w80000: kept / all = 1.086
+  df 4x11 w80000: kept / all = 1.125
+
+by rep: runs / with a slow phase / set aside: r1 49/16/16; r2 49/12/11; r3 49/1/0; r4 49/4/1; r5 49/1/0

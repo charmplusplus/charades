@@ -1,0 +1,275 @@
+n64 g2000_pp512_r1 r1_n64_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       9.54s
+n64 g2000_2x23_w500_r1: ok, rc 0, 13.59s incl. launch; committed events/s = 1.018504e+09
+n64 g2000_2x23_w1000_r1: ok, rc 0, 55.16s incl. launch; committed events/s = 2.137562e+08
+n64 g2000_2x23_w2000_r1: ok, rc 0, 10.18s incl. launch; committed events/s = 1.263714e+09
+n64 g2000_6x7_w500_r1: ok, rc 0, 9.03s incl. launch; committed events/s = 1.339080e+09
+n64 g2000_6x7_w1000_r1: ok, rc 0, 7.75s incl. launch; committed events/s = 1.598007e+09
+n64 g2000_6x7_w2000_r1: ok, rc 0, 38.23s incl. launch; committed events/s = 2.845254e+08
+n64 g4000_pp512_r1 r1_n64_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       9.66s
+n64 g4000_2x23_w500_r1: ok, rc 0, 44.68s incl. launch; committed events/s = 2.670044e+08
+n64 g4000_2x23_w1000_r1: ok, rc 0, 11.90s incl. launch; committed events/s = 1.056184e+09
+n64 g4000_2x23_w2000_r1: ok, rc 0, 15.16s incl. launch; committed events/s = 8.136643e+08
+n64 g4000_6x7_w500_r1: ok, rc 0, 11.58s incl. launch; committed events/s = 1.022265e+09
+n64 g4000_6x7_w1000_r1: ok, rc 0, 8.15s incl. launch; committed events/s = 1.484761e+09
+n64 g4000_6x7_w2000_r1: ok, rc 0, 39.03s incl. launch; committed events/s = 2.778473e+08
+n64 g4000_6x7_w4000_r1: ok, rc 0, 8.91s incl. launch; committed events/s = 1.355099e+09
+n64 uni_pp512l1p1_r1 r1_n64_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok      11.34s
+n64 uni_2x23_w500_r1: ok, rc 0, 26.78s incl. launch; committed events/s = 4.489882e+08
+n64 uni_2x23_w1000_r1: ok, rc 0, 24.62s incl. launch; committed events/s = 4.892877e+08
+n64 uni_2x23_w2000_r1: ok, rc 0, 30.90s incl. launch; committed events/s = 3.857060e+08
+n64 uni_4x11_w500_r1: ok, rc 0, 21.86s incl. launch; committed events/s = 5.324326e+08
+n64 uni_4x11_w1000_r1: ok, rc 0, 19.33s incl. launch; committed events/s = 6.063479e+08
+n64 uni_4x11_w2000_r1: ok, rc 0, 49.88s incl. launch; committed events/s = 2.269917e+08
+n64 uni_4x11_w4000_r1: ok, rc 0, 107.15s incl. launch; committed events/s = 1.044861e+08
+n64 uni_6x7_w500_r1: ok, rc 0, 54.66s incl. launch; committed events/s = 1.973884e+08
+n64 uni_6x7_w1000_r1: ok, rc 0, 18.84s incl. launch; committed events/s = 5.913444e+08
+n64 uni_6x7_w2000_r1: ok, rc 0, 19.97s incl. launch; committed events/s = 5.573123e+08
+n64 uni_6x7_w4000_r1: ok, rc 0, 27.20s incl. launch; committed events/s = 4.042632e+08
+n64 uni_8x5_w500_r1: ok, rc 0, 22.91s incl. launch; committed events/s = 4.618896e+08
+n64 uni_8x5_w1000_r1: ok, rc 0, 18.42s incl. launch; committed events/s = 5.847737e+08
+n64 uni_8x5_w2000_r1: ok, rc 0, 17.81s incl. launch; committed events/s = 6.027025e+08
+n64 uni_8x5_w4000_r1: ok, rc 0, 24.96s incl. launch; committed events/s = 4.233640e+08
+n64 l10g2000_wps512_r1 r1_n64_gauss_10_200_2000_wps512_b8_m8_mb0                    ok      10.94s
+n64 l10g2000_2x23_w100_r1: ok, rc 0, 14.04s incl. launch; committed events/s = 1.103079e+09
+n64 l10g2000_2x23_w200_r1: ok, rc 0, 12.33s incl. launch; committed events/s = 1.263132e+09
+n64 l10g2000_2x23_w400_r1: ok, rc 0, 68.18s incl. launch; committed events/s = 2.159112e+08
+n64 l10g2000_6x7_w100_r1: ok, rc 0, 11.60s incl. launch; committed events/s = 1.254462e+09
+n64 l10g2000_6x7_w200_r1: ok, rc 0, 9.68s incl. launch; committed events/s = 1.548006e+09
+n64 l10g2000_6x7_w400_r1: ok, rc 0, 9.71s incl. launch; committed events/s = 1.539398e+09
+n64 df_wps512_r1 r1_n64_dragonfly_46_22_4_1_500_300000_wps512_b1000_m8_mb0    ok      21.40s
+n64 label=df_2x23_w10000_r1 app=dragonfly nodes=64 layout=2x23 window=10000 status=ok rc=0 wall=202.0 committed=26643052208 executed=29961637267 rolled_ba
+n64 label=df_2x23_w20000_r1 app=dragonfly nodes=64 layout=2x23 window=20000 status=ok rc=0 wall=49.7 committed=26643052208 executed=39382466008 rolled_bac
+n64 label=df_2x23_w40000_r1 app=dragonfly nodes=64 layout=2x23 window=40000 status=ok rc=0 wall=58.2 committed=26643052208 executed=68984036425 rolled_bac
+n64 label=df_4x11_w10000_r1 app=dragonfly nodes=64 layout=4x11 window=10000 status=ok rc=0 wall=104.8 committed=26643052208 executed=29596571990 rolled_ba
+n64 label=df_4x11_w20000_r1 app=dragonfly nodes=64 layout=4x11 window=20000 status=ok rc=0 wall=70.8 committed=26643052208 executed=38090890048 rolled_bac
+n64 label=df_4x11_w40000_r1 app=dragonfly nodes=64 layout=4x11 window=40000 status=ok rc=0 wall=48.7 committed=26643052208 executed=69014040432 rolled_bac
+n64 label=df_4x11_w80000_r1 app=dragonfly nodes=64 layout=4x11 window=80000 status=ok rc=0 wall=165.1 committed=26643052208 executed=192829613394 rolled_b
+n64 label=df_6x7_w10000_r1 app=dragonfly nodes=64 layout=6x7 window=10000 status=ok rc=0 wall=36.4 committed=26643052208 executed=28927722553 rolled_back=
+n64 label=df_6x7_w20000_r1 app=dragonfly nodes=64 layout=6x7 window=20000 status=ok rc=0 wall=33.3 committed=26643052208 executed=35440568998 rolled_back=
+n64 label=df_6x7_w40000_r1 app=dragonfly nodes=64 layout=6x7 window=40000 status=ok rc=0 wall=39.0 committed=26643052208 executed=58565613547 rolled_back=
+n64 label=df_6x7_w80000_r1 app=dragonfly nodes=64 layout=6x7 window=80000 status=ok rc=0 wall=136.3 committed=26643052208 executed=187052454741 rolled_bac
+n64 label=df_8x5_w10000_r1 app=dragonfly nodes=64 layout=8x5 window=10000 status=ok rc=0 wall=32.5 committed=26643052208 executed=28345323237 rolled_back=
+n64 label=df_8x5_w20000_r1 app=dragonfly nodes=64 layout=8x5 window=20000 status=ok rc=0 wall=59.4 committed=26643052208 executed=33104846482 rolled_back=
+n64 label=df_8x5_w40000_r1 app=dragonfly nodes=64 layout=8x5 window=40000 status=ok rc=0 wall=65.2 committed=26643052208 executed=50170673328 rolled_back=
+n64 label=df_8x5_w80000_r1 app=dragonfly nodes=64 layout=8x5 window=80000 status=ok rc=0 wall=157.6 committed=26643052208 executed=172822204434 rolled_bac
+[09:41:44] n64 REP 1 DONE
+n64 label=df_8x5_w80000_r2 app=dragonfly nodes=64 layout=8x5 window=80000 status=ok rc=0 wall=182.1 committed=26643052208 executed=168438650511 rolled_bac
+n64 label=df_8x5_w40000_r2 app=dragonfly nodes=64 layout=8x5 window=40000 status=ok rc=0 wall=41.0 committed=26643052208 executed=51140072638 rolled_back=
+n64 label=df_8x5_w20000_r2 app=dragonfly nodes=64 layout=8x5 window=20000 status=ok rc=0 wall=81.7 committed=26643052208 executed=33120526616 rolled_back=
+n64 label=df_8x5_w10000_r2 app=dragonfly nodes=64 layout=8x5 window=10000 status=ok rc=0 wall=62.4 committed=26643052208 executed=28343930055 rolled_back=
+n64 label=df_6x7_w80000_r2 app=dragonfly nodes=64 layout=6x7 window=80000 status=ok rc=0 wall=122.8 committed=26643052208 executed=170031670194 rolled_bac
+n64 label=df_6x7_w40000_r2 app=dragonfly nodes=64 layout=6x7 window=40000 status=ok rc=0 wall=68.6 committed=26643052208 executed=58606128897 rolled_back=
+n64 label=df_6x7_w20000_r2 app=dragonfly nodes=64 layout=6x7 window=20000 status=ok rc=0 wall=34.9 committed=26643052208 executed=35439440006 rolled_back=
+n64 label=df_6x7_w10000_r2 app=dragonfly nodes=64 layout=6x7 window=10000 status=ok rc=0 wall=35.9 committed=26643052208 executed=28917995499 rolled_back=
+n64 label=df_4x11_w80000_r2 app=dragonfly nodes=64 layout=4x11 window=80000 status=ok rc=0 wall=131.0 committed=26643052208 executed=190222233285 rolled_b
+n64 label=df_4x11_w40000_r2 app=dragonfly nodes=64 layout=4x11 window=40000 status=ok rc=0 wall=53.0 committed=26643052208 executed=69204358328 rolled_bac
+n64 label=df_4x11_w20000_r2 app=dragonfly nodes=64 layout=4x11 window=20000 status=ok rc=0 wall=39.9 committed=26643052208 executed=38015465870 rolled_bac
+n64 label=df_4x11_w10000_r2 app=dragonfly nodes=64 layout=4x11 window=10000 status=ok rc=0 wall=40.5 committed=26643052208 executed=29429190488 rolled_bac
+n64 label=df_2x23_w40000_r2 app=dragonfly nodes=64 layout=2x23 window=40000 status=ok rc=0 wall=85.2 committed=26643052208 executed=68342249522 rolled_bac
+n64 label=df_2x23_w20000_r2 app=dragonfly nodes=64 layout=2x23 window=20000 status=ok rc=0 wall=48.9 committed=26643052208 executed=39323186289 rolled_bac
+n64 label=df_2x23_w10000_r2 app=dragonfly nodes=64 layout=2x23 window=10000 status=ok rc=0 wall=84.0 committed=26643052208 executed=29916948351 rolled_bac
+n64 df_wps512_r2 r1_n64_dragonfly_46_22_4_1_500_300000_wps512_b1000_m8_mb0    ok      26.04s
+n64 l10g2000_6x7_w400_r2: ok, rc 0, 20.58s incl. launch; committed events/s = 7.587308e+08
+n64 l10g2000_6x7_w200_r2: ok, rc 0, 9.50s incl. launch; committed events/s = 1.547372e+09
+n64 l10g2000_6x7_w100_r2: ok, rc 0, 11.22s incl. launch; committed events/s = 1.293449e+09
+n64 l10g2000_2x23_w400_r2: ok, rc 0, 13.72s incl. launch; committed events/s = 1.137085e+09
+n64 l10g2000_2x23_w200_r2: ok, rc 0, 12.32s incl. launch; committed events/s = 1.272882e+09
+n64 l10g2000_2x23_w100_r2: ok, rc 0, 14.24s incl. launch; committed events/s = 1.098181e+09
+n64 l10g2000_wps512_r2 r1_n64_gauss_10_200_2000_wps512_b8_m8_mb0                    ok      10.99s
+n64 uni_8x5_w4000_r2: ok, rc 0, 23.07s incl. launch; committed events/s = 4.575048e+08
+n64 uni_8x5_w2000_r2: ok, rc 0, 18.04s incl. launch; committed events/s = 5.930715e+08
+n64 uni_8x5_w1000_r2: ok, rc 0, 18.59s incl. launch; committed events/s = 5.737697e+08
+n64 uni_8x5_w500_r2: ok, rc 0, 22.83s incl. launch; committed events/s = 4.654837e+08
+n64 uni_6x7_w4000_r2: ok, rc 0, 33.69s incl. launch; committed events/s = 3.231236e+08
+n64 uni_6x7_w2000_r2: ok, rc 0, 25.59s incl. launch; committed events/s = 4.329310e+08
+n64 uni_6x7_w1000_r2: ok, rc 0, 28.07s incl. launch; committed events/s = 3.929957e+08
+n64 uni_6x7_w500_r2: ok, rc 0, 34.34s incl. launch; committed events/s = 3.185310e+08
+n64 uni_4x11_w4000_r2: ok, rc 0, 46.70s incl. launch; committed events/s = 2.428146e+08
+n64 uni_4x11_w2000_r2: ok, rc 0, 20.22s incl. launch; committed events/s = 5.782720e+08
+n64 uni_4x11_w1000_r2: ok, rc 0, 23.17s incl. launch; committed events/s = 5.026785e+08
+n64 uni_4x11_w500_r2: ok, rc 0, 25.73s incl. launch; committed events/s = 4.491984e+08
+n64 uni_2x23_w2000_r2: ok, rc 0, 31.61s incl. launch; committed events/s = 3.783028e+08
+n64 uni_2x23_w1000_r2: ok, rc 0, 24.55s incl. launch; committed events/s = 4.909613e+08
+n64 uni_2x23_w500_r2: ok, rc 0, 26.71s incl. launch; committed events/s = 4.481410e+08
+n64 uni_pp512l1p1_r2 r1_n64_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok      11.50s
+n64 g4000_6x7_w4000_r2: ok, rc 0, 9.31s incl. launch; committed events/s = 1.281728e+09
+n64 g4000_6x7_w2000_r2: ok, rc 0, 7.97s incl. launch; committed events/s = 1.515500e+09
+n64 g4000_6x7_w1000_r2: ok, rc 0, 8.19s incl. launch; committed events/s = 1.490217e+09
+n64 g4000_6x7_w500_r2: ok, rc 0, 9.63s incl. launch; committed events/s = 1.240941e+09
+n64 g4000_2x23_w2000_r2: ok, rc 0, 15.26s incl. launch; committed events/s = 8.062619e+08
+n64 g4000_2x23_w1000_r2: ok, rc 0, 11.89s incl. launch; committed events/s = 1.075075e+09
+n64 g4000_2x23_w500_r2: ok, rc 0, 12.80s incl. launch; committed events/s = 9.749520e+08
+n64 g4000_pp512_r2 r1_n64_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       9.22s
+n64 g2000_6x7_w2000_r2: ok, rc 0, 7.54s incl. launch; committed events/s = 1.619103e+09
+n64 g2000_6x7_w1000_r2: ok, rc 0, 7.77s incl. launch; committed events/s = 1.554009e+09
+n64 g2000_6x7_w500_r2: ok, rc 0, 8.85s incl. launch; committed events/s = 1.346439e+09
+n64 g2000_2x23_w2000_r2: ok, rc 0, 10.19s incl. launch; committed events/s = 1.248701e+09
+n64 g2000_2x23_w1000_r2: ok, rc 0, 9.54s incl. launch; committed events/s = 1.348361e+09
+n64 g2000_2x23_w500_r2: ok, rc 0, 11.21s incl. launch; committed events/s = 1.162979e+09
+n64 g2000_pp512_r2 r1_n64_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       8.59s
+[10:11:43] n64 REP 2 DONE
+n64 g2000_pp512_r3 r1_n64_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       8.60s
+n64 g2000_2x23_w500_r3: ok, rc 0, 11.00s incl. launch; committed events/s = 1.150728e+09
+n64 g2000_2x23_w1000_r3: ok, rc 0, 9.52s incl. launch; committed events/s = 1.344085e+09
+n64 g2000_2x23_w2000_r3: ok, rc 0, 9.95s incl. launch; committed events/s = 1.291293e+09
+n64 g2000_6x7_w500_r3: ok, rc 0, 9.00s incl. launch; committed events/s = 1.337975e+09
+n64 g2000_6x7_w1000_r3: ok, rc 0, 7.57s incl. launch; committed events/s = 1.607942e+09
+n64 g2000_6x7_w2000_r3: ok, rc 0, 7.55s incl. launch; committed events/s = 1.611596e+09
+n64 g4000_pp512_r3 r1_n64_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       9.12s
+n64 g4000_2x23_w500_r3: ok, rc 0, 12.76s incl. launch; committed events/s = 9.850338e+08
+n64 g4000_2x23_w1000_r3: ok, rc 0, 11.71s incl. launch; committed events/s = 1.074715e+09
+n64 g4000_2x23_w2000_r3: ok, rc 0, 15.87s incl. launch; committed events/s = 7.818284e+08
+n64 g4000_6x7_w500_r3: ok, rc 0, 9.70s incl. launch; committed events/s = 1.244257e+09
+n64 g4000_6x7_w1000_r3: ok, rc 0, 8.41s incl. launch; committed events/s = 1.449676e+09
+n64 g4000_6x7_w2000_r3: ok, rc 0, 8.60s incl. launch; committed events/s = 1.399836e+09
+n64 g4000_6x7_w4000_r3: ok, rc 0, 8.88s incl. launch; committed events/s = 1.359639e+09
+n64 uni_pp512l1p1_r3 r1_n64_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok      11.39s
+n64 uni_2x23_w500_r3: ok, rc 0, 26.48s incl. launch; committed events/s = 4.537607e+08
+n64 uni_2x23_w1000_r3: ok, rc 0, 28.87s incl. launch; committed events/s = 4.157311e+08
+n64 uni_2x23_w2000_r3: ok, rc 0, 31.07s incl. launch; committed events/s = 3.861273e+08
+n64 uni_4x11_w500_r3: ok, rc 0, 22.29s incl. launch; committed events/s = 5.220640e+08
+n64 uni_4x11_w1000_r3: ok, rc 0, 19.05s incl. launch; committed events/s = 6.139021e+08
+n64 uni_4x11_w2000_r3: ok, rc 0, 20.04s incl. launch; committed events/s = 5.803849e+08
+n64 uni_4x11_w4000_r3: ok, rc 0, 47.78s incl. launch; committed events/s = 2.376516e+08
+n64 uni_6x7_w500_r3: ok, rc 0, 22.47s incl. launch; committed events/s = 4.938958e+08
+n64 uni_6x7_w1000_r3: ok, rc 0, 18.82s incl. launch; committed events/s = 5.960947e+08
+n64 uni_6x7_w2000_r3: ok, rc 0, 18.70s incl. launch; committed events/s = 6.016925e+08
+n64 uni_6x7_w4000_r3: ok, rc 0, 26.55s incl. launch; committed events/s = 4.133445e+08
+n64 uni_8x5_w500_r3: ok, rc 0, 22.06s incl. launch; committed events/s = 4.817278e+08
+n64 uni_8x5_w1000_r3: ok, rc 0, 18.37s incl. launch; committed events/s = 5.851055e+08
+n64 uni_8x5_w2000_r3: ok, rc 0, 18.50s incl. launch; committed events/s = 5.772588e+08
+n64 uni_8x5_w4000_r3: ok, rc 0, 22.86s incl. launch; committed events/s = 4.621103e+08
+n64 l10g2000_wps512_r3 r1_n64_gauss_10_200_2000_wps512_b8_m8_mb0                    ok      10.65s
+n64 l10g2000_2x23_w100_r3: ok, rc 0, 13.89s incl. launch; committed events/s = 1.114201e+09
+n64 l10g2000_2x23_w200_r3: ok, rc 0, 12.36s incl. launch; committed events/s = 1.280222e+09
+n64 l10g2000_2x23_w400_r3: ok, rc 0, 13.69s incl. launch; committed events/s = 1.143291e+09
+n64 l10g2000_6x7_w100_r3: ok, rc 0, 11.38s incl. launch; committed events/s = 1.294364e+09
+n64 l10g2000_6x7_w200_r3: ok, rc 0, 9.47s incl. launch; committed events/s = 1.564570e+09
+n64 l10g2000_6x7_w400_r3: ok, rc 0, 9.51s incl. launch; committed events/s = 1.577496e+09
+n64 df_wps512_r3 r1_n64_dragonfly_46_22_4_1_500_300000_wps512_b1000_m8_mb0    ok      20.23s
+n64 label=df_2x23_w10000_r3 app=dragonfly nodes=64 layout=2x23 window=10000 status=ok rc=0 wall=54.1 committed=26643052208 executed=29900742661 rolled_bac
+n64 label=df_2x23_w20000_r3 app=dragonfly nodes=64 layout=2x23 window=20000 status=ok rc=0 wall=49.1 committed=26643052208 executed=39356389472 rolled_bac
+n64 label=df_2x23_w40000_r3 app=dragonfly nodes=64 layout=2x23 window=40000 status=ok rc=0 wall=53.2 committed=26643052208 executed=67308376693 rolled_bac
+n64 label=df_4x11_w10000_r3 app=dragonfly nodes=64 layout=4x11 window=10000 status=ok rc=0 wall=46.2 committed=26643052208 executed=29511284863 rolled_bac
+n64 label=df_4x11_w20000_r3 app=dragonfly nodes=64 layout=4x11 window=20000 status=ok rc=0 wall=40.1 committed=26643052208 executed=37931534426 rolled_bac
+n64 label=df_4x11_w40000_r3 app=dragonfly nodes=64 layout=4x11 window=40000 status=ok rc=0 wall=50.3 committed=26643052208 executed=68142414086 rolled_bac
+n64 label=df_4x11_w80000_r3 app=dragonfly nodes=64 layout=4x11 window=80000 status=ok rc=0 wall=90.3 committed=26643052208 executed=171262296674 rolled_ba
+n64 label=df_6x7_w10000_r3 app=dragonfly nodes=64 layout=6x7 window=10000 status=ok rc=0 wall=32.7 committed=26643052208 executed=28853889361 rolled_back=
+n64 label=df_6x7_w20000_r3 app=dragonfly nodes=64 layout=6x7 window=20000 status=ok rc=0 wall=32.1 committed=26643052208 executed=35289613127 rolled_back=
+n64 label=df_6x7_w40000_r3 app=dragonfly nodes=64 layout=6x7 window=40000 status=ok rc=0 wall=37.2 committed=26643052208 executed=57348405951 rolled_back=
+n64 label=df_6x7_w80000_r3 app=dragonfly nodes=64 layout=6x7 window=80000 status=ok rc=0 wall=95.9 committed=26643052208 executed=173128828751 rolled_back
+n64 label=df_8x5_w10000_r3 app=dragonfly nodes=64 layout=8x5 window=10000 status=ok rc=0 wall=28.4 committed=26643052208 executed=28300922005 rolled_back=
+n64 label=df_8x5_w20000_r3 app=dragonfly nodes=64 layout=8x5 window=20000 status=ok rc=0 wall=26.8 committed=26643052208 executed=33079797986 rolled_back=
+n64 label=df_8x5_w40000_r3 app=dragonfly nodes=64 layout=8x5 window=40000 status=ok rc=0 wall=32.4 committed=26643052208 executed=50793736957 rolled_back=
+n64 label=df_8x5_w80000_r3 app=dragonfly nodes=64 layout=8x5 window=80000 status=ok rc=0 wall=72.5 committed=26643052208 executed=131949332627 rolled_back
+[10:34:34] n64 REP 3 DONE
+n64 label=df_8x5_w80000_r4 app=dragonfly nodes=64 layout=8x5 window=80000 status=ok rc=0 wall=66.9 committed=26643052208 executed=119121137667 rolled_back
+n64 label=df_8x5_w40000_r4 app=dragonfly nodes=64 layout=8x5 window=40000 status=ok rc=0 wall=33.1 committed=26643052208 executed=50878303298 rolled_back=
+n64 label=df_8x5_w20000_r4 app=dragonfly nodes=64 layout=8x5 window=20000 status=ok rc=0 wall=26.8 committed=26643052208 executed=33080233252 rolled_back=
+n64 label=df_8x5_w10000_r4 app=dragonfly nodes=64 layout=8x5 window=10000 status=ok rc=0 wall=28.3 committed=26643052208 executed=28322396503 rolled_back=
+n64 label=df_6x7_w80000_r4 app=dragonfly nodes=64 layout=6x7 window=80000 status=ok rc=0 wall=87.0 committed=26643052208 executed=159814371778 rolled_back
+n64 label=df_6x7_w40000_r4 app=dragonfly nodes=64 layout=6x7 window=40000 status=ok rc=0 wall=37.1 committed=26643052208 executed=57467674050 rolled_back=
+n64 label=df_6x7_w20000_r4 app=dragonfly nodes=64 layout=6x7 window=20000 status=ok rc=0 wall=31.8 committed=26643052208 executed=35411947908 rolled_back=
+n64 label=df_6x7_w10000_r4 app=dragonfly nodes=64 layout=6x7 window=10000 status=ok rc=0 wall=32.6 committed=26643052208 executed=28885296683 rolled_back=
+n64 label=df_4x11_w80000_r4 app=dragonfly nodes=64 layout=4x11 window=80000 status=ok rc=0 wall=89.4 committed=26643052208 executed=169517033021 rolled_ba
+n64 label=df_4x11_w40000_r4 app=dragonfly nodes=64 layout=4x11 window=40000 status=ok rc=0 wall=51.3 committed=26643052208 executed=68031760825 rolled_bac
+n64 label=df_4x11_w20000_r4 app=dragonfly nodes=64 layout=4x11 window=20000 status=ok rc=0 wall=39.8 committed=26643052208 executed=37860906637 rolled_bac
+n64 label=df_4x11_w10000_r4 app=dragonfly nodes=64 layout=4x11 window=10000 status=ok rc=0 wall=40.7 committed=26643052208 executed=29456702219 rolled_bac
+n64 label=df_2x23_w40000_r4 app=dragonfly nodes=64 layout=2x23 window=40000 status=ok rc=0 wall=54.0 committed=26643052208 executed=68262755663 rolled_bac
+n64 label=df_2x23_w20000_r4 app=dragonfly nodes=64 layout=2x23 window=20000 status=ok rc=0 wall=53.2 committed=26643052208 executed=39530355926 rolled_bac
+n64 label=df_2x23_w10000_r4 app=dragonfly nodes=64 layout=2x23 window=10000 status=ok rc=0 wall=53.9 committed=26643052208 executed=29899502485 rolled_bac
+n64 df_wps512_r4 r1_n64_dragonfly_46_22_4_1_500_300000_wps512_b1000_m8_mb0    ok      20.05s
+n64 l10g2000_6x7_w400_r4: ok, rc 0, 9.48s incl. launch; committed events/s = 1.568452e+09
+n64 l10g2000_6x7_w200_r4: ok, rc 0, 9.49s incl. launch; committed events/s = 1.552330e+09
+n64 l10g2000_6x7_w100_r4: ok, rc 0, 11.63s incl. launch; committed events/s = 1.253722e+09
+n64 l10g2000_2x23_w400_r4: ok, rc 0, 13.90s incl. launch; committed events/s = 1.118520e+09
+n64 l10g2000_2x23_w200_r4: ok, rc 0, 12.32s incl. launch; committed events/s = 1.277513e+09
+n64 l10g2000_2x23_w100_r4: ok, rc 0, 13.88s incl. launch; committed events/s = 1.116732e+09
+n64 l10g2000_wps512_r4 r1_n64_gauss_10_200_2000_wps512_b8_m8_mb0                    ok      10.86s
+n64 uni_8x5_w4000_r4: ok, rc 0, 23.73s incl. launch; committed events/s = 4.434225e+08
+n64 uni_8x5_w2000_r4: ok, rc 0, 18.06s incl. launch; committed events/s = 5.909606e+08
+n64 uni_8x5_w1000_r4: ok, rc 0, 18.25s incl. launch; committed events/s = 5.870709e+08
+n64 uni_8x5_w500_r4: ok, rc 0, 21.80s incl. launch; committed events/s = 4.878617e+08
+n64 uni_6x7_w4000_r4: ok, rc 0, 26.61s incl. launch; committed events/s = 4.134438e+08
+n64 uni_6x7_w2000_r4: ok, rc 0, 18.65s incl. launch; committed events/s = 5.995378e+08
+n64 uni_6x7_w1000_r4: ok, rc 0, 19.01s incl. launch; committed events/s = 5.918473e+08
+n64 uni_6x7_w500_r4: ok, rc 0, 22.51s incl. launch; committed events/s = 4.949479e+08
+n64 uni_4x11_w4000_r4: ok, rc 0, 48.42s incl. launch; committed events/s = 2.334093e+08
+n64 uni_4x11_w2000_r4: ok, rc 0, 19.99s incl. launch; committed events/s = 5.805252e+08
+n64 uni_4x11_w1000_r4: ok, rc 0, 18.89s incl. launch; committed events/s = 6.162793e+08
+n64 uni_4x11_w500_r4: ok, rc 0, 22.14s incl. launch; committed events/s = 5.259525e+08
+n64 uni_2x23_w2000_r4: ok, rc 0, 30.74s incl. launch; committed events/s = 3.891059e+08
+n64 uni_2x23_w1000_r4: ok, rc 0, 24.34s incl. launch; committed events/s = 4.934527e+08
+n64 uni_2x23_w500_r4: ok, rc 0, 26.75s incl. launch; committed events/s = 4.481967e+08
+n64 uni_pp512l1p1_r4 r1_n64_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok      11.66s
+n64 g4000_6x7_w4000_r4: ok, rc 0, 8.92s incl. launch; committed events/s = 1.328832e+09
+n64 g4000_6x7_w2000_r4: ok, rc 0, 7.73s incl. launch; committed events/s = 1.558581e+09
+n64 g4000_6x7_w1000_r4: ok, rc 0, 12.09s incl. launch; committed events/s = 9.642119e+08
+n64 g4000_6x7_w500_r4: ok, rc 0, 10.35s incl. launch; committed events/s = 1.125653e+09
+n64 g4000_2x23_w2000_r4: ok, rc 0, 15.00s incl. launch; committed events/s = 8.247943e+08
+n64 g4000_2x23_w1000_r4: ok, rc 0, 11.86s incl. launch; committed events/s = 1.063076e+09
+n64 g4000_2x23_w500_r4: ok, rc 0, 12.76s incl. launch; committed events/s = 9.834532e+08
+n64 g4000_pp512_r4 r1_n64_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       9.15s
+n64 g2000_6x7_w2000_r4: ok, rc 0, 7.72s incl. launch; committed events/s = 1.577516e+09
+n64 g2000_6x7_w1000_r4: ok, rc 0, 7.72s incl. launch; committed events/s = 1.589335e+09
+n64 g2000_6x7_w500_r4: ok, rc 0, 8.80s incl. launch; committed events/s = 1.354511e+09
+n64 g2000_2x23_w2000_r4: ok, rc 0, 10.19s incl. launch; committed events/s = 1.267686e+09
+n64 g2000_2x23_w1000_r4: ok, rc 0, 9.53s incl. launch; committed events/s = 1.335558e+09
+n64 g2000_2x23_w500_r4: ok, rc 0, 11.03s incl. launch; committed events/s = 1.157032e+09
+n64 g2000_pp512_r4 r1_n64_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       8.37s
+[10:57:10] n64 REP 4 DONE
+n64 g2000_pp512_r5 r1_n64_gauss_100_1000_2000_pp512_b8_m8_mb0                   ok       8.80s
+n64 g2000_2x23_w500_r5: ok, rc 0, 10.83s incl. launch; committed events/s = 1.167758e+09
+n64 g2000_2x23_w1000_r5: ok, rc 0, 9.49s incl. launch; committed events/s = 1.344392e+09
+n64 g2000_2x23_w2000_r5: ok, rc 0, 10.19s incl. launch; committed events/s = 1.266513e+09
+n64 g2000_6x7_w500_r5: ok, rc 0, 9.00s incl. launch; committed events/s = 1.338084e+09
+n64 g2000_6x7_w1000_r5: ok, rc 0, 7.72s incl. launch; committed events/s = 1.593092e+09
+n64 g2000_6x7_w2000_r5: ok, rc 0, 7.60s incl. launch; committed events/s = 1.581081e+09
+n64 g4000_pp512_r5 r1_n64_gauss_100_1000_4000_pp512_b8_m8_mb0                   ok       9.11s
+n64 g4000_2x23_w500_r5: ok, rc 0, 12.77s incl. launch; committed events/s = 9.780482e+08
+n64 g4000_2x23_w1000_r5: ok, rc 0, 11.71s incl. launch; committed events/s = 1.079472e+09
+n64 g4000_2x23_w2000_r5: ok, rc 0, 15.00s incl. launch; committed events/s = 8.246859e+08
+n64 g4000_6x7_w500_r5: ok, rc 0, 9.66s incl. launch; committed events/s = 1.234922e+09
+n64 g4000_6x7_w1000_r5: ok, rc 0, 8.18s incl. launch; committed events/s = 1.473024e+09
+n64 g4000_6x7_w2000_r5: ok, rc 0, 7.95s incl. launch; committed events/s = 1.541546e+09
+n64 g4000_6x7_w4000_r5: ok, rc 0, 9.06s incl. launch; committed events/s = 1.318278e+09
+n64 uni_pp512l1p1_r5 r1_n64_steady_100_1000_1.0_pp512l1p1_b8_m8_mb0               ok      11.27s
+n64 uni_2x23_w500_r5: ok, rc 0, 26.99s incl. launch; committed events/s = 4.462974e+08
+n64 uni_2x23_w1000_r5: ok, rc 0, 24.58s incl. launch; committed events/s = 4.914242e+08
+n64 uni_2x23_w2000_r5: ok, rc 0, 31.19s incl. launch; committed events/s = 3.821223e+08
+n64 uni_4x11_w500_r5: ok, rc 0, 21.70s incl. launch; committed events/s = 5.325240e+08
+n64 uni_4x11_w1000_r5: ok, rc 0, 18.91s incl. launch; committed events/s = 6.151840e+08
+n64 uni_4x11_w2000_r5: ok, rc 0, 20.46s incl. launch; committed events/s = 5.677407e+08
+n64 uni_4x11_w4000_r5: ok, rc 0, 50.28s incl. launch; committed events/s = 2.250955e+08
+n64 uni_6x7_w500_r5: ok, rc 0, 22.10s incl. launch; committed events/s = 5.037687e+08
+n64 uni_6x7_w1000_r5: ok, rc 0, 22.04s incl. launch; committed events/s = 5.040407e+08
+n64 uni_6x7_w2000_r5: ok, rc 0, 19.55s incl. launch; committed events/s = 5.745180e+08
+n64 uni_6x7_w4000_r5: ok, rc 0, 28.31s incl. launch; committed events/s = 3.883702e+08
+n64 uni_8x5_w500_r5: ok, rc 0, 29.84s incl. launch; committed events/s = 3.495996e+08
+n64 uni_8x5_w1000_r5: ok, rc 0, 19.10s incl. launch; committed events/s = 5.602597e+08
+n64 uni_8x5_w2000_r5: ok, rc 0, 17.99s incl. launch; committed events/s = 5.968016e+08
+n64 uni_8x5_w4000_r5: ok, rc 0, 23.30s incl. launch; committed events/s = 4.551301e+08
+n64 l10g2000_wps512_r5 r1_n64_gauss_10_200_2000_wps512_b8_m8_mb0                    ok      10.75s
+n64 l10g2000_2x23_w100_r5: ok, rc 0, 14.09s incl. launch; committed events/s = 1.105133e+09
+n64 l10g2000_2x23_w200_r5: ok, rc 0, 12.29s incl. launch; committed events/s = 1.279946e+09
+n64 l10g2000_2x23_w400_r5: ok, rc 0, 13.47s incl. launch; committed events/s = 1.166699e+09
+n64 l10g2000_6x7_w100_r5: ok, rc 0, 11.22s incl. launch; committed events/s = 1.294265e+09
+n64 l10g2000_6x7_w200_r5: ok, rc 0, 9.49s incl. launch; committed events/s = 1.555812e+09
+n64 l10g2000_6x7_w400_r5: ok, rc 0, 9.47s incl. launch; committed events/s = 1.568285e+09
+n64 df_wps512_r5 r1_n64_dragonfly_46_22_4_1_500_300000_wps512_b1000_m8_mb0    ok      20.48s
+n64 label=df_2x23_w10000_r5 app=dragonfly nodes=64 layout=2x23 window=10000 status=ok rc=0 wall=54.8 committed=26643052208 executed=29969807615 rolled_bac
+n64 label=df_2x23_w20000_r5 app=dragonfly nodes=64 layout=2x23 window=20000 status=ok rc=0 wall=49.2 committed=26643052208 executed=39375199085 rolled_bac
+n64 label=df_2x23_w40000_r5 app=dragonfly nodes=64 layout=2x23 window=40000 status=ok rc=0 wall=53.5 committed=26643052208 executed=67622718272 rolled_bac
+n64 label=df_4x11_w10000_r5 app=dragonfly nodes=64 layout=4x11 window=10000 status=ok rc=0 wall=42.7 committed=26643052208 executed=29412836994 rolled_bac
+n64 label=df_4x11_w20000_r5 app=dragonfly nodes=64 layout=4x11 window=20000 status=ok rc=0 wall=39.6 committed=26643052208 executed=37993521238 rolled_bac
+n64 label=df_4x11_w40000_r5 app=dragonfly nodes=64 layout=4x11 window=40000 status=ok rc=0 wall=53.6 committed=26643052208 executed=67732895483 rolled_bac
+n64 label=df_4x11_w80000_r5 app=dragonfly nodes=64 layout=4x11 window=80000 status=ok rc=0 wall=101.5 committed=26643052208 executed=189047488255 rolled_b
+n64 label=df_6x7_w10000_r5 app=dragonfly nodes=64 layout=6x7 window=10000 status=ok rc=0 wall=32.6 committed=26643052208 executed=28911067827 rolled_back=
+n64 label=df_6x7_w20000_r5 app=dragonfly nodes=64 layout=6x7 window=20000 status=ok rc=0 wall=36.2 committed=26643052208 executed=35440257140 rolled_back=
+n64 label=df_6x7_w40000_r5 app=dragonfly nodes=64 layout=6x7 window=40000 status=ok rc=0 wall=37.6 committed=26643052208 executed=57893180592 rolled_back=
+n64 label=df_6x7_w80000_r5 app=dragonfly nodes=64 layout=6x7 window=80000 status=ok rc=0 wall=98.2 committed=26643052208 executed=177393691918 rolled_back
+n64 label=df_8x5_w10000_r5 app=dragonfly nodes=64 layout=8x5 window=10000 status=ok rc=0 wall=28.7 committed=26643052208 executed=28332921951 rolled_back=
+n64 label=df_8x5_w20000_r5 app=dragonfly nodes=64 layout=8x5 window=20000 status=ok rc=0 wall=27.0 committed=26643052208 executed=33120410351 rolled_back=
+n64 label=df_8x5_w40000_r5 app=dragonfly nodes=64 layout=8x5 window=40000 status=ok rc=0 wall=31.9 committed=26643052208 executed=50995231085 rolled_back=
+n64 label=df_8x5_w80000_r5 app=dragonfly nodes=64 layout=8x5 window=80000 status=ok rc=0 wall=53.3 committed=26643052208 executed=105031174201 rolled_back
+[11:20:12] n64 REP 5 DONE
