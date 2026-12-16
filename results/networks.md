@@ -2984,3 +2984,7 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 - **For §338's scaling problem:** this removes ask-ahead from the list. It also weakens the fixed-δ model behind the estimate for wider windows. That test (W above 600 at scale) is still the direct check, and the per-event cost should be measured in it too.
 
 **Node-hours:** 27.73 (k128) and 0.14 (k2). Frontier's total is 882.27 of 2,000.
+
+### §340 · Wider optimism windows at 1,024 processes: W 600 to 4,800 and the controller with longer periods on σ 2,000 and uniform, and a level-5 pair for §339's per-event cost (design, 2026-12-16; written before any runs)
+
+> **Status: stub.** Design being written.
