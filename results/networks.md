@@ -2716,7 +2716,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 ### §337 · Charades' 3× slow 2-node runs on Anvil: a diagnostic job (design, 2026-12-16; written before any runs)
 
-> **Status: design, not yet submitted.** Ritvik asked for it on 2026-12-16, after §336 ("yes, resubmit Ca and Cb and write the diagnostic design"). The job is submitted only after he approves this design. Job SD: `scripts/anvil/slowdiag.sh` (md5 79d398dc, copied to `$P/scripts/` on Anvil, md5 checked there). Its partition is `wide`: `sbatch --test-only` projected `wholenode` to start on 2026-12-26 and `wide` on 2026-12-16 at 18:40.
+> **Status: design, submitted.** Ritvik asked for it on 2026-12-16, after §336 ("yes, resubmit Ca and Cb and write the diagnostic design"), and approved it the same day ("yes, submit the diagnostic job"). Submitted 2026-12-16 as **22802817** (`sbatch /anvil/scratch/x-rrao/pads27/scripts/slowdiag.sh`; `check_job_script.sh --step-nodelist` and `--cmd` passed; md5s on Anvil: slowdiag 79d398dc, env 108c9321, run_deva 9f558245, ctl_sweep e808c58a). Job SD: `scripts/anvil/slowdiag.sh` (md5 79d398dc, copied to `$P/scripts/` on Anvil, md5 checked there). Its partition is `wide`: `sbatch --test-only` projected `wholenode` to start on 2026-12-26 and `wide` on 2026-12-16 at 18:40.
 
 **Question.** Six times, a 2-node Charades run on Anvil has run about 3× slow (§336): the same work in 8–11% fewer GVT rounds, each 3.1–3.9× longer, with about 50 events per htram message instead of 58–60. What changes during such a run?
 - **Is it slow throughout, or in a phase?**
