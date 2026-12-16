@@ -2701,3 +2701,5 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 - (a) Resubmit Ca and Cb unchanged. They will probably get other nodes, and a probe stop costs about 19 SUs. If the slow mode is common, the 2-node stream's 5 reps may include slow runs, which the medians absorb if they are single runs.
 - (b) First, a short 2-node diagnostic job on Anvil to find what changes in a slow Charades run (per-second GVT and network counters, as STALL did for Devastator), then Ca and Cb.
 - (c) Both: resubmit Ca and Cb now, and run the diagnostic alongside.
+
+**Decision, 2026-12-16:** Ritvik chose (c) ("yes, resubmit Ca and Cb and write the diagnostic design"). Resubmitted unchanged the same day: Ca **22802027** (`sbatch -p wide -t 3:45:00 stageC.sh a`), Cb **22802028** (`sbatch -p wide -t 1:45:00 stageC.sh b`). Anvil's scripts were checked against their md5s (stageC 4dc9a11b, run_deva 9f558245, env 108c9321, ctl_sweep e808c58a, caps 67d0a2b7), and `check_job_script.sh` passed on the script and both submit lines. The diagnostic's design follows in its own section.
