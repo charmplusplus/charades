@@ -38,6 +38,7 @@ The check that the paper's conclusions hold beyond Omni-Path: builds, gates, cal
 | 330 | 2026-12-14 | design; results in 332 | The cross-process reduction on the critical path: recursive doubling (`--gvt-wave-allreduce=1`) against the… |
 | 332 | 2026-12-14 | current | The allreduce test, results (a2, a128). Recursive doubling shortens the GVT advance by 11–42% in every cell… |
 | 336 | 2026-12-16 | current | Stage C on Anvil, Ca and Cb: both stopped at their 2-node probe |
+| 337 | 2026-12-16 | design | Charades' 3× slow 2-node runs on Anvil: a diagnostic job (in progress) |
 
 ## Current
 
@@ -2703,3 +2704,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 - (c) Both: resubmit Ca and Cb now, and run the diagnostic alongside.
 
 **Decision, 2026-12-16:** Ritvik chose (c) ("yes, resubmit Ca and Cb and write the diagnostic design"). Resubmitted unchanged the same day: Ca **22802027** (`sbatch -p wide -t 3:45:00 stageC.sh a`), Cb **22802028** (`sbatch -p wide -t 1:45:00 stageC.sh b`). Anvil's scripts were checked against their md5s (stageC 4dc9a11b, run_deva 9f558245, env 108c9321, ctl_sweep e808c58a, caps 67d0a2b7), and `check_job_script.sh` passed on the script and both submit lines. The diagnostic's design follows in its own section.
+
+### §337 · Charades' 3× slow 2-node runs on Anvil: a diagnostic job (design, 2026-12-16; written before any runs)
+
+> **Status: design, in progress.** Being written.
