@@ -2708,3 +2708,79 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 ### §337 · Charades' 3× slow 2-node runs on Anvil: a diagnostic job (design, 2026-12-16; written before any runs)
 
 > **Status: design, in progress.** Being written.
+
+### §338 · Stage C on Frontier at 256 nodes, results (x256), and §315's predictions at 128 and 256 nodes: all 72 runs finish with one count per workload. Charades ÷ Devastator falls again on every workload, to 1.16 (σ 100), 0.92 (σ 2,000), 0.83 (lookahead 10), 1.70 (dragonfly) and 1.19 (uniform); on uniform ROSS overtakes Charades (Charades ÷ ROSS 0.79) (2026-12-16; batch job 6179121, 256 nodes, ran 2026-12-15)
+
+> **Status: current.** §315's x256, and the close of §315.
+> - **Data:** `jobs/charades-data/frontier/6179121/`: the log, `results.txt`, `probes.txt` and `summary.txt` (`stageC_summary.py`).
+> - **What ran:** `scripts/frontier/stageC.sh x256` on §320's allgather build (`charades-r6-ag`, `charm-pads-ag`). The job started from the repository at e63593a; the script is afc54ab's.
+>   - It ran 2026-12-15 17:56:05–18:41:43: 45 min 38 s, 194.70 node-hours, against x256pre's projection of 51 min and 217 (§324).
+>   - Every §315 arm at 256 nodes ran three times at full length. ROSS runs no dragonfly at 256 nodes (§315).
+>   - It started the day after the OLCF system issue of 2026-12-14 (Slurm's primary controller down) and was not affected by it: every step ran, and the probes are in range.
+
+**Probes:** 107.45 M ev/s on nodes 1–2 (stop below 96.4), and 8,224.32 on all 256 nodes. That is 1.008× x256pre's reference (8,156.60); the job stops below 7,340.9.
+
+**Correctness:**
+- All 72 runs ok: Charades 30, Devastator 30, ROSS 12. The time guard never fired.
+- One count per workload across the three engines: σ 2,000 56,396,758,529 (the probe's count too), uniform 56,396,751,351, σ 100 56,396,753,720, lookahead 10 σ 2,000 70,638,956,407, dragonfly (56, 34) 122,697,623,532.
+- **Spread** (max ÷ min of 3 reps) is at most 1.027 in 22 of 24 arms. The exceptions are both Charades on uniform: the controller, 1.121 (1,811–2,030 M ev/s), and W 600, 1.045. The medians below take the middle rep.
+
+**Results at 256 nodes**, medians in M ev/s. Charades ÷ Devastator uses Charades' controller against Devastator's better W, as in §314 and §327:
+
+| workload | Charades controller | Charades fixed W (the 64-node best) | ctl ÷ fixed | Devastator | ROSS | C ÷ D at 64 / 128 / 256 nodes | C ÷ R at 64 / 128 / 256 nodes |
+|---|---|---|---|---|---|---|---|
+| σ 100 | 14,769.85 | 12,863.52 (W 600) | 1.15 | 12,705.68 (W 1,000) | 244.92 | 1.37 / 1.34 / **1.16** | 64.9 / 63.8 / 60.3 |
+| σ 2,000 | 9,589.89 | 9,916.97 (W 600) | 0.97 | 10,378.47 (W 2,000) | 633.80 | 1.16 / 1.07 / **0.92** | 17.3 / 16.7 / 15.1 |
+| uniform | 1,874.14 | 1,206.10 (W 600) | 1.55 | 1,578.95 (W 1,000) | 2,363.85 | 2.41 / 2.26 / **1.19** | 2.94 / 2.03 / **0.79** |
+| lookahead 10 σ 2,000 | 8,465.86 | 8,773.57 (W 100) | 0.96 | 10,232.13 (W 400) | 736.49 | 1.00 / 0.93 / **0.83** | 12.6 / 12.4 / 11.5 |
+| dragonfly | 6,494.06 | 6,476.57 (W 20,000) | 1.00 | 3,812.76 (W 10,000) | — | 2.05 / 1.79 / **1.70** | 42.8 / 38.8 / — |
+
+- **At its better arm** Charades ÷ Devastator is 0.96 on σ 2,000 and 0.86 on lookahead 10 (fixed W), and the same as the table on the other three.
+- **Devastator now leads on σ 2,000,** as well as on lookahead 10. On σ 2,000 the crossing lies between 128 nodes (1.07) and 256 (0.92).
+- **Two better arms changed from 128 nodes:** Devastator's on σ 100 (W 500 to 1,000), and Charades' on dragonfly (W 20,000 to the controller, by 0.3%).
+
+**Per-node rate from 128 to 256 nodes**, each engine at its better arm (64 → 128 from §327 in parentheses):
+
+| workload | Charades | Devastator | ROSS |
+|---|---|---|---|
+| σ 100 | 0.89 (0.89) | 1.02 (0.94) | 0.94 (0.94) |
+| σ 2,000 | 0.82 (0.96) | 0.98 (0.99) | 0.93 (0.94) |
+| uniform | **0.39** (0.67) | 0.75 (0.73) | **1.00** (0.99) |
+| lookahead 10 σ 2,000 | 0.88 (0.95) | 0.99 (0.99) | 0.94 (0.95) |
+| dragonfly | 0.82 (0.84) | 0.94 (0.93) | — (0.89) |
+
+- **Devastator keeps 0.94–1.02 per doubling** on four workloads, as before (0.93–0.99 from 64 to 128).
+- **Charades loses more with each doubling:** 0.82–0.89 on those four, against 0.84–0.96 from 64 to 128. §329 and §332 trace why at 512–1,024 processes: the round is the cross-process reduction, pickup and GVT-result step in a row, nothing hides it, and a wave completes only a third of the buckets every PE has passed. σ 2,000's round grows from 0.30 ms at 128 nodes (§327) to 0.364–0.367 ms here (exec time ÷ GVT computations, both arms).
+
+**Uniform at 256 nodes:**
+- **W 600's round is 2.98–3.11 ms,** against 1.01–1.14 at 128 nodes (§327), as x256pre's quarter-length runs showed (3.6 ms, §324).
+- **The controller chose a mean window of 506–559** (x256pre's quarter-length runs: 703). Its rounds are 1.20–1.44 ms, and it runs 1.41–1.51× as many of them as W 600, at 1.55× W 600's rate. This is the reverse of §332, where shorter rounds came with fewer buckets per wave and gave no faster run. Why a narrower window gives the shorter round here is not measured.
+- **ROSS keeps its per-node rate (1.00)** from 128 to 256 nodes and runs 1.26× Charades' controller and 1.50× Devastator.
+
+**Charades' start** (wall minus run time) is 4.7–7.9 s per run (median 5.9 s) at 2,048 processes on the allgather build, as in x256pre (4.7–7.3 s). That is a third of x128's 14.0–19.6 s at 1,024 processes on the paper's build. Either way it falls outside the timed run.
+
+**§315's predictions, final** (128 nodes from §327, 256 nodes from this job):
+1. **Holds at both:** one count per workload and node count across every engine and arm.
+2. **Holds at 128 nodes on σ 100, σ 2,000 and lookahead 10, and at 256 on none:**
+   - σ 100 1.34 and 1.16 (range 1.22–1.52);
+   - σ 2,000 1.07 and 0.92 (1.01–1.31);
+   - lookahead 10 0.93 and 0.83 (0.85–1.15).
+   
+   Dragonfly 1.79 and 1.70 (predicted 1.9–2.3) and uniform 2.26 and 1.19 (predicted 2.4–3.0) are wrong at both.
+3. **Holds at 128 nodes, wrong at 256:** Devastator leads on σ 2,000 (0.92), and lookahead 10 (0.83) falls below 0.90.
+4. **Holds except uniform at 256 nodes:** σ 2,000 16.7 and 15.1, σ 100 63.8 and 60.3, lookahead 10 12.4 and 11.5, dragonfly 38.8 at 128 nodes. Uniform is 2.03 at 128 nodes, but 0.79 at 256, below 1 against the predicted 1.3–2.4.
+5. **Wrong for Charades from 128 to 256, right for Devastator:**
+   - Charades: 0.82–0.89 on σ 100, σ 2,000, lookahead 10 and dragonfly (predicted 0.90–1.00), and 0.39 on uniform (predicted 0.65–0.85).
+   - Devastator: 0.94–1.02 and uniform 0.75, all inside its ranges (σ 100's 1.02 just above 1.00).
+6. **Partly, at both:**
+   - ctl ÷ fixed is inside 0.93–1.07 on σ 2,000 and lookahead 10 at both node counts (0.94–0.97), on σ 100 at 128 nodes (1.02) and on dragonfly at 256 (1.00).
+   - It is outside on uniform (1.29 and 1.55), σ 100 at 256 nodes (1.15) and dragonfly at 128 (0.92).
+7. **Wrong at 256 nodes, in the good direction:** 4.7–7.9 s per run, not 90–130 s. The prediction was for the paper's LCI; the allgather build (§320) was chosen after it.
+8. **Wrong, below the range:** §315 cost 423.59 node-hours, not 700–1,100. That is 228.89 before x256 (§327) plus x256's 194.70. The allgather build's start and x256's 46 minutes did it.
+
+**What this means for the paper's Frontier table** (for Ritvik; PAPER.md item 8):
+- **Through 128 nodes** Charades leads Devastator on every workload except lookahead 10, which is level (0.93).
+- **At 256 nodes (2,048 processes)** Devastator leads on σ 2,000 and lookahead 10. Charades leads on σ 100, dragonfly and uniform, though by much less on uniform. On uniform ROSS leads both.
+- **The scaling cause is traced** (§329, §332): Charades' per-round cross-process reduction and the count waves' valid ÷ 3 bookkeeping. §333's ask-ahead test, which addresses the second, is designed and paused (OLCF system issue, 2026-12-14).
+
+**Node-hours:** 194.70. Frontier's total is 854.40 of 2,000.
