@@ -2964,6 +2964,12 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 - So both changes that make GVT follow the PEs more closely (results more often, or less lag) make every event dearer. Where inside `execute_pass()` the time goes (event loop, drains, idle flushes, cancel queue, the GVT-result step) needs a level-5 pair; level 4 does not split it.
 - **Events per htram message rise with ask-ahead on σ 2,000** (28.1 → 33.6, 23.7 → 29.7, 41.6 → 46.9; uniform within ±4%). Fewer, fuller messages, so the extra time is not more urgent flushes of small messages.
 
+> **Note (2026-12-16, added after §340's design): table C does not separate costlier events from waiting at the window's edge.**
+> - Its µs per executed event is `execute_pass()` time ÷ executed events. That time also counts passes in which a PE is blocked at the window's edge and executes nothing: `--sched-park` is off, so a blocked PE spins through `execute_pass()` (`src/scheduler/optimistic.C`). The share of time inside `execute_pass()` has the same problem.
+> - So a PE that waits longer at the window's edge raises these numbers just as a costlier event would. The readings that rest on them are not established: "the PEs are not idler; each event costs more" and "both changes ... make every event dearer" above, and the open question under "What it means" (why every event costs more when GVT follows the PEs more closely). §332's +10–13% under the allreduce is the same measure.
+> - w2 (§340) fits this at 2 nodes. W 1,200 doubled the window-blocked batches and raised µs per executed event from 0.99–1.00 to 1.33–1.34. Its efficiency also fell to 87%, so rollbacks add to that rise.
+> - `--blocked-time=1` measures the waiting directly: each PE's time from the pass that stops at the window's edge to its next executed event. It is in the paper's build, and §248 ran it, together with `--commit-digest`, at 0.98–1.00 of runs without either.
+
 **§333's predictions:**
 1. **Right.** All 96 runs (and k2's 32) commit §328's counts.
 2. **Right.** asked is 77.0, and completed ÷ valid is 0.486–0.500.
