@@ -3108,3 +3108,7 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 - **In w128,** a failed run stops the job.
 - **Budget:** Frontier's 882.27 node-hours plus w128's worst case (85.3) and w2's (0.7) is 968.3, under 2,000.
 - **Defaults:** whatever wider windows show does not change stage C's runs or the paper's defaults. That goes to Ritvik.
+
+### §341 · Charades' 3× slow 2-node runs on Anvil, diagnostic results (SD) (2026-12-16; batch job 22802817, 9 nodes, `wide`, a[680-681,685,693,696,703,706,709-710])
+
+> **Status: in progress.** §337's job ran 2026-12-16 20:44:44–21:11:05 (exit 0). Its data are being copied and analysed per §337.
