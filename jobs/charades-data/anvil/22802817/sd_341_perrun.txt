@@ -1,0 +1,265 @@
+== perrun: each Charades run's irq and sys jiffies per second on each node, packets per committed event, and other users' processes in its window
+  c_A_p1          204.78 | a681 irq    61 sys  180 | a685 irq    64 sys  183 | pkts/ev 0.0423 | kworker/81:1-events,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_A_p2          200.35 | a693 irq    62 sys  174 | a696 irq    54 sys  171 | pkts/ev 0.0422 | cgroup_exporter,kworker/104:1-events,kworker/104:1-mm_percpu_wq,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_A_p3    SLOW   93.18 | a703 irq    81 sys  154 | a706 irq   184 sys  256 | pkts/ev 0.0441 | kworker/4:0-events,kworker/50:2-cgroup_destroy,kworker/u256:3-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_A_p4          201.41 | a709 irq    68 sys  193 | a710 irq    65 sys  210 | pkts/ev 0.0374 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B1_p1         199.20 | a681 irq    79 sys  228 | a685 irq    72 sys  224 | pkts/ev 0.0365 | kworker/81:1-events,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B1_p2         135.77 | a693 irq    87 sys  201 | a696 irq   134 sys  241 | pkts/ev 0.0441 | cgroup_exporter,kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B1_p3   SLOW   86.58 | a703 irq   222 sys  283 | a706 irq    93 sys  162 | pkts/ev 0.0436 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B1_p4         195.79 | a709 irq    78 sys  221 | a710 irq    71 sys  221 | pkts/ev 0.0421 | mmsysmon.py,zabbix_agent2
+  c_B2_p1   SLOW   92.32 | a681 irq   303 sys  349 | a685 irq    92 sys  171 | pkts/ev 0.0476 | mmsysmon.py,zabbix_agent2
+  c_B2_p4         120.54 | a709 irq    87 sys  177 | a710 irq   173 sys  286 | pkts/ev 0.0470 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B2_p2         160.00 | a693 irq   106 sys  249 | a696 irq    60 sys  226 | pkts/ev 0.0414 | mmsysmon.py,zabbix_agent2
+  c_B2_p3         199.07 | a703 irq    87 sys  227 | a706 irq    73 sys  244 | pkts/ev 0.0471 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B3_p2         206.78 | a693 irq    90 sys  236 | a696 irq    71 sys  246 | pkts/ev 0.0419 | mmsysmon.py,zabbix_agent2
+  c_B3_p4         194.44 | a709 irq    71 sys  218 | a710 irq    73 sys  239 | pkts/ev 0.0421 | mmsysmon.py,zabbix_agent2
+  c_B3_p1         109.69 | a681 irq   217 sys  292 | a685 irq    79 sys  170 | pkts/ev 0.0451 | kworker/81:1-events,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B3_p3   SLOW   96.34 | a703 irq   220 sys  291 | a706 irq    95 sys  181 | pkts/ev 0.0470 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B4_p2   SLOW   88.43 | a693 irq    91 sys  168 | a696 irq   267 sys  352 | pkts/ev 0.0476 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B4_p4         102.94 | a709 irq   219 sys  330 | a710 irq    89 sys  176 | pkts/ev 0.0452 | mmsysmon.py,zabbix_agent2
+  c_B4_p1         100.98 | a681 irq    81 sys  159 | a685 irq   222 sys  308 | pkts/ev 0.0519 | kworker/81:1-events,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B4_p3   SLOW   88.88 | a703 irq   294 sys  354 | a706 irq    89 sys  160 | pkts/ev 0.0461 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B5_p2         189.75 | a693 irq    80 sys  248 | a696 irq    87 sys  290 | pkts/ev 0.0384 | kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B5_p4         203.14 | a709 irq    71 sys  220 | a710 irq    69 sys  251 | pkts/ev 0.0387 | mmsysmon.py,zabbix_agent2
+  c_B5_p1         199.62 | a681 irq    88 sys  255 | a685 irq    81 sys  245 | pkts/ev 0.0421 | mmsysmon.py,zabbix_agent2
+  c_B5_p3         112.48 | a703 irq   181 sys  270 | a706 irq    82 sys  187 | pkts/ev 0.0547 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B6_p4   SLOW   66.69 | a709 irq    81 sys  140 | a710 irq   395 sys  442 | pkts/ev 0.0518 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B6_p2         200.14 | a693 irq    84 sys  238 | a696 irq    83 sys  251 | pkts/ev 0.0422 | mmsysmon.py,zabbix_agent2
+  c_B6_p1         203.73 | a681 irq    69 sys  231 | a685 irq    63 sys  224 | pkts/ev 0.0487 | mmsysmon.py,zabbix_agent2
+  c_B6_p3   SLOW   93.83 | a703 irq   213 sys  282 | a706 irq    75 sys  147 | pkts/ev 0.0473 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B7_p2         183.03 | a693 irq    56 sys  198 | a696 irq   114 sys  246 | pkts/ev 0.0421 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B7_p1         193.57 | a681 irq    63 sys  192 | a685 irq    59 sys  207 | pkts/ev 0.0424 | kworker/u256:1-edac-poller,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B7_p4         164.48 | a709 irq    62 sys  214 | a710 irq    77 sys  191 | pkts/ev 0.0384 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B7_p3         109.73 | a703 irq   171 sys  246 | a706 irq    77 sys  171 | pkts/ev 0.0477 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,rpm,zabbix_agent2
+  c_B8_p2         160.68 | a693 irq    71 sys  183 | a696 irq    79 sys  204 | pkts/ev 0.0449 | cgroup_exporter,kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B8_p1         206.56 | a681 irq    47 sys  160 | a685 irq    48 sys  167 | pkts/ev 0.0423 | kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B8_p4         188.87 | a709 irq    57 sys  181 | a710 irq   120 sys  258 | pkts/ev 0.0420 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B8_p3         198.99 | a703 irq    58 sys  169 | a706 irq    56 sys  175 | pkts/ev 0.0423 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B9_p2         202.16 | a693 irq    62 sys  177 | a696 irq    66 sys  178 | pkts/ev 0.0422 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B9_p1         200.86 | a681 irq    54 sys  165 | a685 irq    56 sys  166 | pkts/ev 0.0423 | mmsysmon.py,rpm,zabbix_agent2
+  c_B9_p4         205.37 | a709 irq    57 sys  164 | a710 irq    55 sys  167 | pkts/ev 0.0423 | mmsysmon.py,zabbix_agent2
+  c_B9_p3         198.99 | a703 irq    69 sys  202 | a706 irq    66 sys  199 | pkts/ev 0.0423 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B10_p2  SLOW   84.09 | a693 irq    76 sys  137 | a696 irq   248 sys  346 | pkts/ev 0.0471 | kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B10_p1        193.52 | a681 irq    65 sys  189 | a685 irq    65 sys  191 | pkts/ev 0.0423 | kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B10_p4        203.46 | a709 irq    68 sys  193 | a710 irq    66 sys  197 | pkts/ev 0.0422 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B10_p3        120.49 | a703 irq    74 sys  160 | a706 irq   130 sys  221 | pkts/ev 0.0477 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B11_p1        105.71 | a681 irq   190 sys  251 | a685 irq    77 sys  150 | pkts/ev 0.0474 | mmsysmon.py,zabbix_agent2
+  c_B11_p2  SLOW   82.71 | a693 irq    86 sys  145 | a696 irq   349 sys  397 | pkts/ev 0.0472 | kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B11_p4        153.90 | a709 irq    62 sys  172 | a710 irq    91 sys  197 | pkts/ev 0.0458 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B11_p3        191.27 | a703 irq    80 sys  223 | a706 irq    74 sys  239 | pkts/ev 0.0369 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B12_p1        162.96 | a681 irq    76 sys  270 | a685 irq    99 sys  300 | pkts/ev 0.0360 | mmsysmon.py,nhc,zabbix_agent2
+  c_B12_p4        197.96 | a709 irq    77 sys  278 | a710 irq    79 sys  266 | pkts/ev 0.0402 | mmsysmon.py,nhc,python3,zabbix_agent2
+  c_B12_p2        192.05 | a693 irq    92 sys  243 | a696 irq    86 sys  254 | pkts/ev 0.0419 | kworker/104:1-events,mmsysmon.py,nhc,zabbix_agent2
+  c_B13_p1        200.94 | a681 irq    72 sys  227 | a685 irq    68 sys  245 | pkts/ev 0.0393 | mmsysmon.py,zabbix_agent2
+  c_B12_p3  SLOW   95.17 | a703 irq   306 sys  375 | a706 irq    83 sys  178 | pkts/ev 0.0432 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B13_p4        124.02 | a709 irq   201 sys  313 | a710 irq    88 sys  209 | pkts/ev 0.0441 | mmsysmon.py,zabbix_agent2
+  c_B13_p2  SLOW   68.15 | a693 irq   102 sys  146 | a696 irq   364 sys  452 | pkts/ev 0.0473 | kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B14_p1        201.91 | a681 irq    86 sys  250 | a685 irq    63 sys  233 | pkts/ev 0.0332 | mmsysmon.py,zabbix_agent2
+  c_B13_p3  SLOW   75.58 | a703 irq    87 sys  150 | a706 irq   362 sys  476 | pkts/ev 0.0476 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B14_p4        198.98 | a709 irq    80 sys  223 | a710 irq    80 sys  251 | pkts/ev 0.0359 | mmsysmon.py,zabbix_agent2
+  c_B15_p1        195.80 | a681 irq    76 sys  223 | a685 irq    74 sys  229 | pkts/ev 0.0377 | mmsysmon.py,zabbix_agent2
+  c_B14_p2  SLOW   63.93 | a693 irq   266 sys  368 | a696 irq   165 sys  252 | pkts/ev 0.0480 | cgroup_exporter,kworker/104:1-events,mmsysmon.py,rpm,zabbix_agent2
+  c_B15_p4        160.01 | a709 irq    90 sys  210 | a710 irq   107 sys  263 | pkts/ev 0.0412 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B14_p3  SLOW   94.00 | a703 irq    99 sys  164 | a706 irq   257 sys  313 | pkts/ev 0.0443 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B16_p1  SLOW   77.56 | a681 irq   356 sys  398 | a685 irq    91 sys  155 | pkts/ev 0.0475 | kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B16_p4        203.72 | a709 irq    79 sys  224 | a710 irq    80 sys  233 | pkts/ev 0.0407 | mmsysmon.py,zabbix_agent2
+  c_B15_p3        203.39 | a703 irq    81 sys  244 | a706 irq    70 sys  238 | pkts/ev 0.0380 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B17_p1        203.61 | a681 irq    83 sys  224 | a685 irq    75 sys  228 | pkts/ev 0.0395 | kworker/u256:0-ipoib_wq,mmsysmon.py,zabbix_agent2
+  c_B15_p2        201.26 | a693 irq    88 sys  251 | a696 irq    75 sys  259 | pkts/ev 0.0424 | mmsysmon.py,zabbix_agent2
+  c_B17_p4        203.84 | a709 irq    75 sys  212 | a710 irq    63 sys  262 | pkts/ev 0.0356 | mmsysmon.py,zabbix_agent2
+  c_B16_p3        198.00 | a703 irq    80 sys  231 | a706 irq    75 sys  230 | pkts/ev 0.0424 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B18_p1        204.47 | a681 irq    84 sys  223 | a685 irq    70 sys  228 | pkts/ev 0.0500 | kworker/u256:0-edac-poller,kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B16_p2        200.87 | a693 irq    61 sys  201 | a696 irq    60 sys  205 | pkts/ev 0.0434 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B18_p4        203.30 | a709 irq    70 sys  216 | a710 irq    73 sys  205 | pkts/ev 0.0482 | cgroup_exporter,kworker/45:1-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B17_p3  SLOW   59.38 | a703 irq    80 sys  117 | a706 irq   481 sys  567 | pkts/ev 0.0488 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B19_p1  SLOW   70.28 | a681 irq   263 sys  300 | a685 irq   261 sys  314 | pkts/ev 0.0482 | kworker/u256:0-edac-poller,kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B17_p2        207.33 | a693 irq    57 sys  183 | a696 irq    57 sys  177 | pkts/ev 0.0423 | kworker/104:1-events,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B19_p4        203.45 | a709 irq    57 sys  186 | a710 irq    50 sys  189 | pkts/ev 0.0426 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B18_p2        199.70 | a693 irq    59 sys  161 | a696 irq    62 sys  179 | pkts/ev 0.0422 | kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B20_p4  SLOW   76.70 | a709 irq    81 sys  122 | a710 irq   247 sys  319 | pkts/ev 0.0473 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B18_p3        200.98 | a703 irq    64 sys  178 | a706 irq    60 sys  176 | pkts/ev 0.0424 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B20_p1        181.01 | a681 irq    60 sys  201 | a685 irq    62 sys  201 | pkts/ev 0.0408 | kworker/81:1-events,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B19_p2        142.28 | a693 irq    64 sys  159 | a696 irq   135 sys  228 | pkts/ev 0.0448 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B21_p1  SLOW   79.54 | a681 irq   243 sys  304 | a685 irq    75 sys  136 | pkts/ev 0.0473 | mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B19_p3  SLOW   87.02 | a703 irq   202 sys  259 | a706 irq    74 sys  145 | pkts/ev 0.0475 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B21_p4        207.00 | a709 irq    54 sys  161 | a710 irq    47 sys  180 | pkts/ev 0.0420 | mmsysmon.py,zabbix_agent2
+  c_B20_p2        196.51 | a693 irq    53 sys  184 | a696 irq    60 sys  191 | pkts/ev 0.0423 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B22_p4        179.20 | a709 irq    72 sys  191 | a710 irq    70 sys  187 | pkts/ev 0.0409 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B20_p3  SLOW   90.91 | a703 irq   213 sys  278 | a706 irq    75 sys  152 | pkts/ev 0.0473 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B22_p1        200.14 | a681 irq    63 sys  180 | a685 irq    63 sys  195 | pkts/ev 0.0420 | mmsysmon.py,zabbix_agent2
+  c_B21_p2  SLOW   64.92 | a693 irq    49 sys   78 | a696 irq   192 sys  356 | pkts/ev 0.0477 | kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,kworker/u256:3-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B23_p4        157.06 | a709 irq    75 sys  189 | a710 irq    91 sys  206 | pkts/ev 0.0457 | mmsysmon.py,zabbix_agent2
+  c_B23_p1        198.87 | a681 irq    79 sys  240 | a685 irq    91 sys  238 | pkts/ev 0.0423 | kworker/u256:2-mkey_cache,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B21_p3  SLOW   54.25 | a703 irq   426 sys  495 | a706 irq   322 sys  399 | pkts/ev 0.0495 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B24_p4        199.14 | a709 irq    72 sys  236 | a710 irq    68 sys  214 | pkts/ev 0.0416 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,kworker/u256:3-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B24_p1        208.54 | a681 irq    68 sys  222 | a685 irq    68 sys  221 | pkts/ev 0.0363 | kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B25_p4        205.19 | a709 irq    86 sys  235 | a710 irq    74 sys  244 | pkts/ev 0.0424 | kworker/u256:1-edac-poller,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B25_p1  SLOW   88.85 | a681 irq    82 sys  184 | a685 irq   281 sys  344 | pkts/ev 0.0441 | kworker/81:1-events,kworker/u256:2-mkey_cache,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B22_p2  SLOW   75.52 | a693 irq    51 sys   82 | a696 irq   139 sys  264 | pkts/ev 0.0468 | kworker/104:1-events,kworker/104:1-mm_percpu_wq,kworker/u256:2-mlx5_cmd_0000:21:00.0,kworker/u256:3-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmlogger_check,top,zabbix_agent2
+  c_B22_p3        200.95 | a703 irq    84 sys  235 | a706 irq    77 sys  257 | pkts/ev 0.0422 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B26_p4        212.20 | a709 irq    81 sys  255 | a710 irq    66 sys  237 | pkts/ev 0.0377 | kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B23_p3        203.13 | a703 irq    75 sys  242 | a706 irq    80 sys  246 | pkts/ev 0.0351 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B26_p1        194.59 | a681 irq    79 sys  255 | a685 irq    74 sys  229 | pkts/ev 0.0391 | kworker/u256:2-ipoib_wq,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmlogger_check,pmlogger_daily,zabbix_agent2
+  c_B27_p4        199.90 | a709 irq    82 sys  237 | a710 irq    69 sys  228 | pkts/ev 0.0427 | kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmlogger_check,zabbix_agent2
+  c_B24_p3        183.18 | a703 irq   125 sys  266 | a706 irq    84 sys  234 | pkts/ev 0.0426 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B23_p2        199.88 | a693 irq    77 sys  213 | a696 irq    62 sys  239 | pkts/ev 0.0413 | kworker/u256:2-ipoib_wq,mmsysmon.py,zabbix_agent2
+  c_B27_p1        206.36 | a681 irq    78 sys  250 | a685 irq    67 sys  237 | pkts/ev 0.0373 | kworker/81:1-events,kworker/u256:2-ipoib_wq,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B28_p4  SLOW   91.37 | a709 irq   104 sys  170 | a710 irq   214 sys  291 | pkts/ev 0.0474 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B25_p3        122.13 | a703 irq    85 sys  193 | a706 irq   141 sys  244 | pkts/ev 0.0484 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B28_p1        201.10 | a681 irq    64 sys  228 | a685 irq    55 sys  243 | pkts/ev 0.0349 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B24_p2  SLOW   61.98 | a693 irq    88 sys  146 | a696 irq   546 sys  620 | pkts/ev 0.0540 | kworker/104:1-events,kworker/u256:2-edac-poller,mmsysmon.py,zabbix_agent2
+  c_B29_p4        159.01 | a709 irq    85 sys  247 | a710 irq   109 sys  247 | pkts/ev 0.0435 | mmsysmon.py,zabbix_agent2
+  c_B26_p3  SLOW   64.41 | a703 irq   285 sys  333 | a706 irq   430 sys  479 | pkts/ev 0.0487 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B29_p1        203.13 | a681 irq    72 sys  213 | a685 irq    63 sys  244 | pkts/ev 0.0423 | kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B25_p2  SLOW   93.78 | a693 irq    84 sys  154 | a696 irq   206 sys  284 | pkts/ev 0.0475 | kworker/104:1-events,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B30_p4        202.68 | a709 irq    57 sys  182 | a710 irq    53 sys  192 | pkts/ev 0.0424 | mmsysmon.py,zabbix_agent2
+  c_B30_p1        209.91 | a681 irq    54 sys  184 | a685 irq    49 sys  188 | pkts/ev 0.0425 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B27_p3        119.32 | a703 irq    76 sys  158 | a706 irq   130 sys  229 | pkts/ev 0.0473 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B31_p4        200.41 | a709 irq    66 sys  179 | a710 irq    61 sys  186 | pkts/ev 0.0422 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B26_p2        196.90 | a693 irq    64 sys  190 | a696 irq    61 sys  182 | pkts/ev 0.0412 | kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B31_p1        203.90 | a681 irq    54 sys  179 | a685 irq    62 sys  173 | pkts/ev 0.0419 | kworker/u256:0-mlx5_cmd_0000:21:00.0,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B28_p3        159.86 | a703 irq    83 sys  218 | a706 irq    77 sys  195 | pkts/ev 0.0446 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B32_p4        197.10 | a709 irq    58 sys  183 | a710 irq    61 sys  187 | pkts/ev 0.0421 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B32_p1  SLOW   70.22 | a681 irq   361 sys  424 | a685 irq    76 sys  123 | pkts/ev 0.0483 | kworker/81:1-events,kworker/u256:0-mlx5_cmd_0000:21:00.0,kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B27_p2        199.48 | a693 irq    54 sys  162 | a696 irq    53 sys  170 | pkts/ev 0.0421 | kworker/104:1-events,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B29_p3        101.21 | a703 irq    73 sys  154 | a706 irq   163 sys  236 | pkts/ev 0.0474 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B33_p4        164.60 | a709 irq    71 sys  179 | a710 irq    89 sys  207 | pkts/ev 0.0451 | kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B28_p2        202.40 | a693 irq    58 sys  162 | a696 irq    60 sys  167 | pkts/ev 0.0421 | kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B33_p1        203.87 | a681 irq    65 sys  183 | a685 irq    48 sys  194 | pkts/ev 0.0421 | kworker/u256:2-mkey_cache,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B30_p3        198.42 | a703 irq    82 sys  224 | a706 irq    64 sys  177 | pkts/ev 0.0422 | kworker/4:0-events,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B34_p4        197.34 | a709 irq    57 sys  191 | a710 irq    52 sys  211 | pkts/ev 0.0422 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B29_p2  SLOW   65.01 | a693 irq    59 sys   91 | a696 irq   195 sys  326 | pkts/ev 0.0474 | cgroup_exporter,kworker/104:1-events,kworker/104:1-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B34_p1        195.01 | a681 irq    52 sys  197 | a685 irq    57 sys  188 | pkts/ev 0.0371 | mmsysmon.py,zabbix_agent2
+  c_B31_p3        199.80 | a703 irq    63 sys  181 | a706 irq    57 sys  185 | pkts/ev 0.0381 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B35_p4        201.51 | a709 irq    84 sys  224 | a710 irq    75 sys  243 | pkts/ev 0.0401 | mmsysmon.py,zabbix_agent2
+  c_B35_p1  SLOW   92.05 | a681 irq    87 sys  167 | a685 irq   282 sys  354 | pkts/ev 0.0448 | mmsysmon.py,zabbix_agent2
+  c_B32_p3  SLOW   78.64 | a703 irq   103 sys  172 | a706 irq   412 sys  483 | pkts/ev 0.0462 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B36_p4        208.34 | a709 irq    68 sys  240 | a710 irq    73 sys  247 | pkts/ev 0.0325 | kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B30_p2  SLOW   80.50 | a693 irq    95 sys  151 | a696 irq   315 sys  371 | pkts/ev 0.0451 | mmsysmon.py,zabbix_agent2
+  c_B37_p4        199.71 | a709 irq    75 sys  236 | a710 irq    70 sys  245 | pkts/ev 0.0411 | kworker/u256:0-mlx5_cmd_0000:21:00.0,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B36_p1        199.80 | a681 irq    75 sys  241 | a685 irq    73 sys  218 | pkts/ev 0.0468 | mmsysmon.py,zabbix_agent2
+  c_B33_p3  SLOW   65.81 | a703 irq   489 sys  557 | a706 irq    84 sys  143 | pkts/ev 0.0460 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B31_p2        200.27 | a693 irq    81 sys  240 | a696 irq    94 sys  263 | pkts/ev 0.0419 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B38_p4  SLOW   61.10 | a709 irq    48 sys   75 | a710 irq   223 sys  391 | pkts/ev 0.0482 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B37_p1        204.12 | a681 irq    87 sys  239 | a685 irq    81 sys  266 | pkts/ev 0.0371 | mmsysmon.py,zabbix_agent2
+  c_B32_p2        205.92 | a693 irq    74 sys  269 | a696 irq    72 sys  223 | pkts/ev 0.0366 | mmsysmon.py,zabbix_agent2
+  c_B34_p3  SLOW   66.08 | a703 irq   243 sys  363 | a706 irq   113 sys  156 | pkts/ev 0.0481 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:2-cgroup_destroy,mmsysmon.py,zabbix_agent2
+  c_B38_p1        207.49 | a681 irq    65 sys  258 | a685 irq    72 sys  238 | pkts/ev 0.0404 | kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B33_p2        160.08 | a693 irq   113 sys  261 | a696 irq    76 sys  226 | pkts/ev 0.0447 | kworker/104:1-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B39_p1        205.96 | a681 irq    82 sys  243 | a685 irq    82 sys  242 | pkts/ev 0.0315 | mmsysmon.py,zabbix_agent2
+  c_B39_p4        204.01 | a709 irq    70 sys  222 | a710 irq    68 sys  232 | pkts/ev 0.0390 | mmsysmon.py,zabbix_agent2
+  c_B34_p2  SLOW   73.66 | a693 irq    58 sys   98 | a696 irq   156 sys  272 | pkts/ev 0.0492 | cgroup_exporter,kworker/104:1-events,mmsysmon.py,wget,zabbix_agent2
+  c_B40_p1        194.22 | a681 irq    70 sys  196 | a685 irq    73 sys  226 | pkts/ev 0.0437 | kworker/u256:3-mlx5_cmd_0000:21:00.0,kworker/u256:4-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B35_p3        202.72 | a703 irq    99 sys  268 | a706 irq    82 sys  264 | pkts/ev 0.0354 | kworker/4:0-events,kworker/u256:0-edac-poller,kworker/u256:0-mlx5_ib_qp_event_wq,mmsysmon.py,zabbix_agent2
+  c_B40_p4        202.79 | a709 irq    79 sys  221 | a710 irq    66 sys  215 | pkts/ev 0.0423 | mmsysmon.py,zabbix_agent2
+  c_B41_p1  SLOW   64.61 | a681 irq    80 sys  138 | a685 irq   410 sys  512 | pkts/ev 0.0485 | kworker/u256:0-mlx5_cmd_0000:21:00.0,kworker/u256:4-edac-poller,kworker/u256:4-ipoib_wq,kworker/u256:4-mlx5_cmd_0000:21:00.0,mmsysmon.py,nhc,zabbix_agent2
+  c_B36_p3  SLOW   97.66 | a703 irq    77 sys  160 | a706 irq   202 sys  287 | pkts/ev 0.0468 | curl,kworker/4:0-events,kworker/u256:0-edac-poller,kworker/u256:0-mkey_cache,kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B41_p4        197.40 | a709 irq    58 sys  213 | a710 irq    59 sys  212 | pkts/ev 0.0420 | cgroup_exporter,mmsysmon.py,nhc,zabbix_agent2
+  c_B35_p2        198.93 | a693 irq    67 sys  188 | a696 irq    65 sys  182 | pkts/ev 0.0423 | cgroup_exporter,kworker/104:1-events,mmsysmon.py,nhc,zabbix_agent2
+  c_B37_p3  SLOW   71.64 | a703 irq   254 sys  299 | a706 irq   180 sys  227 | pkts/ev 0.0483 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/u256:0-ipoib_wq,kworker/u256:0-mlx5_cmd_0000:21:00.0,kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B42_p1        205.39 | a681 irq    63 sys  198 | a685 irq    63 sys  199 | pkts/ev 0.0425 | kworker/u256:0-edac-poller,kworker/u256:4-edac-poller,kworker/u256:4-mkey_cache,kworker/u256:4-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B42_p4        202.71 | a709 irq    61 sys  170 | a710 irq    54 sys  186 | pkts/ev 0.0420 | mmsysmon.py,zabbix_agent2
+  c_B36_p2        197.95 | a693 irq    73 sys  196 | a696 irq    67 sys  213 | pkts/ev 0.0415 | kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B43_p1        208.79 | a681 irq    50 sys  170 | a685 irq    53 sys  180 | pkts/ev 0.0423 | mmsysmon.py,zabbix_agent2
+  c_B38_p3        202.29 | a703 irq    59 sys  168 | a706 irq    52 sys  160 | pkts/ev 0.0424 | kworker/4:0-events,kworker/u256:2-edac-poller,kworker/u256:2-mkey_cache,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B43_p4  SLOW   65.84 | a709 irq   386 sys  456 | a710 irq    90 sys  128 | pkts/ev 0.0483 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B37_p2        103.75 | a693 irq   173 sys  258 | a696 irq    85 sys  167 | pkts/ev 0.0474 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B44_p1        192.35 | a681 irq    62 sys  186 | a685 irq    70 sys  194 | pkts/ev 0.0422 | kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B39_p3  SLOW   82.48 | a703 irq    74 sys  129 | a706 irq   251 sys  326 | pkts/ev 0.0468 | kworker/4:0-events,kworker/50:2-cgroup_destroy,kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B44_p4        207.83 | a709 irq    56 sys  159 | a710 irq    55 sys  169 | pkts/ev 0.0422 | mmsysmon.py,zabbix_agent2
+  c_B38_p2        193.50 | a693 irq    57 sys  173 | a696 irq    54 sys  182 | pkts/ev 0.0422 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B45_p1        201.47 | a681 irq    61 sys  188 | a685 irq    52 sys  178 | pkts/ev 0.0423 | kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B40_p3        101.77 | a703 irq   202 sys  278 | a706 irq    83 sys  175 | pkts/ev 0.0440 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B45_p4        202.94 | a709 irq    64 sys  215 | a710 irq    58 sys  211 | pkts/ev 0.0355 | mmsysmon.py,zabbix_agent2
+  c_B39_p2        199.95 | a693 irq    88 sys  262 | a696 irq    89 sys  257 | pkts/ev 0.0336 | kworker/u256:2-mkey_cache,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B46_p1        194.02 | a681 irq    76 sys  222 | a685 irq    72 sys  225 | pkts/ev 0.0495 | kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B46_p4        203.73 | a709 irq    70 sys  209 | a710 irq    61 sys  241 | pkts/ev 0.0421 | cgroup_exporter,mmsysmon.py,zabbix_agent2
+  c_B40_p2  SLOW   70.65 | a693 irq    80 sys  148 | a696 irq   277 sys  365 | pkts/ev 0.0477 | cgroup_exporter,kworker/u256:2-ipoib_wq,kworker/u256:2-mkey_cache,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B41_p3        195.83 | a703 irq    80 sys  223 | a706 irq    89 sys  244 | pkts/ev 0.0391 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/u256:2-ipoib_wq,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B47_p1        202.70 | a681 irq    80 sys  240 | a685 irq    79 sys  230 | pkts/ev 0.0413 | mmsysmon.py,zabbix_agent2
+  c_B47_p4        199.36 | a709 irq    88 sys  228 | a710 irq    64 sys  238 | pkts/ev 0.0416 | mmsysmon.py,zabbix_agent2
+  c_B42_p3  SLOW   64.84 | a703 irq    92 sys  143 | a706 irq   440 sys  473 | pkts/ev 0.0484 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:0+events,kworker/50:0-events,kworker/u256:2+mlx5_cmd_0000:21:00.0,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B48_p1        204.64 | a681 irq    81 sys  241 | a685 irq    68 sys  229 | pkts/ev 0.0396 | kworker/u256:4-edac-poller,mmsysmon.py,zabbix_agent2
+  c_B41_p2        193.12 | a693 irq    77 sys  224 | a696 irq    83 sys  236 | pkts/ev 0.0474 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B48_p4  SLOW   81.49 | a709 irq   306 sys  365 | a710 irq    77 sys  155 | pkts/ev 0.0491 | mmsysmon.py,zabbix_agent2
+  c_B49_p1        104.71 | a681 irq    86 sys  167 | a685 irq   204 sys  298 | pkts/ev 0.0450 | kworker/u256:1-mlx5_cmd_0000:21:00.0,kworker/u256:4-edac-poller,kworker/u256:4-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B42_p2  SLOW   66.55 | a693 irq    99 sys  145 | a696 irq   396 sys  462 | pkts/ev 0.0475 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B43_p3        207.92 | a703 irq    88 sys  259 | a706 irq    86 sys  272 | pkts/ev 0.0317 | kworker/4:0-events,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B49_p4        209.84 | a709 irq    72 sys  235 | a710 irq    75 sys  236 | pkts/ev 0.0412 | mmsysmon.py,zabbix_agent2
+  c_B50_p1  SLOW   83.96 | a681 irq   309 sys  381 | a685 irq    81 sys  145 | pkts/ev 0.0473 | kworker/u256:3-mkey_cache,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B44_p3  SLOW   60.41 | a703 irq    86 sys  128 | a706 irq   343 sys  447 | pkts/ev 0.0506 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:0-events,mmsysmon.py,zabbix_agent2
+  c_B43_p2        196.09 | a693 irq    74 sys  227 | a696 irq    80 sys  246 | pkts/ev 0.0396 | cgroup_exporter,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B50_p4        202.04 | a709 irq    80 sys  232 | a710 irq    76 sys  230 | pkts/ev 0.0422 | mmsysmon.py,zabbix_agent2
+  c_B51_p1        197.26 | a681 irq    79 sys  245 | a685 irq    81 sys  276 | pkts/ev 0.0357 | kworker/u256:3-mkey_cache,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B44_p2        202.78 | a693 irq    68 sys  218 | a696 irq    66 sys  261 | pkts/ev 0.0374 | kworker/u256:2-edac-poller,kworker/u256:2-mkey_cache,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B51_p4  SLOW   79.63 | a709 irq    91 sys  154 | a710 irq   387 sys  454 | pkts/ev 0.0477 | mmsysmon.py,zabbix_agent2
+  c_B45_p3  SLOW   67.33 | a703 irq   304 sys  357 | a706 irq   197 sys  266 | pkts/ev 0.0546 | kworker/4:0-events,kworker/50:0-events,mmsysmon.py,zabbix_agent2
+  c_B52_p1        202.50 | a681 irq    57 sys  164 | a685 irq    56 sys  165 | pkts/ev 0.0423 | kworker/u256:0-mlx5_cmd_0000:21:00.0,kworker/u256:3-mkey_cache,mmsysmon.py,zabbix_agent2
+  c_B45_p2        206.15 | a693 irq    53 sys  182 | a696 irq    55 sys  179 | pkts/ev 0.0422 | cgroup_exporter,kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B52_p4        195.12 | a709 irq    64 sys  190 | a710 irq    59 sys  189 | pkts/ev 0.0423 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B53_p1        195.74 | a681 irq    74 sys  201 | a685 irq    51 sys  173 | pkts/ev 0.0417 | mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B46_p3        206.92 | a703 irq    65 sys  187 | a706 irq    63 sys  189 | pkts/ev 0.0422 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B46_p2        210.06 | a693 irq    59 sys  173 | a696 irq    54 sys  152 | pkts/ev 0.0424 | cgroup_exporter,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B53_p4        201.59 | a709 irq    64 sys  185 | a710 irq    47 sys  195 | pkts/ev 0.0422 | mmsysmon.py,zabbix_agent2
+  c_B54_p1        203.98 | a681 irq    51 sys  198 | a685 irq    55 sys  190 | pkts/ev 0.0424 | kworker/u256:0-edac-poller,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B47_p3        102.72 | a703 irq   200 sys  268 | a706 irq    69 sys  159 | pkts/ev 0.0471 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B47_p2  SLOW   59.85 | a693 irq    84 sys  115 | a696 irq   434 sys  514 | pkts/ev 0.0487 | kworker/u256:2-edac-poller,kworker/u256:2-ipoib_wq,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B54_p4        196.34 | a709 irq    64 sys  185 | a710 irq    55 sys  195 | pkts/ev 0.0423 | cgroup_exporter,kworker/u256:1-edac-poller,mmsysmon.py,zabbix_agent2
+  c_B55_p1  SLOW   64.54 | a681 irq    85 sys  121 | a685 irq   421 sys  477 | pkts/ev 0.0484 | kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B48_p3  SLOW   67.65 | a703 irq   260 sys  332 | a706 irq    76 sys  125 | pkts/ev 0.0477 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:0-events,kworker/50:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B48_p2        204.06 | a693 irq    56 sys  162 | a696 irq    59 sys  185 | pkts/ev 0.0419 | kworker/u256:2-mkey_cache,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B55_p4        205.92 | a709 irq    54 sys  193 | a710 irq    52 sys  180 | pkts/ev 0.0423 | mmsysmon.py,zabbix_agent2
+  c_B56_p1        207.51 | a681 irq    60 sys  174 | a685 irq    49 sys  189 | pkts/ev 0.0422 | kworker/u256:0-edac-poller,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B49_p2        190.33 | a693 irq    70 sys  186 | a696 irq    59 sys  214 | pkts/ev 0.0424 | kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B49_p3  SLOW   81.60 | a703 irq   300 sys  373 | a706 irq    77 sys  137 | pkts/ev 0.0469 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:0-events,mmsysmon.py,zabbix_agent2
+  c_B56_p4        206.35 | a709 irq    52 sys  160 | a710 irq    49 sys  165 | pkts/ev 0.0418 | mmsysmon.py,zabbix_agent2
+  c_B57_p1        203.19 | a681 irq    82 sys  242 | a685 irq    66 sys  226 | pkts/ev 0.0410 | kworker/u256:1-ipoib_wq,mmsysmon.py,zabbix_agent2
+  c_B50_p2  SLOW   67.90 | a693 irq    96 sys  146 | a696 irq   382 sys  426 | pkts/ev 0.0476 | kworker/u256:2-ipoib_wq,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,rpm,zabbix_agent2
+  c_B57_p4        184.85 | a709 irq    89 sys  254 | a710 irq    84 sys  266 | pkts/ev 0.0333 | mmsysmon.py,zabbix_agent2
+  c_B50_p3        206.04 | a703 irq    78 sys  267 | a706 irq    73 sys  251 | pkts/ev 0.0382 | kworker/4:0-events,kworker/50:0-events,mmsysmon.py,zabbix_agent2
+  c_B58_p1  SLOW   87.18 | a681 irq   283 sys  344 | a685 irq    89 sys  162 | pkts/ev 0.0477 | kworker/u256:1-edac-poller,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B58_p4        207.24 | a709 irq    56 sys  262 | a710 irq    82 sys  235 | pkts/ev 0.0367 | mmsysmon.py,zabbix_agent2
+  c_B51_p3  SLOW   93.12 | a703 irq    86 sys  159 | a706 irq   274 sys  349 | pkts/ev 0.0470 | kworker/4:0-events,kworker/50:0-events,mmsysmon.py,zabbix_agent2
+  c_B51_p2        204.72 | a693 irq    85 sys  251 | a696 irq    75 sys  250 | pkts/ev 0.0420 | kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B59_p1  SLOW   60.53 | a681 irq   325 sys  445 | a685 irq    80 sys  117 | pkts/ev 0.0484 | kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B59_p4        206.79 | a709 irq    72 sys  225 | a710 irq    65 sys  222 | pkts/ev 0.0449 | kworker/u256:1-edac-poller,mmsysmon.py,zabbix_agent2
+  c_B52_p2        111.65 | a693 irq    89 sys  192 | a696 irq   172 sys  282 | pkts/ev 0.0472 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B52_p3        128.33 | a703 irq   142 sys  265 | a706 irq    78 sys  196 | pkts/ev 0.0447 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B60_p4        204.56 | a709 irq    72 sys  241 | a710 irq    70 sys  239 | pkts/ev 0.0374 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B53_p2        198.16 | a693 irq    86 sys  241 | a696 irq    85 sys  275 | pkts/ev 0.0397 | kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B60_p1        204.01 | a681 irq    67 sys  230 | a685 irq    59 sys  228 | pkts/ev 0.0384 | kworker/u256:0-mlx5_cmd_0000:21:00.0,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B53_p3        198.86 | a703 irq    94 sys  263 | a706 irq    84 sys  261 | pkts/ev 0.0397 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B61_p4        197.44 | a709 irq    94 sys  252 | a710 irq    69 sys  217 | pkts/ev 0.0369 | mmsysmon.py,zabbix_agent2
+  c_B54_p2  SLOW   96.41 | a693 irq    51 sys  100 | a696 irq    98 sys  238 | pkts/ev 0.0470 | kworker/104:1-events,kworker/u256:2-edac-poller,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B54_p3        200.87 | a703 irq    69 sys  228 | a706 irq    86 sys  258 | pkts/ev 0.0388 | kworker/4:0-events,mmsysmon.py,zabbix_agent2
+  c_B61_p1        205.35 | a681 irq    84 sys  243 | a685 irq    77 sys  235 | pkts/ev 0.0397 | kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B62_p4  SLOW   90.41 | a709 irq    88 sys  161 | a710 irq   253 sys  325 | pkts/ev 0.0508 | mmsysmon.py,zabbix_agent2
+  c_B55_p3  SLOW   61.10 | a703 irq   363 sys  463 | a706 irq   104 sys  163 | pkts/ev 0.0486 | kworker/4:0-events,kworker/50:0-events,kworker/50:0-mm_percpu_wq,mmsysmon.py,zabbix_agent2
+  c_B62_p1        203.82 | a681 irq    68 sys  226 | a685 irq    70 sys  233 | pkts/ev 0.0408 | kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B63_p4        202.17 | a709 irq    84 sys  227 | a710 irq    79 sys  254 | pkts/ev 0.0419 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B55_p2  SLOW   74.43 | a693 irq    84 sys  139 | a696 irq   181 sys  260 | pkts/ev 0.0472 | kworker/104:1-events,kworker/u256:2-ipoib_wq,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B63_p1        202.46 | a681 irq    57 sys  172 | a685 irq    53 sys  167 | pkts/ev 0.0420 | kworker/u256:1-mkey_cache,kworker/u256:1-mlx5_cmd_0000:21:00.0,kworker/u256:1-mlx5_ib_event_wq,mmsysmon.py,zabbix_agent2
+  c_B64_p4        203.09 | a709 irq    57 sys  183 | a710 irq    65 sys  201 | pkts/ev 0.0422 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B56_p3        122.50 | a703 irq   140 sys  238 | a706 irq    72 sys  172 | pkts/ev 0.0478 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:0-events,mmsysmon.py,zabbix_agent2
+  c_B64_p1        207.09 | a681 irq    63 sys  179 | a685 irq    58 sys  208 | pkts/ev 0.0421 | kworker/u256:0-mlx5_cmd_0000:21:00.0,kworker/u256:1-mkey_cache,kworker/u256:1-mlx5_page_allocator,mmsysmon.py,zabbix_agent2
+  c_B56_p2        194.31 | a693 irq    61 sys  182 | a696 irq    55 sys  168 | pkts/ev 0.0418 | kworker/u256:2-edac-poller,mmsysmon.py,zabbix_agent2
+  c_B65_p4  SLOW   90.27 | a709 irq    74 sys  138 | a710 irq   250 sys  318 | pkts/ev 0.0469 | kworker/u256:3-edac-poller,kworker/u256:3-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B57_p3  SLOW   83.59 | a703 irq   265 sys  353 | a706 irq    70 sys  133 | pkts/ev 0.0476 | kworker/4:0-events,kworker/4:0-mm_percpu_wq,kworker/50:0-events,mmsysmon.py,zabbix_agent2
+  c_B65_p1        207.09 | a681 irq    64 sys  199 | a685 irq    46 sys  191 | pkts/ev 0.0423 | mmsysmon.py,zabbix_agent2
+  c_B57_p2        111.73 | a693 irq    71 sys  143 | a696 irq   160 sys  256 | pkts/ev 0.0476 | kworker/104:1-events,mmsysmon.py,zabbix_agent2
+  c_B66_p4  SLOW   71.41 | a709 irq    84 sys  127 | a710 irq   329 sys  357 | pkts/ev 0.0473 | kworker/u256:1-edac-poller,kworker/u256:3-edac-poller,kworker/u256:3-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B66_p1        198.21 | a681 irq    60 sys  184 | a685 irq    53 sys  166 | pkts/ev 0.0425 | kworker/u256:0-mlx5_cmd_0000:21:00.0,kworker/u256:1-edac-poller,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_B58_p3  SLOW   58.25 | a703 irq   274 sys  297 | a706 irq   384 sys  465 | pkts/ev 0.0488 | kworker/4:0-events,kworker/50:0-events,mmsysmon.py,zabbix_agent2
+  c_B58_p2        140.00 | a693 irq    39 sys   99 | a696 irq    61 sys  198 | pkts/ev 0.0445 | kworker/104:1-events,kworker/u256:2-ipoib_wq,kworker/u256:2-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B67_p4  SLOW   92.90 | a709 irq    76 sys  151 | a710 irq   256 sys  327 | pkts/ev 0.0467 | kworker/u256:3-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  c_B67_p1        209.75 | a681 irq    55 sys  186 | a685 irq    57 sys  203 | pkts/ev 0.0420 | kworker/u256:0-mlx5_cmd_0000:21:00.0,mmsysmon.py,pmdalinux,zabbix_agent2
+  c_C_p1          198.15 | a681 irq    78 sys  286 | a685 irq    79 sys  231 | pkts/ev 0.0361 | mmsysmon.py,zabbix_agent2
+  c_C_p2          197.88 | a693 irq    85 sys  282 | a696 irq    87 sys  278 | pkts/ev 0.0407 | cgroup_exporter,kworker/104:1-mm_percpu_wq,mmsysmon.py,nhc,zabbix_agent2
+  c_C_p3          113.09 | a703 irq   189 sys  269 | a706 irq    71 sys  182 | pkts/ev 0.0448 | kworker/4:0-events,kworker/u256:3-mkey_cache,mmsysmon.py,nhc,zabbix_agent2
+  c_C_p4          203.09 | a709 irq    81 sys  229 | a710 irq    81 sys  244 | pkts/ev 0.0409 | cgroup_exporter,kworker/u256:1-mlx5_cmd_0000:21:00.0,mmsysmon.py,zabbix_agent2
+  pair's higher irq per second (jiffies): slow runs / normal runs
+    slow   q10 200 median 282 q90 422
+    normal q10 57 median 77 q90 136
+    above 100: slow 68/69, normal 30/189
+    above 150: slow 67/69, normal 16/189
+    above 200: slow 62/69, normal 7/189

@@ -2717,7 +2717,7 @@ Per-node rate from 128 to 256 nodes, each engine at its better arm (§315's pred
 
 ### §337 · Charades' 3× slow 2-node runs on Anvil: a diagnostic job (design, 2026-12-16; written before any runs)
 
-> **Status: design, submitted.** Ritvik asked for it on 2026-12-16, after §336 ("yes, resubmit Ca and Cb and write the diagnostic design"), and approved it the same day ("yes, submit the diagnostic job"). Submitted 2026-12-16 as **22802817** (`sbatch /anvil/scratch/x-rrao/pads27/scripts/slowdiag.sh`; `check_job_script.sh --step-nodelist` and `--cmd` passed; md5s on Anvil: slowdiag 79d398dc, env 108c9321, run_deva 9f558245, ctl_sweep e808c58a). Job SD: `scripts/anvil/slowdiag.sh` (md5 79d398dc, copied to `$P/scripts/` on Anvil, md5 checked there). Its partition is `wide`: `sbatch --test-only` projected `wholenode` to start on 2026-12-26 and `wide` on 2026-12-16 at 18:40.
+> **Status: design; results in §341** (ran 2026-12-16, 26 min 21 s). Ritvik asked for it on 2026-12-16, after §336 ("yes, resubmit Ca and Cb and write the diagnostic design"), and approved it the same day ("yes, submit the diagnostic job"). Submitted 2026-12-16 as **22802817** (`sbatch /anvil/scratch/x-rrao/pads27/scripts/slowdiag.sh`; `check_job_script.sh --step-nodelist` and `--cmd` passed; md5s on Anvil: slowdiag 79d398dc, env 108c9321, run_deva 9f558245, ctl_sweep e808c58a). Job SD: `scripts/anvil/slowdiag.sh` (md5 79d398dc, copied to `$P/scripts/` on Anvil, md5 checked there). Its partition is `wide`: `sbatch --test-only` projected `wholenode` to start on 2026-12-26 and `wide` on 2026-12-16 at 18:40.
 
 **Question.** Six times, a 2-node Charades run on Anvil has run about 3× slow (§336): the same work in 8–11% fewer GVT rounds, each 3.1–3.9× longer, with about 50 events per htram message instead of 58–60. What changes during such a run?
 - **Is it slow throughout, or in a phase?**
@@ -3109,6 +3109,155 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 - **Budget:** Frontier's 882.27 node-hours plus w128's worst case (85.3) and w2's (0.7) is 968.3, under 2,000.
 - **Defaults:** whatever wider windows show does not change stage C's runs or the paper's defaults. That goes to Ritvik.
 
-### §341 · Charades' 3× slow 2-node runs on Anvil, diagnostic results (SD) (2026-12-16; batch job 22802817, 9 nodes, `wide`, a[680-681,685,693,696,703,706,709-710])
+### §341 · Charades' slow 2-node runs on Anvil, diagnostic results (SD): the slowness is inside our own processes. In each slow run 1–9 of the 16 processes take about 10× the usual minor page faults and system time from start to end, and are the last to contribute in most GVT waves; their node's hardware-interrupt time rises with them. The network's error counters stay at zero, and Devastator runs normally on the same nodes. 69 of 258 runs fell below half the median (2026-12-16; batch job 22802817, 9 nodes, `wide`, a[680-681,685,693,696,703,706,709-710])
 
-> **Status: in progress.** §337's job ran 2026-12-16 20:44:44–21:11:05 (exit 0). Its data are being copied and analysed per §337.
+> **Status: current.** §337's job.
+> - **Data:** `jobs/charades-data/anvil/22802817/`:
+>   - the job log `SD_22802817.out`, `results.txt` and `results_p1.txt`–`results_p4.txt`, `sampler.sh`, `beside.log`, `cleanup.txt`;
+>   - the analysis scripts and their outputs:
+>     - `sd_341.py` (runs, overlap, counters, cpu, procs, deva, perrun) → `sd_341.txt`, `sd_341_perrun.txt`;
+>     - `sd_341_all.py` (each process's faults and system time in every run, read from the trace tarballs) → `sd_341_all.txt`;
+>     - `sd_341_traces.py` (one run in detail) → `sd_341_traces.txt`: c_B2_p3 (normal), c_B12_p3, c_B17_p3 and c_B21_p3 (slow).
+>   - The whole job folder (2.3 GB: each run's trace tarball per node, the sampler's nine files) is on the Mac in `~/charades-data/anvil/22802817/`, and on Anvil in `$P/SD_22802817/`.
+> - **What ran:** `scripts/anvil/slowdiag.sh` (md5 79d398dc), Charades `charades-r6` 9f7480a.
+>   - 2026-12-16 20:44:44–21:11:05: 26 min 21 s, exit 0.
+>   - Phase A ran 4 runs. In phase B, P1–P4 ran 67, 58, 58 and 67 cycles, each a Charades run and then a Devastator run. Phase C ran 4 runs.
+>   - In all, 258 Charades runs and 250 Devastator runs.
+> - **Cores:** the job had all 1,152 (9 × 128). `squeue` and `sacct` show 9 *requested* CPUs, because `-N 9 --exclusive` asks for one per node and `--exclusive` then gives each node's 128. Every Charades step had its pair's 256.
+> - **Cost:** 505.9 SUs.
+
+**Checks:**
+- Every run finished:
+  - Charades committed 944,120,483 in all 258 runs, and Devastator 881,171,148 in all 250.
+  - Every Charades run has its 1 + 16 trace files.
+- The sampler wrote 1,491–1,511 lines per node, about one a second, and stopped on its signal. The full-node step started beside it.
+- All 768 steps ran on a pair or on all nine nodes, and `/tmp` was empty on all nine at the end.
+
+**A. How often, and where** (M ev/s, higher is better; "slow" is under half the job's median of 195.81, the job's own rule):
+
+| pair | Charades runs | slow (under 97.91) | under 190 | range | median of runs not slow |
+|---|---|---|---|---|---|
+| P1 (a681, a685) | 69 | 12 | 18 | 60.53–209.91 | 202.46 (phase B) |
+| P2 (a693, a696) | 60 | 18 | 29 | 59.85–210.06 | 198.06 |
+| P3 (a703, a706) | 60 | 28 | 41 | 54.25–207.92 | 198.42 |
+| P4 (a709, a710) | 69 | 11 | 23 | 61.10–212.20 | 201.55 |
+| all | 258 | **69 (27%)** | **111 (43%)** | | |
+
+- **Slowness is a continuum, not a 3× mode.** 147 runs are at 190–212, and the other 111 are spread from 54 to 190.
+- **All four pairs and all three phases have slow runs.**
+  - Phase A: P3 at 93.18, its first run in the job.
+  - Phase C: P3 at 113.09, 0.58× the median, alone again.
+- **Slow runs are not clustered in time.**
+  - Per minute of the job, 0–6 of 6–13 runs were slow.
+  - While a run was slow, 1.12 other pairs on average also had a slow run, against 1.20 while a run was normal.
+  - A slow run is followed by another on the same pair with probability 0.30, against 0.25 after a normal run.
+- **Devastator on other pairs doesn't explain them.** By how many other pairs were running Devastator at a run's midpoint (0 / 1 / 2 / 3), the slow share was 0.17 / 0.38 / 0.27 / 0.14: no trend.
+- **The signature is §336's:**
+
+  | per run, median | normal runs | slow runs |
+  |---|---|---|
+  | GVT rounds | 26,600 | 23,670 |
+  | events per htram message | 60.0 | 50.6 |
+  | rolled-back events | 0.74 M | 1.59 M |
+  | execution time | 4.72 s | 12.31 s |
+
+**B. The traces: a few processes are late in every wave, and they take page faults** (`gvt_waves_<process>.csv` records each process's `getrusage` deltas per wave). A *high-fault process* here is one with more than 100,000 minor page faults over the run; a run's other processes take 8,000–60,000.
+- **Every slow run has at least one** (69 of 69): median 4, at most 9.
+- **Of the 189 runs not slow, 17 have one** (at most 3), and they are degraded runs above the cut.
+  - 16 of the 17 ran at 100–140 M ev/s.
+  - The 17th (c_A_p2, 200.35, 105,396 faults) had its high-fault process last in only 12% of waves.
+- **The rate falls with their number** (median M ev/s, higher is better):
+
+  | high-fault processes in the run | 0 | 1 | 2 | 3 | 4 | 5 | 6–9 |
+  |---|---|---|---|---|---|---|---|
+  | runs | 172 | 12 | 13 | 21 | 12 | 15 | 13 |
+  | median M ev/s | 200.87 | 110.69 | 93.83 | 88.88 | 78.59 | 67.90 | 61–67 |
+
+  Rate against the run's total system time: Spearman −0.953. Against its worst process's faults: −0.891.
+- **They are the last to contribute** in 89% of waves (median over runs with one). Their own time per wave, from the result reaching them to their last contribution, has a median of 44–264 µs for 14 of the 16 in the three slow traced runs (36–37 µs for the other two), against 22–39 µs for other processes.
+- **Their extra time is in the kernel.** Per process over a run:
+
+  | | high-fault processes | other processes |
+  |---|---|---|
+  | minor faults | 138,000–472,000 | 8,000–60,000 |
+  | system time | 7.4–26.2 s | 0.5–2.8 s |
+  | user time | 9–18% less than the others' | |
+
+- **They fault from start to end.** In c_B17_p3, process 15 took 24,000–56,000 faults in every tenth of the run. In the normal c_B2_p3, the same position took 1,000–4,000.
+- **PE 0's waves stay long throughout:**
+
+  | run | wave µs, medians by tenth of the run |
+  |---|---|
+  | c_B2_p3 (normal) | 125–171 |
+  | c_B12_p3 | 418 at the start, falling to 197–236 |
+  | c_B17_p3 | 427–992 |
+  | c_B21_p3 | 542–967 |
+
+- **Which processes, and where:**
+  - Every position on the node: 34–50 cases at each of the 8, the NUMA domain of each process.
+  - Both nodes of every pair.
+  - Grouped by run: 172 of 258 runs have none, where 73 would have none if each process were affected independently at the overall rate (315 of 4,128 processes, 7.6%).
+  - Grouped by node: in 78 of 86 runs, all of them are on one node of the pair.
+
+**C. The node's interrupts follow those processes** (sampler, `/proc/stat`; jiffies per second at 100 Hz, so 100 is one core's worth):
+- **The pair's busier node in hardware-interrupt time:**
+
+  | jiffies per second | median | q10–q90 | above 150 | above 200 |
+  |---|---|---|---|---|
+  | slow runs | 282 | 200–422 | 67 of 69 | 62 of 69 |
+  | normal runs | 77 | 57–136 | 16 of 189 | 7 of 189 |
+
+- **The node with more interrupt time holds more of the run's high-fault processes** in 84 of 86 runs.
+- **System time rises on that node too.** Its median over slow runs is 241–354 jiffies per second (567 in one run), against 197–229 over normal runs.
+- **Softirq stays at 1–2 and steal at 0.**
+
+**D. The network shows nothing** (InfiniBand port counters, per second of run, both nodes):
+- **Zero in every Charades run, slow or normal:** `out_of_buffer`, `rnr_nak_retry_err`, `local_ack_timeout_err`, `out_of_sequence`, `packet_seq_err`, `duplicate_request`, `implied_nak_seq_err`, `req_rnr_retries_exceeded`, `req_transport_retries_exceeded`, `port_xmit_discards`, `port_rcv_errors`, `symbol_error`, `link_downed` and `link_error_recovery`.
+- **Not usable:** `port_xmit_wait` reads 4,294,967,295 on these nodes, its 32-bit maximum.
+- **Traffic per committed event:** slow runs send 1.13× the packets (0.0475 against 0.0422 per committed event), as fewer events per message implies. Packets per second fall with the rate.
+
+**E. Devastator on the same nodes runs normally:**
+- 250 runs, median 190.12 M ev/s. Per pair: medians 188.66–191.58, minima 78.89–148.81.
+- **Three runs were slow,** with 3–4 slow status lines each (78.89–85.55): d_B11_p2, d_B34_p2 and d_B11_p3. That is §334's kind of slow phase, not this signature.
+- **Right after a slow Charades run on the same pair,** Devastator ran at a median of 189.99 (68 runs), against 190.15 after a normal one (182).
+
+**F. Other users' processes don't line up with slow runs.** The sampler's top-five list (by `ps`'s lifetime-average CPU share, so short bursts don't show) holds Anvil's node health check `nhc`, `zabbix_agent2`, `rpm` run by `zabbix`, `mmsysmon.py`, `slurmstepd`, and kernel workers.
+- `nhc` appeared in the window of 1 of 69 slow runs and 7 of 189 normal ones; `rpm` in 2 of 69 and 2 of 189.
+- `zabbix_agent2` and `mmsysmon.py` appeared in every run's window.
+- Kernel workers for the network card's command interface and its memory-registration cache (`mlx5_cmd`, `mkey_cache`) appear on every node. Whether they are busier in slow runs is not measured.
+
+**§337's hypotheses:**
+- **H1 (network retries, or a receiver without buffers): no.** No error counter moved.
+- **H2 (a node or link problem on the pair): no.** Devastator runs normally on the same pairs, before and after slow Charades runs, and all four pairs have slow runs.
+- **H3 (CPU interference from another process): no.** The interrupt time it predicts does rise, but it comes with our own processes' faults, and no other process lines up with slow runs.
+- **H4 (inside Charades, Reconverse, LCI or the libraries and kernel they use): yes.** In a slow run, some of our processes spend about ten times the usual system time taking page faults, from start to end. Each wave then waits for them. It is not delivery: the other processes wait on a few slow ones.
+
+**What causes the faults is not measured.** The candidates, with what would show each:
+- **Automatic NUMA balancing.**
+  - It is on (`/proc/sys/kernel/numa_balancing` = 1).
+  - Every Anvil Charades run already runs under `numactl --localalloc` (`ctl_sweep.sh`'s default `NUMA_WRAP`; §164). That kept NUMA balancing away on Stampede3, but it isn't checked on Anvil's kernel (4.18.0-553, RHEL 8).
+  - It would show in `/proc/vmstat` as `numa_hint_faults` and `numa_pages_migrated`.
+- **Transparent huge pages.**
+  - `enabled` is `always`, `defrag` `madvise`.
+  - A process whose memory falls back to 4 KB pages takes up to 512 faults for each one it would take on 2 MB pages.
+  - It would show as `thp_fault_fallback` and `compact_stall` in `/proc/vmstat`.
+- **glibc 2.28 handing freed memory back to the kernel and faulting it in again,** through trimming and mmap of large blocks. §91–§95 and §158 measured this on Stampede3, where no-trim gave Charades 1.055× and Devastator 0.25–0.53×. It would show as faults without either signature above, and a `GLIBC_TUNABLES` arm would test it.
+- **Memory registration with the network card** (the `mlx5_cmd` and `mkey_cache` workers above).
+
+In each case, `/proc/interrupts`' TLB-shootdown (`TLB`) and function-call (`CAL`) rows would show whether the extra interrupt time is page-table invalidation. Neither file was sampled.
+
+**§337's predictions:**
+1. **Right.** All the checks passed.
+2. **Right.** Normal traced runs ran at 198.06–202.46 per pair (phase B medians) and 197.88–204.78 in phases A and C, inside 190–215.
+3. **Right, and more often than expected.** 69 of 258 runs (27%) were slow, against about 15%, and 111 (43%) ran under 190. Slow runs came in every phase, so the cause is not tied to a job's start.
+4. **Right.** A slow run is slow from start to end.
+5. **Half right.** It is H4. But it is not "a delivery problem rather than a computing one": a few processes are slow in the kernel, and the rest wait for them.
+6. **Right.** 26 min 21 s and 505.9 SUs, against about 27 min and 520.
+
+**Decision rule:** a clear signal, H4's processes with more than 100,000 faults, is in every slow run. It is in no normal run except degraded ones just above the cut, and one at full speed where it was rarely last. Per §337 this goes to Ritvik with a proposed test, as a separate design. Nothing changes in stage C without his decision.
+
+**What it means for stage C on Anvil** (Ca 22802027 and Cb 22802028, queued unchanged):
+- If 2-node Charades runs in Ca and Cb degrade as often as here, about 40% of their probes would fall below their stop line. A stop costs little: §336's took 32–34 s.
+- **The cost is in the runs after a probe that passes.** If runs degrade independently at 43%, about 37% of 2-node Charades cells would have a degraded median of 5.
+- How often runs at more nodes degrade is not measured here. Cpre and Cpre1 (§316, §325) had only single slow 2-node runs.
+- No number from this job goes into a table (§337).

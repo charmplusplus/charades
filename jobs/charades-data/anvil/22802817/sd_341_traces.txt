@@ -1,0 +1,96 @@
+== c_B2_p3: 16 processes on a703, a706, 27020 waves
+  wave µs (PE 0), median by tenth of the run: 171 146 140 141 141 125 131 136 131 126
+  per wave: valid 28.4, completed 9.47
+  last process per wave, share by node: a703 0.59, a706 0.41
+  most often last: process 0 (a703) 0.17, process 5 (a703) 0.11, process 8 (a706) 0.09, process 14 (a706) 0.09
+  per process: work µs per wave (median), minor faults, involuntary switches, user s, sys s, largest single-PE sys s
+     0 a703: work     39  minflt     11673  nivcsw     186  user   69.41  sys   0.72  max PE sys/wave 0.0010
+     1 a703: work     34  minflt     17451  nivcsw     152  user   69.07  sys   0.93  max PE sys/wave 0.0010
+     2 a703: work     29  minflt     16226  nivcsw     123  user   69.85  sys   0.57  max PE sys/wave 0.0019
+     3 a703: work     23  minflt     16274  nivcsw     121  user   69.22  sys   0.81  max PE sys/wave 0.0010
+     4 a703: work     23  minflt     10223  nivcsw      93  user   69.49  sys   0.70  max PE sys/wave 0.0010
+     5 a703: work     35  minflt     22476  nivcsw     164  user   68.70  sys   1.26  max PE sys/wave 0.0113
+     6 a703: work     27  minflt     17361  nivcsw     167  user   69.29  sys   0.78  max PE sys/wave 0.0010
+     7 a703: work     31  minflt     12911  nivcsw     163  user   69.54  sys   0.67  max PE sys/wave 0.0010
+     8 a706: work     28  minflt      9031  nivcsw     178  user   69.90  sys   0.57  max PE sys/wave 0.0010
+     9 a706: work     23  minflt     12095  nivcsw     143  user   69.67  sys   0.63  max PE sys/wave 0.0010
+    10 a706: work     24  minflt     10059  nivcsw     102  user   70.07  sys   0.52  max PE sys/wave 0.0063
+    11 a706: work     22  minflt     19222  nivcsw     306  user   69.17  sys   1.02  max PE sys/wave 0.0089
+    12 a706: work     22  minflt      8427  nivcsw     221  user   69.99  sys   0.50  max PE sys/wave 0.0010
+    13 a706: work     23  minflt     10587  nivcsw     181  user   69.86  sys   0.55  max PE sys/wave 0.0019
+    14 a706: work     32  minflt     21390  nivcsw     185  user   68.85  sys   1.17  max PE sys/wave 0.0133
+    15 a706: work     30  minflt     22896  nivcsw     105  user   68.69  sys   1.27  max PE sys/wave 0.0082
+  pe_stats a703: exec_s median 3.64, total_s 4.74, window-blocked batches median 2782434, rolled back 449419
+  pe_stats a706: exec_s median 3.60, total_s 4.74, window-blocked batches median 3179662, rolled back 371546
+== c_B12_p3: 16 processes on a703, a706, 24015 waves
+  wave µs (PE 0), median by tenth of the run: 418 499 433 373 319 292 257 214 197 236
+  per wave: valid 32.0, completed 10.66
+  last process per wave, share by node: a703 0.96, a706 0.04
+  most often last: process 5 (a703) 0.33, process 6 (a703) 0.28, process 7 (a703) 0.28, process 1 (a703) 0.03
+  per process: work µs per wave (median), minor faults, involuntary switches, user s, sys s, largest single-PE sys s
+     0 a703: work     27  minflt     27777  nivcsw     623  user  146.50  sys   1.04  max PE sys/wave 0.0101
+     1 a703: work     32  minflt     50474  nivcsw     374  user  142.83  sys   2.64  max PE sys/wave 0.0135
+     2 a703: work     31  minflt     43773  nivcsw     303  user  143.47  sys   2.21  max PE sys/wave 0.0069
+     3 a703: work     27  minflt     28124  nivcsw     314  user  147.26  sys   0.47  max PE sys/wave 0.0030
+     4 a703: work     28  minflt     49919  nivcsw     387  user  142.97  sys   2.60  max PE sys/wave 0.0083
+     5 a703: work     93  minflt    172449  nivcsw     445  user  129.05  sys   8.92  max PE sys/wave 0.0087
+     6 a703: work     84  minflt    148447  nivcsw     330  user  131.36  sys   7.78  max PE sys/wave 0.0121
+     7 a703: work     80  minflt    138362  nivcsw     243  user  132.37  sys   7.44  max PE sys/wave 0.0122
+     8 a706: work     26  minflt     23926  nivcsw     441  user  145.90  sys   1.19  max PE sys/wave 0.0066
+     9 a706: work     26  minflt     23927  nivcsw     312  user  146.74  sys   0.88  max PE sys/wave 0.0126
+    10 a706: work     26  minflt     12578  nivcsw     369  user  146.88  sys   0.59  max PE sys/wave 0.0025
+    11 a706: work     25  minflt     19047  nivcsw     356  user  146.67  sys   0.80  max PE sys/wave 0.0069
+    12 a706: work     27  minflt     10926  nivcsw     480  user  146.89  sys   0.61  max PE sys/wave 0.0018
+    13 a706: work     26  minflt     19021  nivcsw     234  user  146.48  sys   0.90  max PE sys/wave 0.0068
+    14 a706: work     27  minflt     29913  nivcsw     250  user  145.75  sys   1.42  max PE sys/wave 0.0083
+    15 a706: work     27  minflt     20821  nivcsw     443  user  146.26  sys   1.03  max PE sys/wave 0.0093
+  pe_stats a703: exec_s median 5.46, total_s 9.92, window-blocked batches median 16263978, rolled back 867750
+  pe_stats a706: exec_s median 5.39, total_s 9.92, window-blocked batches median 17719482, rolled back 310043
+== c_B17_p3: 16 processes on a703, a706, 23358 waves
+  wave µs (PE 0), median by tenth of the run: 992 684 615 540 537 529 466 427 666 593
+  per wave: valid 32.9, completed 10.96
+  last process per wave, share by node: a703 0.02, a706 0.98
+  most often last: process 15 (a706) 0.35, process 8 (a706) 0.19, process 9 (a706) 0.14, process 10 (a706) 0.11
+  per process: work µs per wave (median), minor faults, involuntary switches, user s, sys s, largest single-PE sys s
+     0 a703: work     31  minflt     39144  nivcsw     848  user  233.94  sys   1.82  max PE sys/wave 0.0138
+     1 a703: work     30  minflt     31492  nivcsw     479  user  235.42  sys   1.15  max PE sys/wave 0.0089
+     2 a703: work     30  minflt     28119  nivcsw    1311  user  235.12  sys   1.08  max PE sys/wave 0.0045
+     3 a703: work     32  minflt     35755  nivcsw     643  user  233.61  sys   2.22  max PE sys/wave 0.0106
+     4 a703: work     30  minflt     30236  nivcsw     460  user  234.67  sys   1.41  max PE sys/wave 0.0078
+     5 a703: work     31  minflt     33362  nivcsw     563  user  234.02  sys   1.99  max PE sys/wave 0.0122
+     6 a703: work     30  minflt     33894  nivcsw     525  user  234.48  sys   1.57  max PE sys/wave 0.0076
+     7 a703: work     30  minflt     27464  nivcsw     386  user  234.86  sys   1.24  max PE sys/wave 0.0084
+     8 a706: work     86  minflt    290607  nivcsw     749  user  204.21  sys  15.73  max PE sys/wave 0.0105
+     9 a706: work     78  minflt    309437  nivcsw     350  user  202.38  sys  17.65  max PE sys/wave 0.0138
+    10 a706: work     64  minflt    306714  nivcsw     337  user  204.42  sys  16.44  max PE sys/wave 0.0116
+    11 a706: work     44  minflt    269009  nivcsw     640  user  207.43  sys  14.48  max PE sys/wave 0.0092
+    12 a706: work     30  minflt     43906  nivcsw     563  user  234.74  sys   1.31  max PE sys/wave 0.0085
+    13 a706: work     44  minflt    274196  nivcsw     425  user  205.81  sys  15.85  max PE sys/wave 0.0129
+    14 a706: work     31  minflt     23672  nivcsw     349  user  234.71  sys   1.47  max PE sys/wave 0.0154
+    15 a706: work    264  minflt    379066  nivcsw     818  user  194.81  sys  21.85  max PE sys/wave 0.0073
+  pe_stats a703: exec_s median 7.44, total_s 15.90, window-blocked batches median 34565360, rolled back 388059
+  pe_stats a706: exec_s median 7.60, total_s 15.90, window-blocked batches median 25411804, rolled back 1966385
+== c_B21_p3: 16 processes on a703, a706, 23334 waves
+  wave µs (PE 0), median by tenth of the run: 967 685 583 542 787 616 564 657 550 706
+  per wave: valid 32.9, completed 10.97
+  last process per wave, share by node: a703 0.59, a706 0.41
+  most often last: process 3 (a703) 0.24, process 13 (a706) 0.19, process 4 (a703) 0.18, process 12 (a706) 0.16
+  per process: work µs per wave (median), minor faults, involuntary switches, user s, sys s, largest single-PE sys s
+     0 a703: work     31  minflt     37249  nivcsw    1199  user  256.72  sys   1.61  max PE sys/wave 0.0086
+     1 a703: work     33  minflt     58639  nivcsw     622  user  254.14  sys   2.78  max PE sys/wave 0.0077
+     2 a703: work     31  minflt     55747  nivcsw     853  user  258.43  sys   0.60  max PE sys/wave 0.0040
+     3 a703: work    203  minflt    471798  nivcsw     568  user  208.42  sys  26.22  max PE sys/wave 0.0094
+     4 a703: work    134  minflt    403984  nivcsw     417  user  215.83  sys  21.52  max PE sys/wave 0.0145
+     5 a703: work     98  minflt    426000  nivcsw     400  user  214.30  sys  22.55  max PE sys/wave 0.0039
+     6 a703: work     31  minflt     35357  nivcsw     576  user  256.23  sys   1.98  max PE sys/wave 0.0097
+     7 a703: work     36  minflt    270004  nivcsw     568  user  230.87  sys  14.32  max PE sys/wave 0.0058
+     8 a706: work     33  minflt     38494  nivcsw     667  user  257.25  sys   1.20  max PE sys/wave 0.0113
+     9 a706: work     30  minflt     36387  nivcsw     454  user  257.07  sys   1.69  max PE sys/wave 0.0127
+    10 a706: work     37  minflt    269702  nivcsw     380  user  229.11  sys  15.27  max PE sys/wave 0.0054
+    11 a706: work     30  minflt     41912  nivcsw     469  user  255.45  sys   2.55  max PE sys/wave 0.0116
+    12 a706: work    101  minflt    376138  nivcsw    1087  user  217.37  sys  21.45  max PE sys/wave 0.0105
+    13 a706: work    159  minflt    442421  nivcsw     859  user  211.24  sys  25.07  max PE sys/wave 0.0095
+    14 a706: work     32  minflt     40209  nivcsw     457  user  255.35  sys   2.57  max PE sys/wave 0.0153
+    15 a706: work     31  minflt     34545  nivcsw     788  user  256.48  sys   1.81  max PE sys/wave 0.0106
+  pe_stats a703: exec_s median 8.03, total_s 17.40, window-blocked batches median 34496104, rolled back 1679494
+  pe_stats a706: exec_s median 8.01, total_s 17.40, window-blocked batches median 38751816, rolled back 1275857

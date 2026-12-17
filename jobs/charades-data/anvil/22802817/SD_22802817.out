@@ -1,0 +1,104 @@
+[20:44:48] job 22802817 slowdiag; nodes a[680-681,685,693,696,703,706,709-710] (9); pairs P1=a681,a685 P2=a693,a696 P3=a703,a706 P4=a709,a710 ; out /anvil/scratch/x-rrao/pads27/SD_22802817
+[20:44:48] charades-r6 9f7480a Merge branch 'pp-pad': PP local buffer siz
+[20:44:48] scripts: env.sh 108c9321; run_deva.sh 9f558245; ctl_sweep.sh e808c58a; slowdiag.sh 79d398dc; 
+[20:45:10] sampler: 9 files, 129 lines after 20 s
+[20:45:10] a full-node step ran beside the sampler
+[20:45:10] PHASE A
+engine=charades tag=c_A_p1 pair=P1 nodes=a681,a685 start=1797471910 end=1797471923 status=ok committed=944120483 M_ev_s=204.78 exec_s=4.61 wall=11.99 rounds=26312 rolled_back=679388 ev_per_msg=59.81 trace_files=1+16
+engine=charades tag=c_A_p2 pair=P2 nodes=a693,a696 start=1797471925 end=1797471938 status=ok committed=944120483 M_ev_s=200.35 exec_s=4.71 wall=11.78 rounds=27125 rolled_back=703472 ev_per_msg=60.45 trace_files=1+16
+engine=charades tag=c_A_p3 pair=P3 nodes=a703,a706 start=1797471940 end=1797471957 status=ok committed=944120483 M_ev_s=93.18 exec_s=10.13 wall=16.61 rounds=23962 rolled_back=1046019 ev_per_msg=50.09 trace_files=1+16
+engine=charades tag=c_A_p4 pair=P4 nodes=a709,a710 start=1797471958 end=1797471968 status=ok committed=944120483 M_ev_s=201.41 exec_s=4.69 wall=9.21 rounds=26436 rolled_back=791146 ev_per_msg=60.13 trace_files=1+16
+[20:46:09] PHASE B
+[21:09:53] P1: phase B ends after 67 cycles (591 s left)
+[21:09:53] P2: phase B ends after 58 cycles (591 s left)
+[21:09:49] P3: phase B ends after 58 cycles (595 s left)
+[21:09:55] P4: phase B ends after 67 cycles (589 s left)
+[21:09:55] PHASE C
+engine=charades tag=c_C_p1 pair=P1 nodes=a681,a685 start=1797473395 end=1797473404 status=ok committed=944120483 M_ev_s=198.15 exec_s=4.76 wall=8.89 rounds=26864 rolled_back=702284 ev_per_msg=60.41 trace_files=1+16
+engine=charades tag=c_C_p2 pair=P2 nodes=a693,a696 start=1797473405 end=1797473414 status=ok committed=944120483 M_ev_s=197.88 exec_s=4.77 wall=8.34 rounds=27353 rolled_back=661935 ev_per_msg=60.96 trace_files=1+16
+engine=charades tag=c_C_p3 pair=P3 nodes=a703,a706 start=1797473415 end=1797473429 status=ok committed=944120483 M_ev_s=113.09 exec_s=8.35 wall=13.07 rounds=24490 rolled_back=1033028 ev_per_msg=49.72 trace_files=1+16
+engine=charades tag=c_C_p4 pair=P4 nodes=a709,a710 start=1797473430 end=1797473439 status=ok committed=944120483 M_ev_s=203.09 exec_s=4.65 wall=8.35 rounds=27024 rolled_back=639695 ev_per_msg=61.26 trace_files=1+16
+[21:10:45] sampler stopped: a680 1511; a681 1507; a685 1508; a693 1508; a696 1491; a703 1491; a706 1491; a709 1508; a710 1507; 
+[21:10:45] files left in /tmp after cleanup (per node): 0 0 0 0 0 0 0 0 0
+[21:11:05] PLACEMENT: 768 steps checked, each on a pair or on all nodes
+[21:11:05] Charades runs (M ev/s; slow: under 0.5 x the median):
+  SLOW c_B2_p1 on a681,a685: 92.32 M ev/s, 23914 rounds, exec 10.23 s (428 us per round)
+  SLOW c_B16_p1 on a681,a685: 77.56 M ev/s, 23822 rounds, exec 12.17 s (511 us per round)
+  SLOW c_B19_p1 on a681,a685: 70.28 M ev/s, 23667 rounds, exec 13.43 s (567 us per round)
+  SLOW c_B21_p1 on a681,a685: 79.54 M ev/s, 23913 rounds, exec 11.87 s (496 us per round)
+  SLOW c_B25_p1 on a681,a685: 88.85 M ev/s, 23862 rounds, exec 10.63 s (445 us per round)
+  SLOW c_B32_p1 on a681,a685: 70.22 M ev/s, 23638 rounds, exec 13.44 s (569 us per round)
+  SLOW c_B35_p1 on a681,a685: 92.05 M ev/s, 23796 rounds, exec 10.26 s (431 us per round)
+  SLOW c_B41_p1 on a681,a685: 64.61 M ev/s, 23509 rounds, exec 14.61 s (621 us per round)
+  SLOW c_B50_p1 on a681,a685: 83.96 M ev/s, 23787 rounds, exec 11.24 s (473 us per round)
+  SLOW c_B55_p1 on a681,a685: 64.54 M ev/s, 23461 rounds, exec 14.63 s (624 us per round)
+  SLOW c_B58_p1 on a681,a685: 87.18 M ev/s, 23920 rounds, exec 10.83 s (453 us per round)
+  SLOW c_B59_p1 on a681,a685: 60.53 M ev/s, 23518 rounds, exec 15.60 s (663 us per round)
+  SLOW c_B4_p2 on a693,a696: 88.43 M ev/s, 23862 rounds, exec 10.68 s (448 us per round)
+  SLOW c_B10_p2 on a693,a696: 84.09 M ev/s, 23695 rounds, exec 11.23 s (474 us per round)
+  SLOW c_B11_p2 on a693,a696: 82.71 M ev/s, 23507 rounds, exec 11.41 s (485 us per round)
+  SLOW c_B13_p2 on a693,a696: 68.15 M ev/s, 23648 rounds, exec 13.85 s (586 us per round)
+  SLOW c_B14_p2 on a693,a696: 63.93 M ev/s, 23503 rounds, exec 14.77 s (628 us per round)
+  SLOW c_B21_p2 on a693,a696: 64.92 M ev/s, 23614 rounds, exec 14.54 s (616 us per round)
+  SLOW c_B22_p2 on a693,a696: 75.52 M ev/s, 24225 rounds, exec 12.50 s (516 us per round)
+  SLOW c_B24_p2 on a693,a696: 61.98 M ev/s, 23269 rounds, exec 15.23 s (655 us per round)
+  SLOW c_B25_p2 on a693,a696: 93.78 M ev/s, 23956 rounds, exec 10.07 s (420 us per round)
+  SLOW c_B29_p2 on a693,a696: 65.01 M ev/s, 23480 rounds, exec 14.52 s (618 us per round)
+  SLOW c_B30_p2 on a693,a696: 80.50 M ev/s, 23876 rounds, exec 11.73 s (491 us per round)
+  SLOW c_B34_p2 on a693,a696: 73.66 M ev/s, 23713 rounds, exec 12.82 s (541 us per round)
+  SLOW c_B40_p2 on a693,a696: 70.65 M ev/s, 23589 rounds, exec 13.36 s (566 us per round)
+  SLOW c_B42_p2 on a693,a696: 66.55 M ev/s, 23568 rounds, exec 14.19 s (602 us per round)
+  SLOW c_B47_p2 on a693,a696: 59.85 M ev/s, 23374 rounds, exec 15.77 s (675 us per round)
+  SLOW c_B50_p2 on a693,a696: 67.90 M ev/s, 23653 rounds, exec 13.90 s (588 us per round)
+  SLOW c_B54_p2 on a693,a696: 96.41 M ev/s, 24475 rounds, exec 9.79 s (400 us per round)
+  SLOW c_B55_p2 on a693,a696: 74.43 M ev/s, 24063 rounds, exec 12.68 s (527 us per round)
+  SLOW c_A_p3 on a703,a706: 93.18 M ev/s, 23962 rounds, exec 10.13 s (423 us per round)
+  SLOW c_B1_p3 on a703,a706: 86.58 M ev/s, 24280 rounds, exec 10.90 s (449 us per round)
+  SLOW c_B3_p3 on a703,a706: 96.34 M ev/s, 24285 rounds, exec 9.80 s (404 us per round)
+  SLOW c_B4_p3 on a703,a706: 88.88 M ev/s, 23912 rounds, exec 10.62 s (444 us per round)
+  SLOW c_B6_p3 on a703,a706: 93.83 M ev/s, 24146 rounds, exec 10.06 s (417 us per round)
+  SLOW c_B12_p3 on a703,a706: 95.17 M ev/s, 24013 rounds, exec 9.92 s (413 us per round)
+  SLOW c_B13_p3 on a703,a706: 75.58 M ev/s, 23369 rounds, exec 12.49 s (534 us per round)
+  SLOW c_B14_p3 on a703,a706: 94.00 M ev/s, 23942 rounds, exec 10.04 s (419 us per round)
+  SLOW c_B17_p3 on a703,a706: 59.38 M ev/s, 23355 rounds, exec 15.90 s (681 us per round)
+  SLOW c_B19_p3 on a703,a706: 87.02 M ev/s, 24186 rounds, exec 10.85 s (449 us per round)
+  SLOW c_B20_p3 on a703,a706: 90.91 M ev/s, 24335 rounds, exec 10.39 s (427 us per round)
+  SLOW c_B21_p3 on a703,a706: 54.25 M ev/s, 23323 rounds, exec 17.40 s (746 us per round)
+  SLOW c_B26_p3 on a703,a706: 64.41 M ev/s, 23427 rounds, exec 14.66 s (626 us per round)
+  SLOW c_B32_p3 on a703,a706: 78.64 M ev/s, 23342 rounds, exec 12.00 s (514 us per round)
+  SLOW c_B33_p3 on a703,a706: 65.81 M ev/s, 23455 rounds, exec 14.35 s (612 us per round)
+  SLOW c_B34_p3 on a703,a706: 66.08 M ev/s, 23493 rounds, exec 14.29 s (608 us per round)
+  SLOW c_B36_p3 on a703,a706: 97.66 M ev/s, 24072 rounds, exec 9.67 s (402 us per round)
+  SLOW c_B37_p3 on a703,a706: 71.64 M ev/s, 23543 rounds, exec 13.18 s (560 us per round)
+  SLOW c_B39_p3 on a703,a706: 82.48 M ev/s, 23482 rounds, exec 11.45 s (488 us per round)
+  SLOW c_B42_p3 on a703,a706: 64.84 M ev/s, 23559 rounds, exec 14.56 s (618 us per round)
+  SLOW c_B44_p3 on a703,a706: 60.41 M ev/s, 23525 rounds, exec 15.63 s (664 us per round)
+  SLOW c_B45_p3 on a703,a706: 67.33 M ev/s, 23677 rounds, exec 14.02 s (592 us per round)
+  SLOW c_B48_p3 on a703,a706: 67.65 M ev/s, 23632 rounds, exec 13.96 s (591 us per round)
+  SLOW c_B49_p3 on a703,a706: 81.60 M ev/s, 23570 rounds, exec 11.57 s (491 us per round)
+  SLOW c_B51_p3 on a703,a706: 93.12 M ev/s, 23563 rounds, exec 10.14 s (430 us per round)
+  SLOW c_B55_p3 on a703,a706: 61.10 M ev/s, 23504 rounds, exec 15.45 s (657 us per round)
+  SLOW c_B57_p3 on a703,a706: 83.59 M ev/s, 23841 rounds, exec 11.29 s (474 us per round)
+  SLOW c_B58_p3 on a703,a706: 58.25 M ev/s, 23346 rounds, exec 16.21 s (694 us per round)
+  SLOW c_B6_p4 on a709,a710: 66.69 M ev/s, 23415 rounds, exec 14.16 s (605 us per round)
+  SLOW c_B20_p4 on a709,a710: 76.70 M ev/s, 23840 rounds, exec 12.31 s (516 us per round)
+  SLOW c_B28_p4 on a709,a710: 91.37 M ev/s, 23981 rounds, exec 10.33 s (431 us per round)
+  SLOW c_B38_p4 on a709,a710: 61.10 M ev/s, 23380 rounds, exec 15.45 s (661 us per round)
+  SLOW c_B43_p4 on a709,a710: 65.84 M ev/s, 23628 rounds, exec 14.34 s (607 us per round)
+  SLOW c_B48_p4 on a709,a710: 81.49 M ev/s, 23843 rounds, exec 11.59 s (486 us per round)
+  SLOW c_B51_p4 on a709,a710: 79.63 M ev/s, 23452 rounds, exec 11.86 s (506 us per round)
+  SLOW c_B62_p4 on a709,a710: 90.41 M ev/s, 23896 rounds, exec 10.44 s (437 us per round)
+  SLOW c_B65_p4 on a709,a710: 90.27 M ev/s, 23772 rounds, exec 10.46 s (440 us per round)
+  SLOW c_B66_p4 on a709,a710: 71.41 M ev/s, 23696 rounds, exec 13.22 s (558 us per round)
+  SLOW c_B67_p4 on a709,a710: 92.90 M ev/s, 23674 rounds, exec 10.16 s (429 us per round)
+  258 runs, median 195.81 M ev/s, 69 slow
+[21:11:05] Devastator runs (M ev/s; slow: under 0.5 x the median, or 2+ consecutive status lines under 0.15 of the run's highest):
+  SLOW d_B11_p2 on a693,a696: 85.55 M ev/s, longest run of slow status lines 3
+  SLOW d_B34_p2 on a693,a696: 78.89 M ev/s, longest run of slow status lines 3
+  SLOW d_B11_p3 on a703,a706: 81.87 M ev/s, longest run of slow status lines 4
+  250 runs, median 190.12 M ev/s, 3 slow
+[21:11:05] counts: Charades 944120483 required; Devastator 881171148
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+22802817                           a[680-681,685,693,696,703,706,709-710]   00:26:21 
+[21:11:05] SLOWDIAG DONE (exit 0)

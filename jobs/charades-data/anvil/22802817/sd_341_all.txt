@@ -1,0 +1,274 @@
+c_A_p1          204.78  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23078  sum sys   11.0 s  irq 61 / 64
+c_A_p2          200.35  heavy  1 (a693 0, a696 1)  last-in-wave share of heavy 0.12  max minflt  105396  sum sys   11.1 s  irq 62 / 54
+c_A_p3    SLOW   93.18  heavy  3 (a703 0, a706 3)  last-in-wave share of heavy 0.81  max minflt  182782  sum sys   34.8 s  irq 81 / 184
+c_A_p4          201.41  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   18582  sum sys   10.4 s  irq 68 / 65
+c_B1_p1         199.20  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   24939  sum sys   12.0 s  irq 79 / 72
+c_B1_p2         135.77  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   91804  sum sys   20.0 s  irq 87 / 134
+c_B1_p3   SLOW   86.58  heavy  1 (a703 1, a706 0)  last-in-wave share of heavy 0.71  max minflt  267773  sum sys   36.4 s  irq 222 / 93
+c_B1_p4         195.79  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   23816  sum sys   11.8 s  irq 78 / 71
+c_B2_p1   SLOW   92.32  heavy  3 (a681 3, a685 0)  last-in-wave share of heavy 0.73  max minflt  150171  sum sys   41.0 s  irq 303 / 92
+c_B2_p4         120.54  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   68807  sum sys   22.9 s  irq 87 / 173
+c_B2_p2         160.00  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   34254  sum sys   13.5 s  irq 106 / 60
+c_B2_p3         199.07  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   22896  sum sys   12.7 s  irq 87 / 73
+c_B3_p2         206.78  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   21778  sum sys   10.9 s  irq 90 / 71
+c_B3_p4         194.44  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   24000  sum sys   11.4 s  irq 71 / 73
+c_B3_p1         109.69  heavy  1 (a681 1, a685 0)  last-in-wave share of heavy 0.41  max minflt  123655  sum sys   27.9 s  irq 217 / 79
+c_B3_p3   SLOW   96.34  heavy  2 (a703 2, a706 0)  last-in-wave share of heavy 0.83  max minflt  165384  sum sys   34.8 s  irq 220 / 95
+c_B4_p2   SLOW   88.43  heavy  5 (a693 0, a696 5)  last-in-wave share of heavy 0.88  max minflt  162707  sum sys   42.9 s  irq 91 / 267
+c_B4_p4         102.94  heavy  3 (a709 3, a710 0)  last-in-wave share of heavy 0.82  max minflt  140743  sum sys   32.4 s  irq 219 / 89
+c_B4_p1         100.98  heavy  1 (a681 0, a685 1)  last-in-wave share of heavy 0.27  max minflt  113216  sum sys   31.8 s  irq 81 / 222
+c_B4_p3   SLOW   88.88  heavy  3 (a703 3, a706 0)  last-in-wave share of heavy 0.93  max minflt  244201  sum sys   45.3 s  irq 294 / 89
+c_B5_p2         189.75  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   23894  sum sys   13.1 s  irq 80 / 87
+c_B5_p4         203.14  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   25142  sum sys   10.8 s  irq 71 / 69
+c_B5_p1         199.62  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   25089  sum sys   11.5 s  irq 88 / 81
+c_B5_p3         112.48  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   96584  sum sys   27.0 s  irq 181 / 82
+c_B6_p4   SLOW   66.69  heavy  5 (a709 0, a710 5)  last-in-wave share of heavy 0.95  max minflt  323625  sum sys   72.3 s  irq 81 / 395
+c_B6_p2         200.14  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   21779  sum sys   11.1 s  irq 84 / 83
+c_B6_p1         203.73  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22501  sum sys   10.7 s  irq 69 / 63
+c_B6_p3   SLOW   93.83  heavy  2 (a703 2, a706 0)  last-in-wave share of heavy 0.87  max minflt  208088  sum sys   38.0 s  irq 213 / 75
+c_B7_p2         183.03  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   64042  sum sys   16.5 s  irq 56 / 114
+c_B7_p1         193.57  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23438  sum sys   13.0 s  irq 63 / 59
+c_B7_p4         164.48  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   35029  sum sys   15.2 s  irq 62 / 77
+c_B7_p3         109.73  heavy  1 (a703 1, a706 0)  last-in-wave share of heavy 0.43  max minflt  121421  sum sys   28.5 s  irq 171 / 77
+c_B8_p2         160.68  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   41229  sum sys   15.5 s  irq 71 / 79
+c_B8_p1         206.56  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   17406  sum sys    8.5 s  irq 47 / 48
+c_B8_p4         188.87  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   34301  sum sys   16.5 s  irq 57 / 120
+c_B8_p3         198.99  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   24646  sum sys   12.3 s  irq 58 / 56
+c_B9_p2         202.16  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   21779  sum sys   10.7 s  irq 62 / 66
+c_B9_p1         200.86  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22585  sum sys   10.8 s  irq 54 / 56
+c_B9_p4         205.37  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21952  sum sys   11.1 s  irq 57 / 55
+c_B9_p3         198.99  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   24650  sum sys   12.2 s  irq 69 / 66
+c_B10_p2  SLOW   84.09  heavy  5 (a693 0, a696 5)  last-in-wave share of heavy 0.94  max minflt  390490  sum sys   49.2 s  irq 76 / 248
+c_B10_p1        193.52  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22129  sum sys   12.6 s  irq 65 / 65
+c_B10_p4        203.46  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21848  sum sys   11.3 s  irq 68 / 66
+c_B10_p3        120.49  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   99256  sum sys   23.5 s  irq 74 / 130
+c_B11_p1        105.71  heavy  2 (a681 2, a685 0)  last-in-wave share of heavy 0.70  max minflt  135756  sum sys   31.5 s  irq 190 / 77
+c_B11_p2  SLOW   82.71  heavy  5 (a693 0, a696 5)  last-in-wave share of heavy 0.93  max minflt  198825  sum sys   61.4 s  irq 86 / 349
+c_B11_p4        153.90  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   60902  sum sys   14.8 s  irq 62 / 91
+c_B11_p3        191.27  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   21761  sum sys   12.1 s  irq 80 / 74
+c_B12_p1        162.96  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   41453  sum sys   13.3 s  irq 76 / 99
+c_B12_p4        197.96  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   26467  sum sys   12.1 s  irq 77 / 79
+c_B12_p2        192.05  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   23706  sum sys   12.6 s  irq 92 / 86
+c_B13_p1        200.94  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   21143  sum sys    9.3 s  irq 72 / 68
+c_B12_p3  SLOW   95.17  heavy  3 (a703 3, a706 0)  last-in-wave share of heavy 0.89  max minflt  172449  sum sys   40.5 s  irq 306 / 83
+c_B13_p4        124.02  heavy  1 (a709 1, a710 0)  last-in-wave share of heavy 0.01  max minflt  137608  sum sys   26.4 s  irq 201 / 88
+c_B13_p2  SLOW   68.15  heavy  4 (a693 0, a696 4)  last-in-wave share of heavy 0.94  max minflt  390175  sum sys   72.7 s  irq 102 / 364
+c_B14_p1        201.91  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23232  sum sys   10.9 s  irq 86 / 63
+c_B13_p3  SLOW   75.58  heavy  5 (a703 0, a706 5)  last-in-wave share of heavy 0.96  max minflt  278127  sum sys   68.0 s  irq 87 / 362
+c_B14_p4        198.98  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   22263  sum sys   12.0 s  irq 80 / 80
+c_B15_p1        195.80  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23536  sum sys   12.8 s  irq 76 / 74
+c_B14_p2  SLOW   63.93  heavy  8 (a693 5, a696 3)  last-in-wave share of heavy 0.98  max minflt  424016  sum sys   94.7 s  irq 266 / 165
+c_B15_p4        160.01  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   34609  sum sys   14.8 s  irq 90 / 107
+c_B14_p3  SLOW   94.00  heavy  2 (a703 0, a706 2)  last-in-wave share of heavy 0.65  max minflt  147868  sum sys   35.4 s  irq 99 / 257
+c_B16_p1  SLOW   77.56  heavy  4 (a681 4, a685 0)  last-in-wave share of heavy 0.96  max minflt  239226  sum sys   58.8 s  irq 356 / 91
+c_B16_p4        203.72  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21473  sum sys   10.7 s  irq 79 / 80
+c_B15_p3        203.39  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   22120  sum sys   10.4 s  irq 81 / 70
+c_B17_p1        203.61  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   24072  sum sys   11.2 s  irq 83 / 75
+c_B15_p2        201.26  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   22808  sum sys   11.3 s  irq 88 / 75
+c_B17_p4        203.84  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   17212  sum sys    9.2 s  irq 75 / 63
+c_B16_p3        198.00  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   22413  sum sys   12.4 s  irq 80 / 75
+c_B18_p1        204.47  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22880  sum sys   11.0 s  irq 84 / 70
+c_B16_p2        200.87  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   23565  sum sys   10.7 s  irq 61 / 60
+c_B18_p4        203.30  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   22644  sum sys   10.9 s  irq 70 / 73
+c_B17_p3  SLOW   59.38  heavy  6 (a703 0, a706 6)  last-in-wave share of heavy 0.98  max minflt  379066  sum sys  117.3 s  irq 80 / 481
+c_B19_p1  SLOW   70.28  heavy  8 (a681 3, a685 5)  last-in-wave share of heavy 0.97  max minflt  286227  sum sys   84.6 s  irq 263 / 261
+c_B17_p2        207.33  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   18410  sum sys    9.6 s  irq 57 / 57
+c_B19_p4        203.45  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   20681  sum sys    9.2 s  irq 57 / 50
+c_B18_p2        199.70  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   21518  sum sys   12.2 s  irq 59 / 62
+c_B20_p4  SLOW   76.70  heavy  3 (a709 0, a710 3)  last-in-wave share of heavy 0.87  max minflt  305703  sum sys   50.1 s  irq 81 / 247
+c_B18_p3        200.98  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   22265  sum sys   12.7 s  irq 64 / 60
+c_B20_p1        181.01  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   24995  sum sys   13.0 s  irq 60 / 62
+c_B19_p2        142.28  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   54942  sum sys   21.1 s  irq 64 / 135
+c_B21_p1  SLOW   79.54  heavy  3 (a681 3, a685 0)  last-in-wave share of heavy 0.91  max minflt  285064  sum sys   49.2 s  irq 243 / 75
+c_B19_p3  SLOW   87.02  heavy  2 (a703 2, a706 0)  last-in-wave share of heavy 0.87  max minflt  226926  sum sys   37.7 s  irq 202 / 74
+c_B21_p4        207.00  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   17312  sum sys    9.2 s  irq 54 / 47
+c_B20_p2        196.51  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   20752  sum sys   11.0 s  irq 53 / 60
+c_B22_p4        179.20  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   24059  sum sys   14.5 s  irq 72 / 70
+c_B20_p3  SLOW   90.91  heavy  3 (a703 3, a706 0)  last-in-wave share of heavy 0.89  max minflt  226857  sum sys   40.6 s  irq 213 / 75
+c_B22_p1        200.14  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   18985  sum sys   10.9 s  irq 63 / 63
+c_B21_p2  SLOW   64.92  heavy  5 (a693 0, a696 5)  last-in-wave share of heavy 0.80  max minflt  405006  sum sys   71.8 s  irq 49 / 192
+c_B23_p4        157.06  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   49618  sum sys   17.7 s  irq 75 / 91
+c_B23_p1        198.87  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   24535  sum sys   10.9 s  irq 79 / 91
+c_B21_p3  SLOW   54.25  heavy  7 (a703 4, a706 3)  last-in-wave share of heavy 0.97  max minflt  471798  sum sys  163.2 s  irq 426 / 322
+c_B24_p4        199.14  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21906  sum sys   11.3 s  irq 72 / 68
+c_B24_p1        208.54  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   16299  sum sys    9.4 s  irq 68 / 68
+c_B25_p4        205.19  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21150  sum sys   10.0 s  irq 86 / 74
+c_B25_p1  SLOW   88.85  heavy  3 (a681 0, a685 3)  last-in-wave share of heavy 0.74  max minflt  147766  sum sys   40.7 s  irq 82 / 281
+c_B22_p2  SLOW   75.52  heavy  2 (a693 0, a696 2)  last-in-wave share of heavy 0.81  max minflt  424403  sum sys   46.7 s  irq 51 / 139
+c_B22_p3        200.95  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   21705  sum sys   11.4 s  irq 84 / 77
+c_B26_p4        212.20  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   17440  sum sys    9.3 s  irq 81 / 66
+c_B23_p3        203.13  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   21637  sum sys   10.8 s  irq 75 / 80
+c_B26_p1        194.59  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   21570  sum sys   10.6 s  irq 79 / 74
+c_B27_p4        199.90  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   22976  sum sys   11.4 s  irq 82 / 69
+c_B24_p3        183.18  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   27424  sum sys   17.1 s  irq 125 / 84
+c_B23_p2        199.88  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   21910  sum sys    9.5 s  irq 77 / 62
+c_B27_p1        206.36  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23682  sum sys   10.1 s  irq 78 / 67
+c_B28_p4  SLOW   91.37  heavy  2 (a709 0, a710 2)  last-in-wave share of heavy 0.83  max minflt  186385  sum sys   35.6 s  irq 104 / 214
+c_B25_p3        122.13  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   89005  sum sys   22.6 s  irq 85 / 141
+c_B28_p1        201.10  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   16820  sum sys    9.1 s  irq 64 / 55
+c_B24_p2  SLOW   61.98  heavy  6 (a693 0, a696 6)  last-in-wave share of heavy 0.99  max minflt  368781  sum sys  114.5 s  irq 88 / 546
+c_B29_p4        159.01  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   38462  sum sys   15.9 s  irq 85 / 109
+c_B26_p3  SLOW   64.41  heavy  9 (a703 4, a706 5)  last-in-wave share of heavy 0.98  max minflt  306485  sum sys  112.6 s  irq 285 / 430
+c_B29_p1        203.13  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   25188  sum sys   10.0 s  irq 72 / 63
+c_B25_p2  SLOW   93.78  heavy  2 (a693 0, a696 2)  last-in-wave share of heavy 0.61  max minflt  138322  sum sys   35.0 s  irq 84 / 206
+c_B30_p4        202.68  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   23554  sum sys    9.8 s  irq 57 / 53
+c_B30_p1        209.91  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   15959  sum sys    8.8 s  irq 54 / 49
+c_B27_p3        119.32  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   86704  sum sys   23.5 s  irq 76 / 130
+c_B31_p4        200.41  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   23235  sum sys   11.5 s  irq 66 / 61
+c_B26_p2        196.90  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   20266  sum sys   11.3 s  irq 64 / 61
+c_B31_p1        203.90  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   21329  sum sys    9.6 s  irq 54 / 62
+c_B28_p3        159.86  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   35149  sum sys   15.9 s  irq 83 / 77
+c_B32_p4        197.10  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21128  sum sys   12.0 s  irq 58 / 61
+c_B32_p1  SLOW   70.22  heavy  6 (a681 6, a685 0)  last-in-wave share of heavy 0.90  max minflt  269055  sum sys   77.1 s  irq 361 / 76
+c_B27_p2        199.48  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   22248  sum sys   10.5 s  irq 54 / 53
+c_B29_p3        101.21  heavy  1 (a703 0, a706 1)  last-in-wave share of heavy 0.37  max minflt  115891  sum sys   29.7 s  irq 73 / 163
+c_B33_p4        164.60  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   38054  sum sys   14.9 s  irq 71 / 89
+c_B28_p2        202.40  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   22364  sum sys   11.7 s  irq 58 / 60
+c_B33_p1        203.87  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   24704  sum sys   10.8 s  irq 65 / 48
+c_B30_p3        198.42  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   31222  sum sys   12.8 s  irq 82 / 64
+c_B34_p4        197.34  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   23447  sum sys   10.4 s  irq 57 / 52
+c_B29_p2  SLOW   65.01  heavy  3 (a693 0, a696 3)  last-in-wave share of heavy 0.94  max minflt  449575  sum sys   68.1 s  irq 59 / 195
+c_B34_p1        195.01  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   24003  sum sys   11.8 s  irq 52 / 57
+c_B31_p3        199.80  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   21739  sum sys   10.7 s  irq 63 / 57
+c_B35_p4        201.51  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21637  sum sys   11.0 s  irq 84 / 75
+c_B35_p1  SLOW   92.05  heavy  4 (a681 0, a685 4)  last-in-wave share of heavy 0.76  max minflt  161435  sum sys   39.0 s  irq 87 / 282
+c_B32_p3  SLOW   78.64  heavy  5 (a703 0, a706 5)  last-in-wave share of heavy 0.95  max minflt  201007  sum sys   67.7 s  irq 103 / 412
+c_B36_p4        208.34  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   20546  sum sys   10.1 s  irq 68 / 73
+c_B30_p2  SLOW   80.50  heavy  4 (a693 0, a696 4)  last-in-wave share of heavy 0.94  max minflt  227866  sum sys   48.5 s  irq 95 / 315
+c_B37_p4        199.71  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21388  sum sys   11.1 s  irq 75 / 70
+c_B36_p1        199.80  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   20995  sum sys   12.1 s  irq 75 / 73
+c_B33_p3  SLOW   65.81  heavy  5 (a703 5, a706 0)  last-in-wave share of heavy 0.97  max minflt  390499  sum sys   94.7 s  irq 489 / 84
+c_B31_p2        200.27  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   24944  sum sys   12.9 s  irq 81 / 94
+c_B38_p4  SLOW   61.10  heavy  7 (a709 0, a710 7)  last-in-wave share of heavy 0.87  max minflt  551785  sum sys   93.6 s  irq 48 / 223
+c_B37_p1        204.12  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   20390  sum sys   10.4 s  irq 87 / 81
+c_B32_p2        205.92  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   17467  sum sys    9.9 s  irq 74 / 72
+c_B34_p3  SLOW   66.08  heavy  7 (a703 5, a706 2)  last-in-wave share of heavy 0.96  max minflt  446145  sum sys   87.1 s  irq 243 / 113
+c_B38_p1        207.49  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   20550  sum sys    8.6 s  irq 65 / 72
+c_B33_p2        160.08  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   38729  sum sys   15.3 s  irq 113 / 76
+c_B39_p1        205.96  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22249  sum sys   11.2 s  irq 82 / 82
+c_B39_p4        204.01  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   18927  sum sys    9.9 s  irq 70 / 68
+c_B34_p2  SLOW   73.66  heavy  3 (a693 0, a696 3)  last-in-wave share of heavy 0.93  max minflt  412394  sum sys   49.3 s  irq 58 / 156
+c_B40_p1        194.22  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   21729  sum sys   12.1 s  irq 70 / 73
+c_B35_p3        202.72  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   24109  sum sys   12.1 s  irq 99 / 82
+c_B40_p4        202.79  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21885  sum sys   10.6 s  irq 79 / 66
+c_B41_p1  SLOW   64.61  heavy  5 (a681 0, a685 5)  last-in-wave share of heavy 0.91  max minflt  415296  sum sys   99.1 s  irq 80 / 410
+c_B36_p3  SLOW   97.66  heavy  3 (a703 0, a706 3)  last-in-wave share of heavy 0.80  max minflt  199802  sum sys   37.3 s  irq 77 / 202
+c_B41_p4        197.40  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21786  sum sys   12.4 s  irq 58 / 59
+c_B35_p2        198.93  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   24166  sum sys   12.6 s  irq 67 / 65
+c_B37_p3  SLOW   71.64  heavy  5 (a703 3, a706 2)  last-in-wave share of heavy 0.85  max minflt  286517  sum sys   74.6 s  irq 254 / 180
+c_B42_p1        205.39  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   19817  sum sys   10.6 s  irq 63 / 63
+c_B42_p4        202.71  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21056  sum sys   10.1 s  irq 61 / 54
+c_B36_p2        197.95  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   52031  sum sys   11.4 s  irq 73 / 67
+c_B43_p1        208.79  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   19907  sum sys   10.1 s  irq 50 / 53
+c_B38_p3        202.29  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   23656  sum sys   10.8 s  irq 59 / 52
+c_B43_p4  SLOW   65.84  heavy  6 (a709 6, a710 0)  last-in-wave share of heavy 0.97  max minflt  392565  sum sys   88.4 s  irq 386 / 90
+c_B37_p2        103.75  heavy  3 (a693 3, a696 0)  last-in-wave share of heavy 0.53  max minflt  124157  sum sys   32.4 s  irq 173 / 85
+c_B44_p1        192.35  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   21778  sum sys   11.8 s  irq 62 / 70
+c_B39_p3  SLOW   82.48  heavy  3 (a703 0, a706 3)  last-in-wave share of heavy 0.92  max minflt  236615  sum sys   53.3 s  irq 74 / 251
+c_B44_p4        207.83  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   18023  sum sys   10.4 s  irq 56 / 55
+c_B38_p2        193.50  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   23996  sum sys   12.0 s  irq 57 / 54
+c_B45_p1        201.47  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   24122  sum sys   11.9 s  irq 61 / 52
+c_B40_p3        101.77  heavy  1 (a703 1, a706 0)  last-in-wave share of heavy 0.42  max minflt  143280  sum sys   31.4 s  irq 202 / 83
+c_B45_p4        202.94  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   20085  sum sys   10.7 s  irq 64 / 58
+c_B39_p2        199.95  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   22816  sum sys   12.4 s  irq 88 / 89
+c_B46_p1        194.02  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23004  sum sys   11.6 s  irq 76 / 72
+c_B46_p4        203.73  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21398  sum sys   10.2 s  irq 70 / 61
+c_B40_p2  SLOW   70.65  heavy  2 (a693 0, a696 2)  last-in-wave share of heavy 0.92  max minflt  353440  sum sys   55.9 s  irq 80 / 277
+c_B41_p3        195.83  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   24134  sum sys   12.7 s  irq 80 / 89
+c_B47_p1        202.70  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   24716  sum sys   11.3 s  irq 80 / 79
+c_B47_p4        199.36  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   23817  sum sys   11.7 s  irq 88 / 64
+c_B42_p3  SLOW   64.84  heavy  5 (a703 0, a706 5)  last-in-wave share of heavy 0.88  max minflt  273316  sum sys   83.7 s  irq 92 / 440
+c_B48_p1        204.64  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22839  sum sys   10.4 s  irq 81 / 68
+c_B41_p2        193.12  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   23225  sum sys   12.4 s  irq 77 / 83
+c_B48_p4  SLOW   81.49  heavy  5 (a709 5, a710 0)  last-in-wave share of heavy 0.96  max minflt  196605  sum sys   47.8 s  irq 306 / 77
+c_B49_p1        104.71  heavy  2 (a681 0, a685 2)  last-in-wave share of heavy 0.31  max minflt  165919  sum sys   30.5 s  irq 86 / 204
+c_B42_p2  SLOW   66.55  heavy  5 (a693 0, a696 5)  last-in-wave share of heavy 0.96  max minflt  326877  sum sys   78.1 s  irq 99 / 396
+c_B43_p3        207.92  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   16996  sum sys    9.7 s  irq 88 / 86
+c_B49_p4        209.84  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   18041  sum sys    9.7 s  irq 72 / 75
+c_B50_p1  SLOW   83.96  heavy  3 (a681 3, a685 0)  last-in-wave share of heavy 0.96  max minflt  251926  sum sys   50.7 s  irq 309 / 81
+c_B44_p3  SLOW   60.41  heavy  4 (a703 0, a706 4)  last-in-wave share of heavy 0.96  max minflt  396989  sum sys   83.3 s  irq 86 / 343
+c_B43_p2        196.09  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   20294  sum sys   11.0 s  irq 74 / 80
+c_B50_p4        202.04  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   23477  sum sys   10.3 s  irq 80 / 76
+c_B51_p1        197.26  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23601  sum sys   12.9 s  irq 79 / 81
+c_B44_p2        202.78  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   22566  sum sys   10.0 s  irq 68 / 66
+c_B51_p4  SLOW   79.63  heavy  4 (a709 0, a710 4)  last-in-wave share of heavy 0.94  max minflt  255879  sum sys   65.5 s  irq 91 / 387
+c_B45_p3  SLOW   67.33  heavy  4 (a703 2, a706 2)  last-in-wave share of heavy 0.93  max minflt  319966  sum sys   81.7 s  irq 304 / 197
+c_B52_p1        202.50  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22461  sum sys   11.7 s  irq 57 / 56
+c_B45_p2        206.15  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   15880  sum sys    8.7 s  irq 53 / 55
+c_B52_p4        195.12  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   36391  sum sys   11.5 s  irq 64 / 59
+c_B53_p1        195.74  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   28320  sum sys   11.9 s  irq 74 / 51
+c_B46_p3        206.92  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   16514  sum sys    9.9 s  irq 65 / 63
+c_B46_p2        210.06  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   19502  sum sys    9.7 s  irq 59 / 54
+c_B53_p4        201.59  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   20589  sum sys   10.2 s  irq 64 / 47
+c_B54_p1        203.98  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23915  sum sys    9.9 s  irq 51 / 55
+c_B47_p3        102.72  heavy  2 (a703 2, a706 0)  last-in-wave share of heavy 0.78  max minflt  159701  sum sys   36.5 s  irq 200 / 69
+c_B47_p2  SLOW   59.85  heavy  6 (a693 0, a696 6)  last-in-wave share of heavy 0.97  max minflt  405446  sum sys  107.1 s  irq 84 / 434
+c_B54_p4        196.34  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   23218  sum sys   11.2 s  irq 64 / 55
+c_B55_p1  SLOW   64.54  heavy  6 (a681 0, a685 6)  last-in-wave share of heavy 0.98  max minflt  355261  sum sys   91.6 s  irq 85 / 421
+c_B48_p3  SLOW   67.65  heavy  3 (a703 3, a706 0)  last-in-wave share of heavy 0.95  max minflt  410518  sum sys   65.8 s  irq 260 / 76
+c_B48_p2        204.06  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   22683  sum sys   10.6 s  irq 56 / 59
+c_B55_p4        205.92  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   20880  sum sys    9.4 s  irq 54 / 52
+c_B56_p1        207.51  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   17891  sum sys    9.9 s  irq 60 / 49
+c_B49_p2        190.33  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   24789  sum sys   13.0 s  irq 70 / 59
+c_B49_p3  SLOW   81.60  heavy  3 (a703 3, a706 0)  last-in-wave share of heavy 0.90  max minflt  278515  sum sys   59.1 s  irq 300 / 77
+c_B56_p4        206.35  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21602  sum sys    9.8 s  irq 52 / 49
+c_B57_p1        203.19  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   24435  sum sys   11.5 s  irq 82 / 66
+c_B50_p2  SLOW   67.90  heavy  5 (a693 0, a696 5)  last-in-wave share of heavy 0.95  max minflt  315731  sum sys   66.2 s  irq 96 / 382
+c_B57_p4        184.85  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   22489  sum sys   13.5 s  irq 89 / 84
+c_B50_p3        206.04  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   19555  sum sys   10.1 s  irq 78 / 73
+c_B58_p1  SLOW   87.18  heavy  3 (a681 3, a685 0)  last-in-wave share of heavy 0.77  max minflt  193856  sum sys   43.4 s  irq 283 / 89
+c_B58_p4        207.24  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   21588  sum sys    9.8 s  irq 56 / 82
+c_B51_p3  SLOW   93.12  heavy  4 (a703 0, a706 4)  last-in-wave share of heavy 0.89  max minflt  157835  sum sys   43.5 s  irq 86 / 274
+c_B51_p2        204.72  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   21650  sum sys    9.9 s  irq 85 / 75
+c_B59_p1  SLOW   60.53  heavy  5 (a681 5, a685 0)  last-in-wave share of heavy 0.95  max minflt  528858  sum sys   97.7 s  irq 325 / 80
+c_B59_p4        206.79  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   18747  sum sys    9.9 s  irq 72 / 65
+c_B52_p2        111.65  heavy  1 (a693 0, a696 1)  last-in-wave share of heavy 0.02  max minflt  180229  sum sys   26.8 s  irq 89 / 172
+c_B52_p3        128.33  heavy  1 (a703 1, a706 0)  last-in-wave share of heavy 0.02  max minflt  125652  sum sys   22.0 s  irq 142 / 78
+c_B60_p4        204.56  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   22550  sum sys   10.2 s  irq 72 / 70
+c_B53_p2        198.16  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   22833  sum sys   11.7 s  irq 86 / 85
+c_B60_p1        204.01  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23523  sum sys   10.4 s  irq 67 / 59
+c_B53_p3        198.86  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   24345  sum sys   12.5 s  irq 94 / 84
+c_B61_p4        197.44  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   24001  sum sys   12.2 s  irq 94 / 69
+c_B54_p2  SLOW   96.41  heavy  3 (a693 0, a696 3)  last-in-wave share of heavy 0.83  max minflt  341334  sum sys   30.9 s  irq 51 / 98
+c_B54_p3        200.87  heavy  0 (a703 0, a706 0)  last-in-wave share of heavy 0.00  max minflt   23711  sum sys   11.9 s  irq 69 / 86
+c_B61_p1        205.35  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   23950  sum sys   10.8 s  irq 84 / 77
+c_B62_p4  SLOW   90.41  heavy  3 (a709 0, a710 3)  last-in-wave share of heavy 0.53  max minflt  185470  sum sys   39.6 s  irq 88 / 253
+c_B55_p3  SLOW   61.10  heavy  4 (a703 4, a706 0)  last-in-wave share of heavy 0.94  max minflt  503497  sum sys   96.3 s  irq 363 / 104
+c_B62_p1        203.82  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   20529  sum sys   10.3 s  irq 68 / 70
+c_B63_p4        202.17  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   22080  sum sys   11.5 s  irq 84 / 79
+c_B55_p2  SLOW   74.43  heavy  2 (a693 0, a696 2)  last-in-wave share of heavy 0.87  max minflt  420045  sum sys   44.5 s  irq 84 / 181
+c_B63_p1        202.46  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   25192  sum sys   10.9 s  irq 57 / 53
+c_B64_p4        203.09  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   20506  sum sys   10.5 s  irq 57 / 65
+c_B56_p3        122.50  heavy  1 (a703 1, a706 0)  last-in-wave share of heavy 0.04  max minflt  163638  sum sys   24.6 s  irq 140 / 72
+c_B64_p1        207.09  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22214  sum sys   10.8 s  irq 63 / 58
+c_B56_p2        194.31  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   21417  sum sys   11.0 s  irq 61 / 55
+c_B65_p4  SLOW   90.27  heavy  4 (a709 0, a710 4)  last-in-wave share of heavy 0.92  max minflt  312581  sum sys   41.5 s  irq 74 / 250
+c_B57_p3  SLOW   83.59  heavy  4 (a703 4, a706 0)  last-in-wave share of heavy 0.87  max minflt  278499  sum sys   54.6 s  irq 265 / 70
+c_B65_p1        207.09  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22035  sum sys    9.1 s  irq 64 / 46
+c_B57_p2        111.73  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   92244  sum sys   26.6 s  irq 71 / 160
+c_B66_p4  SLOW   71.41  heavy  4 (a709 0, a710 4)  last-in-wave share of heavy 0.93  max minflt  289485  sum sys   62.8 s  irq 84 / 329
+c_B66_p1        198.21  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22174  sum sys   12.1 s  irq 60 / 53
+c_B58_p3  SLOW   58.25  heavy  9 (a703 3, a706 6)  last-in-wave share of heavy 0.99  max minflt  465031  sum sys  140.6 s  irq 274 / 384
+c_B58_p2        140.00  heavy  2 (a693 0, a696 2)  last-in-wave share of heavy 0.58  max minflt  293858  sum sys   18.9 s  irq 39 / 61
+c_B67_p4  SLOW   92.90  heavy  3 (a709 0, a710 3)  last-in-wave share of heavy 0.86  max minflt  187300  sum sys   44.7 s  irq 76 / 256
+c_B67_p1        209.75  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   22039  sum sys    9.6 s  irq 55 / 57
+c_C_p1          198.15  heavy  0 (a681 0, a685 0)  last-in-wave share of heavy 0.00  max minflt   21664  sum sys   11.2 s  irq 78 / 79
+c_C_p2          197.88  heavy  0 (a693 0, a696 0)  last-in-wave share of heavy 0.00  max minflt   24608  sum sys   11.5 s  irq 85 / 87
+c_C_p3          113.09  heavy  1 (a703 1, a706 0)  last-in-wave share of heavy 0.41  max minflt  112882  sum sys   25.8 s  irq 189 / 71
+c_C_p4          203.09  heavy  0 (a709 0, a710 0)  last-in-wave share of heavy 0.00  max minflt   22778  sum sys   11.7 s  irq 81 / 81
+== summary
+  slow (69): runs with a heavy process 69; heavy processes per run median 4, max 9; sum of sys time median 58.8 s
+  normal (189): runs with a heavy process 17; heavy processes per run median 0, max 3; sum of sys time median 11.4 s
+  runs with a heavy process: the heavy processes are last in 0.89 of waves (median)
+  node with the higher irq is the node with more heavy processes in 84/86 runs
+   0 heavy processes: 172 runs, rate median  200.87 (min 111.73, max 212.20)
+   1 heavy processes:  12 runs, rate median  110.69 (min 86.58, max 200.35)
+   2 heavy processes:  13 runs, rate median   93.83 (min 70.65, max 140.00)
+   3 heavy processes:  21 runs, rate median   88.88 (min 65.01, max 103.75)
+   4 heavy processes:  12 runs, rate median   78.59 (min 60.41, max 93.12)
+   5 heavy processes:  15 runs, rate median   67.90 (min 60.53, max 88.43)
+   6 heavy processes:   6 runs, rate median   63.26 (min 59.38, max 70.22)
+   7 heavy processes:   3 runs, rate median   61.10 (min 54.25, max 66.08)
+   8 heavy processes:   2 runs, rate median   67.11 (min 63.93, max 70.28)
+   9 heavy processes:   2 runs, rate median   61.33 (min 58.25, max 64.41)
+  heavy processes by position on the node (process mod 8): 0: 34, 1: 41, 2: 36, 3: 43, 4: 50, 5: 35, 6: 34, 7: 42
