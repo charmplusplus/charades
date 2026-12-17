@@ -2990,6 +2990,21 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 
 > **Status: design.**
 > - **Ritvik's request (2026-12-16):** "design and queue the wider-window test", after §338 (x256) and §339 (ask-ahead), in answer to his question of how to fix the scaling problem.
+> - **w2 6190192 passed** (`jobs/charades-data/frontier/6190192/`; 3.5 hours waiting on priority in `debug`, then 4 minutes):
+>   - 26 runs ok with x2's counts in every arm; the ARGV checks passed; traces complete; `/tmp` empty; the summary read every run, with section W for all six arms on both workloads and the level-5 pair.
+>   - **At 2 nodes the window does not bind,** so 2 nodes cannot test predictions 2 and 3. At W 600 the slowest PE is 41.7 buckets behind the window's edge, against 9.7 at 128 nodes (k128, §339: 75 − 16.3 − 49.0). Per wave, valid is 25.0 and completed is 8.33 at W 600 and at W 1,200, and 25.7–26.0 and 8.57–8.68 at W 2,400 and 4,800. Every fixed W takes 7,384–7,692 rounds.
+>   - **There a wider window only costs.** W 1,200 runs 0.57–0.58× W 600. Its efficiency is 86.8–87.6%, and its µs per executed event is 1.33–1.34 against 0.99–1.00. Its window-blocked batches double (82–113M to 170–173M), so per Ritvik's note above part of that per-event rise is waiting, not costlier events.
+>   - **Above W 1,200 the deadline policy stops aggregating.** Its horizon follows the window: events with ts below GVT + W + 8 ship at once, each in its own message. Nearly every remote event falls inside the horizon at W 2,400 and 4,800:
+>     - events shipped urgently are 0.34–0.37% of htram's at W 600, 2.8–3.2% at 1,200, 78–79% at 2,400 and 98.7–98.8% at 4,800 (both workloads);
+>     - events per message fall from 33.0 to 17.9, 1.28 and 1.01 on σ 2,000 (uniform: 67.0, 28.9, 1.28, 1.02);
+>     - W 2,400 and 4,800 run 0.29–0.32× W 600, at 2.5–3.2 µs per executed event, though window-blocked batches fall to 0.64–0.69M.
+>   - This is stage C's configuration working as written, not a fault, and the controllers face the same coupling. The horizon cannot simply be pinned below W: `src/simcore/aggregation.C` sets it at the window because a shorter horizon delivers events late (its own measurement: 8% stragglers). So at 128 nodes **W 2,400 and 4,800 measure a wider window and unaggregated sends together.** W 1,200 is the arm that isolates the window, with 3% of its events unaggregated.
+>   - The controllers went narrower at 2 nodes: ctl's mean window is 356–369, at 1.19–1.29× W 600; ctlL's is 463–477, at 1.06–1.14×.
+>   - **The level-5 pair at 2 nodes:**
+>     - ask-ahead adds 4.2% to `execute_pass()` per executed event (1.249 to 1.302 µs);
+>     - the event loop is level (0.752 and 0.755);
+>     - the rest of the rise is spread over the drains, rollbacks, idle flush, cancel queue and GVT-result step (0.004–0.008 µs each).
+> - **w128 6190986** queued (128 nodes, limit 0:40), unchanged from the design.
 > - **Scripts:** `scripts/frontier/traceG.sh w2|w128`, new modes of §328's script. `trace_summary.py` gains section W.
 > - **A diagnostic only.** Stage C's grids stay as reported (Ritvik, 2026-12-11), and nothing here changes the paper's runs or defaults.
 
