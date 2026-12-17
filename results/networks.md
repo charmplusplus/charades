@@ -3444,3 +3444,7 @@ In each case, `/proc/interrupts`' TLB-shootdown (`TLB`) and function-call (`CAL`
 - **No number from this job goes into a table.**
 
 **Submission, after approval:** copy the three files to `$P/scripts/` and check their md5s there, then `sbatch /anvil/scratch/x-rrao/pads27/scripts/slowfault.sh` (the script's own lines: `wide`, 9 nodes, 32 min).
+
+### §343 · Job SF results: the slow processes are NUMA balancing on memory without huge pages; `numactl --localalloc` does not stop the balancer on Anvil (2026-12-17; batch job 22820709, stopped after phase A)
+
+> **Status: being written.**
