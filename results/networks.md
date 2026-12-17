@@ -3271,9 +3271,9 @@ In each case, `/proc/interrupts`' TLB-shootdown (`TLB`) and function-call (`CAL`
 - How often runs at more nodes degrade is not measured here. Cpre and Cpre1 (§316, §325) had only single slow 2-node runs.
 - No number from this job goes into a table (§337).
 
-### §342 · Charades' slow 2-node runs on Anvil: where the slow processes' page faults come from, and two fixes (glibc no-trim; transparent huge pages off), a diagnostic job (design, 2026-12-17; written before any runs)
+### §342 · Charades' slow 2-node runs on Anvil: where the slow processes' page faults come from, and two fixes (glibc no-trim; transparent huge pages off), a diagnostic job (design, 2026-12-17; written before any runs; batch job 22820709)
 
-> **Status: design; not submitted.** Ritvik asked for it on 2026-12-17, after §341 ("yes, hold Ca and Cb and write the follow-up design"). Ca 22802027 and Cb 22802028 are held on Anvil (`scontrol hold`, 2026-12-17; `squeue` reason JobHeldUser) until this job reports and Ritvik decides.
+> **Status: design; submitted.** Ritvik asked for it on 2026-12-17, after §341 ("yes, hold Ca and Cb and write the follow-up design"), and approved it the same day ("yes, submit SF"). Submitted 2026-12-17 as **22820709** (`sbatch /anvil/scratch/x-rrao/pads27/scripts/slowfault.sh`; md5s on Anvil equal the repository's: slowfault 3c6ed49f, sf_sampler dd900c06, thpoff.c faf1c7f8, and SD's env 108c9321, run_deva 9f558245, ctl_sweep e808c58a; the script's dry run on a login node passed its checks against the real build). Ca 22802027 and Cb 22802028 are held on Anvil (`scontrol hold`, 2026-12-17; `squeue` reason JobHeldUser) until this job reports and Ritvik decides.
 > - **Job SF:** `scripts/anvil/slowfault.sh` (md5 3c6ed49f), with `scripts/anvil/sf_sampler.py` (dd900c06) and `scripts/anvil/thpoff.c` (faf1c7f8), all three to be copied to `$P/scripts/` on Anvil.
 > - **Partition:** `wide`, 9 nodes, 32 min, like SD (§337).
 > - `check_job_script.sh --step-nodelist` passes on the script (4 step lines with `--nodelist`) and with `--cmd` on the submit line.
