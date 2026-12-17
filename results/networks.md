@@ -3010,7 +3010,12 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 >     - ask-ahead adds 4.2% to `execute_pass()` per executed event (1.249 to 1.302 µs);
 >     - the event loop is level (0.752 and 0.755);
 >     - the rest of the rise is spread over the drains, rollbacks, idle flush, cancel queue and GVT-result step (0.004–0.008 µs each).
-> - **w128 6190986** queued (128 nodes, limit 0:40), unchanged from the design.
+> - **w128 6190986 was cancelled unrun (2026-12-16) at Ritvik's word,** to add `--blocked-time=1` after his note in §339: µs per executed event counts the passes a PE spins at the window's edge, so it cannot tell costlier events from waiting.
+>   - Level-4 and level-5 runs now carry the flag; untraced runs do not, so the rates stay comparable with w2's and stage C's.
+>   - The result line gains `blocked_pct`. The ARGV check requires the flag on traced runs and refuses it on untraced ones.
+>   - Section W adds three readings: blocked passes per executed event, blocked time as a share of PE time, and (exec − blocked) ÷ executed, a lower bound on µs per event outside blocked spells. Prediction 6 is read with these beside it.
+>   - The counts are already in w2's per-PE stats. Blocked passes per executed event are 0.57 (σ 2,000) and 0.70 (uniform) at W 600, 0.91 and 0.82 at W 1,200, and 0.06 at W 2,400 and 4,800. The time spent blocked was not measured.
+> - **w2 again** (smoke test of the changed script, `debug`) before w128.
 > - **Scripts:** `scripts/frontier/traceG.sh w2|w128`, new modes of §328's script. `trace_summary.py` gains section W.
 > - **A diagnostic only.** Stage C's grids stay as reported (Ritvik, 2026-12-11), and nothing here changes the paper's runs or defaults.
 
@@ -3095,6 +3100,7 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 | job | what | nodes | limit | estimate |
 |---|---|---|---|---|
 | w2 | smoke test (`debug`) | 2 | 0:20 | 4 min, 0.15 node-hours |
+| w2 again | smoke test after adding `--blocked-time=1` to the traced runs (`debug`) | 2 | 0:20 | 4 min, 0.15 node-hours |
 | w128 | the design above | 128 | 0:40 | 12 min (a128 and k128 ran 9–10 s per run at 128 nodes), about 26 node-hours |
 
 **Decision rules:**

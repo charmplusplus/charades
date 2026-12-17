@@ -398,6 +398,9 @@ if WV:
     print("\nW. Window and controller arms (section 340): untraced medians; level-4 rep for buckets, advance, late PE and µs per event")
     print("   rate and ÷ W 600: higher is better; rounds, ms per round, advance: lower is better. delta = W / 8 - completed - valid")
     print("   (fixed W only); µs/event = exec_s / executed over all PEs but rank 0 (pe_stats), in execute = exec_s / total_s")
+    print("   blocked passes/event = batches_window / executed (all PEs but rank 0). With --blocked-time (section 340 after w2 6190192):")
+    print("   blocked = blocked_s / total_s, and net = (exec_s - blocked_s) / executed, a lower bound on µs per event outside blocked")
+    print("   spells (exec_s counts the passes spun at the window's edge; blocked_s also counts time outside execute)")
     PS = {}
     for x in R:
         if x["arm"] != "T4" or x["status"] != "ok" or x["red"] not in WV:
@@ -406,9 +409,13 @@ if WV:
             t = member_one(rundir(x), "pe_stats.csv").split("\n"); h = t[0].split(",")
             rows = [dict(zip(h, l.split(","))) for l in t[1:] if l]
             o = [r for r in rows if r["rank"] != "0"]
+            so = lambda c: sum(float(r[c]) for r in o)
             PS[(x["wl"], int(x["n"]), x["layout"], x["red"])] = (
-                1e6 * sum(float(r["exec_s"]) for r in o) / max(sum(float(r["executed"]) for r in o), 1),
-                sum(float(r["exec_s"]) for r in rows) / max(sum(float(r["total_s"]) for r in rows), 1e-9))
+                1e6 * so("exec_s") / max(so("executed"), 1),
+                sum(float(r["exec_s"]) for r in rows) / max(sum(float(r["total_s"]) for r in rows), 1e-9),
+                so("batches_window") / max(so("executed"), 1),
+                so("blocked_s") / max(so("total_s"), 1e-9) if so("blocked_s") > 0 else None,
+                1e6 * (so("exec_s") - so("blocked_s")) / max(so("executed"), 1))
         except Exception as e:
             print(f"ERROR W {x['tag']} n={x['n']}: {e}")
     for wl in WL:
@@ -438,7 +445,9 @@ if WV:
                 if k in CL:
                     line += f", late PE by count {fmean(CL[k]['count']):.2f}"
                 if k in PS:
-                    line += f" | µs/event {PS[k][0]:.3f}, in execute {PS[k][1]:.3f}"
+                    line += f" | µs/event {PS[k][0]:.3f}, in execute {PS[k][1]:.3f}, blocked passes/event {PS[k][2]:.3f}"
+                    if PS[k][3] is not None:
+                        line += f", blocked {100 * PS[k][3]:.1f}% of PE time, net >= {PS[k][4]:.3f}"
                 print(line)
     T5v = sorted({x["red"] for x in R if x["arm"] == "T5"}, key=order)
     if T5v:
@@ -453,7 +462,7 @@ if WV:
                 if not T:
                     continue
                 try:
-                    tot = defaultdict(float); ex_ = 0.0; exs = 0.0; npe = 0
+                    tot = defaultdict(float); ex_ = 0.0; exs = 0.0; npe = 0; bw = 0.0; bs = 0.0; ts = 0.0
                     for x in T:
                         for nm, t in members(rundir(x), ("exec_parts_", "pe_stats.csv")):
                             L = t.split("\n"); h = L[0].split(",")
@@ -465,6 +474,8 @@ if WV:
                                         tot[c] += float(r[c])
                             else:
                                 ex_ += sum(float(r["executed"]) for r in rows); exs += sum(float(r["exec_s"]) for r in rows)
+                                bw += sum(float(r["batches_window"]) for r in rows); bs += sum(float(r["blocked_s"]) for r in rows)
+                                ts += sum(float(r["total_s"]) for r in rows)
                     if npe != 56 * n * len(T):
                         raise ValueError(f"exec_parts for {npe} of {56 * n * len(T)} PEs")
                     u = lambda c: 1e6 * tot[c] / max(ex_, 1)
@@ -472,6 +483,7 @@ if WV:
                           f"(sends {u('send_total_s'):.3f}), drains {u('drain_s'):.3f}, rollbacks {u('rollback_s'):.3f}, idle flush {u('flush_idle_s'):.3f}, "
                           f"cancel queue {u('cancel_q_s'):.3f}, GVT-result step {u('poll_s'):.3f} "
                           f"(fossil {u('fossil_s'):.3f}, GVT-time flush {u('flush_gvt_s'):.3f}, controller {u('ctl_gvt_s'):.3f}); "
-                          f"outside execute: iteration end {u('iter_end_s'):.3f}")
+                          f"outside execute: iteration end {u('iter_end_s'):.3f} | blocked passes/event {bw / max(ex_, 1):.3f}"
+                          + (f", blocked {100 * bs / max(ts, 1e-9):.1f}% of PE time" if bs > 0 else ""))
                 except Exception as e:
                     print(f"ERROR W5 {T[0]['tag']} n={n}: {e}")

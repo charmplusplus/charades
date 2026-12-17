@@ -40,7 +40,10 @@
 #         --ctl=3 --ctl-bracket=1) and the controller with --ctl-period=32
 #         --ctl-settle=8; untraced (3 reps) and level 4 (1 rep); then sigma 2,000
 #         W 600 at level 5 without and with --gvt-ask-ahead=-1 in reps 1-2.
-#         The ARGV line must show the arm's window or controller flags
+#         The ARGV line must show the arm's window or controller flags.
+#         Level 4 and level 5 runs add --blocked-time=1 (pe_stats' blocked_s;
+#         the CSV's blocked_pct), and untraced runs must not: w2 6190192 ran
+#         without it, and w128 6190986 was cancelled unrun to add it
 # Dry run (login node): bash scripts/frontier/traceG.sh <job>: checks, then the
 # plan. Submit from the repository root.
 set -u
@@ -127,13 +130,15 @@ cs() { # tag nodes rel layout workload arm(U|T4|T5) [variant: nw|ar|nwk|ark, or 
     probe) cw=gauss:100:1000:2000 agg=pp:512 w=400 end=2048000 ;;
   esac
   case $arm in T4) tr="--gvt-trace=4 --pe-stats=1" ;; T5) tr="--gvt-trace=5 --pe-stats=1" ;; esac
-  local want_ar=0 want_ak=0 carm=w:$w
+  local want_ar=0 want_ak=0 want_bt=0 carm=w:$w
+  [ $MODE = w ] && [ $arm != U ] && want_bt=1   # section 340: time blocked at the window's edge
   case $red in ar|ark) want_ar=1 ;; esac
   case $red in nwk|ark|w*k) want_ak=1 ;; esac
   case $red in w*k) carm=w:${red:1:-1} ;; w[0-9]*) carm=w:${red#w} ;; ctl|ctlL) carm=mb:0 ;; esac
   [ $want_ar = 1 ] && tr="$tr --gvt-wave-allreduce=1"
   [ $want_ak = 1 ] && tr="$tr --gvt-ask-ahead=-1"
   [ $red = ctlL ] && tr="$tr --ctl-period=32 --ctl-settle=8"
+  [ $want_bt = 1 ] && tr="$tr --blocked-time=1"
   [ $DRY = 1 ] && { echo "plan n=$N rel=$rel $lay $tag $cw agg=$agg arm=$carm end=$end red=$red ${tr:-untraced}"; return; }
   local d=$OUT/n$N/$lay; mkdir -p $d
   ( export PMI_MAX_KVS_ENTRIES=300000 ENV_SH=$F/env.sh SRUN_MPI= WORK=$P TREE=$CTREE NODES=$N PPN=$ppn PEPP=$pepp CPT=$pepp LPS_PER_PE=128 LPC=16 \
@@ -144,8 +149,8 @@ cs() { # tag nodes rel layout workload arm(U|T4|T5) [variant: nw|ar|nwk|ark, or 
   collect $N $rel $d/$tag/trace $arm
   local lf=$(ls $d/$tag/ctl_sweep/logs/*.out 2>/dev/null | head -1)
   local starts=$(grep -c "Starting Reconverse with" $lf 2>/dev/null) right=$(grep -c "Starting Reconverse with $((ppn * N)) processes" $lf 2>/dev/null)
-  local line=$(awk -F, 'NR==1{for(i=1;i<=NF;i++) h[$i]=i; next} {printf "%s %s %.2f %s %s %s %s %s %s", $h["status"], $h["committed"], $h["event_rate"]/1e6, $h["exec_s"], $h["wall_s"], $h["gvts"], $h["agg_events_per_msg"], $h["efficiency"], $h["mean_window"]}' $d/$tag.csv 2>/dev/null)
-  local st co ra ex wa gv em ef mw tf=-; read -r st co ra ex wa gv em ef mw <<< "$line"
+  local line=$(awk -F, 'NR==1{for(i=1;i<=NF;i++) h[$i]=i; next} {printf "%s %s %.2f %s %s %s %s %s %s", $h["status"], $h["committed"], $h["event_rate"]/1e6, $h["exec_s"], $h["wall_s"], $h["gvts"], $h["agg_events_per_msg"], $h["efficiency"], $h["mean_window"]; printf " %s\n", ($h["blocked_pct"] == "" ? "-" : $h["blocked_pct"])}' $d/$tag.csv 2>/dev/null)
+  local st co ra ex wa gv em ef mw bp tf=-; read -r st co ra ex wa gv em ef mw bp <<< "$line"
   st=${st:-fail}
   [ $st = ok ] && { [ "$starts" = 1 ] && [ "$right" = 1 ] || st=wrong_procs; }
   [ $st = ok ] && [ "$co" != "$(want $wl $N)" ] && st=wrong_count
@@ -163,6 +168,9 @@ cs() { # tag nodes rel layout workload arm(U|T4|T5) [variant: nw|ar|nwk|ark, or 
         ctl) [ "$oc" = 1 ] && [ "$op" = 0 ] || st=wrong_window ;;
         ctlL) [ "$oc" = 1 ] && [ "$op" = 1 ] || st=wrong_window ;;
       esac
+      local ob=$(grep -c '^ARGV: .*--blocked-time=1' $lf 2>/dev/null)
+      if [ $want_bt = 1 ]; then [ "$ob" = 1 ] && [ "${bp:--}" != - ] || st=no_blocked_time
+      else [ "$ob" = 0 ] || st=wrong_blocked_time; fi
     fi
   fi
   if [ $arm != U ]; then
@@ -171,7 +179,7 @@ cs() { # tag nodes rel layout workload arm(U|T4|T5) [variant: nw|ar|nwk|ark, or 
     else tf="incomplete:${c[0]}/$we,${c[1]}/$pe,${c[2]}/$ee,${c[3]},${c[4]}"; fi
   fi
   local ms=$(awk -v e="${ex:-0}" -v g="${gv:-0}" 'BEGIN{if (g > 0) printf "%.4f", 1000 * e / g; else print "nan"}')
-  echo "engine=charades n=$N layout=$lay wl=$wl arm=$arm red=$red tag=$tag status=$st committed=$co M_ev_s=$ra exec_s=$ex wall=$wa gvts=$gv ms_round=$ms ev_msg=$em eff=$ef trace=$tf mean_W=${mw:-}" | tee -a $RES; }
+  echo "engine=charades n=$N layout=$lay wl=$wl arm=$arm red=$red tag=$tag status=$st committed=$co M_ev_s=$ra exec_s=$ex wall=$wa gvts=$gv ms_round=$ms ev_msg=$em eff=$ef trace=$tf mean_W=${mw:-}$([ $MODE = w ] && echo " blocked_pct=${bp:--}")" | tee -a $RES; }
 
 stop() { # message, exit status
   log "$1"
