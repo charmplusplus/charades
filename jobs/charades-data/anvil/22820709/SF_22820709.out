@@ -1,0 +1,37 @@
+[09:03:28] job 22820709 slowfault; nodes a[318,331,336,340,345,485-486,493-494] (9); pairs P1=a331,a336 P2=a340,a345 P3=a485,a486 P4=a493,a494 ; out /anvil/scratch/x-rrao/pads27/SF_22820709
+[09:03:28] charades-r6 9f7480a Merge branch 'pp-pad': PP local buffer siz
+[09:03:28] scripts: env.sh 108c9321; run_deva.sh 9f558245; ctl_sweep.sh e808c58a; slowfault.sh 3c6ed49f; sf_sampler.py dd900c06; thpoff.c faf1c7f8; 
+[09:03:30] thpoff check: 9 of 9 nodes take it; huge pages a new process got (64 MB touched): a318 65536,a331 65536,a494 65536,a345 65536,a340 65536,a486 65536,a336 65536,a485 65536,a493 65536
+[09:03:50] sampler: 9 files, 162 lines after 20 s; kernel=4.18.0-553.162.1.el8_10.x86_64 numa_balancing=1 thp_enabled=[[always] madvise never] thp_defrag=[always defer defer+madvise [madvise] never] khugepaged_defrag=1 max_ptes_none=511 affinity=cpu0 allowed=1 port=/sys/class/infiniband/mlx5_0/ports/1
+[09:03:53] a full-node step ran beside the sampler
+[09:03:53] PHASE A
+engine=charades tag=c_A_notrim_p1 arm=notrim pair=P1 nodes=a331,a336 start=1797516233 end=1797516253 status=ok committed=944120483 M_ev_s=81.32 exec_s=11.61 wall=19.29 rounds=24050 rolled_back=1071386 ev_per_msg=49.65 trace_files=1+16
+engine=charades tag=c_A_thpoff_p2 arm=thpoff pair=P2 nodes=a340,a345 start=1797516233 end=1797516281 status=ok committed=944120483 M_ev_s=42.12 exec_s=22.42 wall=47.33 rounds=23038 rolled_back=3692731 ev_per_msg=50.15 trace_files=1+16
+engine=charades tag=c_A_base_p3 arm=base pair=P3 nodes=a485,a486 start=1797516233 end=1797516245 status=ok committed=944120483 M_ev_s=197.64 exec_s=4.78 wall=11.99 rounds=27161 rolled_back=848739 ev_per_msg=60.98 trace_files=1+16
+engine=charades tag=c_A_notrim_p4 arm=notrim pair=P4 nodes=a493,a494 start=1797516233 end=1797516245 status=ok committed=944120483 M_ev_s=222.89 exec_s=4.24 wall=11.69 rounds=26849 rolled_back=605819 ev_per_msg=59.70 trace_files=1+16
+check c_A_notrim_p1 arm=notrim node=a331 processes=8 anon_huge_kB_last=5390336,5394432,5396480,5396480,5398528,5400576,5400576,5400576 policies=default:227: FAIL (8 with tunables not glibc.malloc.trim_threshold=1073741824:glibc.malloc.top_pad=67108864)
+check c_A_notrim_p1 arm=notrim node=a336 processes=8 anon_huge_kB_last=557056,3284992,5173248,5294080,5326848,5363712,5394432,5398528 policies=default:227: FAIL (8 with tunables not glibc.malloc.trim_threshold=1073741824:glibc.malloc.top_pad=67108864)
+check c_A_thpoff_p2 arm=thpoff node=a340 processes=8 anon_huge_kB_last=0,0,0,0,0,0,0,0 policies=default:228: ok
+check c_A_thpoff_p2 arm=thpoff node=a345 processes=8 anon_huge_kB_last=0,0,0,0,0,0,0,0 policies=default:228: ok
+check c_A_base_p3 arm=base node=a485 processes=8 anon_huge_kB_last=5246976,5251072,5255168,5257216,5259264,5261312,5271552,5275648 policies=default:228: ok
+check c_A_base_p3 arm=base node=a486 processes=8 anon_huge_kB_last=5253120,5255168,5259264,5259264,5259264,5261312,5265408,5271552 policies=default:228: ok
+check c_A_notrim_p4 arm=notrim node=a493 processes=8 anon_huge_kB_last=5392384,5394432,5394432,5394432,5398528,5402624,5410816,5412864 policies=default:227: FAIL (8 with tunables not glibc.malloc.trim_threshold=1073741824:glibc.malloc.top_pad=67108864)
+check c_A_notrim_p4 arm=notrim node=a494 processes=8 anon_huge_kB_last=5390336,5392384,5394432,5396480,5396480,5396480,5398528,5398528 policies=default:227: FAIL (8 with tunables not glibc.malloc.trim_threshold=1073741824:glibc.malloc.top_pad=67108864)
+[09:04:44] STOP: phase A check failed (rc 1)
+[09:04:49] sampler stopped: a318 72; a331 72; a336 72; a340 72; a345 72; a485 72; a486 72; a493 72; a494 72; 
+[09:04:50] files left in /tmp after cleanup (per node): 0 0 0 0 0 0 0 0 0
+[09:04:50] PLACEMENT: 12 steps checked, each on a pair or on all nodes
+[09:04:50] Charades runs by arm (M ev/s, higher is better; slow: under 0.5 x the base arm's median):
+  SLOW c_A_notrim_p1 (notrim) on a331,a336: 81.32 M ev/s
+  SLOW c_A_thpoff_p2 (thpoff) on a340,a345: 42.12 M ev/s
+  base     1 runs, median  197.64 M ev/s,   0 slow,   0 under 190
+  notrim   2 runs, median  152.10 M ev/s,   1 slow,   1 under 190
+  thpoff   1 runs, median   42.12 M ev/s,   1 slow,   1 under 190
+[09:04:50] Devastator runs (M ev/s; slow: under 0.5 x the median, or 2+ consecutive status lines under 0.15 of the run's highest):
+  0 runs, median 0.00 M ev/s, 0 slow
+[09:04:50] counts: Charades 944120483 required; Devastator none
+[09:04:50] STOPPED: phase A check failed (rc 1)
+JobID                                                            NodeList    Elapsed 
+------------ ------------------------------------------------------------ ---------- 
+22820709                           a[318,331,336,340,345,485-486,493-494]   00:01:26 
+[09:04:50] SLOWFAULT DONE (exit 1)

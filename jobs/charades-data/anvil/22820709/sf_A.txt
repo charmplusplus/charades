@@ -1,0 +1,152 @@
+====================================================================================================
+c_A_notrim_p1 arm=notrim pair=P1 M_ev_s=81.32 exec_s=11.61 wall=19.29 rolled_back=1071386
+-- a331: node-wide over the run (counter deltas)
+   pgfault=340060 thp_fault_alloc=21086 thp_fault_fallback=0 compact_stall=0 compact_fail=0 compact_success=0 numa_hint_faults=116627 numa_pages_migrated=55443 pgscan_direct=0 allocstall_movable=0
+   TLB shootdown IRQs per 16-core block: 273260 184590 267014 267306 505701 387705 512464 189103
+   function-call IRQs per block:        267146 185259 261687 259764 464927 373765 472552 185696
+   sys jiffies per block:                414 480 256 262 141 153 145 238
+   free 2 MB (order 9) / 4 MB (order 10) blocks per NUMA domain at the start; MemFree GB:
+   d0 3121/2689 28  d1 2993/3373 31  d2 1709/4674 28  d3 1952/5416 31  d4 2774/3809 31  d5 1890/5552 31  d6 2822/3793 31  d7 2271/2866 23
+   at the end:
+   d0 3121/2689 28  d1 2993/3372 31  d2 1707/4294 26  d3 1952/5416 31  d4 2773/3810 31  d5 1890/5552 31  d6 2822/3793 31  d7 2271/2866 23
+   pid      proc dom     minflt   utime   stime  anon_GB  huge_GB  huge%  rss_GB  maps  numaF tunables
+   3109813     0   0      34821   17789     222     5.20     5.15  99.0%    5.22   408 310582 glibc.malloc.trim_threshold=1073741824
+   3109814     1   1      40723   17751     239     5.20     5.14  98.9%    5.21   409 307742 glibc.malloc.trim_threshold=1073741824
+   3109815     2   2      35907   17771     233     5.20     5.15  99.0%    5.21   407 310020 glibc.malloc.trim_threshold=1073741824
+   3109816     3   3      31127   17775     230     5.20     5.15  99.0%    5.21   407 308766 glibc.malloc.trim_threshold=1073741824
+   3109817     4   4      34029   17745     217     5.20     5.15  99.0%    5.21   408 160154 glibc.malloc.trim_threshold=1073741824
+   3109818     5   5      38249   17763     241     5.20     5.15  98.9%    5.22   408 306415 glibc.malloc.trim_threshold=1073741824
+   3109819     6   6      38944   17756     219     5.20     5.14  98.9%    5.21   407 223676 glibc.malloc.trim_threshold=1073741824
+   3109820     7   7      33423   17770     215     5.20     5.15  99.0%    5.21   408 239143 glibc.malloc.trim_threshold=1073741824
+-- a336: node-wide over the run (counter deltas)
+   pgfault=2630699 thp_fault_alloc=18338 thp_fault_fallback=2757 compact_stall=0 compact_fail=0 compact_success=0 numa_hint_faults=1018089 numa_pages_migrated=51632 pgscan_direct=0 allocstall_movable=0
+   TLB shootdown IRQs per 16-core block: 530799 231496 849683 609691 53814210 812847 92391 709079
+   function-call IRQs per block:        483930 222795 655828 574901 32603271 696852 92360 628304
+   sys jiffies per block:                422 167 394 159 2305 761 480 272
+   free 2 MB (order 9) / 4 MB (order 10) blocks per NUMA domain at the start; MemFree GB:
+   d0 2313/4547 30  d1 1198/5857 29  d2 3023/3691 30  d3 2770/4426 31  d4 3254/2724 31  d5 3409/2702 31  d6 906/487 17  d7 3103/4170 31
+   at the end:
+   d0 2313/4547 30  d1 1196/5841 29  d2 3008/3245 28  d3 2752/4427 31  d4 3203/2724 31  d5 3299/2673 30  d6 892/487 15  d7 3086/4170 31
+   pid      proc dom     minflt   utime   stime  anon_GB  huge_GB  huge%  rss_GB  maps  numaF tunables
+   1829293     8   0      31273   17768     226     5.20     5.15  99.0%    5.21   409 223186 glibc.malloc.trim_threshold=1073741824
+   1829294     9   1      33503   17827     208     5.20     5.14  98.9%    5.21   409 223288 glibc.malloc.trim_threshold=1073741824
+   1829295    10   2      91049   17575     298     5.20     4.93  94.8%    5.22   410 160468 glibc.malloc.trim_threshold=1073741824
+   1829296    11   3      50570   17714     268     5.20     5.12  98.4%    5.21   408 308289 glibc.malloc.trim_threshold=1073741824
+   1829297    12   4     995665   13678    2473     5.20     3.13  60.2%    5.21   409 579426 glibc.malloc.trim_threshold=1073741824
+   1829298    13   5      64319   17617     282     5.20     5.05  97.1%    5.21   411 223902 glibc.malloc.trim_threshold=1073741824
+   1829299    14   6    1263484   17594     557     1.14     0.53  46.7%    2.34   396 511996 glibc.malloc.trim_threshold=1073741824
+   1829300    15   7      54160   17612     271     5.20     5.08  97.7%    5.21   407 159570 glibc.malloc.trim_threshold=1073741824
+====================================================================================================
+c_A_thpoff_p2 arm=thpoff pair=P2 M_ev_s=42.12 exec_s=22.42 wall=47.33 rolled_back=3692731
+-- a340: node-wide over the run (counter deltas)
+   pgfault=30760607 thp_fault_alloc=0 thp_fault_fallback=0 compact_stall=0 compact_fail=0 compact_success=0 numa_hint_faults=19211911 numa_pages_migrated=31639 pgscan_direct=0 allocstall_movable=0
+   TLB shootdown IRQs per 16-core block: 44789976 69764751 44511634 474819 53816592 1014984 57571202 69076809
+   function-call IRQs per block:        32464267 44092650 30470529 344074 34955301 972279 39384625 44739500
+   sys jiffies per block:                2944 4115 3269 2179 3276 634 3383 3523
+   free 2 MB (order 9) / 4 MB (order 10) blocks per NUMA domain at the start; MemFree GB:
+   d0 1694/4779 30  d1 2379/4479 29  d2 2395/4222 30  d3 2110/4860 31  d4 789/5484 30  d5 1232/813 17  d6 2130/4913 30  d7 1968/4858 31
+   at the end:
+   d0 1696/4779 29  d1 2379/4479 24  d2 2396/3742 23  d3 990/4860 21  d4 789/5484 29  d5 1233/813 11  d6 857/4913 21  d7 1963/4858 25
+   pid      proc dom     minflt   utime   stime  anon_GB  huge_GB  huge%  rss_GB  maps  numaF tunables
+   3466428     0   0    3798759   32150    2497     5.19     0.00   0.0%    1.57   427 1082950 none
+   3466429     1   1    3945705   30048    3733     5.19     0.00   0.0%    0.66   428 1080345 none
+   3466430     2   2    3344596   30925    3673     5.19     0.00   0.0%    5.15   427 980673 none
+   3466431     3   3    4211795   35746     755     5.19     0.00   0.0%    0.69   426 1253215 none
+   3466432     4   4    3920003   31244    2994     5.19     0.00   0.0%    5.14   427 1111665 none
+   3466433     5   5    3286498   34733    1699     5.19     0.00   0.0%    5.14   427 1174022 none
+   3466434     6   6    4262949   31110    2946     5.19     0.00   0.0%    5.15   427 1108635 none
+   3466435     7   7    3341051   29878    3803     5.19     0.00   0.0%    5.16   430 1062152 none
+-- a345: node-wide over the run (counter deltas)
+   pgfault=27621285 thp_fault_alloc=1 thp_fault_fallback=0 compact_stall=0 compact_fail=0 compact_success=0 numa_hint_faults=16636638 numa_pages_migrated=45684 pgscan_direct=0 allocstall_movable=0
+   TLB shootdown IRQs per 16-core block: 42313165 44454810 44442001 39074152 57105675 44209140 913114 42319303
+   function-call IRQs per block:        30250234 30709134 30602162 26663670 38550324 30315770 892116 28464591
+   sys jiffies per block:                3245 4964 4409 3107 5177 2466 1134 3003
+   free 2 MB (order 9) / 4 MB (order 10) blocks per NUMA domain at the start; MemFree GB:
+   d0 434/5727 30  d1 494/6297 31  d2 364/6099 29  d3 522/4591 24  d4 725/6282 31  d5 858/6420 31  d6 837/4286 22  d7 805/6197 30
+   at the end:
+   d0 434/5727 25  d1 0/5412 21  d2 364/5584 26  d3 404/4591 19  d4 230/6282 25  d5 113/6420 26  d6 4/4284 17  d7 243/6197 25
+   pid      proc dom     minflt   utime   stime  anon_GB  huge_GB  huge%  rss_GB  maps  numaF tunables
+   2905985     8   0    3639175   31412    3310     5.19     0.00   0.0%    5.16   430 1601026 none
+   2905986     9   1    3275639   30971    3653     5.19     0.00   0.0%    5.14   428 980655 none
+   2905987    10   2    3276108   30894    3706     5.19     0.00   0.0%    5.15   427 980360 none
+   2905988    11   3    3124594   31298    3557     5.19     0.00   0.0%    5.13   429 1046263 none
+   2905989    12   4    4265856   31099    3117     5.19     0.00   0.0%    0.69   425 1173904 none
+   2905990    13   5    3406469   30905    3710     5.19     0.00   0.0%    5.14   427 1006492 none
+   2905991    14   6    3219977   34699    1733     5.19     0.00   0.0%    5.13   427 1105982 none
+   2905992    15   7    3327372   31083    3603     5.19     0.00   0.0%    5.14   431 980445 none
+====================================================================================================
+c_A_base_p3 arm=base pair=P3 M_ev_s=197.64 exec_s=4.78 wall=11.99 rolled_back=848739
+-- a485: node-wide over the run (counter deltas)
+   pgfault=557277 thp_fault_alloc=20546 thp_fault_fallback=0 compact_stall=0 compact_fail=0 compact_success=0 numa_hint_faults=102864 numa_pages_migrated=40666 pgscan_direct=0 allocstall_movable=0
+   TLB shootdown IRQs per 16-core block: 793753 930358 575986 871820 635653 431231 904014 120077
+   function-call IRQs per block:        731998 854489 529281 795331 575973 391233 727793 122223
+   sys jiffies per block:                233 188 267 288 181 243 176 501
+   free 2 MB (order 9) / 4 MB (order 10) blocks per NUMA domain at the start; MemFree GB:
+   d0 2257/3565 30  d1 1767/2894 22  d2 2395/3462 30  d3 2201/3942 30  d4 1544/5495 31  d5 1885/4654 31  d6 1612/5386 30  d7 2267/2380 22
+   at the end:
+   d0 1770/3565 29  d1 1/2515 17  d2 1792/3054 27  d3 3/2758 21  d4 15/4990 25  d5 38/3287 22  d6 1140/5386 29  d7 15/1118 12
+   pid      proc dom     minflt   utime   stime  anon_GB  huge_GB  huge%  rss_GB  maps  numaF tunables
+   2609113     0   0      62660    6901     229     5.20     5.03  96.7%    5.22   428 191997 none
+   2609114     1   1      66181    6819     230     5.20     5.02  96.4%    5.21   427 125068 none
+   2609115     2   2      61897    6844     232     5.20     5.01  96.5%    5.21   427 197227 none
+   2609116     3   3      65995    6840     232     5.20     5.01  96.4%    5.21   429 120416 none
+   2609117     4   4      64715    6872     215     5.20     5.01  96.4%    5.21   427 117442 none
+   2609118     5   5      64623    6887     225     5.20     5.00  96.2%    5.22   428 261076 none
+   2609119     6   6      64039    6835     236     5.20     5.02  96.5%    5.21   427 190876 none
+   2609120     7   7      66345    6902     191     5.20     5.03  96.7%    5.21   426  39046 none
+-- a486: node-wide over the run (counter deltas)
+   pgfault=579477 thp_fault_alloc=20550 thp_fault_fallback=0 compact_stall=0 compact_fail=0 compact_success=0 numa_hint_faults=130634 numa_pages_migrated=47709 pgscan_direct=0 allocstall_movable=0
+   TLB shootdown IRQs per 16-core block: 889561 1029124 293767 956500 1096637 1477440 1058589 972082
+   function-call IRQs per block:        792487 910655 206601 841331 938355 1111272 933200 867214
+   sys jiffies per block:                256 203 475 139 322 359 199 237
+   free 2 MB (order 9) / 4 MB (order 10) blocks per NUMA domain at the start; MemFree GB:
+   d0 3494/1970 30  d1 3108/1946 31  d2 2701/2830 28  d3 2700/3227 30  d4 2382/3921 31  d5 1169/3072 23  d6 2736/2674 31  d7 2441/1340 28
+   at the end:
+   d0 3012/1970 29  d1 569/1946 25  d2 1/2841 22  d3 2275/3227 29  d4 2/2819 22  d5 1/1345 13  d6 225/2674 26  d7 4/1304 23
+   pid      proc dom     minflt   utime   stime  anon_GB  huge_GB  huge%  rss_GB  maps  numaF tunables
+   1554679     8   0      65443    6823     241     5.20     5.02  96.5%    5.21   429  42176 none
+   1554680     9   1      65754    6852     223     5.20     5.01  96.4%    5.21   432   5334 none
+   1554681    10   2      68106    6893     197     5.20     5.02  96.5%    5.21   429  41352 none
+   1554682    11   3      67015    6828     213     5.20     5.02  96.5%    5.21   427   5783 none
+   1554683    12   4      73739    6758     261     5.20     5.01  96.3%    5.21   430   5017 none
+   1554684    13   5      74512    6753     301     5.20     5.02  96.5%    5.21   426  43360 none
+   1554685    14   6      62724    6838     220     5.20     5.03  96.7%    5.21   427   3292 none
+   1554686    15   7      62433    6834     221     5.20     5.02  96.5%    5.21   429  38016 none
+====================================================================================================
+c_A_notrim_p4 arm=notrim pair=P4 M_ev_s=222.89 exec_s=4.24 wall=11.69 rolled_back=605819
+-- a493: node-wide over the run (counter deltas)
+   pgfault=226905 thp_fault_alloc=21096 thp_fault_fallback=0 compact_stall=0 compact_fail=0 compact_success=0 numa_hint_faults=49044 numa_pages_migrated=45100 pgscan_direct=0 allocstall_movable=0
+   TLB shootdown IRQs per 16-core block: 466783 49320 373502 501690 208265 460539 387992 179346
+   function-call IRQs per block:        438164 50804 358367 468741 199193 426781 367752 175974
+   sys jiffies per block:                241 459 194 233 158 165 179 189
+   free 2 MB (order 9) / 4 MB (order 10) blocks per NUMA domain at the start; MemFree GB:
+   d0 2636/2091 25  d1 1197/2243 24  d2 1454/4782 30  d3 1838/4684 31  d4 1931/4409 31  d5 957/3204 23  d6 1365/5549 31  d7 2281/2588 22
+   at the end:
+   d0 57/2091 20  d1 2/348 14  d2 821/4435 27  d3 3/3293 22  d4 30/4057 26  d5 35/2378 18  d6 32/4930 26  d7 1750/2588 21
+   pid      proc dom     minflt   utime   stime  anon_GB  huge_GB  huge%  rss_GB  maps  numaF tunables
+   1674070     0   0      28792    6300     208     5.21     5.14  98.8%    5.22   408  14365 glibc.malloc.trim_threshold=1073741824
+   1674071     1   1      27835    6337     177     5.20     5.14  98.9%    5.21   408  14867 glibc.malloc.trim_threshold=1073741824
+   1674072     2   2      26975    6325     217     5.20     5.15  98.9%    5.21   410  14361 glibc.malloc.trim_threshold=1073741824
+   1674073     3   3      27053    6318     203     5.20     5.14  98.8%    5.21   410  14870 glibc.malloc.trim_threshold=1073741824
+   1674074     4   4      20208    6324     189     5.21     5.16  99.1%    5.22   407  14884 glibc.malloc.trim_threshold=1073741824
+   1674075     5   5      23705    6315     203     5.20     5.15  99.0%    5.21   407  31127 glibc.malloc.trim_threshold=1073741824
+   1674076     6   6      26332    6278     203     5.21     5.16  99.1%    5.22   407  14368 glibc.malloc.trim_threshold=1073741824
+   1674077     7   7      23338    6342     187     5.20     5.14  98.9%    5.21   406  14361 glibc.malloc.trim_threshold=1073741824
+-- a494: node-wide over the run (counter deltas)
+   pgfault=332204 thp_fault_alloc=21203 thp_fault_fallback=0 compact_stall=0 compact_fail=0 compact_success=0 numa_hint_faults=42119 numa_pages_migrated=35504 pgscan_direct=0 allocstall_movable=0
+   TLB shootdown IRQs per 16-core block: 378835 304778 269183 77349 456937 398513 271969 262094
+   function-call IRQs per block:        355557 287788 253949 78842 435604 374761 259112 251001
+   sys jiffies per block:                335 131 183 482 187 249 146 243
+   free 2 MB (order 9) / 4 MB (order 10) blocks per NUMA domain at the start; MemFree GB:
+   d0 3288/3120 30  d1 1867/5662 31  d2 1330/6086 31  d3 1770/5885 31  d4 1275/4172 23  d5 3263/1582 29  d6 3203/2328 31  d7 3782/1570 28
+   at the end:
+   d0 1/2439 21  d1 1366/5662 30  d2 757/5641 27  d3 12/4262 21  d4 0/3522 18  d5 1/896 20  d6 2664/2328 30  d7 1182/1570 23
+   pid      proc dom     minflt   utime   stime  anon_GB  huge_GB  huge%  rss_GB  maps  numaF tunables
+   2214079     8   0      24575    6314     215     5.20     5.14  98.9%    5.21   410  33612 glibc.malloc.trim_threshold=1073741824
+   2214080     9   1      22997    6325     202     5.20     5.15  98.9%    5.21   407  14888 glibc.malloc.trim_threshold=1073741824
+   2214081    10   2      23090    6317     217     5.20     5.15  98.9%    5.21   406  31948 glibc.malloc.trim_threshold=1073741824
+   2214082    11   3      27220    6339     206     5.20     5.15  99.0%    5.21   406  31502 glibc.malloc.trim_threshold=1073741824
+   2214083    12   4      23286    6323     203     5.20     5.15  98.9%    5.21   409      0 glibc.malloc.trim_threshold=1073741824
+   2214084    13   5      27616    6321     216     5.20     5.14  99.0%    5.21   408  31567 glibc.malloc.trim_threshold=1073741824
+   2214085    14   6      23900    6331     219     5.20     5.15  98.9%    5.21   408  32437 glibc.malloc.trim_threshold=1073741824
+   2214086    15   7      24655    6324     212     5.20     5.14  98.9%    5.21   407  33945 glibc.malloc.trim_threshold=1073741824

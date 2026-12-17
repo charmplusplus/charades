@@ -1,0 +1,1 @@
+engine=charades tag=c_A_notrim_p4 arm=notrim pair=P4 nodes=a493,a494 start=1797516233 end=1797516245 status=ok committed=944120483 M_ev_s=222.89 exec_s=4.24 wall=11.69 rounds=26849 rolled_back=605819 ev_per_msg=59.70 trace_files=1+16

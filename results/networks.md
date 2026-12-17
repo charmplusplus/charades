@@ -3273,7 +3273,7 @@ In each case, `/proc/interrupts`' TLB-shootdown (`TLB`) and function-call (`CAL`
 
 ### §342 · Charades' slow 2-node runs on Anvil: where the slow processes' page faults come from, and two fixes (glibc no-trim; transparent huge pages off), a diagnostic job (design, 2026-12-17; written before any runs; batch job 22820709)
 
-> **Status: design; submitted.** Ritvik asked for it on 2026-12-17, after §341 ("yes, hold Ca and Cb and write the follow-up design"), and approved it the same day ("yes, submit SF"). Submitted 2026-12-17 as **22820709** (`sbatch /anvil/scratch/x-rrao/pads27/scripts/slowfault.sh`; md5s on Anvil equal the repository's: slowfault 3c6ed49f, sf_sampler dd900c06, thpoff.c faf1c7f8, and SD's env 108c9321, run_deva 9f558245, ctl_sweep e808c58a; the script's dry run on a login node passed its checks against the real build). Ca 22802027 and Cb 22802028 are held on Anvil (`scontrol hold`, 2026-12-17; `squeue` reason JobHeldUser) until this job reports and Ritvik decides.
+> **Status: design; ran.** Results in §343: SF stopped after phase A (its own check, on glibc 2.28's cut tunables value), and the samples answer the question. Ritvik asked for it on 2026-12-17, after §341 ("yes, hold Ca and Cb and write the follow-up design"), and approved it the same day ("yes, submit SF"). Submitted 2026-12-17 as **22820709** (`sbatch /anvil/scratch/x-rrao/pads27/scripts/slowfault.sh`; md5s on Anvil equal the repository's: slowfault 3c6ed49f, sf_sampler dd900c06, thpoff.c faf1c7f8, and SD's env 108c9321, run_deva 9f558245, ctl_sweep e808c58a; the script's dry run on a login node passed its checks against the real build). Ca 22802027 and Cb 22802028 are held on Anvil (`scontrol hold`, 2026-12-17; `squeue` reason JobHeldUser) until this job reports and Ritvik decides.
 > - **Job SF:** `scripts/anvil/slowfault.sh` (md5 3c6ed49f), with `scripts/anvil/sf_sampler.py` (dd900c06) and `scripts/anvil/thpoff.c` (faf1c7f8), all three to be copied to `$P/scripts/` on Anvil.
 > - **Partition:** `wide`, 9 nodes, 32 min, like SD (§337).
 > - `check_job_script.sh --step-nodelist` passes on the script (4 step lines with `--nodelist`) and with `--cmd` on the submit line.
@@ -3447,4 +3447,101 @@ In each case, `/proc/interrupts`' TLB-shootdown (`TLB`) and function-call (`CAL`
 
 ### §343 · Job SF results: the slow processes are NUMA balancing on memory without huge pages; `numactl --localalloc` does not stop the balancer on Anvil (2026-12-17; batch job 22820709, stopped after phase A)
 
-> **Status: being written.**
+> **Status: current.** Design and predictions in §342.
+> - **Allocation:** a[318,331,336,340,345,485-486,493-494], 09:03:24–09:04:50 (86 s), 27.5 SUs (9 nodes × 128 cores × 86 s). Pairs P1 a331,a336; P2 a340,a345; P3 a485,a486; P4 a493,a494; a318 beside.
+> - **Stopped by its own check after phase A.** The phase A check failed on the notrim arm's tunables, and the job stopped as designed (exit 1). Phase B and Devastator never ran.
+> - **The failure was the check, not the arm.** glibc 2.28 writes a NUL after each tunable it recognises while parsing `GLIBC_TUNABLES`. So `/proc/<pid>/environ` shows the value cut at the first colon (`glibc.malloc.trim_threshold=1073741824`), followed by `glibc.malloc.top_pad=67108864` as a separate entry. This was reproduced on a login node with `sleep`. The cut value is evidence that glibc read the setting. The Mac stub wrote the whole string, so the stub tests never met this.
+> - **What ran and how it checked out:**
+>   - all four phase A Charades runs were ok and committed 944,120,483;
+>   - `thpoff` took on 9 of 9 nodes;
+>   - the sampler wrote one T line a second on all 9 nodes (72 each);
+>   - 12 steps were on their pair or on all nodes; `/tmp` was empty at the end.
+> - **Data:** small files and the samples in `jobs/charades-data/anvil/22820709/`. The full folder, with the Charades traces (34 MB), is in the Mac's `~/charades-data/anvil/22820709/`.
+> - **Analysis:** `sf_A.py` → `sf_A.txt` (per run, node and process), and `sf_A_series.py` → `sf_A_series_a336.txt`, `sf_A_series_a485.txt` (per second).
+
+**Answer.** The slow processes are the ones whose startup memory came back in 4 KB pages instead of 2 MB huge pages. The kernel's automatic NUMA balancing then works on those pages for the whole run. `numactl --localalloc` was meant to keep the balancer away, but on Anvil it doesn't.
+
+Three conditions combine:
+1. **Our processes run under the default memory policy.** Anvil's `numactl` is Spack's 2.0.14 (it comes first in `PATH`, with or without `env.sh`'s modules). On a login node, `numactl --localalloc numactl --show` prints `policy: default`, against `policy: preferred` for `--preferred=0`. So the balancer scans every Charades process. Stampede3's `numactl` set a real policy and stopped it (§164).
+2. **Each process touches its startup memory before its threads are pinned.** Each process touches about 5.2 GB in its first 2 s, from its main thread, with no pinning yet. So that memory lands in whichever NUMA domain the scheduler ran the main thread in.
+3. **One domain on each node already holds memory that isn't ours.** It holds about 8 GB of huge-page memory before our runs start, and on some nodes that domain has few free 2 MB blocks left. A process whose startup memory lands there gets 4 KB pages.
+
+**Phase A runs** (M ev/s, higher is better; "4 KB share" is the share of a process's anonymous memory not in huge pages, at the run's last reading):
+
+| run | arm | nodes | M ev/s | exec (s) | processes with 4 KB share over 10% | most minor faults in one process | node's THP fallbacks during the run |
+|---|---|---|---|---|---|---|---|
+| P3 | base | a485, a486 | 197.64 | 4.78 | 0 of 16 (3–4% each) | 74 k | 0, 0 |
+| P4 | notrim | a493, a494 | 222.89 | 4.24 | 0 of 16 (1%) | 29 k | 0, 0 |
+| P1 | notrim | a331, a336 | **81.32** | 11.61 | **2 of 16** (a336's processes 12 and 14: 40% and 58%) | **1,263 k** | 0, **2,244** |
+| P2 | thpoff | a340, a345 | **42.12** | 22.42 | 16 of 16 (100%, by design) | 4,266 k | 0, 0 |
+
+**What the samples show:**
+
+- **The balancer scans every process in every arm.**
+  - Each process's `total_numa_faults` (`/proc/<pid>/sched`) reaches up to 261 k in the fast runs, 159 k–579 k in the slow notrim run and 0.98–1.6 M under thpoff.
+  - Node-wide on a485 (fast run), the balancer makes 0.02–3.5 M page-table entries inaccessible per second. That is the steady scanning whose cost §164 measured on Stampede3 (1.024–1.049× at 16 nodes once it was stopped).
+  - Every Anvil Charades run so far used `ctl_sweep.sh`'s `--localalloc` (§342), so stage B, Cpre and SD all ran with the balancer on.
+  - `numa_maps` reads `default` for every mapping, with or without `--localalloc`, so the sampler's `policies` field can't show the policy on this kernel. §342's prediction 3 relied on it.
+- **The startup memory is touched before pinning.**
+  - At the sampler's first reading of each process (about 2 s in), it has 2 threads. Its main thread has already taken all the startup faults: in a336's processes 12 and 14, 538 k and 630 k (4 KB pages); in a normal process, 8 k (huge pages). That main thread was then on CPUs 82–84 in all three processes read.
+  - Five seconds later each process has 16 threads, pinned to its own block: process 8 to cores 1–15, process 12 to 65–79, process 14 to 97–111. Block k is NUMA domain k (MACHINES.md).
+  - **Memory doesn't follow the processes.** On a336, domains 3 and 4 used about 1 GB each during the run, and domains 0 and 6 about 9 GB each. On the fast pair's a485, domains 0 and 6 used about 1 GB each, and domains 3, 5 and 7 about 9–10 GB each.
+- **One domain per node is already short of 2 MB blocks.** At the first reading, before our runs, every one of the 9 nodes had 8.0–8.3 GB of huge-page memory in exactly one domain. The domain differs by node (a318 0, a331 7, a336 6, a340 5, a345 6, a485 1, a486 5, a493 5, a494 4).:
+
+  | node, domain | MemFree (GB) | free in 2 MB and 4 MB blocks (GB) |
+  |---|---|---|
+  | a336, domain 6 | 16.7 | **3.7** |
+  | a340, domain 5 | 16.6 | **5.6** |
+  | the other 7 nodes' busy domains | 22.3–22.8 | 14.3–18.8 |
+  | all other domains | 21.8–31.1 | 10.0–30.0 |
+
+  Two processes' 5.2 GB each can't come back as huge pages in a336's domain 6.
+- **The slow run (P1) is a336's processes 12 and 14.**
+  - **Startup:** a336 recorded 2,244 THP fallbacks (all at startup), the only node in phase A with any. During the run, processes 12 and 14 had 40% and 58% of their memory in 4 KB pages; every other process had at most 6%.
+  - **Where those pages are:** domain 6 lost 9.1 GB of free memory, but its huge-page memory rose only 3.7 GB. The other 5.4 GB matches the two processes' 5.1 GB of 4 KB pages. So their 4 KB pages are in domain 6 (inferred from the per-domain totals, not read per process).
+  - So process 14's 4 KB pages are local (it is pinned to domain 6), and process 12's are remote (it is pinned to domain 4).
+- **During the run, both take NUMA hinting faults all the way through. Only process 12 drives a TLB-shootdown storm.**
+
+  | a336, over P1's 20 s | process 12 (domain 4, 4 KB pages remote) | process 14 (domain 6, 4 KB pages local) | the node's other 6 processes |
+  |---|---|---|---|
+  | minor faults per second after startup (thousands) | 20–47 (5 in the first second) | 21–52 (182 in one second) | 0–4 (11–69 in one second) |
+  | system time, whole process (jiffies; 100 a second) | 2,473 | 557 | 208–298 |
+  | TLB-shootdown interrupts on its 16 cores (millions) | **53.8** (3.0–5.7 M a second) | 0.09 | 0.23–0.85 per block |
+  | hardware-interrupt time on its block (jiffies) | **2,065** | 128 | 140–177 per block |
+  | user time on its block (jiffies) | 13,647 | 17,604 | 17,543–18,071 per block |
+
+  - **Faults:** for 10 consecutive seconds of the run, a336 takes 62–101 k faults a second, 95–99% of them NUMA hinting faults. Every 4 KB page the balancer marks costs one fault, so a process with 2–3 GB of 4 KB pages takes about 512× more hinting faults than the same memory in huge pages.
+  - **Shootdowns:** they sit on the one process whose 4 KB pages are remote. A likely source is the balancer trying to move those pages: node-wide it records 0.06–1.5 M failed and 0–13 k successful migrations a second. The counters don't show this directly, because the fast pair's a485 also reports up to 2.6 M failed migrations a second.
+  - **Effect on the run:** process 12's block lost about a fifth of its user time to kernel and interrupt time. Its partner a331 shows nothing unusual: all 8 processes at 99% huge pages, 31–41 k faults, block interrupt time 132–150 jiffies.
+- **thpoff makes every process like process 14 or 12.**
+  - Every process took 3.1–4.3 M minor faults. Each node took 17–19 M hinting faults, and 13 of the 16 blocks 39–70 M TLB shootdowns.
+  - Rate 42.12 M ev/s, 0.21× the base run.
+  - This shows what 4 KB pages cost with the balancer on, not what they cost without it.
+- **notrim doesn't prevent it.** One of its two runs was the slow P1, with the signature above. Its faults are startup faults and hinting faults (above), not memory returned and faulted back in.
+- **Why Devastator was normal on the same nodes in SD** (consistent with this; Devastator didn't run in SF): `run_deva.sh` launches it with `srun --cpu-bind=cores`. So Slurm binds each Devastator process to its 16 cores before it touches memory, and its startup memory lands in its own domain. Charades launches with `--cpu-bind=none` and pins its PE threads only after the startup allocation.
+- **SD's per-node pattern fits** (§341 and §342; SD's nodes were different, so this is not a check).
+  - Where the 8 GB sits, and how many 2 MB blocks that domain has left, is a property of the node at the time.
+  - Where the main threads run at startup changes every run.
+  - That gives high-fault processes that rarely repeat in one domain (10% against 7.6%), but much more often on some nodes than others.
+
+**Predictions (§342):**
+1. **Checks: wrong, because of the check itself.** Everything else held: `thpoff` 9 of 9, counts right in all 4 runs, sampler 1 line a second, placement right, `/tmp` empty. But the phase A check stopped the job on glibc 2.28's cut tunables value (above). Devastator never ran.
+2. **Base repeats SD: not scored.** One base run, at 197.64 M ev/s (in 190–215), with no high-fault process.
+3. **Not NUMA balancing: wrong.** No process has a real policy, and every process's balancer counters rise. The cause is Anvil's `numactl`, not the kernel.
+4. **Huge pages are involved: right.** The two high-fault processes had 42% and 60% of their memory in huge pages during the run, against 95–99% for the rest of the run: 0.42× and 0.61× the median, so under half for one. Their domain had the fewest free 2 MB blocks of the 72 domains, and the only THP fallbacks were on their node. Only one slow run, so "most" can't be scored.
+5. **TLB shootdowns on the high-fault processes' cores: half right.** Process 12's block got about 80× the node's median block (53.8 M against 0.66 M), and its interrupt time is the one that rose. Process 14's block got 0.09 M. Shootdowns need the high fault rate *and* remote pages, which §342 didn't foresee.
+6. **notrim removes most slow runs: wrong in substance** (2 runs, not scored formally). Its P1 run was slow with the full signature.
+7. **thpoff makes runs slower: right** (one run, 42.12 M ev/s, under 120). §342's reason, that every process faults on 4 KB pages, holds. It also shows the balancer is what makes those faults so costly.
+8. **Devastator: not run.**
+9. **Runs and cost: not reached.** 86 s, 27.5 SUs instead of about 510. Anvil's total is about 1,940 of 20,000 SUs.
+
+**What this means for a fix** (not tested; no change enters stage C without Ritvik's decision; Ca 22802027 and Cb 22802028 stay held):
+- **Candidate: launch each Charades process bound to its own domain from the start.** This is §164's "bound" arm: `scripts/stampede3/numabind.sh`, which runs `numactl --cpunodebind=$SLURM_LOCALID --membind=$SLURM_LOCALID`; 8 processes per node here, one per domain. It does two things:
+  - **It sets a real policy**, so the balancer skips the process, as `--localalloc` did on Stampede3. That removes the hinting faults and shootdowns, and probably the steady scanning cost in fast runs too (§164: 2–5%).
+  - **It puts the startup memory in the process's own domain,** as Slurm already does for Devastator.
+- **It doesn't make 2 MB blocks.** On a node like a336, the process pinned to the domain holding the 8 GB would still get about 1.5 GB of 4 KB pages, now without the balancer. What that costs isn't known: thpoff's 0.21× includes the balancer.
+- **Fairness.** The bound launch gives Charades on Anvil what `--localalloc` gave it on Stampede3. Devastator keeps Slurm's binding with the default policy (balancer on, local memory), as on Stampede3.
+- **Fixes to the check for any rerun:**
+  - compare the tunables only up to the first colon (or drop the notrim arm, which this job rules out);
+  - record each process's policy with `numactl --show` from inside the launch, as `numabind.sh` does, not from `numa_maps`.
+- **No number from this job goes into a table.**

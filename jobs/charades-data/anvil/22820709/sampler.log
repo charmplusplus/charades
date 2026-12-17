@@ -1,0 +1,4 @@
+[2026-12-17T09:04:44.714] error: *** STEP 22820709.1 ON a318 CANCELLED AT 2026-12-17T09:04:44 DUE to SIGNAL Terminated ***
+srun: error: a494: task 8: Terminated
+srun: error: a485: task 5: Terminated
+srun: Force Terminated StepId=22820709.1

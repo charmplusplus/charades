@@ -1,0 +1,9 @@
+a318 without: thp_disable=0 anon_huge_kB=65536; under thpoff: thp_disable=1 anon_huge_kB=0
+a331 without: thp_disable=0 anon_huge_kB=65536; under thpoff: thp_disable=1 anon_huge_kB=0
+a494 without: thp_disable=0 anon_huge_kB=65536; under thpoff: thp_disable=1 anon_huge_kB=0
+a345 without: thp_disable=0 anon_huge_kB=65536; under thpoff: thp_disable=1 anon_huge_kB=0
+a340 without: thp_disable=0 anon_huge_kB=65536; under thpoff: thp_disable=1 anon_huge_kB=0
+a486 without: thp_disable=0 anon_huge_kB=65536; under thpoff: thp_disable=1 anon_huge_kB=0
+a336 without: thp_disable=0 anon_huge_kB=65536; under thpoff: thp_disable=1 anon_huge_kB=0
+a485 without: thp_disable=0 anon_huge_kB=65536; under thpoff: thp_disable=1 anon_huge_kB=0
+a493 without: thp_disable=0 anon_huge_kB=65536; under thpoff: thp_disable=1 anon_huge_kB=0

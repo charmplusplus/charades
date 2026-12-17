@@ -1,0 +1,8 @@
+check c_A_notrim_p1 arm=notrim node=a331 processes=8 anon_huge_kB_last=5390336,5394432,5396480,5396480,5398528,5400576,5400576,5400576 policies=default:227: FAIL (8 with tunables not glibc.malloc.trim_threshold=1073741824:glibc.malloc.top_pad=67108864)
+check c_A_notrim_p1 arm=notrim node=a336 processes=8 anon_huge_kB_last=557056,3284992,5173248,5294080,5326848,5363712,5394432,5398528 policies=default:227: FAIL (8 with tunables not glibc.malloc.trim_threshold=1073741824:glibc.malloc.top_pad=67108864)
+check c_A_thpoff_p2 arm=thpoff node=a340 processes=8 anon_huge_kB_last=0,0,0,0,0,0,0,0 policies=default:228: ok
+check c_A_thpoff_p2 arm=thpoff node=a345 processes=8 anon_huge_kB_last=0,0,0,0,0,0,0,0 policies=default:228: ok
+check c_A_base_p3 arm=base node=a485 processes=8 anon_huge_kB_last=5246976,5251072,5255168,5257216,5259264,5261312,5271552,5275648 policies=default:228: ok
+check c_A_base_p3 arm=base node=a486 processes=8 anon_huge_kB_last=5253120,5255168,5259264,5259264,5259264,5261312,5265408,5271552 policies=default:228: ok
+check c_A_notrim_p4 arm=notrim node=a493 processes=8 anon_huge_kB_last=5392384,5394432,5394432,5394432,5398528,5402624,5410816,5412864 policies=default:227: FAIL (8 with tunables not glibc.malloc.trim_threshold=1073741824:glibc.malloc.top_pad=67108864)
+check c_A_notrim_p4 arm=notrim node=a494 processes=8 anon_huge_kB_last=5390336,5392384,5394432,5396480,5396480,5396480,5398528,5398528 policies=default:227: FAIL (8 with tunables not glibc.malloc.trim_threshold=1073741824:glibc.malloc.top_pad=67108864)
