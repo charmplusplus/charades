@@ -1,0 +1,126 @@
+A. Rates (untraced, median of reps; M committed ev/s, higher is better; ms per GVT round, lower is better)
+  σ 2,000    2 nodes 8x7  w600:     86.46 (86.5) ms/round 0.165 ev/msg 32.98 eff 99.26 | T4/U 0.975, T5/U 0.858
+  σ 2,000    2 nodes 8x7  w600k: no untraced run
+  σ 2,000    2 nodes 8x7  w1200:     50.22 (50.2) ms/round 0.286 ev/msg 18.22 eff 87.46 | T4/U 0.987, T5/U -
+  σ 2,000    2 nodes 8x7  w2400:     28.19 (28.2) ms/round 0.522 ev/msg 1.29 eff 91.12 | T4/U 0.930, T5/U -
+  σ 2,000    2 nodes 8x7  w4800:     25.05 (25.1) ms/round 0.589 ev/msg 1.01 eff 92.09 | T4/U 0.971, T5/U -
+  σ 2,000    2 nodes 8x7  ctl:    104.52 (104.5) ms/round 0.131 ev/msg 32.53 eff 99.70 | T4/U 0.979, T5/U -
+  σ 2,000    2 nodes 8x7  ctlL:     95.36 (95.4) ms/round 0.142 ev/msg 32.67 eff 99.19 | T4/U 0.979, T5/U -
+  uniform    2 nodes 8x7  w600:     83.44 (83.4) ms/round 0.172 ev/msg 65.95 eff 99.20 | T4/U 1.022, T5/U -
+  uniform    2 nodes 8x7  w1200:     48.88 (48.9) ms/round 0.293 ev/msg 27.30 eff 86.62 | T4/U 0.998, T5/U -
+  uniform    2 nodes 8x7  w2400:     26.47 (26.5) ms/round 0.552 ev/msg 1.28 eff 92.59 | T4/U 0.944, T5/U -
+  uniform    2 nodes 8x7  w4800:     24.50 (24.5) ms/round 0.600 ev/msg 1.02 eff 95.27 | T4/U 0.945, T5/U -
+  uniform    2 nodes 8x7  ctl:    110.44 (110.4) ms/round 0.128 ev/msg 65.99 eff 99.74 | T4/U 0.968, T5/U -
+  uniform    2 nodes 8x7  ctlL:     96.28 (96.3) ms/round 0.141 ev/msg 62.80 eff 99.15 | T4/U 0.996, T5/U -
+  probes: probe_n2 105.27
+
+B. A GVT advance, split (µs, waves 10-95%, mean of the level-4 reps; lower is better; section 80's definitions)
+  σ 2,000    2 nodes 8x7  w600: advance 168.7, floor 9.6, median_work 23.5, slowest_work 159.1, straggler 135.6, spread 141.2 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 8x7  w1200: advance 288.2, floor 12.0, median_work 32.2, slowest_work 276.1, straggler 243.9, spread 250.5 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  σ 2,000    2 nodes 8x7  w2400: advance 559.3, floor 41.4, median_work 137.8, slowest_work 517.9, straggler 380.1, spread 469.4 | slowest process on node 0 in 0.97 of waves; its last PE is rank 0 in 0.09
+  σ 2,000    2 nodes 8x7  w4800: advance 612.8, floor 64.5, median_work 185.9, slowest_work 548.0, straggler 362.1, spread 501.2 | slowest process on node 0 in 0.84 of waves; its last PE is rank 0 in 0.06
+  σ 2,000    2 nodes 8x7  ctl: advance 131.8, floor 39.2, median_work 28.8, slowest_work 92.5, straggler 63.7, spread 73.1 | slowest process on node 0 in 0.90 of waves; its last PE is rank 0 in 0.44
+  σ 2,000    2 nodes 8x7  ctlL: advance 135.8, floor 39.7, median_work 26.9, slowest_work 96.0, straggler 69.1, spread 77.7 | slowest process on node 0 in 0.93 of waves; its last PE is rank 0 in 0.34
+  uniform    2 nodes 8x7  w600: advance 166.7, floor 33.1, median_work 20.0, slowest_work 133.6, straggler 113.5, spread 121.0 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 8x7  w1200: advance 291.7, floor 10.3, median_work 28.8, slowest_work 281.4, straggler 252.6, spread 265.3 | slowest process on node 0 in 1.00 of waves; its last PE is rank 0 in 0.00
+  uniform    2 nodes 8x7  w2400: advance 584.7, floor 44.1, median_work 172.4, slowest_work 540.6, straggler 368.2, spread 496.6 | slowest process on node 0 in 0.98 of waves; its last PE is rank 0 in 0.36
+  uniform    2 nodes 8x7  w4800: advance 639.6, floor 57.4, median_work 210.8, slowest_work 582.2, straggler 371.3, spread 535.8 | slowest process on node 0 in 0.94 of waves; its last PE is rank 0 in 0.17
+  uniform    2 nodes 8x7  ctl: advance 125.7, floor 42.2, median_work 23.7, slowest_work 83.2, straggler 59.4, spread 66.1 | slowest process on node 0 in 0.89 of waves; its last PE is rank 0 in 0.38
+  uniform    2 nodes 8x7  ctlL: advance 131.3, floor 44.3, median_work 22.6, slowest_work 86.8, straggler 64.2, spread 71.6 | slowest process on node 0 in 0.90 of waves; its last PE is rank 0 in 0.34
+
+C. The late PE (the slowest process's last PE) against the median PE of that process (gvt_rec, waves 10-95%, level-4 reps)
+   delay, pick, after = µs after the previous result (after = pickup -> contribution); exec..node_gvt = µs between pickup
+   and contribution; events and arrivals since the previous contribution; count = share contributed by count
+  σ 2,000    2 nodes 8x7  w600 (408 waves):
+    late  : delay 158.6 pick 10.0 after 148.6 events 111.8 arrivals 130.6 near 0.0 exec 136.5 drain 16.2 recv 2.7 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 19.1 pick 0.8 after 18.3 events 0.0 arrivals 131.9 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.02
+    late ÷ median arrivals 0.99 | late PE's rank: r6 0.99, r3 0.00, r2 0.00
+  σ 2,000    2 nodes 8x7  w1200 (407 waves):
+    late  : delay 277.7 pick 19.9 after 257.7 events 116.8 arrivals 190.3 near 0.0 exec 229.8 drain 25.1 recv 3.9 rollback 1.2 node_gvt 0.0 count 1.00
+    median: delay 37.1 pick 10.5 after 26.7 events 1.9 arrivals 188.2 near 0.0 exec 4.1 drain 0.8 recv 0.3 rollback 0.6 node_gvt 0.0 count 0.67
+    late ÷ median arrivals 1.01 | late PE's rank: r2 0.98, r3 0.01, r1 0.00
+  σ 2,000    2 nodes 8x7  w2400 (399 waves):
+    late  : delay 505.9 pick 24.5 after 481.4 events 114.4 arrivals 162.1 near 0.0 exec 302.2 drain 28.9 recv 60.3 rollback 5.2 node_gvt 0.0 count 1.00
+    median: delay 158.8 pick 25.1 after 133.7 events 33.3 arrivals 156.3 near 0.0 exec 94.5 drain 10.2 recv 11.4 rollback 3.2 node_gvt 0.0 count 1.00
+    late ÷ median arrivals 1.04 | late PE's rank: r3 0.24, r5 0.23, r4 0.18
+  σ 2,000    2 nodes 8x7  w4800 (392 waves):
+    late  : delay 550.5 pick 26.5 after 524.0 events 109.8 arrivals 161.8 near 0.0 exec 313.1 drain 28.8 recv 72.9 rollback 5.0 node_gvt 0.0 count 1.00
+    median: delay 143.9 pick 25.8 after 118.1 events 26.4 arrivals 151.8 near 0.0 exec 82.2 drain 7.8 recv 10.3 rollback 2.3 node_gvt 0.0 count 1.00
+    late ÷ median arrivals 1.07 | late PE's rank: r2 0.26, r1 0.17, r3 0.16
+  σ 2,000    2 nodes 8x7  ctl (416 waves):
+    late  : delay 94.6 pick 3.7 after 90.9 events 71.7 arrivals 142.6 near 0.0 exec 75.3 drain 12.6 recv 5.1 rollback 0.0 node_gvt 0.0 count 0.96
+    median: delay 24.6 pick 1.9 after 22.7 events 3.0 arrivals 125.1 near 0.0 exec 4.7 drain 0.3 recv 0.2 rollback 0.0 node_gvt 0.0 count 0.30
+    late ÷ median arrivals 1.14 | late PE's rank: r0 0.46, r4 0.15, r6 0.12
+  σ 2,000    2 nodes 8x7  ctlL (431 waves):
+    late  : delay 96.0 pick 5.1 after 90.8 events 68.4 arrivals 134.8 near 0.0 exec 77.8 drain 12.3 recv 4.2 rollback 0.0 node_gvt 0.0 count 0.92
+    median: delay 22.4 pick 1.8 after 20.7 events 2.0 arrivals 123.0 near 0.0 exec 2.9 drain 0.2 recv 0.1 rollback 0.0 node_gvt 0.0 count 0.19
+    late ÷ median arrivals 1.10 | late PE's rank: r0 0.34, r4 0.26, r5 0.13
+  uniform    2 nodes 8x7  w600 (408 waves):
+    late  : delay 133.3 pick 7.9 after 125.4 events 90.2 arrivals 129.7 near 0.0 exec 118.4 drain 15.2 recv 1.5 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 14.1 pick 0.6 after 13.5 events 0.0 arrivals 128.4 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.00
+    late ÷ median arrivals 1.01 | late PE's rank: r5 1.00
+  uniform    2 nodes 8x7  w1200 (408 waves):
+    late  : delay 279.5 pick 25.3 after 254.2 events 113.8 arrivals 168.2 near 0.0 exec 235.9 drain 22.1 recv 0.8 rollback 0.0 node_gvt 0.0 count 1.00
+    median: delay 18.9 pick 2.1 after 16.8 events 0.0 arrivals 162.4 near 0.0 exec 0.0 drain 0.0 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.01
+    late ÷ median arrivals 1.04 | late PE's rank: r4 1.00
+  uniform    2 nodes 8x7  w2400 (400 waves):
+    late  : delay 544.7 pick 30.0 after 514.7 events 114.7 arrivals 161.6 near 0.0 exec 350.3 drain 31.8 recv 69.2 rollback 5.6 node_gvt 0.0 count 1.00
+    median: delay 139.7 pick 28.1 after 111.6 events 25.5 arrivals 157.1 near 0.0 exec 83.9 drain 7.3 recv 8.7 rollback 2.2 node_gvt 0.0 count 1.00
+    late ÷ median arrivals 1.03 | late PE's rank: r0 0.38, r1 0.20, r5 0.12
+  uniform    2 nodes 8x7  w4800 (395 waves):
+    late  : delay 584.8 pick 28.7 after 556.1 events 112.6 arrivals 155.2 near 0.0 exec 365.6 drain 29.0 recv 81.4 rollback 4.0 node_gvt 0.0 count 1.00
+    median: delay 151.4 pick 28.7 after 122.8 events 26.1 arrivals 148.3 near 0.0 exec 91.3 drain 7.4 recv 11.0 rollback 1.8 node_gvt 0.0 count 1.00
+    late ÷ median arrivals 1.05 | late PE's rank: r0 0.17, r2 0.15, r5 0.15
+  uniform    2 nodes 8x7  ctl (416 waves):
+    late  : delay 84.1 pick 3.8 after 80.4 events 70.2 arrivals 135.2 near 0.0 exec 69.0 drain 9.9 recv 3.7 rollback 0.0 node_gvt 0.0 count 0.94
+    median: delay 21.2 pick 1.9 after 19.4 events 3.0 arrivals 126.1 near 0.0 exec 4.0 drain 0.1 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.31
+    late ÷ median arrivals 1.07 | late PE's rank: r0 0.39, r2 0.16, r4 0.12
+  uniform    2 nodes 8x7  ctlL (432 waves):
+    late  : delay 90.7 pick 5.8 after 84.9 events 66.6 arrivals 136.3 near 0.0 exec 74.5 drain 10.4 recv 3.6 rollback 0.0 node_gvt 0.0 count 0.92
+    median: delay 19.0 pick 1.4 after 17.5 events 2.0 arrivals 124.4 near 0.0 exec 2.5 drain 0.1 recv 0.0 rollback 0.0 node_gvt 0.0 count 0.18
+    late ÷ median arrivals 1.10 | late PE's rank: r0 0.38, r6 0.25, r3 0.12
+
+E. PE 0's waves (gvt_trace.csv, waves 10-95%, level-4 reps)
+  σ 2,000    2 nodes 8x7  w600: waves 7696, µs/wave 150.3, completed/wave 8.32, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.6, valid 25.0, completed ÷ valid 0.333
+  σ 2,000    2 nodes 8x7  w1200: waves 7663, µs/wave 259.0, completed/wave 8.35, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.7, valid 25.0, completed ÷ valid 0.333
+  σ 2,000    2 nodes 8x7  w2400: waves 7522, µs/wave 409.3, completed/wave 8.50, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 17.0, valid 25.5, completed ÷ valid 0.333
+  σ 2,000    2 nodes 8x7  w4800: waves 7399, µs/wave 494.0, completed/wave 8.65, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 17.3, valid 25.9, completed ÷ valid 0.333
+  σ 2,000    2 nodes 8x7  ctl: waves 7838, µs/wave 97.8, completed/wave 8.18, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.4, valid 24.5, completed ÷ valid 0.333
+  σ 2,000    2 nodes 8x7  ctlL: waves 8125, µs/wave 107.6, completed/wave 7.82, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 15.6, valid 23.5, completed ÷ valid 0.333
+  uniform    2 nodes 8x7  w600: waves 7693, µs/wave 150.8, completed/wave 8.31, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.6, valid 24.9, completed ÷ valid 0.333
+  uniform    2 nodes 8x7  w1200: waves 7684, µs/wave 275.2, completed/wave 8.33, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.7, valid 25.0, completed ÷ valid 0.333
+  uniform    2 nodes 8x7  w2400: waves 7550, µs/wave 303.5, completed/wave 8.49, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 17.0, valid 25.5, completed ÷ valid 0.333
+  uniform    2 nodes 8x7  w4800: waves 7442, µs/wave 472.2, completed/wave 8.61, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 17.2, valid 25.8, completed ÷ valid 0.333
+  uniform    2 nodes 8x7  ctl: waves 7840, µs/wave 98.2, completed/wave 8.20, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 16.4, valid 24.6, completed ÷ valid 0.333
+  uniform    2 nodes 8x7  ctlL: waves 8129, µs/wave 112.2, completed/wave 7.82, waves with events in transit 0.000, with a passed bucket left open 0.000 | asked 15.6, valid 23.5, completed ÷ valid 0.333
+
+D. The GVT-result step and execute() split (level-5 run; µs per PE per GVT update; lower is better)
+  σ 2,000    2 nodes 8x7  w600: round 194 µs | GVT-result step 23.8 = fossil 11.3 + GVT-time flush 8.3 (2.80 messages, 4% of the round) + controller 0.0 + other 4.1
+    per update: execute loop 94.7, sends 38.7, drains 18.4, rollbacks 1.2, idle flush 3.7; htram receives 3.2 calls, 105.9 items, 6.1 µs; committed per PE per update 127.9; µs per executed event by process: median 1.235, max 1.245
+  σ 2,000    2 nodes 8x7  w600k: round 206 µs | GVT-result step 25.0 = fossil 11.6 + GVT-time flush 8.2 (2.81 messages, 4% of the round) + controller 0.0 + other 5.1
+    per update: execute loop 95.3, sends 38.8, drains 19.6, rollbacks 1.9, idle flush 4.6; htram receives 3.3 calls, 106.6 items, 6.2 µs; committed per PE per update 128.2; µs per executed event by process: median 1.284, max 1.299
+
+W. Window and controller arms (section 340): untraced medians; level-4 rep for buckets, advance, late PE and µs per event
+   rate and ÷ W 600: higher is better; rounds, ms per round, advance: lower is better. delta = W / 8 - completed - valid
+   (fixed W only); µs/event = exec_s / executed over all PEs but rank 0 (pe_stats), in execute = exec_s / total_s
+   blocked passes/event = batches_window / executed (all PEs but rank 0). With --blocked-time (section 340 after w2 6190192):
+   blocked = blocked_s / total_s, and net = (exec_s - blocked_s) / executed, a lower bound on µs per event outside blocked
+   spells (exec_s counts the passes spun at the window's edge; blocked_s also counts time outside execute)
+  σ 2,000    2 nodes 8x7 :
+    w600 :     86.5 (86) ÷ W 600 1.000, rounds 7685, ms/round 0.165, eff 99.26, ev/msg 32.98, mean W 600 | valid 25.0, completed 8.32, delta 41.7, advance 169 µs, floor 10, late PE by count 1.00 | µs/event 0.979, in execute 0.744, blocked passes/event 0.619, blocked 40.6% of PE time, net >= 0.445
+    w1200:     50.2 (50) ÷ W 600 0.581, rounds 7653, ms/round 0.286, eff 87.46, ev/msg 18.22, mean W 1200 | valid 25.0, completed 8.35, delta 116.6, advance 288 µs, floor 12, late PE by count 1.00 | µs/event 1.321, in execute 0.670, blocked passes/event 0.927, blocked 46.3% of PE time, net >= 0.407
+    w2400:     28.2 (28) ÷ W 600 0.326, rounds 7496, ms/round 0.522, eff 91.12, ev/msg 1.29, mean W 2400 | valid 25.5, completed 8.50, delta 266.0, advance 559 µs, floor 41, late PE by count 1.00 | µs/event 2.499, in execute 0.656, blocked passes/event 0.062, blocked 0.1% of PE time, net >= 2.497
+    w4800:     25.1 (25) ÷ W 600 0.290, rounds 7474, ms/round 0.589, eff 92.09, ev/msg 1.01, mean W 4800 | valid 25.9, completed 8.65, delta 565.4, advance 613 µs, floor 64, late PE by count 1.00 | µs/event 2.697, in execute 0.627, blocked passes/event 0.063, blocked 0.0% of PE time, net >= 2.696
+    ctl  :    104.5 (105) ÷ W 600 1.209, rounds 8012, ms/round 0.131, eff 99.70, ev/msg 32.53, mean W 344 | valid 24.5, completed 8.18, advance 132 µs, floor 39, late PE by count 0.96 | µs/event 0.893, in execute 0.819, blocked passes/event 0.239, blocked 23.5% of PE time, net >= 0.636
+    ctlL :     95.4 (95) ÷ W 600 1.103, rounds 8105, ms/round 0.142, eff 99.19, ev/msg 32.67, mean W 465 | valid 23.5, completed 7.82, advance 136 µs, floor 40, late PE by count 0.92 | µs/event 0.938, in execute 0.789, blocked passes/event 0.377, blocked 30.8% of PE time, net >= 0.571
+  uniform    2 nodes 8x7 :
+    w600 :     83.4 (83) ÷ W 600 1.000, rounds 7686, ms/round 0.172, eff 99.20, ev/msg 65.95, mean W 600 | valid 24.9, completed 8.31, delta 41.7, advance 167 µs, floor 33, late PE by count 1.00 | µs/event 0.977, in execute 0.751, blocked passes/event 0.679, blocked 42.4% of PE time, net >= 0.423
+    w1200:     48.9 (49) ÷ W 600 0.586, rounds 7685, ms/round 0.293, eff 86.62, ev/msg 27.30, mean W 1200 | valid 25.0, completed 8.33, delta 116.7, advance 292 µs, floor 10, late PE by count 1.00 | µs/event 1.326, in execute 0.667, blocked passes/event 0.875, blocked 52.1% of PE time, net >= 0.289
+    w2400:     26.5 (26) ÷ W 600 0.317, rounds 7536, ms/round 0.552, eff 92.59, ev/msg 1.28, mean W 2400 | valid 25.5, completed 8.49, delta 266.1, advance 585 µs, floor 44, late PE by count 1.00 | µs/event 2.882, in execute 0.696, blocked passes/event 0.065, blocked 0.1% of PE time, net >= 2.880
+    w4800:     24.5 (24) ÷ W 600 0.294, rounds 7501, ms/round 0.600, eff 95.27, ev/msg 1.02, mean W 4800 | valid 25.8, completed 8.61, delta 565.6, advance 640 µs, floor 57, late PE by count 1.00 | µs/event 3.127, in execute 0.677, blocked passes/event 0.065, blocked 0.0% of PE time, net >= 3.126
+    ctl  :    110.4 (110) ÷ W 600 1.324, rounds 7799, ms/round 0.128, eff 99.74, ev/msg 65.99, mean W 352 | valid 24.6, completed 8.20, advance 126 µs, floor 42, late PE by count 0.94 | µs/event 0.873, in execute 0.837, blocked passes/event 0.267, blocked 24.5% of PE time, net >= 0.617
+    ctlL :     96.3 (96) ÷ W 600 1.154, rounds 8103, ms/round 0.141, eff 99.15, ev/msg 62.80, mean W 471 | valid 23.5, completed 7.82, advance 131 µs, floor 44, late PE by count 0.92 | µs/event 0.925, in execute 0.800, blocked passes/event 0.408, blocked 32.3% of PE time, net >= 0.551
+   Level-5 split of execute_pass() per executed event (µs; all PEs, summed over the level-5 reps; the parts
+   are separate timers, not a sum: rollbacks may fall inside the loop or the drains)
+    σ 2,000    2 nodes 8x7  w600   (1 reps): execute 1.231 | parts: event loop 0.735 (sends 0.301), drains 0.143, rollbacks 0.010, idle flush 0.028, cancel queue 0.016, GVT-result step 0.185 (fossil 0.088, GVT-time flush 0.064, controller 0.000); outside execute: iteration end 0.016 | blocked passes/event 0.361, blocked 32.3% of PE time
+    σ 2,000    2 nodes 8x7  w600k  (1 reps): execute 1.279 | parts: event loop 0.735 (sends 0.299), drains 0.151, rollbacks 0.015, idle flush 0.036, cancel queue 0.020, GVT-result step 0.193 (fossil 0.089, GVT-time flush 0.064, controller 0.000); outside execute: iteration end 0.019 | blocked passes/event 0.448, blocked 36.2% of PE time

@@ -3015,7 +3015,16 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 >   - The result line gains `blocked_pct`. The ARGV check requires the flag on traced runs and refuses it on untraced ones.
 >   - Section W adds three readings: blocked passes per executed event, blocked time as a share of PE time, and (exec − blocked) ÷ executed, a lower bound on µs per event outside blocked spells. Prediction 6 is read with these beside it.
 >   - The counts are already in w2's per-PE stats. Blocked passes per executed event are 0.57 (σ 2,000) and 0.70 (uniform) at W 600, 0.91 and 0.82 at W 1,200, and 0.06 at W 2,400 and 4,800. The time spent blocked was not measured.
-> - **w2 again: 6191110** queued (smoke test of the changed script, `debug`); w128 after it is read.
+> - **w2 again: 6191110 passed** (`jobs/charades-data/frontier/6191110/`; 2026-12-17, 4 minutes):
+>   - 26 runs ok with x2's counts, the ARGV checks passed, traces complete, `/tmp` empty, no summary error.
+>   - Every traced run reports `blocked_pct`; every untraced run reports none.
+>   - Rates are within 3% of w2 6190192's in every arm.
+>   - **At 2 nodes most of W 600's µs per executed event is waiting.** PEs are blocked at the window's edge for 40.6% (σ 2,000) and 42.4% (uniform) of PE time. Outside blocked spells an event costs at least 0.445 and 0.423 µs, of the 0.98 measured.
+>   - **W 1,200's rise is waiting too.** Blocked time grows to 46.3% and 52.1%, while the lower bound falls to 0.407 and 0.289 µs (µs per event: 1.32–1.33).
+>   - **W 2,400 and 4,800's rise is real cost.** Blocked time is 0.0–0.1%, so their 2.50–3.13 µs per event is spent executing, with one event per message.
+>   - The controllers are blocked 23.5–24.5% (ctl) and 30.8–32.3% (ctlL).
+>   - The level-5 pair: blocked 32.3% without ask-ahead and 36.2% with it. Execute per event rises 3.9%.
+> - **w128 6191696** queued (128 nodes, limit 0:40).
 > - **Scripts:** `scripts/frontier/traceG.sh w2|w128`, new modes of §328's script. `trace_summary.py` gains section W.
 > - **A diagnostic only.** Stage C's grids stay as reported (Ritvik, 2026-12-11), and nothing here changes the paper's runs or defaults.
 
