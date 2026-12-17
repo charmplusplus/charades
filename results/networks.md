@@ -3018,7 +3018,7 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 > - **w2 again: 6191110 passed** (`jobs/charades-data/frontier/6191110/`; 2026-12-17, 4 minutes):
 >   - 26 runs ok with x2's counts, the ARGV checks passed, traces complete, `/tmp` empty, no summary error.
 >   - Every traced run reports `blocked_pct`; every untraced run reports none.
->   - Rates are within 3% of w2 6190192's in every arm.
+>   - Untraced rates are within 2.8% of w2 6190192's in every arm, and traced ones within 3.2%, in both directions (one rep each).
 >   - **At 2 nodes most of W 600's µs per executed event is waiting.** PEs are blocked at the window's edge for 40.6% (σ 2,000) and 42.4% (uniform) of PE time. Outside blocked spells an event costs at least 0.445 and 0.423 µs, of the 0.98 measured.
 >   - **W 1,200's rise is waiting too.** Blocked time grows to 46.3% and 52.1%, while the lower bound falls to 0.407 and 0.289 µs (µs per event: 1.32–1.33).
 >   - **W 2,400 and 4,800's rise is real cost.** Blocked time is 0.0–0.1%, so their 2.50–3.13 µs per event is spent executing, with one event per message.
