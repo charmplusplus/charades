@@ -3270,3 +3270,7 @@ In each case, `/proc/interrupts`' TLB-shootdown (`TLB`) and function-call (`CAL`
 - **The cost is in the runs after a probe that passes.** If runs degrade independently at 43%, about 37% of 2-node Charades cells would have a degraded median of 5.
 - How often runs at more nodes degrade is not measured here. Cpre and Cpre1 (§316, §325) had only single slow 2-node runs.
 - No number from this job goes into a table (§337).
+
+### §342 · Charades' slow 2-node runs on Anvil, follow-up diagnostic design (SF) (2026-12-17; not yet submitted; Anvil)
+
+> **Status: design in progress.** The follow-up to §341: SD's layout again, with the sampler also recording `/proc/vmstat` and `/proc/interrupts`, to find the source of the slow processes' page faults. Ca 22802027 and Cb 22802028 are held (`scontrol hold`, 2026-12-17) until it reports.
