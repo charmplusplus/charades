@@ -3015,7 +3015,7 @@ The default (nw) is fastest in five of six cells. In the sixth, uniform at 1,024
 >   - The result line gains `blocked_pct`. The ARGV check requires the flag on traced runs and refuses it on untraced ones.
 >   - Section W adds three readings: blocked passes per executed event, blocked time as a share of PE time, and (exec − blocked) ÷ executed, a lower bound on µs per event outside blocked spells. Prediction 6 is read with these beside it.
 >   - The counts are already in w2's per-PE stats. Blocked passes per executed event are 0.57 (σ 2,000) and 0.70 (uniform) at W 600, 0.91 and 0.82 at W 1,200, and 0.06 at W 2,400 and 4,800. The time spent blocked was not measured.
-> - **w2 again** (smoke test of the changed script, `debug`) before w128.
+> - **w2 again: 6191110** queued (smoke test of the changed script, `debug`); w128 after it is read.
 > - **Scripts:** `scripts/frontier/traceG.sh w2|w128`, new modes of §328's script. `trace_summary.py` gains section W.
 > - **A diagnostic only.** Stage C's grids stay as reported (Ritvik, 2026-12-11), and nothing here changes the paper's runs or defaults.
 
