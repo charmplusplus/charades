@@ -1,0 +1,13 @@
+process-level base rate 315/4128 = 0.076
+P(same node+position heavy in next run on the pair | heavy now) = 32/314 = 0.102
+node-level base rate (node has >=1 heavy) 94/516 = 0.182
+P(node has heavy in next run | has heavy now) = 24/93 = 0.258
+per node: heavy count by position 0..7 (runs on that node)
+  a681:   4   3   4   8   5   2   3   4   (runs 69)
+  a685:   4   3   2   3   7   3   1   3   (runs 69)
+  a693:   0   2   2   1   2   0   1   0   (runs 60)
+  a696:   8   9  10  11  11   6   8  11   (runs 60)
+  a703:   3  11   3   8  11   8  10   9   (runs 60)
+  a706:  11   7   7   5   8   8   6   9   (runs 60)
+  a709:   0   2   2   3   1   1   3   3   (runs 69)
+  a710:   4   4   6   4   5   7   2   3   (runs 69)

@@ -3271,6 +3271,176 @@ In each case, `/proc/interrupts`' TLB-shootdown (`TLB`) and function-call (`CAL`
 - How often runs at more nodes degrade is not measured here. Cpre and Cpre1 (§316, §325) had only single slow 2-node runs.
 - No number from this job goes into a table (§337).
 
-### §342 · Charades' slow 2-node runs on Anvil, follow-up diagnostic design (SF) (2026-12-17; not yet submitted; Anvil)
+### §342 · Charades' slow 2-node runs on Anvil: where the slow processes' page faults come from, and two fixes (glibc no-trim; transparent huge pages off), a diagnostic job (design, 2026-12-17; written before any runs)
 
-> **Status: design in progress.** The follow-up to §341: SD's layout again, with the sampler also recording `/proc/vmstat` and `/proc/interrupts`, to find the source of the slow processes' page faults. Ca 22802027 and Cb 22802028 are held (`scontrol hold`, 2026-12-17) until it reports.
+> **Status: design; not submitted.** Ritvik asked for it on 2026-12-17, after §341 ("yes, hold Ca and Cb and write the follow-up design"). Ca 22802027 and Cb 22802028 are held on Anvil (`scontrol hold`, 2026-12-17; `squeue` reason JobHeldUser) until this job reports and Ritvik decides.
+> - **Job SF:** `scripts/anvil/slowfault.sh` (md5 3c6ed49f), with `scripts/anvil/sf_sampler.py` (dd900c06) and `scripts/anvil/thpoff.c` (faf1c7f8), all three to be copied to `$P/scripts/` on Anvil.
+> - **Partition:** `wide`, 9 nodes, 32 min, like SD (§337).
+> - `check_job_script.sh --step-nodelist` passes on the script (4 step lines with `--nodelist`) and with `--cmd` on the submit line.
+
+**Question.** §341 found the slowness inside our own processes: in each slow run, 1–9 of the 16 take about 10× the usual minor page faults and system time from start to end, and their node's hardware-interrupt time rises. Where do the faults come from, and does a change to the launch remove them?
+
+**What SD's data already say about the source.** A high-fault process (more than 100,000 minor faults over a run) rarely recurs in the same place, but some nodes have many more than others (`jobs/charades-data/anvil/22802817/sd_342_persist.py` → `sd_342_persist.txt`):
+- **Same NUMA domain, next run:** if a node and position (process mod 8, one NUMA domain) has a high-fault process, the pair's next run has one there 10% of the time, against 7.6% for any process.
+- **Same node, next run:** 26%, against 18% for any node.
+- **By node** (high-fault processes over the job, all positions together):
+
+  | node | a681 | a685 | a693 | a696 | a703 | a706 | a709 | a710 |
+  |---|---|---|---|---|---|---|---|---|
+  | runs on the node | 69 | 69 | 60 | 60 | 60 | 60 | 69 | 69 |
+  | high-fault processes | 33 | 26 | 8 | 74 | 63 | 61 | 15 | 35 |
+
+  Within a node they are spread over the 8 positions.
+- **What this suggests:** a condition of the whole node that changes from run to run, with each run's processes hit at random. Memory too fragmented to give every process 2 MB pages would fit. A fault in one NUMA domain would not, and neither would glibc's behaviour alone, which is the same on every node.
+
+**The candidates and what tells them apart:**
+- **N, automatic NUMA balancing** (`numa_balancing` = 1 on Anvil). Every run is under `numactl --localalloc`, which kept the balancer off our processes on Stampede3 (§164).
+  - **Signature:** `numa_maps` shows a policy other than `local`, and the process's `numa_scan_seq` and `total_numa_faults` (`/proc/<pid>/sched`) rise during the run.
+  - Node-wide, `numa_hint_faults` and `numa_pte_updates` rise.
+- **T, transparent huge pages** (`enabled` [always], `defrag` [madvise], so no direct compaction for ordinary memory). A process that cannot get 2 MB pages gets 4 KB pages and takes up to 512 faults where it would take one.
+  - **Signature:** the high-fault processes have a smaller share of their anonymous memory in huge pages (`AnonHugePages` ÷ `Anonymous`, `smaps_rollup`) than the run's other processes.
+  - Their NUMA domain has fewer free order-9 and order-10 blocks (2 MB and 4 MB, `/proc/buddyinfo`) at the run's start.
+  - `thp_fault_fallback` rises during slow runs.
+- **G, glibc returning freed memory to the kernel and faulting it in again** (glibc 2.28: trimming, and `mmap`/`munmap` of large blocks). §92 traced Stampede3's rank-0 faults to this, and no-trim made Charades 1.055–1.083× faster there (§92, §95, §159).
+  - **Signature:** the heap's size and the number of mappings move up and down during the run.
+  - Shrinking memory in a process with 16 threads interrupts the CPUs of its other threads to flush their TLBs. So TLB shootdowns (`/proc/interrupts`, `TLB`) and hardware-interrupt time would concentrate on the high-fault process's own 16 cores.
+- **G and T together:** the faults throughout a run come from G's cycle of returning and faulting memory, and they cost 512× more where T leaves a process on 4 KB pages. This fits both SD's faults from start to end and the node differences above, and it is my working guess.
+- **R, memory registration with the network card:** unlikely for htram's messages, which fit in LCI's 65,536-byte packets (`env.sh`) and so are sent from memory registered once. Left if N, T and G are ruled out.
+
+**Design.** SD's layout and runs, with a new sampler and three Charades arms side by side, so any fix is compared with the same job's base runs.
+- **Nodes:** 9 (`wide`, 32 min). Node 0 is idle: it runs the batch script, and steps start from it. The other eight form four pairs from the job's own node list: P1 = nodes 1–2, P2 = 3–4, P3 = 5–6, P4 = 7–8.
+- **The Charades run** is SD's: stage C's 2-node probe (σ 2,000, PP 512, W 400, full length, 944,120,483 committed), traced as in SD (`--gvt-trace=2 --pe-stats=1`), with the same launch and trace collection. Each run is in one of three arms:
+  - **base:** as SD.
+  - **notrim:** `GLIBC_TUNABLES=glibc.malloc.trim_threshold=1073741824:glibc.malloc.top_pad=67108864`, §92's `mtrim`. glibc keeps freed memory instead of returning it. Only Charades' runs get it; §95 found it harmful to Devastator.
+  - **thpoff:** the binary runs under `thpoff` (`thpoff.c`, built at the job's start), which turns transparent huge pages off for our processes and everything they start (`prctl(PR_SET_THP_DISABLE)`, kept across `exec`). `ctl_sweep.sh` puts it in front of `numactl` (`BIN_WRAP`).
+- **Phase A:** the four pairs side by side, one run each: notrim on P1, thpoff on P2, base on P3, notrim on P4. Then `sf_sampler.py --check` (below).
+- **Phase B:** the four pairs side by side, each repeating a cycle of three Charades runs, one per arm, then one Devastator run (SD's: σ 2,000, 16 × 7 per node, W 2,000, `deva_chitter_secs=1`).
+  - **The order of the arms rotates** with the cycle and the pair. Each arm is the run right after Devastator in a third of the cycles. In each cycle, P2 and P3 run the arms in orders different from each other and from P1 and P4 (which share one), so the arms are not run in step across the pairs.
+  - **No run starts with less than 6 min left,** enough for a run at its 240-s cap and the end steps.
+- **The sampler** (`sf_sampler.py`, one task per node, `srun --overlap`). It tries to pin itself to core 0, which Charades' `+pemap` leaves free, and records whether it could. It appends lines to one file per node as it takes them.
+  - **Every second:**
+    - the InfiniBand port's counters, as SD;
+    - `/proc/stat`: user, system, hardware-interrupt and soft-interrupt time for each block of 16 cores. Block k is NUMA domain k and the cores of the node's k-th Charades process.
+    - `/proc/interrupts`: TLB shootdowns, function-call interrupts and the network card's (`mlx5`) interrupts per block, and rescheduling interrupts in total;
+    - `/proc/vmstat`: NUMA balancing, huge-page allocation and fallback, huge-page splits, compaction, page migration, page faults and reclaim;
+    - each of our processes' minor and major faults, user and system time, threads and resident size.
+  - **Every 5 s:**
+    - each process's huge-page share (`smaps_rollup`'s `Rss`, `Anonymous`, `AnonHugePages`);
+    - its NUMA-balancing counters (`sched`: `numa_scan_seq`, `total_numa_faults`, `numa_pages_migrated`);
+    - its number of mappings and its heap's size;
+    - each thread's faults, times and last core;
+    - each NUMA node's free blocks by order in its Normal zone (`buddyinfo`), and its free memory and huge pages (node `meminfo`);
+    - the five busiest processes that are not ours (`ps`, run in the background).
+  - **Once per process:** its `SLURM_PROCID` and `SLURM_LOCALID`, its `GLIBC_TUNABLES`, `THP_enabled` (`status`), allowed cores and memory nodes, and the memory policies in `numa_maps`.
+  - **Devastator's processes** (named `phold-gauss-…`) are recorded the same way, for comparison on the same nodes.
+- **Before the runs, on every node:** `thpoff` must take. A process touching 64 MB under `thpoff numactl --localalloc` must get no huge pages. Without `thpoff` the same touch records how many huge pages a new process got on each node at the job's start.
+- **Phase A's check** (`sf_sampler.py --check`), on each of phase A's four runs and both its nodes:
+  - the sampler saw 8 Charades processes, each with a huge-page reading;
+  - notrim's processes carry its `GLIBC_TUNABLES`, the others none;
+  - thpoff's processes have no huge pages in any reading.
+
+  It also prints each node's processes' huge-page amounts and memory policies.
+- **Placement:** as SD's. Steps name their pair's nodes with `--nodelist`, from this job's own node list (Anvil only, approved by Ritvik 2026-12-11). The job itself never requests nodes. At the end, `sacct` checks that every 2-node step ran on a pair and the rest on all 9 nodes.
+- **Stops (exit 1):**
+  - `thpoff` does not build, or does not take on some node (before anything else starts);
+  - SD's stops: a failed run, a wrong count, a Charades run without its 1 + 16 trace files, a sampler that has written nothing on some node after 20 s, a full-node step that cannot start beside the sampler within 90 s;
+  - phase A's check.
+
+  Every stop after the sampler starts still runs the end steps: stop the sampler, empty `/tmp`, check placement, summarize.
+- **The job's own summary,** per arm: runs, median rate, runs under half the base arm's median (SD's "slow"), and runs under 190 M ev/s. Devastator as SD.
+
+**Analysis, after the job** (on the Mac, from the copied folder):
+1. **Per arm:** the share of slow runs, rates, and high-fault processes per run (from the trace tarballs, as in §341).
+2. **For each base run,** high-fault processes against the others:
+   - huge-page share;
+   - heap size and number of mappings over the run;
+   - NUMA-balancing counters and memory policy;
+   - faults by thread.
+3. **Per node and NUMA domain at each run's start:** free order-9 and order-10 blocks, against which processes become high-fault.
+4. **Per node during each run:**
+   - `thp_fault_fallback`, `thp_split_pmd`, `compact_stall`, `numa_hint_faults` and `pgfault` per second;
+   - TLB shootdowns, function-call interrupts and hardware-interrupt time per block of cores, against where the high-fault processes run.
+5. **notrim and thpoff:** the same readings, to see what each changed.
+6. **Devastator's processes on the same nodes:** faults and huge-page share.
+
+**What each answer would look like:**
+
+| candidate | high-fault processes' huge-page share | NUMA counters, policy | notrim | thpoff |
+|---|---|---|---|---|
+| N | any | rise; policy not `local` | no change | no change |
+| T alone (4 KB pages at first touch) | low | zero; `local` | no change | most runs slow |
+| G alone | like the others' | zero; `local` | slow runs gone | no change, or slower |
+| G and T | low | zero; `local` | slow runs gone | most runs slow |
+| THP's own work (splitting, compaction) | any | zero; `local` | slow runs gone only if glibc's trimming causes the splits | slow runs gone |
+| R, or other | like the others' | zero; `local` | no change | no change |
+
+**Mac checks** (a stub harness, adapted from SD's):
+- **The harness:**
+  - fake `srun`, `ctl_sweep.sh`, Slurm commands, `gcc`, `numactl` and `thpoff`;
+  - a fake `/proc` and `/sys` for each node;
+  - while a fake run lasts, 8 fake Charades processes per node, with the arm's tunables or no huge pages.
+- **The dry run** prints the plan: the arms in phase A, and each pair's rotation.
+- **A full run:**
+  - `thpoff` took on 9 of 9 nodes;
+  - the sampler wrote every kind of line on all 9 nodes, and stopped on its signal;
+  - phase A's check passed 8 of 8;
+  - phase B ran 47–48 cycles per pair (190–191 runs per arm);
+  - the job's `srun` log shows `GLIBC_TUNABLES` only in notrim runs and `BIN_WRAP` only in thpoff runs;
+  - the injected slow runs (2 Charades, 1 Devastator) were flagged;
+  - all 1,335 steps were on a pair or on all nodes, and every fake `/tmp` was empty;
+  - no process was left running.
+- **Each stop path** exited 1:
+  - `thpoff` failing to build, or not taking on one node;
+  - phase A's check, for a thpoff run with huge pages and for a run whose processes the sampler did not see;
+  - a failed run, and a run without trace files, in phase B (the other pairs stopped at their next check);
+  - a sampler that wrote nothing;
+  - a step refused beside the sampler.
+
+  From the sampler's start on, each still ran the end steps and left no sampler running.
+- **Three problems found by these tests and fixed:**
+  - a process read in the instant after `exec` now has its first line retried for up to 3 s;
+  - a process read as it exits gets no huge-page line, where it would have read as unknown and failed a correct thpoff check;
+  - a log line no longer lists the working directory when the sampler wrote nothing.
+
+**Anvil checks** (2026-12-17, on a login node, light commands only; kernel 4.18.0-553.162.1.el8_10; the sampler records each compute node's kernel; test files in `$P/sftest/`):
+- **`thpoff`:** built with gcc 11.2. A new process touching 64 MB got 65,536 kB of huge pages without it and 0 under `thpoff numactl --localalloc`. The kernel shows `THP_enabled` in `/proc/<pid>/status`: 1 normally, 0 under `thpoff`.
+- **The sampler:** ran beside two copies of `sleep` named `phold`, one under `thpoff`. It wrote every kind of line, and every reading parsed. `/proc/<pid>/` files of another of the user's processes are readable (Yama `ptrace_scope` 0). The `nr_tlb_*` counters are not in this kernel's `vmstat` and read NA.
+- **`ps`:** took 1.35 s on the login node (2,842 processes) and made some seconds late, so it now runs in the background. After that, 11 lines in 11 s, every gap 1 s. Each other reading takes 0.1–13 ms.
+
+**Predictions** (written before any run):
+1. **The checks pass.**
+   - `thpoff` takes on all 9 nodes, and phase A's check passes.
+   - Every Charades run commits 944,120,483 in every arm, and every Devastator run 881,171,148 (SD's count).
+   - The sampler writes about one line a second on all 9 nodes. Every step is on its pair, and `/tmp` is empty at the end.
+2. **Base repeats SD.**
+   - 15–35% of base runs fall under half the base median (SD: 27%).
+   - Every slow base run has a high-fault process.
+   - Base runs that are not slow run at 190–215 M ev/s, so the new sampler costs nothing measurable.
+3. **Not NUMA balancing.** Every Charades process shows the `local` policy. Its `numa_scan_seq` and `total_numa_faults` stay at 0, as on Stampede3 under `--localalloc` (§164).
+4. **Huge pages are involved.**
+   - In most slow base runs, the high-fault processes' huge-page share is under half the median of the run's other processes.
+   - At the run's start, their nodes have fewer free order-9 and order-10 blocks than nodes without high-fault processes.
+   - `thp_fault_fallback` rises faster during slow runs. Confidence moderate.
+5. **TLB shootdowns land on the high-fault processes' own cores.** The block of each high-fault process gets at least 5× the median block's TLB shootdowns, and its hardware-interrupt time is the one that rises.
+6. **notrim removes most slow runs.**
+   - Its share of slow runs is at most a quarter of base's.
+   - Its median is at or above base's (1.00–1.08× on runs that are not slow; §92, §95 and §159 measured 1.055–1.083× on Stampede3).
+7. **thpoff makes runs slower.** Most of its runs fall under half the base median, and its median is under 120 M ev/s, because every process then faults on 4 KB pages. This is predictions 4 and 6 together (G and T). If instead thpoff removes the slow runs, the cost is the kernel's own huge-page work, not fallback; I give that lower odds.
+8. **Devastator runs as in SD:** median 185–195 M ev/s, at most 3% slow.
+9. **Runs and cost.**
+   - About 30 cycles per pair, so about 120 Charades runs per arm (fewer for thpoff if prediction 7 holds) and 120 Devastator runs.
+   - About 26.5 min (the job runs until its 6-min guard), so about 510 SUs, at most 614 (9 nodes × 128 cores × 32 min).
+   - Anvil's total would become about 2,420 of 20,000 SUs.
+
+**Decision rules:**
+- **notrim removes the slow runs** (prediction 6): reported to Ritvik with two options. No change enters stage C without his decision, and Ca and Cb stay held until then.
+  - **(a) No-trim in Ca and Cb's Charades runs.** Devastator and ROSS are unchanged. Anvil's Charades launch would then differ from Stampede3's, and the paper says so.
+  - **(b) A change in Charades or htram** so that its allocations stop returning memory and faulting it back in, tested in a later job.
+- **thpoff removes them:** the same, with `thpoff` in place of no-trim.
+- **Both remove them:** reported with both arms' rates on runs that are not slow. Ritvik chooses.
+- **Neither does:** reported with the per-process readings, and a next diagnostic designed from them (for example, LCI's memory registration).
+- **Base does not repeat SD** (under 5% slow): inconclusive about the fixes; reported. Ritvik decides whether to release Ca and Cb unchanged.
+- **NUMA counters rise:** reported, with which processes lack the `local` policy.
+- **No number from this job goes into a table.**
+
+**Submission, after approval:** copy the three files to `$P/scripts/` and check their md5s there, then `sbatch /anvil/scratch/x-rrao/pads27/scripts/slowfault.sh` (the script's own lines: `wide`, 9 nodes, 32 min).
