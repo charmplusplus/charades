@@ -1,5 +1,6 @@
 #!/usr/bin/python3
-"""sf_sampler.py: job SF's per-node sampler (results section 342; Python 3.6).
+"""sf_sampler.py: the per-node sampler of jobs SF (results section 342) and SB
+(section 344); Python 3.6.
 
   sf_sampler.py <out dir> <stop epoch> <user>
       Appends to <out dir>/<host>.txt until <stop epoch> or SIGTERM. Every line
@@ -22,20 +23,30 @@
      sched's numa_scan_seq, total_numa_faults and numa_pages_migrated; the
      number of mappings; the [heap] mapping's size (kB)
   R  every 5 s, each: each thread's minor faults, user and system ticks, CPU
+  M  every 5 s, each: its pages on each NUMA node, summed over numa_maps'
+     N<k>= fields (4 KB pages; a huge page counts 512) - where its memory is
+     (added for SB)
   N  every 5 s, each NUMA node: free blocks of each order in its Normal zone
      (/proc/buddyinfo); its MemFree and AnonHugePages (kB)
   P  every 5 s: the five busiest processes that are not <user>'s (ps, run in
      the background; the line's time is when ps started)
   E  at the end, or on SIGTERM
 
-  sf_sampler.py --check <samp dir> <results file> <tunables>
+  sf_sampler.py --check <samp dir> <results file> [<tunables>]
       After phase A: for each Charades run in <results file> (lines with
       engine=charades, arm=, nodes=, start=, end=), each of its two nodes must
       have I lines for 8 phold processes seen during the run, each with an S
-      line that has a value. notrim runs' processes must carry
-      GLIBC_TUNABLES=<tunables>, the others none; thpoff runs' processes must
-      show AnonHugePages 0 in every such S line. Prints one line per run and
-      node; exit 1 on any failure.
+      line that has a value. By arm:
+        notrim          GLIBC_TUNABLES up to its first colon equals <tunables>'
+                        (glibc 2.28 writes a NUL into the variable after each
+                        tunable it reads, so environ shows only the first one;
+                        section 343); every other arm: no GLIBC_TUNABLES
+        thpoff, bindthp AnonHugePages 0 in every such S line
+        bind, bindthp   total_numa_faults 0 in every such S line (the balancer
+                        leaves the process alone), and at least 95% of its
+                        pages on NUMA node SLURM_LOCALID at its last M line
+      Prints one line per run and node (with each process's share of pages on
+      its own node); exit 1 on any failure.
 
 PROC_ROOT, SYS_ROOT, IB_SYS and FAKE_HOST replace /proc, /sys, the InfiniBand
 class directory and the host name (for the Mac stub test).
@@ -256,6 +267,21 @@ def r_line(p):
     return "pid=%s %s" % (p, " ".join(out))
 
 
+def m_line(p, nn):
+    """pages on each NUMA node (numa_maps' N<k>= fields); None if unreadable"""
+    txt = rd(PROC + "/" + p + "/numa_maps")
+    if txt is None:
+        return None
+    pages = [0] * nn
+    for line in txt.splitlines():
+        for tok in line.split()[2:]:
+            if tok[:1] == "N" and "=" in tok:
+                k, _, v = tok[1:].partition("=")
+                if k.isdigit() and v.isdigit() and int(k) < nn:
+                    pages[int(k)] += int(v)
+    return "pid=%s pages=%s total=%d" % (p, ":".join(map(str, pages)), sum(pages))
+
+
 def n_lines():
     free = {}
     for line in (rd(PROC + "/buddyinfo") or "").splitlines():
@@ -334,6 +360,7 @@ def sample(outdir, until, me):
           (rd(PROC + "/sys/kernel/numa_balancing") or "NA").strip(), thp("enabled"), thp("defrag"),
           thp("khugepaged/defrag"), thp("khugepaged/max_ptes_none"), aff, port))
     uid = os.getuid()
+    nn = len(glob.glob(SYS + "/devices/system/node/node[0-9]*")) or 8
     seen, tries = set(), {}
     ps, ps_t = None, 0.0
     t0 = time.time()
@@ -364,6 +391,9 @@ def sample(outdir, until, me):
                 r = r_line(p)
                 if r:
                     w("R %.3f %s" % (time.time(), r))
+                m = m_line(p, nn)
+                if m:
+                    w("M %.3f %s" % (time.time(), m))
             for n in n_lines():
                 w("N %.3f %s" % (time.time(), n))
             if ps is None:
@@ -390,7 +420,7 @@ def kv(line):
     return dict(x.split("=", 1) for x in line.split() if "=" in x)
 
 
-def check(sampdir, results, tunables):
+def check(sampdir, results, tunables=None):
     runs = []
     for line in open(results):
         if "engine=charades" in line:
@@ -399,35 +429,55 @@ def check(sampdir, results, tunables):
     for r in runs:
         arm, t0, t1 = r.get("arm"), float(r.get("start", 0)), float(r.get("end", 0)) + 2
         for h in r.get("nodes", "").split(","):
-            ids, srows = {}, {}
+            ids, srows, mrows = {}, {}, {}
             for line in open(os.path.join(sampdir, h + ".txt")):
                 f = line.split()
-                if len(f) < 3 or f[0] not in ("I", "S"):
+                if len(f) < 3 or f[0] not in ("I", "S", "M"):
                     continue
                 t = float(f[1])
+                if not t0 - 2 <= t <= t1:
+                    continue
                 d = kv(line)
-                if f[0] == "I" and t0 - 2 <= t <= t1 and d.get("name") == "phold":
+                if f[0] == "I" and d.get("name") == "phold":
                     ids[d["pid"]] = d
-                elif f[0] == "S" and t0 - 2 <= t <= t1 and d.get("anon_huge_kB", "NA").isdigit():
+                elif f[0] == "S" and d.get("anon_huge_kB", "NA").isdigit():
                     srows.setdefault(d["pid"], []).append(d)
+                elif f[0] == "M" and d.get("total", "0").isdigit() and int(d.get("total", "0")) > 0:
+                    mrows.setdefault(d["pid"], []).append(d)
             probs = []
             if len(ids) != 8:
                 probs.append("%d phold processes, not 8" % len(ids))
             nos = [p for p in ids if p not in srows]
             if nos:
                 probs.append("%d without an S line" % len(nos))
-            want = tunables if arm == "notrim" else "none"
-            wrong = [p for p in ids if ids[p].get("tunables") != want]
+            want = (tunables or "").split(":")[0] if arm == "notrim" else "none"
+            wrong = [p for p in ids if ids[p].get("tunables", "none").split(":")[0] != want]
             if wrong:
                 probs.append("%d with tunables not %s" % (len(wrong), want))
-            if arm == "thpoff":
+            if arm in ("thpoff", "bindthp"):
                 huge = [p for p in srows if p in ids and any(x.get("anon_huge_kB") != "0" for x in srows[p])]
                 if huge:
                     probs.append("%d with AnonHugePages not 0" % len(huge))
+            own = {}
+            for p in ids:
+                if p in mrows and ids[p].get("localid", "NA").isdigit():
+                    pg = [int(x) for x in mrows[p][-1]["pages"].split(":")]
+                    k = int(ids[p]["localid"])
+                    own[p] = pg[k] / float(sum(pg)) if k < len(pg) and sum(pg) else 0.0
+            if arm in ("bind", "bindthp"):
+                nf = [p for p in srows if p in ids and any(x.get("numa_faults") != "0" for x in srows[p])]
+                if nf:
+                    probs.append("%d with NUMA-balancing faults" % len(nf))
+                nom = [p for p in ids if p not in own]
+                if nom:
+                    probs.append("%d without an M line" % len(nom))
+                far = [p for p in own if own[p] < 0.95]
+                if far:
+                    probs.append("%d with under 95%% of pages on their own node" % len(far))
             ahp = sorted(int(x["anon_huge_kB"]) for p in srows if p in ids for x in srows[p][-1:])
-            pols = sorted(set(ids[p].get("policies", "NA") for p in ids))
-            print("check %s arm=%s node=%s processes=%d anon_huge_kB_last=%s policies=%s: %s" % (
-                r.get("tag"), arm, h, len(ids), ",".join(map(str, ahp)) or "NA", ";".join(pols)[:200],
+            ow = ",".join("%.2f" % own[p] for p in sorted(own, key=lambda p: int(ids[p].get("localid", 0)))) or "NA"
+            print("check %s arm=%s node=%s processes=%d anon_huge_kB_last=%s own_node_share=%s: %s" % (
+                r.get("tag"), arm, h, len(ids), ",".join(map(str, ahp)) or "NA", ow,
                 "ok" if not probs else "FAIL (" + "; ".join(probs) + ")"))
             bad += bool(probs)
     return 1 if bad else 0
@@ -435,5 +485,5 @@ def check(sampdir, results, tunables):
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--check":
-        sys.exit(check(sys.argv[2], sys.argv[3], sys.argv[4]))
+        sys.exit(check(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None))
     sample(sys.argv[1], float(sys.argv[2]), sys.argv[3])
