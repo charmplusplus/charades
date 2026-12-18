@@ -3545,3 +3545,80 @@ Three conditions combine:
   - compare the tunables only up to the first colon (or drop the notrim arm, which this job rules out);
   - record each process's policy with `numactl --show` from inside the launch, as `numabind.sh` does, not from `numa_maps`.
 - **No number from this job goes into a table.**
+
+### §344 · Charades' slow 2-node runs on Anvil: binding each process to its own NUMA domain, a test job (design, 2026-12-18; written before any runs; batch job SB)
+
+> **Status: design.** Ritvik asked for it on 2026-12-18, after §343 ("queue the short follow up job").
+> - **Job SB:** `scripts/anvil/slowbind.sh` (md5 f03a34f7), with `scripts/anvil/numabind.sh` (9742045e), `scripts/anvil/sf_sampler.py` (e60dc33b, SF's with one more reading) and `scripts/anvil/thpoff.c` (faf1c7f8). All four are in `$P/scripts/` on Anvil, with md5s equal to the repository's. `env.sh` 108c9321, `run_deva.sh` 9f558245 and `ctl_sweep.sh` e808c58a are SD's and SF's.
+> - **Partition:** `wide`, 9 nodes, 32 min, like SD and SF.
+> - `check_job_script.sh --step-nodelist` passes on the script (4 step lines with `--nodelist`) and with `--cmd` on the submit line.
+
+**Question.** §343 found the slow runs to be automatic NUMA balancing working on startup memory that came back in 4 KB pages. Does launching each Charades process bound to its own NUMA domain remove them? What does binding gain or cost in runs that are not slow? And what do 4 KB pages cost once the balancer is off? That last answer says whether the huge-page fallback that binding can't prevent still matters.
+
+**Why binding** (checked on an Anvil login node, 2026-12-18):
+- **`numactl --localalloc` leaves the balancer on here.** `strace` shows it calling `set_mempolicy(MPOL_DEFAULT)`, the same as no policy. `numactl --cpunodebind=1 --membind=1` calls `set_mempolicy(MPOL_BIND, node 1)`.
+- **Measured on a process touching 256 MB for 7 s** (`total_numa_faults` in `/proc/<pid>/sched`):
+  - plain launch: 97,828–114,084 in 3 of 3 trials;
+  - `--localalloc`: 113,792–114,689 in 2 of 3 trials, and 0 in the first (not explained);
+  - `numabind.sh`: 0 in 3 of 3.
+- **Binding also places the startup memory.** With CPUs and memory bound to domain `SLURM_LOCALID` from the start, the main thread's 5.2 GB comes from the process's own domain. This is what Slurm's `--cpu-bind=cores` already does for Devastator.
+- **It is §164's "bound" arm,** which on Stampede3 was level with `--localalloc` (paired, 0.993–1.003).
+
+**Design** (SF's layout and runs, with the arms changed):
+- **Arms,** each Charades run being stage C's 2-node probe (σ 2,000, PP 512, W 400, full length, 944,120,483 committed, traced):
+  - **base:** as SD, SF and stage C (`numactl --localalloc`).
+  - **bind:** under `numabind.sh` instead, which runs `numactl --cpunodebind=k --membind=k`, k = `SLURM_LOCALID` (process k's PEs are on domain k's cores by `+pemap`). Each task writes its binding to the run's log.
+  - **bindthp:** bind, plus `thpoff` (transparent huge pages off): 4 KB pages without the balancer.
+- **Phase A:** the four pairs side by side, one run each (bind P1, bindthp P2, base P3, bind P4), then the sampler's check.
+- **Phase B:** cycles of three Charades runs (one per arm, order rotating by cycle and pair) and one Devastator run (SD's) until 6 min are left.
+- **Checks that stop the job:**
+  - **At the start, on all 9 nodes:** `numabind` + `thpoff --touch` must report policy bind on domain 0 and get huge pages, and `thpoff` + `numabind` + `thpoff --touch` must report policy bind and no huge pages. This is the bindthp chain.
+  - **Every Charades run:** a bound run's log must show all 16 tasks with `policy: bind` and `cpubind` and `membind` equal to their local id; a base run's log must show none.
+  - **Phase A:** every bound process must have no balancer faults (`total_numa_faults` 0 in every reading) and at least 95% of its pages on its own domain; bindthp's must have no huge pages.
+  - **SF's other stops:** a failed run, a wrong count, missing trace files, the sampler, the step beside it.
+- **The sampler** is SF's plus an M line every 5 s: each process's pages on each NUMA node, summed from `numa_maps`. On a login node a reading took 7 ms per 512 MB of 4 KB pages (about 70 ms for a 5.2 GB process) and 0.4 ms with huge pages. SF's memory readings walk the same page tables and kept the sampler on time.
+- **Mac stub test** (`scratchpad/slowbind`):
+  - a full run: rc 0; about 320 runs per arm; each arm's settings reached only its runs (321/322/321 by the wrapper log); bound runs `numabind=16/16`, base `0/0`; injected slow runs flagged; 2,250 steps placed right; `/tmp` empty.
+  - seven stop paths, each exit 1: `numabind` not taking on a node; a task on the wrong domain (phase A and phase B); a `numabind` line in a base run; balancer faults in a bound process; bound memory off its domain; huge pages under `thpoff`.
+- **Login-node checks:** `numabind.sh` prints `policy: bind cpubind: 1  membind: 1` and binds through `exec`, and through `thpoff`. The dry run passes against the real build (charades-r6 9f7480a).
+
+**Analysis plan:**
+1. Per arm: runs, slow runs (under half the base median), median, and median of runs not slow. Also bind ÷ base and bindthp ÷ bind paired by pair and cycle.
+2. Each slow run: per process, minor and hinting faults, 4 KB share, own-domain share (M lines); per block, TLB shootdowns and interrupt time. Does every slow base run have a process with many 4 KB pages, and is the shootdown storm on the one whose pages are remote?
+3. Bound processes: own-domain share, and 4 KB share on each node's busy domain (the one holding the 8 GB that isn't ours), and whether those runs are slower.
+4. bindthp against bind: rate, faults, shootdowns.
+5. Devastator as in SD, and each node's memory state at the start (N lines).
+
+**Predictions** (written before any run):
+1. **The checks pass.**
+   - `numabind` and `thpoff` take on 9 of 9 nodes.
+   - Every bound run shows 16/16 and every base run 0/0.
+   - Phase A's check passes: bound processes take no balancer faults and have at least 95% of their pages on their own domain.
+   - Counts are 944,120,483 (Charades) and 881,171,148 (Devastator). The sampler stays on time, every step is on its pair, and `/tmp` is empty at the end.
+2. **Base repeats SD.**
+   - 15–35% of base runs are slow (SD 27%).
+   - Each slow base run has at least one process with at least 20% of its memory in 4 KB pages.
+   - In most, one block gets at least 5× the node's median block's TLB shootdowns, and that block's process has under half its pages on its own domain.
+3. **bind removes the slow runs:** at most 1 bind run under half the base median. Confidence high.
+4. **bind gains in runs that are not slow:** its median is 1.00–1.06× the median of base's runs that are not slow (§164: 1.024–1.049 from keeping the balancer away). Paired by cycle, the same.
+5. **Bound memory is local:** every bound process has at least 99% of its pages on its own domain. Base processes range widely, some under half.
+6. **The fallback left under bind doesn't make runs slow.** On nodes whose busy domain is short of 2 MB blocks, the process bound there sometimes has 4 KB pages (up to about 30% of its memory). Its runs are within 5% of bind's median. Confidence moderate.
+7. **4 KB pages without the balancer cost little:** bindthp's median is 0.80–0.97× bind's, with no slow runs and no shootdown storms (no block at 5× the median block). Confidence moderate: Anvil has no measurement of 4 KB pages without the balancer yet. thpoff's 0.21× in §343 was with it.
+8. **Devastator runs as in SD:** median 185–195 M ev/s, at most 3% slow.
+9. **Runs and cost:**
+   - 25–30 cycles per pair (fewer if bindthp is slower), so 100–120 Charades runs per arm and about 100 Devastator runs.
+   - About 26.5 min, so about 510 SUs, at most 614 (9 nodes × 128 cores × 32 min).
+   - Anvil's total would become about 2,450 of 20,000 SUs.
+
+**Decision rules:**
+- **bind removes the slow runs (prediction 3) and is at or above base's runs that are not slow:** reported to Ritvik, with the recommendation to run Ca and Cb's Charades runs under `numabind.sh`. That means cancelling the held 22802027 and 22802028 and resubmitting with the bound launch.
+  - Devastator (already bound by Slurm) and ROSS (MPI binding) are unchanged.
+  - The paper says Charades' processes are bound to their NUMA domain on Anvil.
+  - Ritvik decides, including whether stage B's calibration needs another look.
+- **bindthp has slow runs or shootdown storms:** the fallback left under bind could still matter on crowded nodes. This is reported with the per-node readings, and fixes for it (for example, asking for huge pages with `madvise`) are a separate decision.
+- **bind does not remove the slow runs:** reported with the per-process readings, and a next diagnostic designed from them.
+- **Base does not repeat SD** (under 5% slow): inconclusive about the slow runs. bind's effect on runs that are not slow is still measured, and Ritvik decides.
+- **Phase A's check fails on bound processes** (balancer faults, or memory off their domain): the job stops after about 2 min, about 30 SUs. That means something inside the process undoes the binding; it is reported with the readings.
+- **No number from this job goes into a table.**
+
+**Submission:** `sbatch /anvil/scratch/x-rrao/pads27/scripts/slowbind.sh` (the script's own lines: `wide`, 9 nodes, 32 min). Ca 22802027 and Cb 22802028 stay held.
