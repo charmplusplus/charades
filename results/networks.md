@@ -3546,9 +3546,9 @@ Three conditions combine:
   - record each process's policy with `numactl --show` from inside the launch, as `numabind.sh` does, not from `numa_maps`.
 - **No number from this job goes into a table.**
 
-### §344 · Charades' slow 2-node runs on Anvil: binding each process to its own NUMA domain, a test job (design, 2026-12-18; written before any runs; batch job SB)
+### §344 · Charades' slow 2-node runs on Anvil: binding each process to its own NUMA domain, a test job (design, 2026-12-18; written before any runs; batch job 22854171)
 
-> **Status: design.** Ritvik asked for it on 2026-12-18, after §343 ("queue the short follow up job").
+> **Status: design; submitted.** Ritvik asked for it on 2026-12-18, after §343 ("queue the short follow up job"). Submitted 2026-12-18 as **22854171** (`sbatch /anvil/scratch/x-rrao/pads27/scripts/slowbind.sh`; md5s on Anvil equal the repository's), pending on `wide`.
 > - **Job SB:** `scripts/anvil/slowbind.sh` (md5 f03a34f7), with `scripts/anvil/numabind.sh` (9742045e), `scripts/anvil/sf_sampler.py` (e60dc33b, SF's with one more reading) and `scripts/anvil/thpoff.c` (faf1c7f8). All four are in `$P/scripts/` on Anvil, with md5s equal to the repository's. `env.sh` 108c9321, `run_deva.sh` 9f558245 and `ctl_sweep.sh` e808c58a are SD's and SF's.
 > - **Partition:** `wide`, 9 nodes, 32 min, like SD and SF.
 > - `check_job_script.sh --step-nodelist` passes on the script (4 step lines with `--nodelist`) and with `--cmd` on the submit line.
